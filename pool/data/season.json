@@ -19562,9 +19562,7 @@
               "Josh",
               "Claude"
             ]
-          },
-          "live": "Tied 0–0 · 13:51 - 1st",
-          "liveAt": "2026-11-29T21:08:15Z"
+          }
         },
         {
           "away": "Commanders",
@@ -19618,6 +19616,44 @@
         }
       ],
       "players": [
+        {
+          "name": "B-rad",
+          "house": false,
+          "correct": 3,
+          "missed": 2,
+          "void": 0,
+          "remaining": 11,
+          "max": 14,
+          "tb": null,
+          "sheet": {
+            "0": "Packers",
+            "1": "Bears",
+            "2": "Eagles",
+            "3": "Chiefs",
+            "4": "Steelers",
+            "5": "Saints",
+            "6": "Titans",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Dolphins",
+            "10": "Vikings",
+            "11": "Patriots"
+          },
+          "filedAt": "2026-11-24T15:51:29+00:00",
+          "firstAt": "2026-11-24T15:51:29+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
+        },
         {
           "name": "Claude",
           "house": true,
@@ -19806,6 +19842,44 @@
               "id": "buzzer",
               "note": "filed inside the last hour before Thursday kickoff"
             },
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
+        },
+        {
+          "name": "Leah",
+          "house": false,
+          "correct": 3,
+          "missed": 2,
+          "void": 0,
+          "remaining": 11,
+          "max": 14,
+          "tb": null,
+          "sheet": {
+            "0": "Rams",
+            "1": "Lions",
+            "2": "Eagles",
+            "3": "Bills",
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Titans",
+            "7": "Ravens",
+            "8": "Colts",
+            "9": "Jets",
+            "10": "Falcons",
+            "11": "Chargers"
+          },
+          "filedAt": "2026-11-24T17:05:26+00:00",
+          "firstAt": "2026-11-24T17:05:26+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
             {
               "id": "crown",
               "note": "leading the week"
@@ -20780,6 +20854,21 @@
               "Dan",
               "Mike Sombloski"
             ]
+          },
+          "11": {
+            "away": 8,
+            "home": 12,
+            "minority": "Patriots",
+            "minorityWho": [
+              "B-rad",
+              "Kaylani & Luka",
+              "Thom",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Dan",
+              "Mike Sombloski"
+            ]
           }
         },
         "upsets": 2,
@@ -20889,6 +20978,33 @@
             "Mike Sombloski",
             "Josh"
           ]
+        },
+        {
+          "game": 6,
+          "away": [
+            "B-rad",
+            "Leah"
+          ],
+          "home": [
+            "Devin",
+            "Garret",
+            "Mrs. Sombloski",
+            "Kaylani & Luka",
+            "Ryan Holovics",
+            "Wendy",
+            "Thom",
+            "Tom",
+            "Ariel",
+            "Melissa",
+            "Walczyk",
+            "Arod",
+            "Andy R",
+            "Dan",
+            "Derek",
+            "Nate V",
+            "Mike Sombloski",
+            "Josh"
+          ]
         }
       ],
       "weekWinners": [],
@@ -20936,7 +21052,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-11-29T21:10:42.600819+00:00",
+  "updated": "2026-11-29T21:10:57.628289+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
