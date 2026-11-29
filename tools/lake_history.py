@@ -10,38 +10,25 @@ def get(u, timeout=40, data=None):
 out = {"generated_utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "log": []}
 log = out["log"].append
 
-# 1. GLSEA lake-average temperatures. Columns per GLERL: Year Day Sup Mich Huron Erie Ont StClr GL
+# 1. GLSEA lake-average temperatures via GLERL ERDDAP (Year, Day, Erie in deg C)
 glsea = {}
-base = "https://coastwatch.glerl.noaa.gov/ftp/glsea/avgtemps/"
-for y in range(1995, datetime.date.today().year + 1):
-    got = False
-    urls = []
-    try:
-        lst = get(f"{base}{y}/", timeout=20).decode(errors="replace")
-        urls = [f"{base}{y}/{f}" for f in sorted(set(re.findall(r'href="([^"?/]+\.dat)"', lst)))]
-    except Exception as e:
-        log(f"glsea list {y}: {e}")
-    urls += [f"{base}{y}/glsea-temps{y}_1024.dat", f"{base}{y}/glsea-temps{y}.dat"]
-    for u in urls:
+for ds in ["glsea-avgtemps2", "glsea_avgtemps_3"]:
+    for q in ["Year,Day,Erie", "year,day,erie"]:
+        u = f"https://apps.glerl.noaa.gov/erddap/tabledap/{ds}.csv?{q}"
         try:
-            raw = get(u).decode(errors="replace")
+            raw = get(u, timeout=90).decode(errors="replace")
         except Exception as e:
-            continue
-        rows = {}
-        header = None
-        for l in raw.splitlines():
-            p = l.split()
-            if not p: continue
-            if not re.match(r"^\d{4}$", p[0]):
-                if header is None and re.search(r"[A-Za-z]", l): header = l.strip()
-                continue
-            if len(p) >= 6:
-                try: rows[int(p[1])] = float(p[5])
-                except ValueError: pass
-        if rows:
-            glsea[str(y)] = {"url": u, "header": header, "erie_by_doy": rows}
-            got = True; break
-    if not got: log(f"glsea {y}: no file")
+            log(f"{ds} {q}: {e}"); continue
+        lines = raw.splitlines()
+        log(f"{ds}: {lines[:2]}")
+        n = 0
+        for l in lines[2:]:
+            p = l.split(",")
+            try: y, d, t = int(float(p[0])), int(float(p[1])), float(p[2])
+            except (ValueError, IndexError): continue
+            glsea.setdefault(str(y), {"src": ds, "erie_by_doy": {}})["erie_by_doy"][d] = t; n += 1
+        log(f"{ds}: {n} rows")
+        if n: break
 out["glsea_erie"] = glsea
 
 # 2. Buffalo monthly snowfall, ACIS
