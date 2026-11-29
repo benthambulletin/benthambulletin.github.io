@@ -168,6 +168,7 @@ Conditional: **Smoke Watch** if wildfire smoke returns — retire and reactivate
 - **The Week Ahead** — birthdays, games, weather shape, family calendar in one block; names next Sunday's Spotlight topic.
 - **The Week in the Glass — retired Nov 1 (Garret).** No separate look-back table. Instead, The Week Ahead's weather line opens with one short look back ("Last week: dry and mild; coldest dawn 36 Sunday."), from the past seven editions' dawn readings and highs.
 - **The Sunday Question** — one real question to the family; answers run the following Sunday under their names.
+- **Margo&rsquo;s Lake School — Sundays (Garret, Nov 28: "Teach your readership margo"; "Can you teach on sundays").** One lesson a week in Margo&rsquo;s voice about the weather here: lake-effect, the lakes, ice, wind, records, what the history says. In the Weather Glass after the Today group, under `<div class="touch-head" style="margin-top:1.1rem">Margo&rsquo;s Lake School &middot; Lesson N</div>`, four or five short paragraphs, and a chart when the numbers carry it (`tools/lake_school_chart.py` style). Real data only: `data/lake_history.json` (dispatch `lake-history.yml` to refresh; NOAA GLERL GLSEA lake temps since 1995, Buffalo monthly snow via ACIS, Erie daily ice since 1973) or a source checked that week. If the data shows no pattern, she says so. Built in the Saturday 8:30 p.m. prep and saved as `data/spotlight/lake-school-N.html`. Never repeat a lesson.
 
 ## The Turning (fall foliage, seasonal)
 
