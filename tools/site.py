@@ -187,6 +187,9 @@ html.big .tools button{font-size:.62rem}
 
 .calline{font-family:'AR';font-size:.72rem;letter-spacing:.06em;text-align:center;color:var(--soft);border-bottom:1px solid var(--rule);padding:.45rem .2rem;margin:.2rem 0 .6rem}.calline b{color:var(--red);letter-spacing:.16em;text-transform:uppercase;margin-right:.4rem}
 .calbox{margin:.4rem 0 .9rem}
+.tally-live{margin:.6rem 0}
+.tally-fallback.small{font-size:.78rem;font-style:italic;text-align:center}
+.tally-fallback.small a{all:unset;color:var(--red);text-decoration:underline;cursor:pointer}
 .calbox .ch{font-family:'AR';font-weight:800;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);text-align:center;margin-bottom:.2rem}
 .calrow{display:flex;gap:.8rem;padding:.3rem 0;border-bottom:1px solid #e3cfac}
 .calrow .cd{font-family:'AR';font-weight:800;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);min-width:4.2rem;padding-top:.2rem}
@@ -457,8 +460,14 @@ function alerts(){var box=document.querySelector('.livealert');if(!box||!window.
   if(!order.length){box.hidden=true;return}
   function when(t){if(!t)return'';var d=new Date(t);return' until '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(d).replace(':00','').replace(' AM',' a.m.').replace(' PM',' p.m.')}
   box.innerHTML=order.map(function(k){var a=by[k];var w=when(a.end).replace(' 12 a.m.',' midnight').replace(' 12 p.m.',' noon');return '<b>'+a.ev+'</b> for '+a.towns.join(', ')+w+(/\.$/.test(w)?'':'.')}).join('<br>')+' <span style="opacity:.85">From the National Weather Service, live.</span>';box.hidden=false}).catch(function(){})}
+function forms(){var L=document.querySelectorAll('.tally-live[data-src]');if(!L.length)return;
+ for(var i=0;i<L.length;i++){var d=L[i];if(d._on)continue;d._on=1;var f=document.createElement('iframe');f.setAttribute('data-tally-src',d.getAttribute('data-src'));
+  f.setAttribute('loading','lazy');f.setAttribute('width','100%');f.setAttribute('height','320');f.setAttribute('frameborder','0');f.setAttribute('title',d.getAttribute('data-title')||'Form');
+  f.style.cssText='border:0;width:100%;min-height:200px;display:block';d.insertBefore(f,d.firstChild);var fb=d.querySelector('.tally-fallback');if(fb)fb.classList.add('small')}
+ function load(){if(window.Tally&&Tally.loadEmbeds){Tally.loadEmbeds()}else{var fr=document.querySelectorAll('.tally-live iframe[data-tally-src]');for(var k=0;k<fr.length;k++)if(!fr[k].src)fr[k].src=fr[k].getAttribute('data-tally-src')}}
+ var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.onload=load;sc.onerror=load;document.body.appendChild(sc)}
 function tick(){if(nyDate()!==D)return;sun();curve()}
-tick();obs();alerts();setInterval(tick,60000);setInterval(obs,600000);setInterval(alerts,600000);
+tick();obs();alerts();forms();setInterval(tick,60000);setInterval(obs,600000);setInterval(alerts,600000);
 })();</script>
 """
 

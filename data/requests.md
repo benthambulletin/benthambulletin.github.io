@@ -62,6 +62,8 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
+- **From Mon Nov 30: Ask Margo and Today's Poll forms sit inside the paper (Garret, Nov 29: mock approved; "Cool" to Ask Margo + poll inside, family form stays a link).** Markup in CLAUDE.md (Ask Margo; Reader participation). The generator's `forms()` loads them on the edition's day only. Check r-slices: on build day the box shows (offline it falls back to the link). Thank-you screens on all five forms now say "Back to the paper →" (done Nov 29).
+
 
 - **Sun Nov 29 — Sunday Question (Garret, Fri: "Fine with the question"):** a seasonal one, e.g. "What's the one Christmas tradition this family can't skip?" Answers run next Sunday.
 
