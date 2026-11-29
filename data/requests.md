@@ -62,6 +62,8 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
+- **Ask Margo, louder, from Sun Nov 29 (Garret, Sat 9:50 p.m.: "Both").** (1) The Ask Margo section runs every day now, with the big button (markup in CLAUDE.md, Ask Margo); tomorrow there are no new EqxJpo questions, so Margo gripes in a line or two that nobody asked her anything, then the button. Placement Sunday: end of The News, after Today's Poll, before The Gridiron. (2) The call-out in the lede gets its second line: "Or ask me something yourself: Ask Margo →" (link to EqxJpo).
+
 - **Sun Nov 29, No. 158 — Margo&rsquo;s Lake School, Lesson one (Garret, Sat 9:40 p.m.: "Okay to add it. Can you teach on sundays and turn it around tonight fot tomorrow").** Run `data/spotlight/lake-school-1.html` as written, in the Weather Glass after the Today group. Figures from `data/lake_history.json` (pulled Sat night): 31 Decembers 1995&ndash;2025; warmest ten Dec 1 lakes avg 26.4" Buffalo Dec snow, coldest ten 30.8"; 2001 48.8&deg;/82.7", 2015 48.9&deg;/1.0", 2014 41.5&deg;/11.3", 2022 45.2&deg;/64.7"; 2026 Nov 27 lake-wide 53.6&deg;, prior high for the date 52.0 (2024). Colophon: NOAA GLERL (GLSEA) and ACIS. Don&rsquo;t mention it anywhere else in the paper (the Lake Erie graphic stays as usual).
 
 - **Sun Nov 29, No. 158 — build sheet (prep Sat 8:30 p.m.).** No NWS alerts for the four towns (alerts.json 01:31Z Sun). Forecast (feed 01:30Z): NT Sunday high near 50, slight chance of showers before 5 p.m., then a chance of rain; rain Sunday night (100%, a quarter to half inch); Monday 45, NW gusts to 30, rain and snow showers late. Recheck at 5:35.
