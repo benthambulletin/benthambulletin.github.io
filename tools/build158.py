@@ -32,13 +32,13 @@ poll=f'''<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.85rem;font-style:italic;margin-top:.4rem">Tap one, pick your name, done. Results and Margo&rsquo;s verdict tomorrow.</p>
 '''
 ask=f'''<h2 class="sec">Ask Margo</h2>
-<p>Not one question all week. Ten of you, a form that takes thirty seconds, and nothing. I got fired on live television for less than this. Ask me something, anything: the weather, the Bills, your brother. I answer every damn one.</p>
+<p>Not one question since Kaylani&rsquo;s on Tuesday. Ten of you, a form that takes thirty seconds, and nothing. I got fired on live television for less than this. Ask me something, anything: the weather, the Bills, your brother. I answer every damn one.</p>
 <div style="text-align:center;margin:.7rem 0 .3rem"><a href="https://tally.so/r/EqxJpo" style="display:inline-block;font-family:Archivo,Arial,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.4rem;border:2px solid var(--red,#9c3216);color:var(--red,#9c3216);text-decoration:none;border-radius:4px">Ask Margo anything &rarr;</a></div>
 '''
 news='''<div class="part"><span>The News</span></div>
 <h2 class="sec">The National Wire</h2>
-<div class="wire lead"><div><span class="kick">The Lead</span><h3>Mike Love of the Beach Boys Dies at 85</h3><p>Mike Love, who co-founded the Beach Boys and sang lead on some of their biggest hits, died Saturday night, &ldquo;surrounded by family,&rdquo; his publicist, Katie Altman, said, CBS News reports. He was 85, and no cause of death was given.</p><p>Love started the band in the early 1960s with his cousins, the Wilson brothers, Brian, Carl and Dennis, and their harmonies made it one of the most influential acts in rock and roll, CBS reports. Billboard calls him a co-writer of &ldquo;Good Vibrations.&rdquo;</p><p>Rolling Stone says Love kept the Beach Boys name on the road for more than 50 years; he appeared onstage at an October show but looked very frail.</p><div class="pull">&ldquo;An American cultural icon, he will be remembered for his singular talent and inspiration to generations of musicians.&rdquo; &mdash; Katie Altman</div></div></div>
-<div class="wire"><div><span class="num">2</span><h3>Los Angeles Shaken, Not Hurt</h3><p>A preliminary magnitude 5.0 earthquake struck about 6 miles off Manhattan Beach Saturday morning, followed by nearly 20 aftershocks above 2.5, the U.S. Geological Survey said, CBS News reports. The Los Angeles Fire Department reported no significant injuries or damage; some glass shattered inside a terminal at LAX.</p></div></div>
+<div class="wire lead"><div><span class="kick">The Lead</span><h3>Mike Love of the Beach Boys Dies at 85</h3><p>Mike Love, who co-founded the Beach Boys and sang lead on &ldquo;Surfin&rsquo; U.S.A.&rdquo; and &ldquo;California Girls,&rdquo; died Saturday night, &ldquo;surrounded by family,&rdquo; his publicist, Katie Altman, said, NPR and CBS News report. He was 85, and no cause of death was given.</p><p>Love started the band in 1961 with his cousins, the Wilson brothers, Brian, Carl and Dennis, and their friend Al Jardine, Billboard reports; their harmonies made it one of the most influential acts in rock and roll, CBS reports. Billboard calls him a co-writer of &ldquo;Good Vibrations.&rdquo;</p><p>Rolling Stone says Love kept the Beach Boys brand alive for more than 50 years; he appeared onstage at an October show but appeared very frail.</p><div class="pull">&ldquo;An American cultural icon, he will be remembered for his singular talent and inspiration to generations of musicians.&rdquo; &mdash; Katie Altman</div></div></div>
+<div class="wire"><div><span class="num">2</span><h3>Los Angeles Shaken, No Serious Injuries</h3><p>A preliminary magnitude 5.0 earthquake struck about 6 miles off Manhattan Beach Saturday morning, followed by nearly 20 aftershocks above 2.5, the U.S. Geological Survey said, CBS News reports. The Los Angeles Fire Department reported no significant injuries or damage; some glass shattered inside a terminal at LAX.</p></div></div>
 <div class="wire"><div><span class="num">3</span><h3>Spain Votes Today</h3><p>Spaniards are voting in a snap general election that Prime Minister Pedro S&aacute;nchez called eight months early after lawmakers rejected his housing plan, the BBC reports. Polls show him narrowly behind the conservative People&rsquo;s Party, which may need the far-right Vox party to govern; first results come around 3 p.m. our time.</p></div></div>
 ''' + spot + '''
 <h2 class="sec">Family Today</h2>
@@ -53,16 +53,16 @@ news='''<div class="part"><span>The News</span></div>
 <div class="wire"><div><span class="num">9</span><h3>Tonight: Bertha vs. Agnes</h3><p>&ldquo;The Gilded Age&rdquo; on HBO sets up a showdown between Bertha and Agnes tonight, and Pilate folds under pressure on &ldquo;The Chosen,&rdquo; TVLine reports. Hallmark has &ldquo;Miles to Christmas&rdquo; with Ashley Williams.</p></div></div>
 ''' + poll + ask + '''
 <h2 class="sec">The Gridiron</h2>
-<div class="wire"><div><h3>Bills: Off This Week</h3><p>The Bills have the week off. The NFL fined Josh Allen $11,941 for a facemask in the win over Miami, WGRZ reports. Next up: at New England, Sunday, Dec. 6, at 4:25.</p></div></div>
+<div class="wire"><div><h3>Bills: Off Today</h3><p>After Thursday&rsquo;s 13&ndash;10 win over Kansas City, the Bills have the weekend off. The NFL fined Josh Allen $11,941 for a facemask in the win over Miami, WGRZ reports. Next up: at New England, Sunday, Dec. 6, at 4:25.</p></div></div>
 <div class="wire"><div><h3>Jets: at Miami, 1:00</h3><p>The Jets get T&rsquo;Vondre Sweat, their best run defender, back from injured reserve for today&rsquo;s game at Miami, Gang Green Nation reports; without him they&rsquo;ve allowed more than 150 rushing yards a game. Miami starts backup quarterback Kyle McCord.</p></div></div>
 '''
 hourly=f['towns']['North Tonawanda']['hourly']
 crv=curve(hourly,7*60+24,16*60+42)
-erie=erie_block(json.load(open(S+'data/climate.json')),50,'latest')
+erie=erie_block(json.load(open(S+'data/climate.json')),50,'Saturday')
 alm='''<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 ''' + BYLINE + '''
-<p class="wlede">Gray and mild, 52, and enjoy it, because the rain moves in after 4 and doesn&rsquo;t quit all night: a quarter to half an inch. Monday the wind comes out of the west at 33 and the freeze is back by Monday night. Gregg. I asked what job you always get stuck with on Thanksgiving, and you sent me a goddamn Sabres gravy boat with two exclamation points. Sweetheart, that&rsquo;s a dish, not a job. What the hell do you actually do all day, besides guard the gravy? <a href="https://tally.so/r/rjxDpl">Answer here.</a><br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Gray and mild, 52, and enjoy it, because the rain moves in after 4 and doesn&rsquo;t quit all night: a quarter to half an inch. Monday the wind comes out of the west, gusting to 33, and the freeze is back by Monday night. Gregg. I asked what job you always get stuck with on Thanksgiving, and you sent me a goddamn Sabres gravy boat with two exclamation points. Sweetheart, that&rsquo;s a dish, not a job. What the hell do you actually do all day, besides guard the gravy? <a href="https://tally.so/r/rjxDpl">Answer here.</a><br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">42&deg;</div><div class="s">rain</div></div>
@@ -89,11 +89,11 @@ alm='''<div class="part"><span>The Almanac</span></div>
   <div class="town"><div class="n">Scottsville</div><div class="t">45<sup>&deg;</sup></div><div class="d">Cloudy<br>high 54&deg;</div></div>
 </div>
 <div class="towns lakes">
-  <div class="town"><div class="n">Lake Erie</div><div class="t">50<sup>&deg;</sup></div><div class="d">water off Buffalo</div></div>
-  <div class="town"><div class="n">Lake Ontario</div><div class="t">49<sup>&deg;</sup></div><div class="d">water off Rochester</div></div>
+  <div class="town"><div class="n">Lake Erie</div><div class="t">50<sup>&deg;</sup></div><div class="d">water off Buffalo &middot; Sat</div></div>
+  <div class="town"><div class="n">Lake Ontario</div><div class="t">49<sup>&deg;</sup></div><div class="d">water off Rochester &middot; Sat</div></div>
 </div>
 ''' + erie + '''
-<div class="line">Buffalo&rsquo;s end of the lake is still riding high, and Monday&rsquo;s west wind, gusting to 33, will push more water this way.</div>
+<div class="line">Buffalo&rsquo;s end of the lake is still riding high, and Monday&rsquo;s west wind, gusting to 33, tends to push more water this way.</div>
 <div class="line" style="margin-top:.4rem"><span class="lbl t">Snow so far</span> since July 1, through Saturday. Still zero.</div>
 <div class="towns snow"><div class="town"><div class="n">North Tonawanda</div><div class="t">0.0<sup>"</sup></div><div class="d">normal 6.1"</div></div><div class="town"><div class="n">Orchard Park</div><div class="t">n/a</div><div class="d">normal 8.2"</div></div><div class="town"><div class="n">Dunkirk</div><div class="t">0.0<sup>"</sup></div><div class="d">normal 8.2"</div></div><div class="town"><div class="n">Scottsville</div><div class="t">0.0<sup>"</sup></div><div class="d">normal 7.7"</div></div></div>
 <h2 class="sec">The Almanac Sky</h2>
@@ -119,7 +119,7 @@ alm='''<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Week Ahead</h2>
 <div class="line"><b>Weather.</b> Last week: forecast highs 39 to 48 after last Sunday&rsquo;s 65, and the coldest dawn was 23 on Wednesday. This week: rain tonight, a windy Monday, a freeze Monday night, then 42 Tuesday climbing to 55 by Thursday.</div>
 <div class="line"><b>Games.</b> The Jets today; UB plays for the MAC title Saturday; the Bills are back next Sunday at New England.</div>
-<div class="line"><b>Playoffs.</b> The regular season ends Jan. 10 with Jets at Bills; Super Bowl LXI is Feb. 14 at SoFi Stadium in Los Angeles.</div>
+<div class="line"><b>The stretch.</b> The regular season ends Jan. 10 with Jets at Bills; Super Bowl LXI is Feb. 14 at SoFi Stadium in Los Angeles.</div>
 <div class="line"><b>Next Sunday&rsquo;s Spotlight.</b> Small children and screen time.</div>
 <h2 class="sec">The Sunday Question</h2>
 <div class="qotd"><b>Last week we asked what one Thanksgiving job you always end up with.</b><br><b>Gregg:</b> &ldquo;It has to be a Sabres gravy boat &#8252;&#65039;&rdquo;</div>
@@ -130,7 +130,7 @@ alm='''<div class="part"><span>The Almanac</span></div>
 <div class="qotd">You put me away neatly every January, and every December I come out in a knot anyway. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> A string of Christmas lights.</div>
-<div class="s">Forecast, lake temperatures and radar per NWS Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; Lake School history per NOAA GLERL (GLSEA) and ACIS &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via CBS News, Billboard, Rolling Stone, the BBC, the <i>Niagara Gazette</i>, WIVB, WGRZ, WKBW, the Hollywood Reporter, Deadline, Page Six, TVLine, Gang Green Nation &middot; Spotlight per Lundbeck and News-Medical &middot; schedule per ABC7 and Sportradar &middot; On This Day per History.com &middot; snow and records via ACIS</div>
+<div class="s">Forecast, lake temperatures and radar per NWS Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; Lake School history per NOAA GLERL (GLSEA) and ACIS &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via NPR, CBS News, Billboard, Rolling Stone, the BBC, the <i>Niagara Gazette</i>, WIVB, WGRZ, WKBW, the Hollywood Reporter, Deadline, Page Six, TVLine, Gang Green Nation &middot; Spotlight per Lundbeck and News-Medical &middot; schedule per ABC7 and Sportradar &middot; On This Day per History.com &middot; snow and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#127809; &#127810; &#127809;</div></div>'''
 body=pre+news+alm
