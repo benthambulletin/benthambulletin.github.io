@@ -1,382 +1,382 @@
 {
- "generated_utc": "2026-11-29T01:30Z",
+ "generated_utc": "2026-11-29T10:21Z",
  "towns": {
   "North Tonawanda": {
-   "issued": "2026-11-28T23:57:28+00:00",
+   "issued": "2026-11-29T08:57:51+00:00",
    "periods": [
     {
-     "name": "Tonight",
-     "temp": 40,
-     "wind": "SW 7 to 14 mph",
-     "pop": 47,
-     "short": "Chance Rain Showers",
-     "detail": "A chance of rain showers. Mostly cloudy, with a low around 40. Southwest wind 7 to 14 mph, with gusts as high as 24 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
+     "name": "Overnight",
+     "temp": 41,
+     "wind": "SW 9 mph",
+     "pop": 13,
+     "short": "Mostly Cloudy",
+     "detail": "Mostly cloudy, with a low around 41. Southwest wind around 9 mph."
     },
     {
      "name": "Sunday",
-     "temp": 50,
-     "wind": "S 6 to 10 mph",
-     "pop": 40,
-     "short": "Slight Chance Rain Showers then Chance Light Rain",
-     "detail": "A slight chance of rain showers before 5pm, then a chance of rain. Mostly cloudy, with a high near 50. South wind 6 to 10 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
+     "temp": 52,
+     "wind": "S 6 to 9 mph",
+     "pop": 30,
+     "short": "Mostly Cloudy then Chance Rain Showers",
+     "detail": "A chance of rain showers after 4pm. Mostly cloudy, with a high near 52. South wind 6 to 9 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible."
     },
     {
      "name": "Sunday Night",
-     "temp": 41,
-     "wind": "S 6 to 12 mph",
-     "pop": 99,
-     "short": "Light Rain",
-     "detail": "Rain before 5am, then a chance of rain showers. Cloudy, with a low around 41. South wind 6 to 12 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
+     "temp": 42,
+     "wind": "S 7 to 13 mph",
+     "pop": 98,
+     "short": "Rain Showers",
+     "detail": "Rain showers. Cloudy, with a low around 42. South wind 7 to 13 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
     },
     {
      "name": "Monday",
-     "temp": 45,
-     "wind": "NW 14 to 17 mph",
-     "pop": 46,
-     "short": "Chance Rain Showers then Slight Chance Rain And Snow Showers",
-     "detail": "A chance of rain showers before 4pm, then a slight chance of rain and snow showers. Cloudy, with a high near 45. Northwest wind 14 to 17 mph, with gusts as high as 30 mph. Chance of precipitation is 50%. New rainfall amounts between a quarter and half of an inch possible."
+     "temp": 46,
+     "wind": "W 15 to 22 mph",
+     "pop": 52,
+     "short": "Chance Rain Showers",
+     "detail": "A chance of rain showers before 1pm. Mostly cloudy, with a high near 46. West wind 15 to 22 mph, with gusts as high as 33 mph. Chance of precipitation is 50%. New rainfall amounts between a tenth and quarter of an inch possible."
     },
     {
      "name": "Monday Night",
-     "temp": 30,
-     "wind": "W 5 to 12 mph",
-     "pop": 21,
-     "short": "Slight Chance Rain And Snow Showers then Mostly Cloudy",
-     "detail": "A slight chance of rain and snow showers before 7pm. Mostly cloudy, with a low around 30. West wind 5 to 12 mph. Chance of precipitation is 20%."
+     "temp": 28,
+     "wind": "W 5 to 13 mph",
+     "pop": 7,
+     "short": "Partly Cloudy",
+     "detail": "Partly cloudy, with a low around 28. West wind 5 to 13 mph."
     },
     {
      "name": "Tuesday",
      "temp": 42,
      "wind": "SW 5 mph",
-     "pop": 0,
-     "short": "Mostly Sunny",
-     "detail": "Mostly sunny, with a high near 42. Southwest wind around 5 mph."
+     "pop": 3,
+     "short": "Partly Sunny",
+     "detail": "Partly sunny, with a high near 42. Southwest wind around 5 mph."
     },
     {
      "name": "Tuesday Night",
-     "temp": 31,
+     "temp": 30,
      "wind": "SE 3 mph",
      "pop": 0,
      "short": "Mostly Cloudy",
-     "detail": "Mostly cloudy, with a low around 31. Southeast wind around 3 mph."
+     "detail": "Mostly cloudy, with a low around 30. Southeast wind around 3 mph."
     },
     {
      "name": "Wednesday",
-     "temp": 48,
-     "wind": "S 3 to 7 mph",
+     "temp": 50,
+     "wind": "S 5 to 9 mph",
      "pop": 0,
      "short": "Partly Sunny",
-     "detail": "Partly sunny, with a high near 48. South wind 3 to 7 mph."
+     "detail": "Partly sunny, with a high near 50. South wind 5 to 9 mph."
     },
     {
      "name": "Wednesday Night",
      "temp": 40,
-     "wind": "SW 7 mph",
-     "pop": 0,
+     "wind": "SW 8 mph",
+     "pop": 1,
      "short": "Mostly Cloudy",
      "detail": "Mostly cloudy, with a low around 40."
     },
     {
      "name": "Thursday",
      "temp": 55,
-     "wind": "SW 8 to 14 mph",
-     "pop": 3,
+     "wind": "SW 9 to 16 mph",
+     "pop": 6,
      "short": "Mostly Cloudy",
      "detail": "Mostly cloudy, with a high near 55."
     }
    ],
    "observation": {
     "station": "KIAG",
-    "time": "2026-11-28T23:55:00+00:00",
-    "text": "Mostly Cloudy",
-    "temp_f": 45
+    "time": "2026-11-29T09:45:00+00:00",
+    "text": "Cloudy",
+    "temp_f": 46
    },
    "hourly": [
     {
-     "start": "2026-11-28T20:00:00-05:00",
-     "temp": 42,
-     "short": "Chance Rain Showers",
-     "pop": 25
-    },
-    {
-     "start": "2026-11-28T21:00:00-05:00",
-     "temp": 42,
-     "short": "Chance Rain Showers",
-     "pop": 32
-    },
-    {
-     "start": "2026-11-28T22:00:00-05:00",
-     "temp": 42,
-     "short": "Chance Rain Showers",
-     "pop": 40
-    },
-    {
-     "start": "2026-11-28T23:00:00-05:00",
-     "temp": 42,
-     "short": "Chance Rain Showers",
-     "pop": 47
-    },
-    {
-     "start": "2026-11-29T00:00:00-05:00",
-     "temp": 42,
-     "short": "Chance Rain Showers",
-     "pop": 45
-    },
-    {
-     "start": "2026-11-29T01:00:00-05:00",
-     "temp": 42,
-     "short": "Chance Rain Showers",
-     "pop": 35
-    },
-    {
-     "start": "2026-11-29T02:00:00-05:00",
-     "temp": 41,
-     "short": "Chance Rain Showers",
-     "pop": 33
-    },
-    {
-     "start": "2026-11-29T03:00:00-05:00",
-     "temp": 41,
-     "short": "Slight Chance Rain Showers",
-     "pop": 24
-    },
-    {
-     "start": "2026-11-29T04:00:00-05:00",
-     "temp": 40,
-     "short": "Slight Chance Rain Showers",
-     "pop": 18
-    },
-    {
      "start": "2026-11-29T05:00:00-05:00",
-     "temp": 40,
-     "short": "Slight Chance Rain Showers",
-     "pop": 16
+     "temp": 41,
+     "short": "Mostly Cloudy",
+     "pop": 13
     },
     {
      "start": "2026-11-29T06:00:00-05:00",
-     "temp": 40,
-     "short": "Slight Chance Rain Showers",
-     "pop": 16
+     "temp": 41,
+     "short": "Partly Sunny",
+     "pop": 13
     },
     {
      "start": "2026-11-29T07:00:00-05:00",
-     "temp": 40,
+     "temp": 42,
      "short": "Partly Sunny",
      "pop": 14
     },
     {
      "start": "2026-11-29T08:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
-     "pop": 13
+     "temp": 42,
+     "short": "Partly Sunny",
+     "pop": 10
     },
     {
      "start": "2026-11-29T09:00:00-05:00",
-     "temp": 43,
+     "temp": 45,
      "short": "Mostly Cloudy",
-     "pop": 12
+     "pop": 6
     },
     {
      "start": "2026-11-29T10:00:00-05:00",
-     "temp": 45,
+     "temp": 47,
      "short": "Mostly Cloudy",
-     "pop": 3
+     "pop": 2
     },
     {
      "start": "2026-11-29T11:00:00-05:00",
-     "temp": 46,
+     "temp": 48,
      "short": "Mostly Cloudy",
-     "pop": 5
+     "pop": 2
     },
     {
      "start": "2026-11-29T12:00:00-05:00",
-     "temp": 48,
-     "short": "Mostly Cloudy",
-     "pop": 12
+     "temp": 49,
+     "short": "Cloudy",
+     "pop": 2
     },
     {
      "start": "2026-11-29T13:00:00-05:00",
-     "temp": 48,
-     "short": "Slight Chance Rain Showers",
-     "pop": 15
+     "temp": 50,
+     "short": "Cloudy",
+     "pop": 2
     },
     {
      "start": "2026-11-29T14:00:00-05:00",
-     "temp": 49,
+     "temp": 52,
      "short": "Cloudy",
-     "pop": 12
+     "pop": 6
     },
     {
      "start": "2026-11-29T15:00:00-05:00",
-     "temp": 50,
-     "short": "Slight Chance Rain Showers",
-     "pop": 18
+     "temp": 52,
+     "short": "Cloudy",
+     "pop": 11
     },
     {
      "start": "2026-11-29T16:00:00-05:00",
-     "temp": 49,
+     "temp": 52,
      "short": "Slight Chance Rain Showers",
      "pop": 15
     },
     {
      "start": "2026-11-29T17:00:00-05:00",
-     "temp": 48,
-     "short": "Chance Light Rain",
-     "pop": 40
+     "temp": 50,
+     "short": "Chance Rain Showers",
+     "pop": 30
     },
     {
      "start": "2026-11-29T18:00:00-05:00",
-     "temp": 47,
-     "short": "Chance Light Rain",
-     "pop": 54
+     "temp": 48,
+     "short": "Chance Rain Showers",
+     "pop": 44
     },
     {
      "start": "2026-11-29T19:00:00-05:00",
+     "temp": 46,
+     "short": "Rain Showers Likely",
+     "pop": 59
+    },
+    {
+     "start": "2026-11-29T20:00:00-05:00",
      "temp": 45,
-     "short": "Light Rain",
+     "short": "Rain Showers Likely",
+     "pop": 72
+    },
+    {
+     "start": "2026-11-29T21:00:00-05:00",
+     "temp": 45,
+     "short": "Rain Showers",
+     "pop": 85
+    },
+    {
+     "start": "2026-11-29T22:00:00-05:00",
+     "temp": 45,
+     "short": "Rain Showers",
+     "pop": 98
+    },
+    {
+     "start": "2026-11-29T23:00:00-05:00",
+     "temp": 45,
+     "short": "Rain Showers",
+     "pop": 97
+    },
+    {
+     "start": "2026-11-30T00:00:00-05:00",
+     "temp": 46,
+     "short": "Rain Showers",
+     "pop": 97
+    },
+    {
+     "start": "2026-11-30T01:00:00-05:00",
+     "temp": 46,
+     "short": "Rain Showers",
+     "pop": 93
+    },
+    {
+     "start": "2026-11-30T02:00:00-05:00",
+     "temp": 46,
+     "short": "Rain Showers",
+     "pop": 93
+    },
+    {
+     "start": "2026-11-30T03:00:00-05:00",
+     "temp": 45,
+     "short": "Rain Showers",
+     "pop": 94
+    },
+    {
+     "start": "2026-11-30T04:00:00-05:00",
+     "temp": 45,
+     "short": "Rain Showers",
      "pop": 94
     }
    ]
   },
   "Dunkirk": {
-   "issued": "2026-11-28T23:57:28+00:00",
+   "issued": "2026-11-29T08:57:51+00:00",
    "periods": [
     {
-     "name": "Tonight",
-     "temp": 40,
-     "wind": "SW 12 to 18 mph",
-     "pop": 12,
+     "name": "Overnight",
+     "temp": 41,
+     "wind": "SW 12 mph",
+     "pop": 8,
      "short": "Mostly Cloudy",
-     "detail": "Mostly cloudy, with a low around 40. Southwest wind 12 to 18 mph, with gusts as high as 29 mph."
+     "detail": "Mostly cloudy, with a low around 41. Southwest wind around 12 mph."
     },
     {
      "name": "Sunday",
-     "temp": 51,
-     "wind": "S 10 mph",
-     "pop": 65,
-     "short": "Mostly Cloudy then Light Rain Likely",
-     "detail": "A chance of rain showers between 1pm and 5pm, then rain likely. Mostly cloudy, with a high near 51. South wind around 10 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
+     "temp": 53,
+     "wind": "S 7 to 10 mph",
+     "pop": 39,
+     "short": "Mostly Cloudy then Chance Rain Showers",
+     "detail": "A chance of rain showers after 3pm. Mostly cloudy, with a high near 53. South wind 7 to 10 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
     },
     {
      "name": "Sunday Night",
-     "temp": 41,
-     "wind": "S 10 to 18 mph",
-     "pop": 96,
-     "short": "Light Rain",
-     "detail": "Rain before 5am, then rain showers likely. Cloudy, with a low around 41. South wind 10 to 18 mph, with gusts as high as 37 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
+     "temp": 42,
+     "wind": "S 12 to 17 mph",
+     "pop": 99,
+     "short": "Rain Showers",
+     "detail": "Rain showers. Cloudy, with a low around 42. South wind 12 to 17 mph, with gusts as high as 31 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
     },
     {
      "name": "Monday",
-     "temp": 45,
-     "wind": "NW 21 mph",
-     "pop": 66,
+     "temp": 46,
+     "wind": "W 17 to 23 mph",
+     "pop": 61,
      "short": "Rain Showers Likely",
-     "detail": "Rain showers likely. Cloudy, with a high near 45. Northwest wind around 21 mph, with gusts as high as 32 mph. Chance of precipitation is 70%. New rainfall amounts between a tenth and quarter of an inch possible."
+     "detail": "Rain showers likely. Mostly cloudy, with a high near 46. West wind 17 to 23 mph, with gusts as high as 36 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible."
     },
     {
      "name": "Monday Night",
-     "temp": 35,
-     "wind": "NW 6 to 16 mph",
-     "pop": 28,
-     "short": "Chance Rain Showers",
-     "detail": "A chance of rain showers before 1am. Mostly cloudy, with a low around 35. Northwest wind 6 to 16 mph, with gusts as high as 26 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible."
+     "temp": 33,
+     "wind": "NW 7 to 18 mph",
+     "pop": 36,
+     "short": "Chance Rain And Snow Showers",
+     "detail": "A chance of rain showers before 8pm, then a chance of rain and snow showers. Mostly cloudy, with a low around 33. Northwest wind 7 to 18 mph, with gusts as high as 30 mph. Chance of precipitation is 40%. Little or no snow accumulation expected."
     },
     {
      "name": "Tuesday",
-     "temp": 42,
+     "temp": 43,
      "wind": "W 2 to 6 mph",
-     "pop": 1,
-     "short": "Partly Sunny",
-     "detail": "Partly sunny, with a high near 42. West wind 2 to 6 mph."
+     "pop": 26,
+     "short": "Chance Snow Showers then Slight Chance Rain Showers",
+     "detail": "A chance of snow showers before 9am, then a slight chance of rain showers between 9am and 1pm. Mostly cloudy, with a high near 43. West wind 2 to 6 mph. Chance of precipitation is 30%. Little or no snow accumulation expected."
     },
     {
      "name": "Tuesday Night",
-     "temp": 35,
+     "temp": 33,
      "wind": "S 2 to 6 mph",
-     "pop": 0,
+     "pop": 2,
      "short": "Mostly Cloudy",
-     "detail": "Mostly cloudy, with a low around 35. South wind 2 to 6 mph."
+     "detail": "Mostly cloudy, with a low around 33. South wind 2 to 6 mph."
     },
     {
      "name": "Wednesday",
-     "temp": 50,
-     "wind": "S 8 mph",
+     "temp": 51,
+     "wind": "S 7 to 10 mph",
      "pop": 0,
      "short": "Mostly Sunny",
-     "detail": "Mostly sunny, with a high near 50. South wind around 8 mph."
+     "detail": "Mostly sunny, with a high near 51. South wind 7 to 10 mph."
     },
     {
      "name": "Wednesday Night",
-     "temp": 43,
-     "wind": "SW 6 to 10 mph",
-     "pop": 0,
-     "short": "Partly Cloudy",
-     "detail": "Partly cloudy, with a low around 43."
+     "temp": 42,
+     "wind": "SW 10 mph",
+     "pop": 1,
+     "short": "Mostly Cloudy",
+     "detail": "Mostly cloudy, with a low around 42."
     },
     {
      "name": "Thursday",
-     "temp": 56,
-     "wind": "SW 10 to 14 mph",
-     "pop": 3,
+     "temp": 55,
+     "wind": "SW 12 to 16 mph",
+     "pop": 5,
      "short": "Partly Sunny",
-     "detail": "Partly sunny, with a high near 56."
+     "detail": "Partly sunny, with a high near 55."
     }
    ],
    "observation": {
     "station": "KDKK",
-    "time": "2026-11-28T23:53:00+00:00",
-    "text": "",
-    "temp_f": 44
+    "time": "2026-11-29T09:45:00+00:00",
+    "text": "Mostly Clear",
+    "temp_f": 43
    }
   },
   "Scottsville": {
-   "issued": "2026-11-28T23:57:28+00:00",
+   "issued": "2026-11-29T08:57:51+00:00",
    "periods": [
     {
-     "name": "Tonight",
-     "temp": 38,
-     "wind": "SW 6 to 10 mph",
-     "pop": 9,
+     "name": "Overnight",
+     "temp": 40,
+     "wind": "SW 8 mph",
+     "pop": 5,
      "short": "Mostly Cloudy",
-     "detail": "Mostly cloudy, with a low around 38. Southwest wind 6 to 10 mph."
+     "detail": "Mostly cloudy, with a low around 40. Southwest wind around 8 mph."
     },
     {
      "name": "Sunday",
-     "temp": 51,
-     "wind": "S 6 to 9 mph",
-     "pop": 14,
+     "temp": 54,
+     "wind": "S 8 mph",
+     "pop": 12,
      "short": "Mostly Cloudy",
-     "detail": "Mostly cloudy, with a high near 51. South wind 6 to 9 mph."
+     "detail": "Mostly cloudy, with a high near 54. South wind around 8 mph."
     },
     {
      "name": "Sunday Night",
      "temp": 42,
      "wind": "S 7 to 12 mph",
-     "pop": 100,
-     "short": "Light Rain",
-     "detail": "Rain before 5am, then rain showers likely. Cloudy, with a low around 42. South wind 7 to 12 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
+     "pop": 99,
+     "short": "Rain Showers",
+     "detail": "Rain showers. Cloudy, with a low around 42. South wind 7 to 12 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
     },
     {
      "name": "Monday",
-     "temp": 47,
+     "temp": 48,
      "wind": "W 13 to 22 mph",
-     "pop": 60,
-     "short": "Rain Showers Likely",
-     "detail": "Rain showers likely. Cloudy, with a high near 47. West wind 13 to 22 mph, with gusts as high as 38 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible."
+     "pop": 75,
+     "short": "Rain Showers",
+     "detail": "Rain showers before 1pm. Cloudy, with a high near 48. West wind 13 to 22 mph, with gusts as high as 37 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible."
     },
     {
      "name": "Monday Night",
-     "temp": 30,
+     "temp": 29,
      "wind": "W 6 to 14 mph",
-     "pop": 22,
-     "short": "Slight Chance Rain Showers then Mostly Cloudy",
-     "detail": "A slight chance of rain showers before 7pm. Mostly cloudy, with a low around 30. West wind 6 to 14 mph. Chance of precipitation is 20%. New rainfall amounts less than a tenth of an inch possible."
+     "pop": 5,
+     "short": "Mostly Cloudy",
+     "detail": "Mostly cloudy, with a low around 29. West wind 6 to 14 mph."
     },
     {
      "name": "Tuesday",
      "temp": 42,
      "wind": "W 1 to 6 mph",
-     "pop": 2,
+     "pop": 5,
      "short": "Partly Sunny",
      "detail": "Partly sunny, with a high near 42. West wind 1 to 6 mph."
     },
@@ -390,16 +390,16 @@
     },
     {
      "name": "Wednesday",
-     "temp": 50,
-     "wind": "S 2 to 6 mph",
+     "temp": 52,
+     "wind": "S 2 to 7 mph",
      "pop": 0,
      "short": "Partly Sunny",
-     "detail": "Partly sunny, with a high near 50. South wind 2 to 6 mph."
+     "detail": "Partly sunny, with a high near 52. South wind 2 to 7 mph."
     },
     {
      "name": "Wednesday Night",
      "temp": 37,
-     "wind": "S 2 to 6 mph",
+     "wind": "SW 2 to 7 mph",
      "pop": 0,
      "short": "Mostly Cloudy",
      "detail": "Mostly cloudy, with a low around 37."
@@ -407,16 +407,16 @@
     {
      "name": "Thursday",
      "temp": 58,
-     "wind": "SW 7 to 12 mph",
-     "pop": 1,
+     "wind": "SW 7 to 13 mph",
+     "pop": 4,
      "short": "Partly Sunny",
      "detail": "Partly sunny, with a high near 58."
     }
    ],
    "observation": {
     "station": "KROC",
-    "time": "2026-11-29T00:25:00+00:00",
-    "text": "Mostly Clear",
+    "time": "2026-11-29T09:45:00+00:00",
+    "text": "Cloudy",
     "temp_f": 45
    }
   }
@@ -424,8 +424,8 @@
  "errors": [],
  "travel": {},
  "lakes": {
-  "fetched_utc": "2026-11-29T01:30Z",
-  "text": "Lake Temperatures window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-736JJ6NL0V'); gtag('config', 'G-Z9CZEQW57Z'); $(document).ready(function() { $('img.nocache').each(function () { var $this = $(this); $this.attr('src', noCache($this.attr('src'))); }); }); function noCache(url) { return url + (url.indexOf('?') >= 0 ? '&nocache=' : '?') + $.now(); } var domains = { weather: \"https://www.weather.gov\", forecast: \"https://forecast.weather.gov\", airquality: \"https://airquality.weather.gov\", aviation: \"https://aviationweather.gov\", water: \"https://water.weather.gov\", graphical: \"https://graphical.weather.gov\", api: \"https://api.weather.gov\", radar: \"https://radar.weather.gov\", esriGeocode: \"https://geocode.arcgis.com\" } function goBack() { if (document.referrer.toLowerCase().indexOf(\"weather.gov\") != -1) { history.back(); } else { document.location.href = \"https://www.weather.gov\"; } } HOME FORECAST Local Graphical Aviation Marine Rivers and Lakes Hurricanes Severe Weather Fire Weather Sunrise/Sunset Long Range Forecasts Climate Prediction Space Weather PAST WEATHER Past Weather Astronomical Data Certified Weather Data SAFETY INFORMATION Wireless Emergency Alerts Weather-Ready Nation Brochures Cooperative Observers Daily Briefing Damage/Fatality/Injury Statistics Forecast Models GIS Data Portal NOAA Weather Radio Publications SKYWARN Storm Spotters StormReady TsunamiReady Service Change Notices EDUCATION NEWS SEARCH Search For NWS All NOAA ABOUT About NWS Organization For NWS Employees National Centers Careers Contact Us Glossary Social Media NWS Transformation Local forecast by \"City, St\" or ZIP code Sorry, the location you searched for was not found. Please try another search. Multiple locations were found. Please select one of the following: Location Help #topnews.important { background-color: #d2d2d2; height: 100%; margin-bottom: 5px; position: relative; } #topnews .icon { display: none; } #topnews.important .icon { background-color: #135997; display: table-cell; height: 100%; text-align: center; vertical-align: middle; width: 80px; } #topnews.important .body { color: #141414; display: table-cell; padding: 10px; } Storms Continue to Impact Parts of the U.S. After Thanksgiving A large storm will shift across the eastern Great Lakes and interior New England today and tonight with widespread gusty winds, rain, and coastal flooding. A series of Pacific storms will continue to impact the West Coast with periods of widespread rain, mountain snow, gusty to high winds, coastal flooding, and high surf into next week. Read More > Customize Your Weather.gov Enter Your City, ST or ZIP Code Remember Me Privacy Policy LOADING... --> Buffalo, NY Weather Forecast Office Lake Temperatures Weather.gov > Buffalo, NY > Lake Temperatures Current Hazards River Flooding Briefing Page Local Outlook Space Winter Drought Thunderstorms Hurricanes Enhanced Hazardous Weather Outlook (EHWO) Current Conditions Observations (Map) Air Quality Satellite Observations (List) Rainfall Marine Obs (Map) Lake Temperatures Latest Reports (Public Information Statement) Radar Local KBUF Enhanced Radar Local KBUF Standard Radar (low bandwidth) Regional Standard Radar (low bandwidth) National Standard Radar (low bandwidth) Local KTYX Standard Radar (low bandwidth) Local KTYX Enhanced Radar Forecasts Map View Hourly View Forecasters' Discussion Aviation Tropical Marine UltraViolet Fire Weather Surf Zone/Beach Winter Rivers and Lakes Current & Past Streamflow Ensemble River Guidance River Observations (Map) River Forecast Centers River Forecasts (Map) Climate and Past Weather CoCoRaHS Past Observed Weather Snowfall Records Past Rainfall Drought Outlook Climate Prediction Winter Season Summaries Cooperative Observer Data Lake Effect Page Drought Information Statement Local Programs Tours SKYWARN StormReady Upper Air NOAA Weather Radio Student Opportunities Submit a Storm Report Emergency Management Support River Ice Spotter Form // WFO Name and Social Media variables wfoName= \"Buffalo NY\"; fbID= \"NWSBuffalo\"; twID= \"NWSBuffalo\"; ytID= \"NWSBuffalo\"; // Enter lat/lon coordinates for default forecast widget value= '42.940156,-78.722453'; // This is for the dropdown product selector. Add pils to the filters list to remove products, extras list to add something extra filters= [\"HML\",\"VFT\",\"RRS\",\"SAF\",\"RR1\",\"RR3\",\"FWO\",\"FWM\",\"FWN\"]; extras= [\"CLIROC\",\"CLIART\",\"CF6ROC\",\"CF6ART\"]; // Radar Id and Satellite Sector (i.e. ne, se, cgl) radarId= \"BUF\"; // must be uppercase satSector= \"ne\"; // must be lowercase Lake Erie The reported Lake Erie water temperature is taken at the Buffalo Water Treatment Plant located on Lake Erie at the entrance to the Niagara River. The reading is taken at a depth of 30 feet. This data is unofficial. Lake America The reported Lake America water temperature is taken at the Monroe County Water Treatment Plant near Greece, N.Y. The temperatures is measured at the intake pipes about 1500 feet offshore at a approximate depth of 35 feet. The Lake America temperature occasionally may not be representative of the surface temperature due to upwelling. This process, more common during the summer months, brings colder water from the deeper parts of the lake toward the surface near the temperature sensor. The surface water may be significantly warmer. This data is unofficial. Latest Lake Temperatures 1004 AM EST Sat Nov 28 2026 The water temperature off Buffalo is 50 degrees. 1004 AM EST Sat Nov 28 2026 The water temperature off Rochester is 49 degrees. Monthly Lake Erie Temperatures January February March April May June July August September October November December Historical Lake Erie Temperatures (Unofficial Normals and Extremes) The daily lake temperatures for Lake Erie off Buffalo and for Lake America off Rochester are included in the Nearshore Marine Forecast. Click the link for previous versions of the Nearshore Marine Forecast . NearShore Marine Forecast 367 FZUS51 KBUF 282103 NSHBUF Nearshore Marine Forecast National Weather Service Buffalo NY 403 PM EST Sat Nov 28 2026 For waters within five nautical miles of shore Waves are the significant wave height - the average of the highest 1/3 of the wave spectrum. Occasional wave height is the average of the highest 1/10 of the wave spectrum. LEZ020-290400- Upper Niagara River and Buffalo Harbor- 403 PM EST Sat Nov 28 2026 ...SMALL CRAFT ADVISORY IN EFFECT UNTIL 10 PM EST THIS EVENING... .TONIGHT...West winds 15 to 20 knots diminishing to 5 to 15 knots. A chance of rain showers. .SUNDAY...Southwest winds 5 to 10 knots becoming southeast. A chance of rain in the afternoon. .SUNDAY NIGHT...Southeast winds 5 to 15 knots becoming southwest. Rain. .MONDAY...Northwest winds 15 to 20 knots becoming west. A chance of showers. .MONDAY NIGHT...West winds 5 to 15 knots. Partly to mostly cloudy. .TUESDAY...West winds less than 10 knots. Partly cloudy, then becoming mostly cloudy. .WEDNESDAY...South winds 10 knots or less becoming southwest. Partly to mostly cloudy. .THURSDAY...Southwest winds 10 to 15 knots becoming west less than 10 knots. Mostly cloudy. The water temperature off Buffalo is 50 degrees. $$ LOZ030-290400- Lower Niagara River- 403 PM EST Sat Nov 28 2026 .TONIGHT...Southwest winds 5 to 15 knots. A chance of rain showers. .SUNDAY...Southwest winds 5 to 10 knots becoming southeast. A chance of rain in the afternoon. .SUNDAY NIGHT...Southeast winds 10 knots or less becoming west. Rain. .MONDAY...Northwest winds 15 to 20 knots becoming west. A chance of showers. .MONDAY NIGHT...West winds 5 to 15 knots diminishing to less than 10 knots. Partly to mostly cloudy. .TUESDAY...West winds less than 10 knots. Partly cloudy, then becoming mostly cloudy. .WEDNESDAY...South winds 10 knots or less becoming southwest. Mostly cloudy. .THURSDAY...Southwest winds 5 to 15 knots becoming west less than 10 knots. Mostly cloudy. $$ LEZ040-041-290400- Buffalo to Ripley along Lake Erie- 403 PM EST Sat Nov 28 2026 ...SMALL CRAFT ADVISORY IN EFFECT THROUGH SUNDAY MORNING... .TONIGHT...Southwest winds to 30 knots diminishing to 15 to 25 knots. A chance of showers from late evening on. Waves 6 to 9 feet subsiding to 3 to 6 feet. Waves occasionally around 11 feet. .SUNDAY...Southwest winds 5 to 15 knots becoming south. Rain likely in the afternoon. Waves 2 to 4 feet subsiding to 1 to 3 feet. .SUNDAY NIGHT...Southeast winds 10 to 15 knots becoming southwest 15 to 20 knots. Rain. Waves 1 to 3 feet building to 3 to 5 feet. Waves occasionally around 6 feet. .MONDAY...Northwest winds to 30 knots becoming west 15 to 25 knots. Showers likely. Waves 4 to 7 feet. Waves occasionally around 9 feet. .MONDAY NIGHT...Northwest winds 15 to 25 knots becoming west and diminishing to 5 to 15 knots. A chance of rain showers in the evening. Waves 3 to 6 feet subsiding to 1 to 3 feet. Waves occasionally around 7 feet. .TUESDAY...West winds 10 knots or less becoming south. Mostly cloudy. W",
+  "fetched_utc": "2026-11-29T10:21Z",
+  "text": "Lake Temperatures window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-736JJ6NL0V'); gtag('config', 'G-Z9CZEQW57Z'); $(document).ready(function() { $('img.nocache').each(function () { var $this = $(this); $this.attr('src', noCache($this.attr('src'))); }); }); function noCache(url) { return url + (url.indexOf('?') >= 0 ? '&nocache=' : '?') + $.now(); } var domains = { weather: \"https://www.weather.gov\", forecast: \"https://forecast.weather.gov\", airquality: \"https://airquality.weather.gov\", aviation: \"https://aviationweather.gov\", water: \"https://water.weather.gov\", graphical: \"https://graphical.weather.gov\", api: \"https://api.weather.gov\", radar: \"https://radar.weather.gov\", esriGeocode: \"https://geocode.arcgis.com\" } function goBack() { if (document.referrer.toLowerCase().indexOf(\"weather.gov\") != -1) { history.back(); } else { document.location.href = \"https://www.weather.gov\"; } } HOME FORECAST Local Graphical Aviation Marine Rivers and Lakes Hurricanes Severe Weather Fire Weather Sunrise/Sunset Long Range Forecasts Climate Prediction Space Weather PAST WEATHER Past Weather Astronomical Data Certified Weather Data SAFETY INFORMATION Wireless Emergency Alerts Weather-Ready Nation Brochures Cooperative Observers Daily Briefing Damage/Fatality/Injury Statistics Forecast Models GIS Data Portal NOAA Weather Radio Publications SKYWARN Storm Spotters StormReady TsunamiReady Service Change Notices EDUCATION NEWS SEARCH Search For NWS All NOAA ABOUT About NWS Organization For NWS Employees National Centers Careers Contact Us Glossary Social Media NWS Transformation Local forecast by \"City, St\" or ZIP code Sorry, the location you searched for was not found. Please try another search. Multiple locations were found. Please select one of the following: Location Help #topnews.important { background-color: #d2d2d2; height: 100%; margin-bottom: 5px; position: relative; } #topnews .icon { display: none; } #topnews.important .icon { background-color: #135997; display: table-cell; height: 100%; text-align: center; vertical-align: middle; width: 80px; } #topnews.important .body { color: #141414; display: table-cell; padding: 10px; } Storms Continue to Impact Parts of the U.S. After Thanksgiving A large storm will shift across the eastern Great Lakes and interior New England today and tonight with widespread gusty winds, rain, and coastal flooding. A series of Pacific storms will continue to impact the West Coast with periods of widespread rain, mountain snow, gusty to high winds, coastal flooding, and high surf into next week. Read More > Customize Your Weather.gov Enter Your City, ST or ZIP Code Remember Me Privacy Policy LOADING... --> Buffalo, NY Weather Forecast Office Lake Temperatures Weather.gov > Buffalo, NY > Lake Temperatures Current Hazards River Flooding Briefing Page Space Winter Local Outlook Drought Thunderstorms Hurricanes Enhanced Hazardous Weather Outlook (EHWO) Current Conditions Rainfall Observations (Map) Air Quality Satellite Observations (List) Marine Obs (Map) Lake Temperatures Latest Reports (Public Information Statement) Radar Local KBUF Enhanced Radar Local KBUF Standard Radar (low bandwidth) Regional Standard Radar (low bandwidth) National Standard Radar (low bandwidth) Local KTYX Standard Radar (low bandwidth) Local KTYX Enhanced Radar Forecasts Aviation Tropical Map View Hourly View Forecasters' Discussion Marine UltraViolet Fire Weather Surf Zone/Beach Winter Rivers and Lakes Current & Past Streamflow Ensemble River Guidance River Forecast Centers River Observations (Map) River Forecasts (Map) Climate and Past Weather Past Rainfall CoCoRaHS Past Observed Weather Snowfall Records Drought Outlook Climate Prediction Winter Season Summaries Cooperative Observer Data Lake Effect Page Drought Information Statement Local Programs Tours SKYWARN StormReady Upper Air NOAA Weather Radio Student Opportunities Submit a Storm Report Emergency Management Support River Ice Spotter Form // WFO Name and Social Media variables wfoName= \"Buffalo NY\"; fbID= \"NWSBuffalo\"; twID= \"NWSBuffalo\"; ytID= \"NWSBuffalo\"; // Enter lat/lon coordinates for default forecast widget value= '42.940156,-78.722453'; // This is for the dropdown product selector. Add pils to the filters list to remove products, extras list to add something extra filters= [\"HML\",\"VFT\",\"RRS\",\"SAF\",\"RR1\",\"RR3\",\"FWO\",\"FWM\",\"FWN\"]; extras= [\"CLIROC\",\"CLIART\",\"CF6ROC\",\"CF6ART\"]; // Radar Id and Satellite Sector (i.e. ne, se, cgl) radarId= \"BUF\"; // must be uppercase satSector= \"ne\"; // must be lowercase Lake Erie The reported Lake Erie water temperature is taken at the Buffalo Water Treatment Plant located on Lake Erie at the entrance to the Niagara River. The reading is taken at a depth of 30 feet. This data is unofficial. Lake America The reported Lake America water temperature is taken at the Monroe County Water Treatment Plant near Greece, N.Y. The temperatures is measured at the intake pipes about 1500 feet offshore at a approximate depth of 35 feet. The Lake America temperature occasionally may not be representative of the surface temperature due to upwelling. This process, more common during the summer months, brings colder water from the deeper parts of the lake toward the surface near the temperature sensor. The surface water may be significantly warmer. This data is unofficial. Latest Lake Temperatures 1004 AM EST Sat Nov 28 2026 The water temperature off Buffalo is 50 degrees. 1004 AM EST Sat Nov 28 2026 The water temperature off Rochester is 49 degrees. Monthly Lake Erie Temperatures January February March April May June July August September October November December Historical Lake Erie Temperatures (Unofficial Normals and Extremes) The daily lake temperatures for Lake Erie off Buffalo and for Lake America off Rochester are included in the Nearshore Marine Forecast. Click the link for previous versions of the Nearshore Marine Forecast . NearShore Marine Forecast 776 FZUS51 KBUF 290855 NSHBUF Nearshore Marine Forecast National Weather Service Buffalo NY 355 AM EST Sun Nov 29 2026 For waters within five nautical miles of shore Waves are the significant wave height - the average of the highest 1/3 of the wave spectrum. Occasional wave height is the average of the highest 1/10 of the wave spectrum. LEZ020-291615- Upper Niagara River and Buffalo Harbor- 355 AM EST Sun Nov 29 2026 .TODAY...Southwest winds 10 knots or less becoming southeast. A chance of showers late. .TONIGHT...Southeast winds 5 to 15 knots becoming southwest. Showers. .MONDAY...West winds 15 to 20 knots. A chance of rain showers in the morning. .MONDAY NIGHT...West winds 5 to 15 knots diminishing to less than 10 knots. Partly to mostly cloudy. .TUESDAY...West winds less than 10 knots. Mostly cloudy. .WEDNESDAY...South winds 5 to 10 knots becoming southwest. Partly to mostly cloudy. .THURSDAY...Southwest winds 10 to 15 knots diminishing to less than 10 knots. Mostly cloudy. The water temperature off Buffalo is 50 degrees. $$ LOZ030-291615- Lower Niagara River- 355 AM EST Sun Nov 29 2026 .TODAY...Southwest winds 5 to 10 knots becoming southeast. A chance of rain showers late. .TONIGHT...Southeast winds 5 to 10 knots becoming southwest. Showers. .MONDAY...Northwest winds 15 to 20 knots becoming west. A chance of rain showers in the morning. .MONDAY NIGHT...West winds 5 to 15 knots diminishing to less than 10 knots. Partly to mostly cloudy. .TUESDAY...West winds less than 10 knots. Mostly cloudy. .WEDNESDAY...South winds 10 knots or less becoming southwest. Mostly cloudy. .THURSDAY...Southwest winds 5 to 15 knots diminishing to less than 10 knots. Mostly cloudy. $$ LEZ040-041-291615- Buffalo to Ripley along Lake Erie- 355 AM EST Sun Nov 29 2026 ...SMALL CRAFT ADVISORY IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING... .TODAY...Southwest winds 5 to 15 knots becoming southeast. A chance of showers late. Waves 2 to 4 feet subsiding to 1 to 3 feet. .TONIGHT...Southeast winds 10 to 15 knots becoming southwest. Showers. Waves 2 feet or less building to 2 to 4 feet. .MONDAY...Northwest winds 15 to 25 knots becoming west. Rain showers likely in the morning, then a chance of rain showers in the afternoon. Waves 4 to 7 feet. Waves occasionally around 9 feet. .MONDAY NIGHT...Northwest winds 15 to 20 knots becoming west 5 to 15 knots. A chance of rain showers. Waves 3 to 6 feet subsiding to 1 to 3 feet. Waves occasionally around 7 feet. .TUESDAY...West winds 10 knots or less becoming south. A chance of rain showers during the day. Waves 2 feet or less. .WEDNESDAY...South winds 5 to 15 knots becoming southwest. Partly to mostly cloudy. Waves 1 to 3 feet. .THURSDAY...Southwest winds 15 to 20 knots diminishing to 5 to 10 knots. Mostly cloudy. Waves 1 to 3 feet building to 2 to 4 feet, then subsiding to 1 to 2 feet. $$ LOZ042-291615- Niagara River to Hamlin Beach along Lake America- 355 AM EST Sun Nov 29 2026 ...GALE WATCH IN EFFECT FROM MONDAY MO",
   "readings": {
    "Lake Erie (Buffalo)": 50,
    "Lake Ontario (Rochester)": 49
