@@ -24,3 +24,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - 2026-11-27 · Garret · group chat: "Ugh" · No. 157
 - 2026-11-28 · Tommy · Margo call-out (No. 157): "the Jets. Who's their quarterback next September? One name, no hedging." (Tommy did not eat with the family Thursday, per Garret Nov 28)
 - 2026-11-28 · Today's Poll No. 1 (No. 157): Best leftover? A turkey sandwich, B stuffing, C pie for breakfast, D cold mashed potatoes
+
+## No. 158 · Sun Nov 29
+- Gregg · Sunday Question answer (Thanksgiving job): "It has to be a Sabres gravy boat ‼️". Margo call-out: what's his actual job, besides guarding the gravy.
+- Poll (best leftover): Kaylani and Gregg turkey sandwich; Leah stuffing (alone); Garret pie for breakfast.
+- Kaylani · sent the cover, Luka decorating the tree.
+- Ask Margo: no questions all week; Margo griped.
