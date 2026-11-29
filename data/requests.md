@@ -62,6 +62,17 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
+- **Sun Nov 29, No. 158 — build sheet (prep Sat 8:30 p.m.).** No NWS alerts for the four towns (alerts.json 01:31Z Sun). Forecast (feed 01:30Z): NT Sunday high near 50, slight chance of showers before 5 p.m., then a chance of rain; rain Sunday night (100%, a quarter to half inch); Monday 45, NW gusts to 30, rain and snow showers late. Recheck at 5:35.
+  - **Cover:** `spool/next/` (Kaylani's form photo LD8WjG1, Luka at the tree; cropped landscape). Plate I · The Family Album, caption as in `caption.txt`. Family Today one line from `note.txt`, thanking Kaylani by name. `git rm -r spool/next`; LD8WjG1 is already in seen.json (commit tonight).
+  - **Spotlight:** run `data/spotlight/migraine-2026-11.html` as written (Garret OK'd the short version). Recheck obWNYP at 5:35 and add any new entry; days-since figures are as of Sunday (Garret Nov 25 = 4, Joanne Nov 22 = 7, Gregg Oct 6 = 54). Colophon: Lundbeck, News-Medical.
+  - **Sunday Question:** last week's ("what's the one Thanksgiving job you always end up with?") answers: Gregg, as sent: "It has to be a Sabres gravy boat ‼️" (check rjxDpl at 5:35 for more). This week: "What's the one Christmas tradition this family can't skip?" with the form link.
+  - **Today's Poll results (poll=2026-11-28, 4 votes, fetched 01:30Z):** turkey sandwich 2 (Kaylani, Gregg), stuffing 1 (Leah), pie for breakfast 1 (Garret), cold mashed potatoes 0. Recount at 5:35. **Today's question (Nov 29):** "The tree: real or fake?" A Real, B Fake, C Not up yet. Links `https://tally.so/r/gbGYaN?poll=2026-11-29&pick=A` (B, C).
+  - **Margo call-out:** Derek: "Derek: you asked Joanne for &lsquo;lots&rsquo; of stuffed mushrooms. How many were left at the end of the night? A number." Log it in the ledger. (Tommy was called Nov 28.)
+  - **Tommy's answer:** if he answered the Jets question on rjxDpl, run it with Margo's reply.
+  - **Gridiron:** Bills idle (bye); next at New England Sun Dec 6, 4:25 p.m. (Sportradar 21:25Z). Jets at Miami today, 1 p.m. (Sportradar 18:00Z). Countdown tile: 7 / Days to Bills&ndash;Patriots.
+  - **Week Ahead:** weather look-back from Nos. 152–157; games (Jets at Miami today; Bills at New England next Sunday 4:25); next Sunday's Spotlight: small children and screen time. **Playoff dates:** Super Bowl LXI Sun Feb 14, 2027, SoFi Stadium; regular season ends Jan 10 (ABC7/ESPN, May 15, 2026: https://abc7.com/post/full-2026-nfl-schedule-unveiled-patriots-seahawks-week-1/19102257/). Wild Card Jan 16–18, Divisional Jan 23–24, Championships Jan 31 per FBSchedules only (undated): hold those three out of print until a dated source confirms.
+  - Self-audit: moonset from sky.py for Monday; Lake Erie graphic; Orchard Park gauge date.
+
 
 
 
