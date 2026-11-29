@@ -19199,72 +19199,228 @@
           "home": "Bengals",
           "kickoff": "2026-11-29T18:00:00Z",
           "when": "Sun 1:00 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Bengals",
           "line": "Bengals −10",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Saints": [
+              "B-rad"
+            ],
+            "Bengals": [
+              "Devin",
+              "Garret",
+              "Mrs. Sombloski",
+              "Kaylani & Luka",
+              "Leah",
+              "Ryan Holovics",
+              "Wendy",
+              "Thom",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Walczyk",
+              "Arod",
+              "Andy R",
+              "Dan",
+              "Derek",
+              "Nate V",
+              "Mike Sombloski",
+              "Josh",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Titans",
           "home": "Jaguars",
           "kickoff": "2026-11-29T18:00:00Z",
           "when": "Sun 1:00 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Jaguars",
           "line": "Jaguars −14",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Titans": [
+              "B-rad",
+              "Leah"
+            ],
+            "Jaguars": [
+              "Devin",
+              "Garret",
+              "Mrs. Sombloski",
+              "Kaylani & Luka",
+              "Ryan Holovics",
+              "Wendy",
+              "Thom",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Walczyk",
+              "Arod",
+              "Andy R",
+              "Dan",
+              "Derek",
+              "Nate V",
+              "Mike Sombloski",
+              "Josh",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Ravens",
           "home": "Texans",
           "kickoff": "2026-11-29T18:00:00Z",
           "when": "Sun 1:00 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Texans",
           "line": "Texans −6.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Ravens": [
+              "Leah",
+              "Thom",
+              "Dan"
+            ],
+            "Texans": [
+              "Devin",
+              "Garret",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Kaylani & Luka",
+              "Ryan Holovics",
+              "Wendy",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Walczyk",
+              "Arod",
+              "Andy R",
+              "Derek",
+              "Nate V",
+              "Mike Sombloski",
+              "Josh",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Giants",
           "home": "Colts",
           "kickoff": "2026-11-29T18:00:00Z",
           "when": "Sun 1:00 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Giants",
           "line": "Giants −7",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Giants": [
+              "Devin",
+              "Garret",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Kaylani & Luka",
+              "Ryan Holovics",
+              "Wendy",
+              "Thom",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Walczyk",
+              "Arod",
+              "Andy R",
+              "Dan",
+              "Derek",
+              "Nate V",
+              "Mike Sombloski",
+              "Josh",
+              "Claude"
+            ],
+            "Colts": [
+              "Leah"
+            ]
+          }
         },
         {
           "away": "Jets",
           "home": "Dolphins",
           "kickoff": "2026-11-29T18:00:00Z",
           "when": "Sun 1:00 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Jets",
           "line": "Jets −3.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Jets": [
+              "Devin",
+              "Kaylani & Luka",
+              "Leah",
+              "Ryan Holovics",
+              "Wendy",
+              "Thom",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Walczyk",
+              "Arod",
+              "Andy R",
+              "Dan",
+              "Derek",
+              "Nate V",
+              "Mike Sombloski",
+              "Claude"
+            ],
+            "Dolphins": [
+              "Garret",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Josh"
+            ]
+          }
         },
         {
           "away": "Falcons",
           "home": "Vikings",
           "kickoff": "2026-11-29T18:00:00Z",
           "when": "Sun 1:00 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Vikings",
           "line": "Vikings −7",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Falcons": [
+              "Leah"
+            ],
+            "Vikings": [
+              "Devin",
+              "Garret",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Kaylani & Luka",
+              "Ryan Holovics",
+              "Wendy",
+              "Thom",
+              "Tom",
+              "Ariel",
+              "Melissa",
+              "Walczyk",
+              "Arod",
+              "Andy R",
+              "Dan",
+              "Derek",
+              "Nate V",
+              "Mike Sombloski",
+              "Josh",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Patriots",
@@ -19344,7 +19500,13 @@
             "1": "Bears",
             "2": "Eagles",
             "3": "Chiefs",
-            "4": "Steelers"
+            "4": "Steelers",
+            "5": "Saints",
+            "6": "Titans",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Dolphins",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T15:51:29+00:00",
           "firstAt": "2026-11-24T15:51:29+00:00",
@@ -19375,7 +19537,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T09:01:59+00:00",
           "firstAt": "2026-11-24T09:01:59+00:00",
@@ -19406,7 +19574,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Ravens",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T19:02:02+00:00",
           "firstAt": "2026-11-25T19:02:02+00:00",
@@ -19437,7 +19611,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T20:48:42+00:00",
           "firstAt": "2026-11-25T20:48:42+00:00",
@@ -19468,7 +19648,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T13:21:39+00:00",
           "firstAt": "2026-11-24T13:21:39+00:00",
@@ -19499,7 +19685,13 @@
             "1": "Lions",
             "2": "Eagles",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Dolphins",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-26T00:20:55+00:00",
           "firstAt": "2026-11-26T00:20:55+00:00",
@@ -19534,7 +19726,13 @@
             "1": "Lions",
             "2": "Eagles",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Titans",
+            "7": "Ravens",
+            "8": "Colts",
+            "9": "Jets",
+            "10": "Falcons"
           },
           "filedAt": "2026-11-24T17:05:26+00:00",
           "firstAt": "2026-11-24T17:05:26+00:00",
@@ -19565,7 +19763,13 @@
             "1": "Bears",
             "2": "Eagles",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T22:57:43+00:00",
           "firstAt": "2026-11-25T22:57:43+00:00",
@@ -19596,7 +19800,13 @@
             "1": "Bears",
             "2": "Eagles",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Dolphins",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T15:04:46+00:00",
           "firstAt": "2026-11-24T15:04:46+00:00",
@@ -19627,7 +19837,13 @@
             "1": "Bears",
             "2": "Eagles",
             "3": "Chiefs",
-            "4": "Steelers"
+            "4": "Steelers",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Ravens",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T20:26:26+00:00",
           "firstAt": "2026-11-24T20:26:26+00:00",
@@ -19653,7 +19869,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T13:58:46+00:00",
           "firstAt": "2026-11-25T13:58:46+00:00",
@@ -19684,7 +19906,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T18:27:55+00:00",
           "firstAt": "2026-11-25T18:27:55+00:00",
@@ -19715,7 +19943,13 @@
             "1": "Lions",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T15:09:01+00:00",
           "firstAt": "2026-11-25T15:09:01+00:00",
@@ -19746,7 +19980,13 @@
             "1": "Lions",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T20:50:31+00:00",
           "firstAt": "2026-11-25T20:50:31+00:00",
@@ -19777,7 +20017,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T18:08:41+00:00",
           "firstAt": "2026-11-24T18:08:41+00:00",
@@ -19808,7 +20054,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Chiefs",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T18:28:51+00:00",
           "firstAt": "2026-11-25T18:28:51+00:00",
@@ -19843,7 +20095,13 @@
             "1": "Lions",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Dolphins",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T13:26:33+00:00",
           "firstAt": "2026-11-24T13:26:33+00:00",
@@ -19878,7 +20136,13 @@
             "1": "Lions",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T15:59:05+00:00",
           "firstAt": "2026-11-24T15:56:07+00:00",
@@ -19913,7 +20177,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Chiefs",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-24T17:52:14+00:00",
           "firstAt": "2026-11-24T17:52:14+00:00",
@@ -19948,7 +20218,13 @@
             "1": "Bears",
             "2": "Cowboys",
             "3": "Chiefs",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T13:46:57+00:00",
           "firstAt": "2026-11-25T13:46:57+00:00",
@@ -19983,7 +20259,13 @@
             "1": "Lions",
             "2": "Cowboys",
             "3": "Bills",
-            "4": "Broncos"
+            "4": "Broncos",
+            "5": "Bengals",
+            "6": "Jaguars",
+            "7": "Texans",
+            "8": "Giants",
+            "9": "Jets",
+            "10": "Vikings"
           },
           "filedAt": "2026-11-25T15:45:15+00:00",
           "firstAt": "2026-11-25T15:45:15+00:00",
@@ -20284,6 +20566,60 @@
             "upset": true,
             "roomUpset": true,
             "rightN": 2
+          },
+          "5": {
+            "away": 1,
+            "home": 19,
+            "minority": "Saints",
+            "minorityWho": [
+              "B-rad"
+            ]
+          },
+          "6": {
+            "away": 2,
+            "home": 18,
+            "minority": "Titans",
+            "minorityWho": [
+              "B-rad",
+              "Leah"
+            ]
+          },
+          "7": {
+            "away": 3,
+            "home": 17,
+            "minority": "Ravens",
+            "minorityWho": [
+              "Leah",
+              "Thom",
+              "Dan"
+            ]
+          },
+          "8": {
+            "away": 19,
+            "home": 1,
+            "minority": "Colts",
+            "minorityWho": [
+              "Leah"
+            ]
+          },
+          "9": {
+            "away": 16,
+            "home": 4,
+            "minority": "Dolphins",
+            "minorityWho": [
+              "Garret",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Josh"
+            ]
+          },
+          "10": {
+            "away": 1,
+            "home": 19,
+            "minority": "Falcons",
+            "minorityWho": [
+              "Leah"
+            ]
           }
         },
         "upsets": 2,
@@ -20312,7 +20648,116 @@
         },
         "jets": null
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 9,
+          "away": [
+            "Devin",
+            "Kaylani & Luka",
+            "Leah",
+            "Ryan Holovics",
+            "Wendy",
+            "Thom",
+            "Tom",
+            "Ariel",
+            "Melissa",
+            "Walczyk",
+            "Arod",
+            "Andy R",
+            "Dan",
+            "Derek",
+            "Nate V",
+            "Mike Sombloski"
+          ],
+          "home": [
+            "Garret",
+            "Mrs. Sombloski",
+            "B-rad",
+            "Josh"
+          ]
+        },
+        {
+          "game": 7,
+          "away": [
+            "Leah",
+            "Thom",
+            "Dan"
+          ],
+          "home": [
+            "Devin",
+            "Garret",
+            "Mrs. Sombloski",
+            "B-rad",
+            "Kaylani & Luka",
+            "Ryan Holovics",
+            "Wendy",
+            "Tom",
+            "Ariel",
+            "Melissa",
+            "Walczyk",
+            "Arod",
+            "Andy R",
+            "Derek",
+            "Nate V",
+            "Mike Sombloski",
+            "Josh"
+          ]
+        },
+        {
+          "game": 6,
+          "away": [
+            "B-rad",
+            "Leah"
+          ],
+          "home": [
+            "Devin",
+            "Garret",
+            "Mrs. Sombloski",
+            "Kaylani & Luka",
+            "Ryan Holovics",
+            "Wendy",
+            "Thom",
+            "Tom",
+            "Ariel",
+            "Melissa",
+            "Walczyk",
+            "Arod",
+            "Andy R",
+            "Dan",
+            "Derek",
+            "Nate V",
+            "Mike Sombloski",
+            "Josh"
+          ]
+        },
+        {
+          "game": 5,
+          "away": [
+            "B-rad"
+          ],
+          "home": [
+            "Devin",
+            "Garret",
+            "Mrs. Sombloski",
+            "Kaylani & Luka",
+            "Leah",
+            "Ryan Holovics",
+            "Wendy",
+            "Thom",
+            "Tom",
+            "Ariel",
+            "Melissa",
+            "Walczyk",
+            "Arod",
+            "Andy R",
+            "Dan",
+            "Derek",
+            "Nate V",
+            "Mike Sombloski",
+            "Josh"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -20354,7 +20799,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-11-29T17:10:22.651118+00:00",
+  "updated": "2026-11-29T18:03:53.567153+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
