@@ -20356,7 +20356,7 @@
           "rank": 14,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": [
             {
               "id": "coin",
@@ -20717,12 +20717,18 @@
           "who": "Ryan Holovics",
           "status": "late",
           "told": "2026-11-29"
+        },
+        {
+          "id": "manual-w12-ryanholovics",
+          "amt": "5.00",
+          "who": "Ryan Holovics",
+          "status": "manual"
         }
       ],
       "buyIn": 5,
       "payBy": "2026-11-26T01:00:00Z",
-      "pot": 90.0,
-      "paidN": 18,
+      "pot": 95.0,
+      "paidN": 19,
       "opensAt": "2026-11-24T09:01:59Z",
       "housePicks": {
         "trash": "Sixteen games over five days. I don't eat turkey, so I'll be paying attention.",
