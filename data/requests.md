@@ -62,7 +62,7 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
-- **Tue Dec 1, No. 160 — Elf on the Shelf (Garret, Mon 5:57 p.m.: "Elf on the shelf kicks off at our house tonight. I'll try to remember to send you a picture").** One line in Family Today: the elf arrived at Garret and Kaylani's house Monday night. If a photo comes (chat or form) before the build, it's the cover (crop per the children's-photo rules; caption without guessing the elf's name unless he gives it). No photo: the line still runs. Don't reveal anything that spoils the elf for Luka.
+- **Tue Dec 1, No. 160 — Elf on the Shelf (Garret, Mon 5:57 p.m.: "Elf on the shelf kicks off at our house tonight. I'll try to remember to send you a picture").** One line in Family Today: the elf arrived at Garret and Kaylani's house Monday night. If a photo comes (chat or form) before the build, it's the cover (crop per the children's-photo rules; the elf's name is Elfy (Garret, 5:58 p.m.)). No photo: the line still runs. Don't reveal anything that spoils the elf for Luka.
 
 
 - **From Mon Nov 30: Ask Margo and Today's Poll forms sit inside the paper (Garret, Nov 29: mock approved; "Cool" to Ask Margo + poll inside, family form stays a link).** Markup in CLAUDE.md (Ask Margo; Reader participation). The generator's `forms()` loads them on the edition's day only. Check r-slices: on build day the box shows (offline it falls back to the link). Thank-you screens on all five forms now say "Back to the paper →" (done Nov 29).
