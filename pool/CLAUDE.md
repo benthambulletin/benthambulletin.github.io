@@ -251,6 +251,7 @@ https://benthambulletin.github.io/pool/"
 - Paid = a Venmo row with status `ok`, a `manual` row, or `season.autoPaid`: **Garret and Kaylani & Luka are paid
   automatically the moment they file** (Garret pays for both). `season.covers`: **Mrs. Sombloski pays $10 for herself and Mike Sombloski** —
   a $10 payment from her books $5 to each. (Tom pays only for himself; Thom plays free — Garret, Oct 7.) **Leah pays $10 for herself and B-rad** (`covers`, Oct 15). She files as "Missy" (alias set Oct 7). Cash or PayPal: add a `manual` row (`{"id": "manual-w<N>-<name>", "amt": "5.00", "who": <pool name>, "status": "manual"}`) only when Garret says so in chat (Arod and Andy R paid by PayPal in Week 5).
+  **Late payment let in (Nov 30):** when Garret lets a late Venmo count ("he's good", "let him in"), add its id to `season.acceptLate`; score.py then books it `ok`, not `late`, and it never shows up as a refund.
   **Held dues (Nov 16):** when Garret pays a winner and keeps $5 back for next week ("kept $5, mark him paid when he
   submits"), add the name to `season.heldDues["<next week>"]`; score.py adds that week's manual row itself, and it counts
   once the player files (Josh, Week 11).

@@ -20786,12 +20786,6 @@
           "status": "manual"
         },
         {
-          "id": "manual-w12-ryanholovics",
-          "amt": "5.00",
-          "who": "Ryan Holovics",
-          "status": "manual"
-        },
-        {
           "id": "1a20db5e0871c885",
           "at": "2026-11-24T13:20:00Z",
           "amt": "5.00",
@@ -20900,7 +20894,7 @@
           "at": "2026-11-29T15:53:28Z",
           "amt": "5.00",
           "who": "Ryan Holovics",
-          "status": "late",
+          "status": "ok",
           "told": "2026-11-29"
         }
       ],
@@ -21449,5 +21443,8 @@
     "12": [
       "Josh"
     ]
-  }
+  },
+  "acceptLate": [
+    "1a22802e68e0aecc"
+  ]
 }

@@ -91,7 +91,7 @@ def record_payments(season, wk, items, known):
         # season.covers: one person pays for a group ({"Tom": ["Tom", "Thom"]}); the full amount books one $buyIn row per name
         group = next((v for k, v in season.get("covers", {}).items() if who and k.lower() == who.lower()), None)
         if group and amt is not None and len(group) > 1 and abs(amt - buy * len(group)) < 0.001 and row["status"] != "odd":
-            late = bool(payby and at and at > payby)
+            late = bool(payby and at and at > payby) and row["id"] not in season.get("acceptLate", [])
             for j, nm in enumerate(group):
                 r2 = dict(row, id=row["id"] if j == 0 else f"{row['id']}~{j}", who=nm, amt=f"{buy:.2f}")
                 r2["status"] = "late" if late else ("dup" if any((x["who"] or "").lower() == nm.lower() and x["status"] in ("ok", "manual") for x in pays) else "ok")
@@ -101,7 +101,7 @@ def record_payments(season, wk, items, known):
             if amt is None or abs(amt - buy) > 0.001: row["status"] = "odd"
             elif any((x["who"] or "").lower() == who.lower() and x["status"] in ("ok", "manual") for x in pays) \
                  or who.lower() in {n.lower() for n in season.get("autoPaid", [])}: row["status"] = "dup"   # already covered
-            elif payby and at and at > payby: row["status"] = "late"
+            elif payby and at and at > payby and row["id"] not in season.get("acceptLate", []): row["status"] = "late"
             else: row["status"] = "ok"
         if row["status"] == "unmatched" and retold.get(row["id"]): row["told"] = retold[row["id"]]
         pays.append(row)
