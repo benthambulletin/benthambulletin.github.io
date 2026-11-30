@@ -30,3 +30,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Poll (best leftover): Kaylani and Gregg turkey sandwich; Leah stuffing (alone); Garret pie for breakfast.
 - Kaylani · sent the cover, Luka decorating the tree.
 - Ask Margo: no questions all week; Margo griped.
+
+## No. 159 · Mon Nov 30
+- Gregg · answered his call-out: "Gravy is a beverage 😃". Ariel: "Tommy is the gravy guarder." Margo: Gregg drinks it, Tommy guards it.
+- Kaylani · Ask Margo: best day to hang lights for people who haven't ("We have"). Margo: Wednesday; called it a victory lap.
+- Poll (Christmas Vacation viewing): Gregg, Kaylani, Garret, Ariel all In.
+- Margo call-out: Claire — real tree or fake.
