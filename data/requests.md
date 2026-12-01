@@ -62,6 +62,8 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
+- **Tue Dec 1, 8:30 p.m. prep — From Margo's Desk draft (Garret, Mon 9:38 p.m.: "Schumer- replace").** Check the result of Tuesday's Senate Democratic leadership vote (Schumer vs. Van Hollen) from a dated source, then draft Wednesday's column: Margo argues for replacing Schumer, fair to the case for keeping him, every fact sourced. Send Garret the full text; run Wednesday only with his yes. See data/margo/desk.md.
+
 - **Tue Dec 1, No. 160 — build sheet (prep Mon 8:30 p.m.).**
   - **Winter palette starts today** (CLAUDE.md, Design). Tools already recolored and committed Monday night (site.py :root/surround/sun arc, curve.py, erie_graphic.py, lake_school_chart.py, market_chart.py); the build writes the new style.css. In the builder: masthead and colophon ornaments `&#127809; &#127810; &#127809;` (and the masthead's leaf trio) become `&#10052; &#10054; &#10052;`; moon icon colors `#3a2a1c` → `#1c2128` (shadow) and `#f4e5b4` → `#e9eef2` (lit). Say nothing about it in print.
   - **Sunday Tax box** (Tue–Thu): Week 13 from pool/data/season.json (read only), same format as No. 153.
