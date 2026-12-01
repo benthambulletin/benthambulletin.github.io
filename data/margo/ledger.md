@@ -36,3 +36,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Kaylani · Ask Margo: best day to hang lights for people who haven't ("We have"). Margo: Wednesday; called it a victory lap.
 - Poll (Christmas Vacation viewing): Gregg, Kaylani, Garret, Ariel all In.
 - Margo call-out: Claire — real tree or fake.
+
+## No. 160 · Tue Dec 1
+- Kaylani · answered Claire's tree call-out for her: "Fake! Less mess". Margo: fake tree, real elf; Claire still on the hook.
+- Gregg · form: "Received 2.75” of rain at the cabin in the last few days."
+- Ariel · Ask Margo: "What day should we do the movie?" Margo: Friday night (rain), and somebody pick a couch.
+- Poll (lights down): Ariel and Leah New Year's Day; Gregg and Garret when the ice lets go; Kaylani mid-January.
+- Elfy (elf on the shelf) arrived at Garret and Kaylani's Monday night; cover.
+- Margo call-out: Leah — Jacksonville or Cincinnati, who scares her more in January.

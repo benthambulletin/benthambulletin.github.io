@@ -4,9 +4,9 @@
 @font-face{font-family:'LO';src:url(/assets/fonts/Lora.ttf);font-weight:100 900;font-display:swap}
 @font-face{font-family:'LOI';src:url(/assets/fonts/Lora-Italic.ttf);font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:'AR';src:url(/assets/fonts/Archivo.ttf);font-weight:100 900;font-display:swap}
-:root{--paper:#f8eedb;--ink:#24170c;--red:#9c3216;--teal:#2f5e3e;--gold:#cf6f1a;--soft:#664a2c;--rule:#d3b88f}
+:root{--paper:#f4f2ec;--ink:#1c2128;--red:#8f1d2c;--teal:#1f4d3a;--gold:#5b87a8;--soft:#4c5661;--rule:#c5ccd3}
 *{box-sizing:border-box}
-html{background:#e2cca8;-webkit-text-size-adjust:100%}
+html{background:#d3dae0;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);font-family:'LO',Georgia,serif;color:var(--ink);font-size:1.15rem;line-height:1.5;font-weight:480}
 .page{max-width:44rem;margin:0 auto;padding:1.2rem 1.1rem 2rem}
 a{color:inherit}
