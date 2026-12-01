@@ -11,7 +11,7 @@ Returns '' if the level data is missing, so the paper never runs a half-empty gr
 import math
 from datetime import datetime, timedelta
 
-RUST, INK, SOFT, GREEN, BLUE, PAPER = '#9c3216', '#24170c', '#664a2c', '#2f5e3e', '#5b87a8', '#f8eedb'
+RUST, INK, SOFT, GREEN, BLUE, PAPER = '#8f1d2c', '#1c2128', '#4c5661', '#1f4d3a', '#5b87a8', '#f4f2ec'
 # Simplified Lake Erie shoreline (lon, lat), west end first, north shore then south shore.
 SHORE = [(-83.45, 41.73), (-83.15, 42.04), (-82.65, 41.98), (-82.50, 41.91), (-82.40, 42.02), (-81.85, 42.25),
          (-81.30, 42.55), (-80.70, 42.62), (-80.40, 42.57), (-80.05, 42.55), (-80.25, 42.66), (-79.75, 42.80),

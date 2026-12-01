@@ -62,6 +62,15 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
+- **Tue Dec 1, No. 160 — build sheet (prep Mon 8:30 p.m.).**
+  - **Winter palette starts today** (CLAUDE.md, Design). Tools already recolored and committed Monday night (site.py :root/surround/sun arc, curve.py, erie_graphic.py, lake_school_chart.py, market_chart.py); the build writes the new style.css. In the builder: masthead and colophon ornaments `&#127809; &#127810; &#127809;` (and the masthead's leaf trio) become `&#10052; &#10054; &#10052;`; moon icon colors `#3a2a1c` → `#1c2128` (shadow) and `#f4e5b4` → `#e9eef2` (lit). Say nothing about it in print.
+  - **Sunday Tax box** (Tue–Thu): Week 13 from pool/data/season.json (read only), same format as No. 153.
+  - **Poll results (poll=2026-11-30, lights down):** count at 5:35. **Today's poll (2026-12-01):** "Best Christmas cookie?" A Cut-out sugar cookies, B Peanut butter blossoms, C Pizzelles, D Whatever Joanne makes. In-paper form markup, poll=2026-12-01.
+  - **Call-out (Tommy Nov 28, Gregg 29, Claire 30):** Derek, about the Bills, nothing about mushrooms: "Derek. Bills are 10&ndash;1 and you&rsquo;ve said nothing. Who scares you more in January, Kansas City or Jacksonville? Pick one." (check both are still AFC contenders in the morning standings).
+  - **Ask Margo:** fetch EqxJpo; none at prep. **Claire's answer** to the tree question: fetch rjxDpl.
+  - Elfy line in Family Today (item above).
+  - From Margo's Desk: pitch sent Monday night; nothing runs Tuesday.
+
 - **Tue Dec 1, No. 160 — Elf on the Shelf (Garret, Mon 5:57 p.m.: "Elf on the shelf kicks off at our house tonight. I'll try to remember to send you a picture").** One line in Family Today: the elf arrived at Garret and Kaylani's house Monday night. If a photo comes (chat or form) before the build, it's the cover (crop per the children's-photo rules; the elf's name is Elfy (Garret, 5:58 p.m.)). No photo: the line still runs. Don't reveal anything that spoils the elf for Luka.
 
 

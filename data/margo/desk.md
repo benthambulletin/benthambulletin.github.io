@@ -26,3 +26,18 @@ Headline: Don't Blow It
 Democrats just won the House by the biggest margin either party has managed in 50 years: 56 percent of the vote to 42, 46 seats flipped, and as many as 260 seats when the counting's done, NPR reports. Congratulations. Now don't f&#8209;&#8209;&#8209; it up. The temptation is going to be two years of hearings, subpoenas and cable-news clips, and I get it: there's plenty to look at, and oversight is the House's job. But nobody in North Tonawanda feels a subpoena at the checkout line. Pass something on prices, health costs and housing in the first hundred days, make somebody say no to it on the record, and then investigate to your heart's content. Democrats won the House in 2006 and again in 2018, and lost it four years later both times. The voters handed you a majority, not a hall pass.
 
 Sources: NPR via OPB, Nov 19, https://www.opb.org/article/2026/11/19/democrats-house-win-was-the-largest-in-50-years/ (vote share, seats flipped, possible 260, largest since 1991–93); House control 2006→2010 and 2018→2022 are the historical record.
+
+
+## Week of Dec 2 — pitch (sent Mon Nov 30, 8:30 p.m.)
+
+**Option 1 — Trump Accounts: claim yours or skip it?**
+- Why now: more than 90% of the 25 million accounts the Dells seeded with $250 are still unclaimed, Michael Dell said Sunday; the administration auto-enrolled about 60 million kids in October; Colorado's Democratic governor Jared Polis signed his own kids up (CBS, Nov 30: https://www.cbsnews.com/news/trump-accounts-unclaimed-michael-dell/).
+- Margo's angle: claim it. Free money in an index fund is free money, whatever name is on it; then don't kid yourself that it fixes anything.
+- Case for: free seed money ($1,000 from the Treasury for babies born in the eligible years, $250 from the Dells for 25 million kids), invested in the S&P 500 and tax-advantaged, with bipartisan buy-in (CBS).
+- Case against: what families put in, not the seed, drives the balance; fewer than 1% of lower-income families with young kids own a 529 versus nearly 3 in 10 of the highest-income; a typical $1,000 account grows to about $4,000 by adulthood; balances could push families over aid limits (Darrick Hamilton, Fortune, Jul 16: https://www.fortune.com/2026/07/16/trump-accounts-rich-families-529-data/).
+
+**Option 2 — Should school buses stop stopping at railroad crossings?**
+- Why now: DOT is considering dropping the rule that school buses and hazmat trucks stop at more than 70,000 crossings with lights or gates that aren't flashing (NPR, Nov 30: https://www.npr.org/2026/11/30/nx-s1-6051020-e1/school-buses-hazmats-wouldnt-have-to-stop-at-many-rail-crossings-under-dot-plan).
+- Margo's angle: keep the stop. Ten seconds is cheap; a bus full of kids on the tracks is not.
+- Case for the change: FMCSA says the stops cause rear-end crashes on fast roads where drivers don't expect them; 10 fatal rear-end crashes near gated crossings 2016–2023, two involving school buses (FRA data via School Bus Fleet: https://www.schoolbusfleet.com/news/no-train-no-stop-fmcsa-considers-rule-change-for-school-buses); trucking groups back it for traffic flow (FreightWaves: https://www.freightwaves.com/?p=558689).
+- Case against: the railroads and the signalmen's union say drivers can't tell whether a signal is working, and there are about 263 signal failures a year across 71,249 busy active crossings; stopping buys reaction time; no school bus was hit by a train at any crossing 2016–2024 under the current rule (School Bus Fleet; FreightWaves).

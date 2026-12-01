@@ -21,20 +21,20 @@ def market_chart(m, year=None, label="S&amp;P 500, daily close"):
     Y = lambda v: T + (H - T - B) * (1 - (v - y0) / (y1 - y0))
     o = ['<svg class="mkt" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart of the S&amp;P 500" style="display:block;width:100%%;height:auto;margin:.4rem 0 .2rem">' % (W, H)]
     for g in range(y0, y1 + 1, step):
-        o.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#d3b88f" stroke-width="1" stroke-dasharray="2 4"/>' % (L, W - Rm, Y(g), Y(g)))
-        o.append('<text x="%d" y="%.1f" font-family="Archivo,Arial,sans-serif" font-size="13" fill="#664a2c" text-anchor="end">%s</text>' % (L - 6, Y(g) + 4, format(g, ",")))
+        o.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#c5ccd3" stroke-width="1" stroke-dasharray="2 4"/>' % (L, W - Rm, Y(g), Y(g)))
+        o.append('<text x="%d" y="%.1f" font-family="Archivo,Arial,sans-serif" font-size="13" fill="#4c5661" text-anchor="end">%s</text>' % (L - 6, Y(g) + 4, format(g, ",")))
     mon = d0.replace(day=1)
     while mon <= d1:
         if mon.month % 2 == 1:
-            o.append('<text x="%.1f" y="%d" font-family="Archivo,Arial,sans-serif" font-size="13" fill="#664a2c">%s</text>' % (max(X(mon), L), H - 8, mon.strftime("%b")))
+            o.append('<text x="%.1f" y="%d" font-family="Archivo,Arial,sans-serif" font-size="13" fill="#4c5661">%s</text>' % (max(X(mon), L), H - 8, mon.strftime("%b")))
         mon = (mon.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
     pts = " ".join("%.1f,%.1f" % (X(d), Y(v)) for d, v in rows)
-    o.append('<polyline points="%s" fill="none" stroke="#2f5e3e" stroke-width="2.5" stroke-linejoin="round"/>' % pts)
+    o.append('<polyline points="%s" fill="none" stroke="#1f4d3a" stroke-width="2.5" stroke-linejoin="round"/>' % pts)
     hd, hv = max(rows, key=lambda r: r[1]); ld, lv = rows[-1]
-    o.append('<circle cx="%.1f" cy="%.1f" r="4" fill="#24170c"/>' % (X(hd), Y(hv)))
-    o.append('<text x="%.1f" y="%.1f" font-family="Archivo,Arial,sans-serif" font-size="13" font-weight="700" fill="#24170c" text-anchor="end">High %s</text>' % (X(hd) - 8, Y(hv) - 4, format(round(hv), ",")))
-    o.append('<circle cx="%.1f" cy="%.1f" r="5" fill="#9c3216"/>' % (X(ld), Y(lv)))
-    o.append('<text x="%.1f" y="%.1f" font-family="Archivo,Arial,sans-serif" font-size="14" font-weight="700" fill="#9c3216">%s</text>' % (X(ld) + 9, Y(lv) + 5, format(round(lv), ",")))
+    o.append('<circle cx="%.1f" cy="%.1f" r="4" fill="#1c2128"/>' % (X(hd), Y(hv)))
+    o.append('<text x="%.1f" y="%.1f" font-family="Archivo,Arial,sans-serif" font-size="13" font-weight="700" fill="#1c2128" text-anchor="end">High %s</text>' % (X(hd) - 8, Y(hv) - 4, format(round(hv), ",")))
+    o.append('<circle cx="%.1f" cy="%.1f" r="5" fill="#8f1d2c"/>' % (X(ld), Y(lv)))
+    o.append('<text x="%.1f" y="%.1f" font-family="Archivo,Arial,sans-serif" font-size="14" font-weight="700" fill="#8f1d2c">%s</text>' % (X(ld) + 9, Y(lv) + 5, format(round(lv), ",")))
     o.append("</svg>")
     cap = '<div class="line"><span class="lbl t">%s</span> through %s. Data: %s.</div>' % (label, ld.strftime("%A, %b. ") + str(ld.day), (m.get("source") or "Yahoo Finance").split(",")[0])
     return "".join(o) + cap

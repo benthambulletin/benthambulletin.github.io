@@ -19,15 +19,15 @@ def curve(hourly, rise_min, set_min):
         if dark[i]:
             j = i
             while j < n - 1 and dark[j]: j += 1
-            o.append(f'<rect x="{X(i):.1f}" y="{top-14}" width="{X(j)-X(i):.1f}" height="{base-top+14}" fill="#24170c" opacity=".07"/>')
+            o.append(f'<rect x="{X(i):.1f}" y="{top-14}" width="{X(j)-X(i):.1f}" height="{base-top+14}" fill="#1c2128" opacity=".07"/>')
             i = j
         else: i += 1
     # freezing line
     if lo <= 32 <= hi:
         o.append(f'<line x1="{L}" y1="{Y(32):.1f}" x2="{W-Rr}" y2="{Y(32):.1f}" stroke="#0e6a8a" stroke-width="1" stroke-dasharray="2 4"/>')
     # area + line
-    o.append(f'<polygon points="{X(0):.1f},{base} {pts} {X(n-1):.1f},{base}" fill="#9c3216" opacity=".10"/>')
-    o.append(f'<polyline points="{pts}" fill="none" stroke="#9c3216" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>')
+    o.append(f'<polygon points="{X(0):.1f},{base} {pts} {X(n-1):.1f},{base}" fill="#8f1d2c" opacity=".10"/>')
+    o.append(f'<polyline points="{pts}" fill="none" stroke="#8f1d2c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>')
     # rain chance bars from the forecast wording
     def bar(x):   # height 0-15: the feed's percent when it has one, else the forecast wording
         if x.get('pop') is not None: return round(x['pop'] * 15 / 100) if x['pop'] >= 15 else 0
@@ -38,12 +38,12 @@ def curve(hourly, rise_min, set_min):
     for i, x in enumerate(h):
         v = bar(x)
         if v: o.append(f'<rect x="{X(i)-bw/2:.1f}" y="{base+22-v:.1f}" width="{bw:.1f}" height="{v}" rx="1" fill="{"#b9c7d6" if "Snow" in x["short"] and "Rain" not in x["short"] else "#7fb2c9"}"/>')
-    o.append(f'<line x1="{L}" y1="{base+22}" x2="{W-Rr}" y2="{base+22}" stroke="#d3b88f" stroke-width="1"/>')
+    o.append(f'<line x1="{L}" y1="{base+22}" x2="{W-Rr}" y2="{base+22}" stroke="#c5ccd3" stroke-width="1"/>')
     # every three hours: dot, temperature, clock label
     def clk(hh): return 'noon' if hh == 12 else 'mid' if hh == 0 else f'{hh % 12 or 12}{"a" if hh < 12 else "p"}'
     for i in range(0, n, 3):
-        o.append(f'<circle cx="{X(i):.1f}" cy="{Y(T[i]):.1f}" r="2.4" fill="#f8eedb" stroke="#9c3216" stroke-width="1.4"/>'
-                 f'<text x="{X(i):.1f}" y="{Y(T[i])-7:.1f}" text-anchor="middle" font-family="Archivo,Arial" font-size="9.5" font-weight="700" fill="#24170c">{T[i]}&deg;</text>'
+        o.append(f'<circle cx="{X(i):.1f}" cy="{Y(T[i]):.1f}" r="2.4" fill="#f4f2ec" stroke="#8f1d2c" stroke-width="1.4"/>'
+                 f'<text x="{X(i):.1f}" y="{Y(T[i])-7:.1f}" text-anchor="middle" font-family="Archivo,Arial" font-size="9.5" font-weight="700" fill="#1c2128">{T[i]}&deg;</text>'
                  f'<text x="{X(i):.1f}" y="{base+34}" text-anchor="middle" font-family="Archivo,Arial" font-size="8.5" fill="#6b5a48">{clk(hr_of(i))}</text>')
     o.append(f'<text x="{W-Rr}" y="{H-3}" text-anchor="end" font-family="Archivo,Arial" font-size="7.5" fill="#4d8aa6" letter-spacing=".8">BARS: CHANCE OF RAIN OR SNOW &middot; SHADED: AFTER DARK' + (' &middot; DOTTED: 32&deg;' if lo <= 32 <= hi else '') + '</text></svg>\n')
     return ''.join(o)

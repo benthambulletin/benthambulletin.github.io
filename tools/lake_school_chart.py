@@ -2,7 +2,7 @@
 """Margo's Lake School chart: Lake Erie lake-wide temp on Dec 1 vs Buffalo December snowfall, one dot per year.
 Data: data/lake_history.json (NOAA GLERL GLSEA via ERDDAP; ACIS for BUF). Palette: pass a dict to recolor."""
 import json, calendar
-P = dict(ink="#24170c", soft="#664a2c", rule="#d3b88f", dot="#2f5e3e", hi="#9c3216", now="#cf6f1a")
+P = dict(ink="#1c2128", soft="#4c5661", rule="#c5ccd3", dot="#1f4d3a", hi="#8f1d2c", now="#5b87a8")
 def rows(path="data/lake_history.json"):
     d = json.load(open(path)); g = d["glsea_erie"]; sn = dict(d["buf_snow_monthly"]["data"])
     out = []

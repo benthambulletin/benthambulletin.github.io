@@ -12,9 +12,9 @@ CSS = r"""
 @font-face{font-family:'LO';src:url(/assets/fonts/Lora.ttf);font-weight:100 900;font-display:swap}
 @font-face{font-family:'LOI';src:url(/assets/fonts/Lora-Italic.ttf);font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:'AR';src:url(/assets/fonts/Archivo.ttf);font-weight:100 900;font-display:swap}
-:root{--paper:#f8eedb;--ink:#24170c;--red:#9c3216;--teal:#2f5e3e;--gold:#cf6f1a;--soft:#664a2c;--rule:#d3b88f}
+:root{--paper:#f4f2ec;--ink:#1c2128;--red:#8f1d2c;--teal:#1f4d3a;--gold:#5b87a8;--soft:#4c5661;--rule:#c5ccd3}
 *{box-sizing:border-box}
-html{background:#e2cca8;-webkit-text-size-adjust:100%}
+html{background:#d3dae0;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);font-family:'LO',Georgia,serif;color:var(--ink);font-size:1.15rem;line-height:1.5;font-weight:480}
 .page{max-width:44rem;margin:0 auto;padding:1.2rem 1.1rem 2rem}
 a{color:inherit}
@@ -485,11 +485,11 @@ def add_live(body, date):
         rise = int(mr.group(1)) * 60 + int(mr.group(2)); sset = (int(ms.group(1)) % 12 + 12) * 60 + int(ms.group(2))
         arc = (f'<svg class="sunarc" hidden data-rise="{rise}" data-set="{sset}" viewBox="0 0 320 118" role="img" aria-label="Where the sun is now between sunrise and sunset">'
                '<defs><clipPath id="sunsofar"><rect x="0" y="0" width="0" height="118"/></clipPath></defs>'
-               '<path d="M30 100 Q160 -40 290 100" fill="none" stroke="#d3b88f" stroke-width="2" stroke-dasharray="3 5"/>'
-               '<path d="M30 100 Q160 -40 290 100" fill="none" stroke="#cf6f1a" stroke-width="3" clip-path="url(#sunsofar)"/>'
+               '<path d="M30 100 Q160 -40 290 100" fill="none" stroke="#c5ccd3" stroke-width="2" stroke-dasharray="3 5"/>'
+               '<path d="M30 100 Q160 -40 290 100" fill="none" stroke="#5b87a8" stroke-width="3" clip-path="url(#sunsofar)"/>'
                '<line x1="14" y1="100" x2="306" y2="100" stroke="#24170c" stroke-width="1.5"/>'
                '<circle class="sunhalo" cx="30" cy="100" r="9" fill="#e8b100" visibility="hidden"><animate attributeName="r" values="9;19" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0" dur="2.4s" repeatCount="indefinite"/></circle>'
-               '<circle class="sun" cx="30" cy="100" r="9" fill="#e8b100" stroke="#cf6f1a" stroke-width="2" visibility="hidden"/>'
+               '<circle class="sun" cx="30" cy="100" r="9" fill="#e8b100" stroke="#5b87a8" stroke-width="2" visibility="hidden"/>'
                f'<text x="30" y="114" text-anchor="middle" font-family="Archivo,Arial" font-size="10" fill="#24170c">{mr.group(1)}:{mr.group(2)}</text>'
                f'<text x="290" y="114" text-anchor="middle" font-family="Archivo,Arial" font-size="10" fill="#24170c">{ms.group(1)}:{ms.group(2)}</text>'
                '<text class="sunlab" x="160" y="90" text-anchor="middle" font-family="Archivo,Arial" font-size="9.5" letter-spacing="1.3" fill="#2f5e3e" font-weight="800"></text></svg>\n')
