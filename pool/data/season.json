@@ -18872,7 +18872,7 @@
       "rollOut": 0
     },
     "12": {
-      "status": "live",
+      "status": "final",
       "games": [
         {
           "away": "Packers",
@@ -19929,7 +19929,7 @@
           "badges": [
             {
               "id": "crown",
-              "note": "leading the week"
+              "note": "won the week"
             }
           ]
         },
@@ -21276,8 +21276,10 @@
         }
       },
       "decides": [],
-      "weekWinners": [],
-      "weekPayout": 0,
+      "weekWinners": [
+        "Mike Sombloski"
+      ],
+      "weekPayout": 95.0,
       "tbUsed": false,
       "updates": [
         {
@@ -21319,6 +21321,10 @@
         {
           "at": "2026-12-01T04:18:42.247061+00:00",
           "note": "16 of 16 final. Mike Sombloski leads at 14–2. Mike Sombloski has clinched."
+        },
+        {
+          "at": "2026-12-01T05:21:37.583742+00:00",
+          "note": "Final: Mike Sombloski takes Week 12."
         }
       ],
       "decidedAtLastRun": 16,
@@ -21343,8 +21349,8 @@
         "Leah"
       ],
       "threads": {},
-      "columnHead": "Mike Sombloski, 14–2, and nobody close",
-      "column": "Final in Tampa: Panthers 38–20. Mike Sombloski finishes 14–2, two games clear of everyone, and takes the $95. He had four of the week's five underdog winners and missed only the Rams and the Steelers. His tiebreaker missed by 20 and mattered to nobody.\n\nDan, Melissa and Nate V share second at 12–4; Dan's 50 was nearest the 58. Ten sheets rode the Bucs and ate an 18-point loss. The commissioner was one of them: 7–9, twentieth of 21, with Leah below him to keep him company. The house went 11–5, and its Lock, the Jaguars, cashed.",
+      "columnHead": "Eighteen sheets trusted Denver. Denver scored five.",
+      "column": "Mike Sombloski is the Week 12 champion at 14–2 and $95 to the good, and the feud at the Sombloski house just tilted his way: Mrs. Sombloski finished 10–6, four games behind him. Pass the leftovers quietly.\n\nThe collapse was Friday in Pittsburgh. Eighteen sheets took the Broncos, and the Broncos scored five points in a 27–5 loss. B-rad and Thom were the only two who saw it coming. Dumbest pick goes to Leah, alone on the Colts while the Giants won 34–30 in Indianapolis, and alone again on the Falcons, who lost by 14 in Minnesota. That's last place at 6–10 and a second straight week in the bottom three. Beat the Bot: Mike, Dan, Melissa and Nate V. Everyone else lost to a computer that doesn't watch football.",
       "columnN": 20,
       "face": {
         "photo": "/pool/faces/w12.jpg",
@@ -21353,10 +21359,12 @@
         "week": 11,
         "line": "A recently uncovered photo."
       },
-      "thuDone": true
+      "thuDone": true,
+      "tiebreakTotal": 58,
+      "rollOut": 0
     }
   },
-  "updated": "2026-12-01T04:19:08.441643+00:00",
+  "updated": "2026-12-01T05:21:37.583742+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
