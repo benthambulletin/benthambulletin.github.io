@@ -229,6 +229,17 @@ html.big .tools button{font-size:.62rem}
 .wire.lead p:first-of-type::first-letter{float:left;font-family:'PF';font-weight:800;font-size:3.3em;line-height:.8;padding:.08em .1em 0 0;color:var(--red)}
 .pull{font-family:'PF';font-style:italic;font-size:1.25rem;line-height:1.3;text-align:center;color:var(--red);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem .4rem;margin:.6rem 1rem}
 /* Nov 10 (Garret: "pieces jammed together"): two halves, one section head, one label style, joined weather grid */
+.wband{background:#1b2a3d;margin:-1.2rem -1.1rem 0;padding:1.2rem 1.1rem 1.1rem;position:relative;overflow:hidden}
+.wband:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.4px);background-size:38px 38px,23px 23px;background-position:0 0,11px 17px;opacity:.3;pointer-events:none}
+.wband>*{position:relative}
+.wband .kicker,.wband .place{color:#b9c9d8}.wband .hr-thick{background:#f4f7fa}
+.wband .the{color:#e8a3ad}.wband .mast,.wband .dateline{color:#f4f7fa}.wband .tag{color:#9cc3e0}
+.wband .orn{color:#cfe2f1;font-size:1.5rem;letter-spacing:.7em}
+.wband .tools button{color:#f4f7fa;border-color:#f4f7fa;background:transparent}
+.wband .tools button[aria-pressed="true"]{background:#f4f7fa;color:#1b2a3d}
+body:has(.wband){--paper:#f6f8fa;--rule:#c3d1de}
+.page:has(.wband) .tiles{background:#e6eef5}.page:has(.wband) .tile .v{color:#1b2a3d}
+.page:has(.wband) h2.sec{border-top:3px solid #1b2a3d}
 .part{display:flex;align-items:center;gap:.7rem;margin:1.6rem 0 0;font-family:'PFI';font-style:italic;font-size:1.5rem;color:var(--red)}
 .part:before,.part:after{content:"";flex:1;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:6px}
 .sec,.sec:nth-of-type(even){color:var(--ink);text-align:left;font-size:.8rem;letter-spacing:.22em;margin:1.5rem 0 .6rem;padding:.45rem 0 0;border-top:2px solid var(--ink)}
@@ -352,7 +363,14 @@ def place_tools(body, t):
     i = body.find('<div class="place">')
     if i >= 0:
         j = body.find('</div>', i) + len('</div>')
-        return body[:j] + '\n' + t + body[j:]
+        body = body[:j] + '\n' + t + body[j:]
+        # Garret, Dec 2: "The winter theme is weak"; picked mock 1 (Winter Night). Snowflake ornaments
+        # in the masthead mark a winter edition; wrap the masthead in the navy band.
+        k = body.find('<div class="kicker">')
+        if '&#10052;' in body[:j] and 0 <= k < i:
+            e = j + 1 + len(t)
+            body = body[:k] + '<div class="wband">' + body[k:e] + '</div>' + body[e:]
+        return body
     return t + body
 
 
