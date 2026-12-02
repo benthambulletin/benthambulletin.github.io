@@ -25,8 +25,8 @@ D='2026-12-02'
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Yesterday, best Christmas cookie:</b> peanut butter blossoms 2, cut-out sugar cookies 1, pizzelles 0, whatever Joanne makes 0.</p>
 <p style="font-size:.9rem;font-style:italic;margin:.1rem 0 .7rem">Margo: Leah and Gregg went blossoms, Kaylani went sugar cookies. Zero votes for Joanne&rsquo;s cookies, from people who will be eating Joanne&rsquo;s cookies. Bold.</p>
-<p style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;margin:.2rem 0 .4rem">Santa at Platter&rsquo;s, Saturday. Are you coming?</p>
-<p style="margin:.2rem 0 .3rem;font-size:.9rem">Platter&rsquo;s Chocolate Factory, 908 Niagara Falls Blvd., North Tonawanda, Saturday 11 to 3. Free; families can meet Santa and take pictures.</p>
+<p style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;margin:.2rem 0 .4rem">Santa at Platter&rsquo;s, Sunday. Are you coming?</p>
+<p style="margin:.2rem 0 .3rem;font-size:.9rem">Platter&rsquo;s Chocolate Factory, 908 Niagara Falls Blvd., North Tonawanda, Sunday, Dec. 6. Families can meet Santa and take pictures.</p>
 <p style="margin:.2rem 0"><b>A</b> &nbsp;I&rsquo;m in<br><b>B</b> &nbsp;Maybe, depends on the weather<br><b>C</b> &nbsp;Can&rsquo;t make it<br><b>D</b> &nbsp;Send pictures</p>
 <div class="tally-live" data-title="Today&rsquo;s Poll" data-src="https://tally.so/embed/gbGYaN?poll={D}&amp;{EMB}"><div class="tally-fallback"><a href="https://tally.so/r/gbGYaN?poll={D}">Vote &rarr;</a></div></div>
 """
@@ -81,7 +81,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
   <div><div class="d">Sat</div><div class="i">&#9729;</div><div class="h">53</div><div class="w">showers?</div></div>
   <div><div class="d">Sun</div><div class="i">&#9729;</div><div class="h">50</div><div class="w">showers?</div></div>
 </div>
-<div class="line"><span class="lbl t">Santa day</span> Saturday: a chance of showers before 7 a.m., then mostly cloudy, high near 53.</div>
+<div class="line"><span class="lbl t">Santa day</span> Sunday: mostly cloudy, high near 50, a 30 percent chance of showers after 1 p.m.</div>
 <div class="touch-head" style="margin-top:1.1rem">Around us &middot; at dawn</div>
 <div class="towns">
   <div class="town"><div class="n">North Tonawanda</div><div class="t">34<sup>&deg;</sup></div><div class="d">Clear<br>high 48&deg;</div></div>
@@ -112,8 +112,8 @@ alm="""<div class="part"><span>The Almanac</span></div>
 </div>
 <h2 class="sec">Coming Up</h2>
 <div class="calbox"><div class="calrow"><div class="cd">Thu</div><div>Sunday Tax picks lock at 8:15, Chiefs at Rams</div></div>
-<div class="calrow"><div class="cd">Sat</div><div>Santa at Platter&rsquo;s, 11 to 3, free</div></div>
 <div class="calrow"><div class="cd">Sat</div><div>UB vs. Toledo, MAC championship</div></div>
+<div class="calrow"><div class="cd">Sun</div><div>Santa at Platter&rsquo;s</div></div>
 <div class="calrow"><div class="cd">Sun</div><div>Bills at Patriots, 4:25</div></div>
 </div>
 <h2 class="sec">The Ledger</h2>
