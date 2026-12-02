@@ -44,3 +44,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Poll (lights down): Ariel and Leah New Year's Day; Gregg and Garret when the ice lets go; Kaylani mid-January.
 - Elfy (elf on the shelf) arrived at Garret and Kaylani's Monday night; cover.
 - Margo call-out: Leah — Jacksonville or Cincinnati, who scares her more in January.
+
+## No. 161 · Wed Dec 2
+- Gregg · form (Dec 2): "Today is the 50th anniversary of Joanne and my first date at the fireside restaurant. Look at the wonderful family we've grown." Ran as the Family Today banner.
+- Gregg · answered Leah's call-out for her: "Cincinnati". Margo: Leah, agree or don't.
+- Cookie poll: Leah and Gregg peanut butter blossoms; Kaylani cut-out sugar cookies; zero for "whatever Joanne makes".
+- Margo call-out: Joanne — what is she making this year.
+- Today's poll: Santa at Platter's Saturday — A I'm in, B Maybe, depends on the weather, C Can't make it, D Send pictures.
