@@ -19,6 +19,7 @@ pre=R(pre,'<div class="v">4:42</div><div class="k">Sunset</div>','<div class="v"
 pre=R(pre,'<div class="v">5</div><div class="k">Days to Bills&ndash;Patriots</div>','<div class="v">4</div><div class="k">Days to Bills&ndash;Patriots</div>')
 COVER=json.load(open('/home/claude/cover161.json'))
 pre=R(pre,'alt="A toy elf hanging from a string in front of a lit Christmas tree"','alt="'+COVER['alt']+'"')
+pre=R(pre,'<div class="plate-cap">Plate I &middot; The Family Album</div>','<div class="plate-cap">The Cover</div>')
 pre=R(pre,'<div class="plate-sub">Elfy&rsquo;s first night on the job: hanging off the living-room light.','<div class="plate-sub">'+COVER['cap'])
 D='2026-12-02'
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
