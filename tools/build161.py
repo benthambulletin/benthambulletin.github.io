@@ -40,8 +40,8 @@ news="""<div class="part"><span>The News</span></div>
 <div class="wire lead"><div><span class="kick">The Lead</span><h3>Warren Buffett Dies at 96</h3><p>Warren Buffett, the investor known as the &ldquo;Oracle of Omaha&rdquo; who built Berkshire Hathaway into one of the world&rsquo;s biggest companies, died peacefully Tuesday at 96, the company said, the BBC reports. He had stepped down as chairman only in September.</p><p>He had a western New York tie: Berkshire Hathaway owned The Buffalo News from 1977 to 2020 under his leadership, WGRZ reports. He was worth an estimated $160 billion when he died, the 10th-richest person in the world, by WGRZ&rsquo;s count.</p><div class="pull">&ldquo;Warren Buffett&rsquo;s skill as an investor made him one of the richest men in the world, but his integrity made him one of the most admired.&rdquo; &mdash; Barack Obama, via the BBC</div></div></div>
 <div class="wire"><div><span class="num">2</span><h3>Baseball Locks Out Its Players</h3><p>Major League Baseball locked out its players early Wednesday after talks on a new labor contract broke down over the owners&rsquo; push for a salary cap, a limit on how much each team can spend on players, NPR reports. It is the sport&rsquo;s 10th work stoppage and puts opening day, March 24, and possibly the whole 2027 season at risk.</p></div></div>
 <h2 class="sec">Family Today</h2>
-<div class="alert">&#127881; <b>Fifty years ago today: Gregg and Joanne&rsquo;s first date, at the Fireside.</b></div>
-<p>Gregg sent it in himself this morning: &ldquo;Today is the 50th anniversary of Joanne and my first date at the fireside restaurant. Look at the wonderful family we&rsquo;ve grown.&rdquo; Happy fiftieth, you two.</p>
+<div class="alert">&#127881; <b>Forty-seven years ago today: Gregg and Joanne&rsquo;s first date, at the Fireside.</b></div>
+<p>Gregg sent it in himself: forty-seven years since his and Joanne&rsquo;s first date at the Fireside restaurant. &ldquo;Look at the wonderful family we&rsquo;ve grown.&rdquo; Happy anniversary, you two.</p>
 """ + answers + """
 <h2 class="sec">The Home Wire</h2>
 <div class="wire"><div><span class="num">3</span><h3>North Tonawanda Loses Its Stray-Dog Shelter</h3><p>The Niagara SPCA is ending its contracts to shelter stray dogs for North Tonawanda, the Town of Lockport and the Town of Niagara on Jan. 31, the <i>Niagara Gazette</i> reports. Executive director Amy Lewis said new state kennel rules will cut the shelter&rsquo;s room for dogs nearly in half, and those three places send it the most strays.</p></div></div>
@@ -105,9 +105,9 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="touch-head">The Stars &middot; for fun</div>
 <div class="stars slim">
 <div class="star"><span class="sgn">Aries</span> <span class="who">Kaylani, Luka</span><br>A quiet sky. Lights are up; you get to sit.</div>
-<div class="star"><span class="sgn">Cancer</span> <span class="who">Gregg</span><br>A friendly moon on a fiftieth. Take her somewhere with a fireplace.</div>
+<div class="star"><span class="sgn">Cancer</span> <span class="who">Gregg</span><br>A friendly moon on an anniversary. Take her somewhere with a fireplace.</div>
 <div class="star"><span class="sgn">Leo</span> <span class="who">Leah, Tommy</span><br>Nothing overhead. A quiet day; take it.</div>
-<div class="star"><span class="sgn">Virgo</span> <span class="who">Derek, Joanne</span><br>The moon is in your sign again. Joanne, fifty years since the Fireside. Make the cookies anyway.</div>
+<div class="star"><span class="sgn">Virgo</span> <span class="who">Derek, Joanne</span><br>The moon is in your sign again. Joanne, forty-seven years since the Fireside. Make the cookies anyway.</div>
 <div class="star"><span class="sgn">Scorpio</span> <span class="who">Ariel, Claire, Garret</span><br>A friendly moon. Claire, the tree question is still yours.</div>
 </div>
 <h2 class="sec">Coming Up</h2>
@@ -129,7 +129,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
 body=pre+news+alm
-ed={'date':D,'no':161,'body_html':body,'plate_path':COVER['path'],'plate_caption':COVER['plain'],'headline':'Warren Buffett dies at 96 · 50 years since Gregg and Joanne’s first date · Santa at Platter’s: who’s in?'}
+ed={'date':D,'no':161,'body_html':body,'plate_path':COVER['path'],'plate_caption':COVER['plain'],'headline':'Warren Buffett dies at 96 · 47 years since Gregg and Joanne’s first date · Santa at Platter’s: who’s in?'}
 for p in ['/home/claude/edition-2026-12-02.json',S+'data/edition-2026-12-02.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
 print('ok',bool(erie))

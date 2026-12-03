@@ -51,3 +51,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Cookie poll: Leah and Gregg peanut butter blossoms; Kaylani cut-out sugar cookies; zero for "whatever Joanne makes".
 - Margo call-out: Joanne — what is she making this year.
 - Today's poll: Santa at Platter's Saturday — A I'm in, B Maybe, depends on the weather, C Can't make it, D Send pictures.
+
+## No. 162 · Thu Dec 3
+- Santa poll (Sunday at Platter's): Garret and Ariel in; Leah can't make it.
+- Gregg · form (Dec 2, 11:40Z): "I screwed up. It's not our 50th anniversary of our first date. It's the 47th anniversary of our first date." (No. 161 corrected; not printed as a notice.)
+- Margo call-out: Ariel — whose couch for movie night.
+- Today's poll: best Christmas movie that isn't Christmas Vacation (A Elf, B Home Alone, C Grinch, D It's a Wonderful Life).
