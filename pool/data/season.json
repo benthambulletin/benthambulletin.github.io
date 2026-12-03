@@ -21645,7 +21645,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -21711,12 +21711,28 @@
           "who": "Ariel",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a23c3d312e8948f",
+          "at": "2026-12-03T14:09:32Z",
+          "amt": "5.00",
+          "who": "Leah",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23c3d312e8948f~1",
+          "at": "2026-12-03T14:09:32Z",
+          "amt": "5.00",
+          "who": "B-rad",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 10.0,
-      "paidN": 2,
+      "pot": 15.0,
+      "paidN": 3,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -21788,7 +21804,7 @@
       "columnN": 6
     }
   },
-  "updated": "2026-12-03T14:09:59.451842+00:00",
+  "updated": "2026-12-03T14:19:24.212471+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -21880,12 +21896,6 @@
   "columnLog": [
     {
       "week": 12,
-      "at": "2026-12-01T03:09:55.306053+00:00",
-      "head": "Panthers up 17–14; Ariel finally gets Tom",
-      "text": "Panthers 17–14 in Tampa, early third quarter. Mike Sombloski has the week at 13–2 no matter what. If it ends this way, Dan, Melissa and Nate V share second at 12–4; a Tampa comeback hands second to Ariel, Derek, Devin, Thom and the house instead.\n\nThe quieter story: Ariel and Tom both rode the Bucs, so tonight can't move them. Ariel is 11–4, Tom 10–5. She came into the week 0–7 against him this season. About 26 minutes of football stand between her and win number one, and none of them can touch it."
-    },
-    {
-      "week": 12,
       "at": "2026-12-01T04:19:08.441643+00:00",
       "head": "Mike Sombloski, 14–2, and nobody close",
       "text": "Final in Tampa: Panthers 38–20. Mike Sombloski finishes 14–2, two games clear of everyone, and takes the $95. He had four of the week's five underdog winners and missed only the Rams and the Steelers. His tiebreaker missed by 20 and mattered to nobody.\n\nDan, Melissa and Nate V share second at 12–4; Dan's 50 was nearest the 58. Ten sheets rode the Bucs and ate an 18-point loss. The commissioner was one of them: 7–9, twentieth of 21, with Leah below him to keep him company. The house went 11–5, and its Lock, the Jaguars, cashed."
@@ -21925,6 +21935,12 @@
       "at": "2026-12-03T13:09:53.345166+00:00",
       "head": "Ariel and Mrs. Sombloski file; the champ sleeps",
       "text": "Two more sheets came in overnight: Ariel at 9:32 Wednesday, Mrs. Sombloski at 10:51. That's five humans and the house, all tied at 0–0. Ariel leads that head-to-head 5–3 on the season, so Mrs. Sombloski has a score to settle there too, and the other one lives at home: Mike, the reigning 14–2 champ, hasn't filed. Champions get to sleep in. Not past 8:15 tonight, when the Chiefs and Rams kick it off in Los Angeles.\n\nQuestions for the commissioner go on the pick sheet."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-03T14:19:24.212471+00:00",
+      "head": "Leah files from the bottom three",
+      "text": "Leah is in, 9:08 Thursday morning, sheet number six. She has spent two straight weeks in the bottom three, so this week is about the escape hatch, not the trophy. That's six humans and the house, all 0–0. Leah also leads B-rad 5–3 head-to-head, and B-rad hasn't filed, which is one way to protect a lead. The reigning champ is still missing too. Chiefs at Rams kicks off at 8:15 tonight.\n\nQuestions for the commissioner go on the pick sheet."
     }
   ],
   "rivals": [
