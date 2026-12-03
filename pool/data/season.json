@@ -21569,6 +21569,26 @@
           "badges": []
         },
         {
+          "name": "Ariel",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T02:32:49+00:00",
+          "firstAt": "2026-12-03T02:32:49+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Claude",
           "house": true,
           "correct": 0,
@@ -21609,6 +21629,26 @@
           "badges": []
         },
         {
+          "name": "Mrs. Sombloski",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T03:51:10+00:00",
+          "firstAt": "2026-12-03T03:51:10+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Thom",
           "house": false,
           "correct": 0,
@@ -21635,15 +21675,28 @@
           "text": "Leah is clearly making picks based on her favorite colors🤣🤣🤣"
         },
         {
+          "from": "Ariel",
+          "text": "Josh misses Muntz’s guitar playing"
+        },
+        {
           "from": "Claude",
           "text": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score."
         }
       ],
-      "payments": [],
+      "payments": [
+        {
+          "id": "1a239c0192fa6469",
+          "at": "2026-12-03T02:33:40Z",
+          "amt": "5.00",
+          "who": "Ariel",
+          "status": "ok",
+          "told": null
+        }
+      ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 5.0,
-      "paidN": 1,
+      "pot": 10.0,
+      "paidN": 2,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -21710,12 +21763,12 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Andy R files; the Arod series waits",
-      "column": "Andy R is in, Wednesday night, which makes three human sheets plus the house and a four-way tie for first at 0–0. Thom, Garret and Andy R share the top of the board with a robot. Nobody frame it.\n\nAndy R and Arod sit 3–3 head to head with three weeks even, the tightest series in the pool, and Arod hasn't filed. Leah has finished in the bottom three two weeks running; Week 13 is her chance to change the subject. Chiefs at Rams kicks it off Thursday at 8:15. Questions for the commissioner go on the pick sheet.",
-      "columnN": 3
+      "columnHead": "Ariel and Mrs. Sombloski file; the champ sleeps",
+      "column": "Two more sheets came in overnight: Ariel at 9:32 Wednesday, Mrs. Sombloski at 10:51. That's five humans and the house, all tied at 0–0. Ariel leads that head-to-head 5–3 on the season, so Mrs. Sombloski has a score to settle there too, and the other one lives at home: Mike, the reigning 14–2 champ, hasn't filed. Champions get to sleep in. Not past 8:15 tonight, when the Chiefs and Rams kick it off in Los Angeles.\n\nQuestions for the commissioner go on the pick sheet.",
+      "columnN": 5
     }
   },
-  "updated": "2026-12-03T01:08:38.240935+00:00",
+  "updated": "2026-12-03T13:09:53.345166+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -21807,18 +21860,6 @@
   "columnLog": [
     {
       "week": 12,
-      "at": "2026-12-01T02:09:43.326767+00:00",
-      "head": "Mike's done; Tampa decides second place",
-      "text": "Mike Sombloski is 13–2 and the week is his whatever happens in Tampa, so his tiebreaker of 38 is decoration. The fight is for second. Eight sheets sit at 11–4. A Bucs win lifts Ariel, Derek, Devin, Thom and the house to 12–4; a Panthers win lifts Dan, Melissa and Nate V instead. Nate guessed 69 total points against a line that closed at 43.5, so he is either a prophet or rooting for a track meet. The commissioner went 60, which is less crazy only by comparison.\n\nThe house's Lock, Jaguars over the Titans, came in 37–20."
-    },
-    {
-      "week": 12,
-      "at": "2026-12-01T03:09:35.924796+00:00",
-      "head": "Carolina up 10–0, and the Bucs crowd sweats",
-      "text": "Panthers 10–0 in Tampa, second quarter. Mike Sombloski already owns the week at 13–2, so this game only sorts out the runners-up. If it ended now, Dan, Melissa and Nate V climb to 12–4 and share second, while the Bucs side, Ariel, Derek, Devin, Thom and the house, stalls at 11–5. Tampa has the rest of the half and all of the second to dig out.\n\nThe commissioner sits at 7–8 and needs the Bucs just to break even for the week. Kaylani & Luka are 10–5, so the household title is already settled, and not in his favor. The house's Lock, Jacksonville over Tennessee, cashed back on Sunday."
-    },
-    {
-      "week": 12,
       "at": "2026-12-01T03:09:55.306053+00:00",
       "head": "Panthers up 17–14; Ariel finally gets Tom",
       "text": "Panthers 17–14 in Tampa, early third quarter. Mike Sombloski has the week at 13–2 no matter what. If it ends this way, Dan, Melissa and Nate V share second at 12–4; a Tampa comeback hands second to Ariel, Derek, Devin, Thom and the house instead.\n\nThe quieter story: Ariel and Tom both rode the Bucs, so tonight can't move them. Ariel is 11–4, Tom 10–5. She came into the week 0–7 against him this season. About 26 minutes of football stand between her and win number one, and none of them can touch it."
@@ -21852,6 +21893,18 @@
       "at": "2026-12-03T01:08:38.240935+00:00",
       "head": "The commissioner files; the house is unmoved",
       "text": "The commissioner finally turned in his homework, Wednesday at lunch, which makes two human sheets and one house sheet. Three-way tie for first at 0–0. Garret will tell you that's leadership. It's arithmetic.\n\nGarret leads Kaylani & Luka 4–3 on the season, which is a thin margin to be strutting around with when the other side of the series hasn't filed yet. Everyone else: Thursday, 8:15, Chiefs at Rams. After that, the sheet locks game by game."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-03T13:09:34.257216+00:00",
+      "head": "Andy R files; the Arod series waits",
+      "text": "Andy R is in, Wednesday night, which makes three human sheets plus the house and a four-way tie for first at 0–0. Thom, Garret and Andy R share the top of the board with a robot. Nobody frame it.\n\nAndy R and Arod sit 3–3 head to head with three weeks even, the tightest series in the pool, and Arod hasn't filed. Leah has finished in the bottom three two weeks running; Week 13 is her chance to change the subject. Chiefs at Rams kicks it off Thursday at 8:15. Questions for the commissioner go on the pick sheet."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-03T13:09:53.345166+00:00",
+      "head": "Ariel and Mrs. Sombloski file; the champ sleeps",
+      "text": "Two more sheets came in overnight: Ariel at 9:32 Wednesday, Mrs. Sombloski at 10:51. That's five humans and the house, all tied at 0–0. Ariel leads that head-to-head 5–3 on the season, so Mrs. Sombloski has a score to settle there too, and the other one lives at home: Mike, the reigning 14–2 champ, hasn't filed. Champions get to sleep in. Not past 8:15 tonight, when the Chiefs and Rams kick it off in Los Angeles.\n\nQuestions for the commissioner go on the pick sheet."
     }
   ],
   "rivals": [
