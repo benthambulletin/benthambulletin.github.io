@@ -21609,6 +21609,46 @@
           "badges": []
         },
         {
+          "name": "Dan",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T15:40:23+00:00",
+          "firstAt": "2026-12-03T15:40:23+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Devin",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T15:13:31+00:00",
+          "firstAt": "2026-12-03T15:13:31+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Garret",
           "house": false,
           "correct": 0,
@@ -21669,6 +21709,46 @@
           "badges": []
         },
         {
+          "name": "Nate V",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T15:38:28+00:00",
+          "firstAt": "2026-12-03T15:38:28+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Ryan Holovics",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T15:11:18+00:00",
+          "firstAt": "2026-12-03T15:11:18+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Thom",
           "house": false,
           "correct": 0,
@@ -21686,6 +21766,46 @@
           "delta": 0,
           "state": "alive",
           "paid": false,
+          "badges": []
+        },
+        {
+          "name": "Tom",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T15:12:51+00:00",
+          "firstAt": "2026-12-03T15:12:51+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Wendy",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T15:19:49+00:00",
+          "firstAt": "2026-12-03T15:19:49+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
           "badges": []
         }
       ],
@@ -21727,12 +21847,52 @@
           "who": "B-rad",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a23c74548cfd31c",
+          "at": "2026-12-03T15:09:46Z",
+          "amt": "5.00",
+          "who": "Devin",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23c7796d895f5a",
+          "at": "2026-12-03T15:13:19Z",
+          "amt": "5.00",
+          "who": "Tom",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23c7e10f2897a4",
+          "at": "2026-12-03T15:20:23Z",
+          "amt": "5.00",
+          "who": "Wendy",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23c8c834d4133a",
+          "at": "2026-12-03T15:36:10Z",
+          "amt": "5.00",
+          "who": "Nate V",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23c91a6057a138",
+          "at": "2026-12-03T15:41:47Z",
+          "amt": "5.00",
+          "who": "Dan",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 15.0,
-      "paidN": 3,
+      "pot": 40.0,
+      "paidN": 8,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -21799,12 +21959,12 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Leah files from the bottom three",
-      "column": "Leah is in, 9:08 Thursday morning, sheet number six. She has spent two straight weeks in the bottom three, so this week is about the escape hatch, not the trophy. That's six humans and the house, all 0–0. Leah also leads B-rad 5–3 head-to-head, and B-rad hasn't filed, which is one way to protect a lead. The reigning champ is still missing too. Chiefs at Rams kicks off at 8:15 tonight.\n\nQuestions for the commissioner go on the pick sheet.",
-      "columnN": 6
+      "columnHead": "The season's top three file inside two minutes",
+      "column": "Thursday morning turned into a stampede: six sheets between 10:11 and 10:40. Ryan Holovics, Tom and Devin, the season's top three, landed at 10:11, 10:12 and 10:13, which is either a group chat or a conspiracy. Ryan is 82–32 on the year, Devin 93–37, Tom 90–40, and everybody else is reading their license plates. Wendy, Nate V and Dan piled in behind them.\n\nThat's twelve humans and the house, all 0–0. Ariel is 1–7 against Tom this season and filed a day early anyway, which is either faith or denial. Chiefs at Rams, 8:15 tonight.",
+      "columnN": 12
     }
   },
-  "updated": "2026-12-03T15:09:00.602022+00:00",
+  "updated": "2026-12-03T16:09:26.669508+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -21834,7 +21994,7 @@
     ]
   },
   "displayNames": {
-    "Ryan Holovics": "Ryan H",
+    "Ryan Holovics": "Ryan",
     "Andy R.": "Andy",
     "Walczyk": "Walczyk and Timbit"
   },
