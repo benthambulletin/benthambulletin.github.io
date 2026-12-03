@@ -21569,6 +21569,26 @@
           "badges": []
         },
         {
+          "name": "Andy S",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T16:16:59+00:00",
+          "firstAt": "2026-12-03T16:16:59+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Ariel",
           "house": false,
           "correct": 0,
@@ -21819,6 +21839,10 @@
           "text": "Josh misses Muntz’s guitar playing"
         },
         {
+          "from": "Andy S",
+          "text": "I’m coming for all your “fixins” Sombloski."
+        },
+        {
           "from": "Claude",
           "text": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score."
         }
@@ -21886,6 +21910,14 @@
           "amt": "5.00",
           "who": "Dan",
           "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23cb3e8c2c482b",
+          "at": "2026-12-03T16:19:12Z",
+          "amt": "5.00",
+          "who": null,
+          "status": "odd",
           "told": null
         }
       ],
@@ -21959,12 +21991,12 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "The season's top three file inside two minutes",
-      "column": "Thursday morning turned into a stampede: six sheets between 10:11 and 10:40. Ryan Holovics, Tom and Devin, the season's top three, landed at 10:11, 10:12 and 10:13, which is either a group chat or a conspiracy. Ryan is 82–32 on the year, Devin 93–37, Tom 90–40, and everybody else is reading their license plates. Wendy, Nate V and Dan piled in behind them.\n\nThat's twelve humans and the house, all 0–0. Ariel is 1–7 against Tom this season and filed a day early anyway, which is either faith or denial. Chiefs at Rams, 8:15 tonight.",
-      "columnN": 12
+      "columnHead": "Andy S walks in off the street",
+      "column": "New blood: Andy S filed at 11:16 this morning, a first sheet of the season, and walked straight into a league that's been at this since September. Welcome to the deep end. Ryan Holovics is 82–32 and won't notice; the bottom of the season table is where rookies get hazed, and Walczyk has been keeping that seat warm.\n\nThat's thirteen humans and the house, all 0–0. The one name missing is the man holding the $95: Mike Sombloski won Week 12 and still hasn't turned in a sheet. Defending champs don't get a bye. Chiefs at Rams, 8:15 tonight.",
+      "columnN": 13
     }
   },
-  "updated": "2026-12-03T16:09:26.669508+00:00",
+  "updated": "2026-12-03T17:09:35.910459+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -22048,18 +22080,13 @@
     "7e38faf5b4e19850": "Kara",
     "386a85d8c88778b0": "Josh",
     "e0e3a2b6471d044a": "Ryan Holovics",
-    "3c7102ee6840d351": "Walczyk"
+    "3c7102ee6840d351": "Walczyk",
+    "397e60bb69cfe01e": "Andy S"
   },
   "keepNames": [
     "Kaylani & Luka"
   ],
   "columnLog": [
-    {
-      "week": 12,
-      "at": "2026-12-01T04:19:08.441643+00:00",
-      "head": "Mike Sombloski, 14–2, and nobody close",
-      "text": "Final in Tampa: Panthers 38–20. Mike Sombloski finishes 14–2, two games clear of everyone, and takes the $95. He had four of the week's five underdog winners and missed only the Rams and the Steelers. His tiebreaker missed by 20 and mattered to nobody.\n\nDan, Melissa and Nate V share second at 12–4; Dan's 50 was nearest the 58. Ten sheets rode the Bucs and ate an 18-point loss. The commissioner was one of them: 7–9, twentieth of 21, with Leah below him to keep him company. The house went 11–5, and its Lock, the Jaguars, cashed."
-    },
     {
       "week": 13,
       "at": "2026-12-01T13:09:28.857740+00:00",
@@ -22101,6 +22128,12 @@
       "at": "2026-12-03T14:19:24.212471+00:00",
       "head": "Leah files from the bottom three",
       "text": "Leah is in, 9:08 Thursday morning, sheet number six. She has spent two straight weeks in the bottom three, so this week is about the escape hatch, not the trophy. That's six humans and the house, all 0–0. Leah also leads B-rad 5–3 head-to-head, and B-rad hasn't filed, which is one way to protect a lead. The reigning champ is still missing too. Chiefs at Rams kicks off at 8:15 tonight.\n\nQuestions for the commissioner go on the pick sheet."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-03T17:09:35.910459+00:00",
+      "head": "The season's top three file inside two minutes",
+      "text": "Thursday morning turned into a stampede: six sheets between 10:11 and 10:40. Ryan Holovics, Tom and Devin, the season's top three, landed at 10:11, 10:12 and 10:13, which is either a group chat or a conspiracy. Ryan is 82–32 on the year, Devin 93–37, Tom 90–40, and everybody else is reading their license plates. Wendy, Nate V and Dan piled in behind them.\n\nThat's twelve humans and the house, all 0–0. Ariel is 1–7 against Tom this season and filed a day early anyway, which is either faith or denial. Chiefs at Rams, 8:15 tonight."
     }
   ],
   "rivals": [
