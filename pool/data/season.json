@@ -21565,7 +21565,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -21585,7 +21585,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -21625,7 +21625,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -21869,6 +21869,18 @@
       ],
       "payments": [
         {
+          "id": "manual-w13-andyr",
+          "amt": "5.00",
+          "who": "Andy R",
+          "status": "manual"
+        },
+        {
+          "id": "manual-w13-arod",
+          "amt": "5.00",
+          "who": "Arod",
+          "status": "manual"
+        },
+        {
           "id": "1a239c0192fa6469",
           "at": "2026-12-03T02:33:40Z",
           "amt": "5.00",
@@ -21936,15 +21948,15 @@
           "id": "1a23cb3e8c2c482b",
           "at": "2026-12-03T16:19:12Z",
           "amt": "5.00",
-          "who": null,
-          "status": "odd",
+          "who": "Andy S",
+          "status": "ok",
           "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 40.0,
-      "paidN": 8,
+      "pot": 55.0,
+      "paidN": 11,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -22016,7 +22028,7 @@
       "columnN": 14
     }
   },
-  "updated": "2026-12-03T18:09:37.876207+00:00",
+  "updated": "2026-12-03T18:21:10.177012+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -22069,7 +22081,10 @@
     "jejrrWa": "Walczyk",
     "e5VO1lo": "Andy R",
     "Yj1BEoB": "Arod",
-    "4aMVyGo": "Josh"
+    "4aMVyGo": "Josh",
+    "J1y55e7": "Andy R",
+    "GeW6EzQ": "Arod",
+    "0VXVllZ": "Ryan Holovics"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
