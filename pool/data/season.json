@@ -21629,6 +21629,26 @@
           "badges": []
         },
         {
+          "name": "B-rad",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T22:50:49+00:00",
+          "firstAt": "2026-12-03T22:50:49+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Claude",
           "house": true,
           "correct": 0,
@@ -21720,6 +21740,26 @@
           "sheet": {},
           "filedAt": "2026-12-02T17:56:19+00:00",
           "firstAt": "2026-12-02T17:56:19+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-03T23:03:02+00:00",
+          "firstAt": "2026-12-03T23:03:02+00:00",
           "free": false,
           "paypal": false,
           "rank": 1,
@@ -21979,12 +22019,20 @@
           "who": "Derek",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a23e2948faa3560",
+          "at": "2026-12-03T23:07:02Z",
+          "amt": "5.00",
+          "who": "Josh",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 60.0,
-      "paidN": 12,
+      "pot": 70.0,
+      "paidN": 14,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -22056,7 +22104,7 @@
       "columnN": 15
     }
   },
-  "updated": "2026-12-03T22:09:45.422653+00:00",
+  "updated": "2026-12-03T23:09:11.045005+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -22152,12 +22200,6 @@
   "columnLog": [
     {
       "week": 13,
-      "at": "2026-12-03T01:08:38.240935+00:00",
-      "head": "The commissioner files; the house is unmoved",
-      "text": "The commissioner finally turned in his homework, Wednesday at lunch, which makes two human sheets and one house sheet. Three-way tie for first at 0–0. Garret will tell you that's leadership. It's arithmetic.\n\nGarret leads Kaylani & Luka 4–3 on the season, which is a thin margin to be strutting around with when the other side of the series hasn't filed yet. Everyone else: Thursday, 8:15, Chiefs at Rams. After that, the sheet locks game by game."
-    },
-    {
-      "week": 13,
       "at": "2026-12-03T13:09:34.257216+00:00",
       "head": "Andy R files; the Arod series waits",
       "text": "Andy R is in, Wednesday night, which makes three human sheets plus the house and a four-way tie for first at 0–0. Thom, Garret and Andy R share the top of the board with a robot. Nobody frame it.\n\nAndy R and Arod sit 3–3 head to head with three weeks even, the tightest series in the pool, and Arod hasn't filed. Leah has finished in the bottom three two weeks running; Week 13 is her chance to change the subject. Chiefs at Rams kicks it off Thursday at 8:15. Questions for the commissioner go on the pick sheet."
@@ -22197,6 +22239,12 @@
       "at": "2026-12-03T18:09:37.876207+00:00",
       "head": "Arod files; the Rodgers series is live",
       "text": "Arod filed at 12:59 this afternoon, sheet number fourteen, and that reopens the pool's longest stalemate: Arod and Andy R are 3–3 head-to-head with three dead-even weeks. Nine weeks of the same argument and nobody has won it. Somebody break the tie before Christmas.\n\nFourteen humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15 tonight; that's the first game off the board."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-03T23:09:11.045005+00:00",
+      "head": "Derek beats the buzzer by three hours",
+      "text": "Derek filed at 4:41 this afternoon, sheet number fifteen, three and a half hours before the first lock. He has played every week since Week 4 and finished everywhere from second to twelfth, so nobody in this pool has any idea which Derek showed up.\n\nFifteen humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15 tonight; anyone still sitting on a blank sheet has until then."
     }
   ],
   "rivals": [
