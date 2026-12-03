@@ -69,7 +69,10 @@ def record_payments(season, wk, items, known):
         # 1) the note: whole-word names; exactly one person
         note = " " + re.sub(r"[^a-z0-9&' ]+", " ", str(it.get("note") or "").lower()) + " "
         norm = lambda k: " ".join(re.sub(r"[^a-z0-9&' ]+", " ", k).split())
-        hits = {v for k, v in known.items() if norm(k) and f" {norm(k)} " in note}
+        mk = [k for k in known if norm(k) and f" {norm(k)} " in note]
+        # a longer name in the note beats a shorter one inside it ("Andy S" over the alias "andy")
+        mk = [k for k in mk if not any(norm(k) != norm(o) and f" {norm(k)} " in f" {norm(o)} " for o in mk)]
+        hits = {known[k] for k in mk}
         if not hits:
             hits = set().union(*[firsts[w] for w in note.split() if w in firsts and len(firsts[w]) == 1]) if note.strip() else set()
         who = None
