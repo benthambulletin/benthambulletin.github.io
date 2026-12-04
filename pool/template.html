@@ -321,6 +321,33 @@ details.gmore[open]>summary{display:none}
 .colhd{font-family:'PF';font-weight:800;font-size:1.35rem;line-height:1.2;text-align:center;margin:0 0 .8rem}
 .rnote{margin:.9rem 0 0;padding:.7rem .85rem;border:1px solid var(--ink);border-left-width:4px;background:var(--wash);font-size:.92rem;line-height:1.5}
 .rnote b{font-family:'AR';font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.2rem}
+/* Holiday theme (Garret, Dec 3): on from Dec 1 to Jan 6, class set by script */
+html.hol{background:#08111d}
+html.hol body{--paper:#0f1a2a;--ink:#eef2f7;--red:#ff4d5e;--teal:#5fc28f;--gold:#f2c14e;--soft:#9fb0c3;--rule:#2b3b52;--wash:#16243a;background:#0f1a2a radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1.5px) 0 0/26px 26px}
+html.hol .page{position:relative;padding:3.6rem calc(.7rem + 34px) 3.8rem}
+html.hol .page>.dbl:first-child .a,html.hol .page>.dbl.tight .a{height:6px;background:repeating-linear-gradient(90deg,#d8203a 0 14px,#0f1a2a 14px 18px,#2e9e5b 18px 32px,#0f1a2a 32px 36px)}
+html.hol .tabs{background:#0f1a2a;margin:0 calc(-.7rem - 34px);padding:0 calc(.7rem + 34px)}
+html.hol #poolName{color:#fff;text-shadow:0 0 18px rgba(242,193,78,.35)}
+html.hol #poolName::after{content:'\2744\00a0 Holiday Edition \00a0\2744';display:block;font-family:'AR';font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#f2c14e;margin-top:.55rem;font-weight:800;text-shadow:none}
+html.hol .cta{background:#d8203a;color:#fff}
+html.hol .mug:not(.dark){background:#16243a;border-color:#2e9e5b}
+.lights{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
+.lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lights i{position:absolute;width:16px;height:27px;margin:-2px 0 0 -8px;transform-origin:50% 0;color:#fff;filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 10px currentColor);animation:tw 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:'';position:absolute;left:4.5px;top:0;width:7px;height:8px;border-radius:1.5px;background:linear-gradient(#5d8a66 0 25%,#2d4a33 25% 50%,#5d8a66 50% 70%,#2d4a33 70%)}
+.lights i::after{content:'';position:absolute;left:0;top:7px;width:16px;height:20px;clip-path:path('M3.5 0 C-1.5 6 -.5 13.5 8 20 C16.5 13.5 17.5 6 12.5 0 Z');background:radial-gradient(circle at 36% 30%,#ffffffcc 0 14%,currentColor 55%)}
+.lights .c0{color:#ff3b3b}.lights .c1{color:#2fd16b}.lights .c2{color:#ffc531}.lights .c3{color:#3b8cff}.lights .c4{color:#ff8a1f}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.6;filter:drop-shadow(0 0 2px currentColor)}}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+.xmas{text-align:center;margin:2rem 0 .4rem}
+.xtree{max-width:68%;height:auto;overflow:visible}
+.xtree .orb{animation:ob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 3px currentColor)}
+.xtree .star{animation:st 3s ease-in-out infinite;transform-origin:110px 32px;filter:drop-shadow(0 0 6px #ffd34d)}
+.xtree .halo{animation:st 3s ease-in-out infinite}
+.xmas .cap{font-family:'AR';font-weight:800;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:.4rem}
+@keyframes ob{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes st{0%,100%{opacity:1}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.xtree .orb,.xtree .star,.xtree .halo{animation:none}}
 </style>
 </head>
 <body>
@@ -804,6 +831,27 @@ pollLive();
 setInterval(pollLive,60*1000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden) pollLive();});
 }
+})();
+</script>
+<script>
+(function(){
+  var d=new Date(),m=d.getMonth()+1,dd=d.getDate();
+  if(!(m==12||(m==1&&dd<=6)||/[?&]holiday/.test(location.search)))return;
+  document.documentElement.classList.add('hol');
+  function lay(){
+    var pg=document.querySelector('.page');if(!pg)return;
+    var L=pg.querySelector('.lights');if(!L){L=document.createElement('div');L.className='lights';pg.appendChild(L)}
+    var w=pg.offsetWidth,h=pg.offsetHeight;if(L.dataset.sz==w+'x'+h)return;L.dataset.sz=w+'x'+h;
+    var gap=36,inset=10,pts=[],path='',n,i,k=0,s;
+    function side(x0,y0,x1,y1,rot){var len=Math.hypot(x1-x0,y1-y0),cnt=Math.max(2,Math.round(len/gap)),dx=(x1-x0)/cnt,dy=(y1-y0)/cnt,nx=-dy/gap*7,ny=dx/gap*7;
+      if(!path)path='M'+x0+' '+y0;
+      for(var j=0;j<cnt;j++){var mx=x0+dx*(j+.5),my=y0+dy*(j+.5);path+=' Q'+(mx+nx)+' '+(my+ny)+' '+(x0+dx*(j+1))+' '+(y0+dy*(j+1));pts.push([mx+nx*.5,my+ny*.5,rot])}}
+    side(inset,inset,w-inset,inset,0);side(w-inset,inset,w-inset,h-inset,90);side(w-inset,h-inset,inset,h-inset,180);side(inset,h-inset,inset,inset,270);
+    var html='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><path d="'+path+' Z" fill="none" stroke="#1b2b1f" stroke-width="2.4"/></svg>';
+    for(i=0;i<pts.length;i++){var p=pts[i],tilt=((i*37)%13)-6;html+='<i class="c'+(i%5)+'" style="left:'+p[0].toFixed(1)+'px;top:'+p[1].toFixed(1)+'px;transform:rotate('+(p[2]+tilt)+'deg);--d:-'+((i*0.73)%2.6).toFixed(2)+'s"></i>'}
+    L.innerHTML=html}
+  function go(){var c=document.querySelector('.colo');if(c&&!document.querySelector('.xmas')){var t=document.createElement('div');t.className='xmas';t.innerHTML='<svg class="xtree" viewBox="0 0 220 250" width="220" height="250" role="img" aria-label="Christmas tree"><defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f8f4e"/><stop offset="1" stop-color="#17532c"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="238" rx="98" ry="9" fill="#e8eef5" opacity=".85"/><rect x="100" y="206" width="20" height="28" rx="2" fill="#6b4226"/><path d="M110 36 L156 88 Q110 98 64 88 Z" fill="url(#tg)"/><path d="M110 70 L174 130 Q110 140 46 130 Z" fill="url(#tg)"/><path d="M110 108 L192 170 Q110 180 28 170 Z" fill="url(#tg)"/><path d="M110 146 L208 212 Q110 222 12 212 Z" fill="url(#tg)"/><path d="M76 78 Q110 92 144 78" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" opacity=".9"/><path d="M58 120 Q110 134 162 120" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" opacity=".9"/><path d="M40 160 Q110 174 180 160" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" opacity=".9"/><path d="M24 200 Q110 214 196 200" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" opacity=".9"/><circle class="orb" cx="95.1" cy="64.3" r="4.4" fill="#ff3b3b" style="color:#ff3b3b;animation-delay:-0.00s"/><circle class="orb" cx="85.2" cy="74.5" r="3.8" fill="#2fd16b" style="color:#2fd16b;animation-delay:-0.37s"/><circle class="orb" cx="102.9" cy="70.9" r="3.2" fill="#ffc531" style="color:#ffc531;animation-delay:-0.74s"/><circle class="orb" cx="110.2" cy="56.0" r="3.2" fill="#3b8cff" style="color:#3b8cff;animation-delay:-1.11s"/><circle class="orb" cx="108.1" cy="55.4" r="3.8" fill="#ff8a1f" style="color:#ff8a1f;animation-delay:-1.48s"/><circle class="orb" cx="92.5" cy="93.5" r="3.8" fill="#f4f4f4" style="color:#f4f4f4;animation-delay:-1.85s"/><circle class="orb" cx="131.5" cy="106.3" r="4.4" fill="#ff3b3b" style="color:#ff3b3b;animation-delay:-2.22s"/><circle class="orb" cx="97.2" cy="95.5" r="4.4" fill="#2fd16b" style="color:#2fd16b;animation-delay:-0.19s"/><circle class="orb" cx="145.4" cy="113.6" r="3.2" fill="#ffc531" style="color:#ffc531;animation-delay:-0.56s"/><circle class="orb" cx="102.2" cy="111.8" r="3.2" fill="#3b8cff" style="color:#3b8cff;animation-delay:-0.93s"/><circle class="orb" cx="63.8" cy="126.1" r="4.4" fill="#ff8a1f" style="color:#ff8a1f;animation-delay:-1.30s"/><circle class="orb" cx="90.2" cy="121.9" r="4.4" fill="#f4f4f4" style="color:#f4f4f4;animation-delay:-1.67s"/><circle class="orb" cx="86.7" cy="135.1" r="3.8" fill="#ff3b3b" style="color:#ff3b3b;animation-delay:-2.04s"/><circle class="orb" cx="133.6" cy="141.2" r="4.4" fill="#2fd16b" style="color:#2fd16b;animation-delay:-0.01s"/><circle class="orb" cx="115.2" cy="136.4" r="4.4" fill="#ffc531" style="color:#ffc531;animation-delay:-0.38s"/><circle class="orb" cx="97.0" cy="153.5" r="4.4" fill="#3b8cff" style="color:#3b8cff;animation-delay:-0.75s"/><circle class="orb" cx="68.6" cy="150.1" r="3.8" fill="#ff8a1f" style="color:#ff8a1f;animation-delay:-1.12s"/><circle class="orb" cx="94.2" cy="131.9" r="3.8" fill="#f4f4f4" style="color:#f4f4f4;animation-delay:-1.49s"/><circle class="orb" cx="102.3" cy="155.0" r="4.4" fill="#ff3b3b" style="color:#ff3b3b;animation-delay:-1.86s"/><circle class="orb" cx="116.4" cy="141.4" r="3.8" fill="#2fd16b" style="color:#2fd16b;animation-delay:-2.23s"/><circle class="orb" cx="92.6" cy="146.6" r="4.4" fill="#ffc531" style="color:#ffc531;animation-delay:-0.20s"/><circle class="orb" cx="137.4" cy="200.6" r="3.8" fill="#3b8cff" style="color:#3b8cff;animation-delay:-0.57s"/><circle class="orb" cx="116.2" cy="178.8" r="3.2" fill="#ff8a1f" style="color:#ff8a1f;animation-delay:-0.94s"/><circle class="orb" cx="151.6" cy="189.9" r="3.8" fill="#f4f4f4" style="color:#f4f4f4;animation-delay:-1.31s"/><circle class="orb" cx="82.2" cy="198.0" r="3.8" fill="#ff3b3b" style="color:#ff3b3b;animation-delay:-1.68s"/><circle class="orb" cx="50.3" cy="207.9" r="3.2" fill="#2fd16b" style="color:#2fd16b;animation-delay:-2.05s"/><circle class="orb" cx="135.7" cy="185.7" r="4.4" fill="#ffc531" style="color:#ffc531;animation-delay:-0.02s"/><circle class="orb" cx="109.2" cy="175.1" r="3.2" fill="#3b8cff" style="color:#3b8cff;animation-delay:-0.39s"/><circle class="orb" cx="120.5" cy="170.7" r="3.8" fill="#ff8a1f" style="color:#ff8a1f;animation-delay:-0.76s"/><circle class="orb" cx="119.8" cy="199.4" r="3.2" fill="#f4f4f4" style="color:#f4f4f4;animation-delay:-1.13s"/><circle class="orb" cx="82.8" cy="203.8" r="3.2" fill="#ff3b3b" style="color:#ff3b3b;animation-delay:-1.50s"/><circle class="orb" cx="122.1" cy="196.6" r="3.8" fill="#2fd16b" style="color:#2fd16b;animation-delay:-1.87s"/><circle cx="110" cy="30" r="22" fill="url(#sg)" class="halo"/><polygon class="star" points="110.0,18.0 113.5,27.1 123.3,27.7 115.7,33.9 118.2,43.3 110.0,38.0 101.8,43.3 104.3,33.9 96.7,27.7 106.5,27.1" fill="#ffd34d" stroke="#fff3b0" stroke-width="1"/><rect x="44" y="216" width="30" height="22" rx="2" fill="#d8203a"/><rect x="56.5" y="216" width="5" height="22" fill="#f2c14e"/><rect x="44" y="225.0" width="30" height="4" fill="#f2c14e"/><path d="M59.0 216 q-7 -8 -10 -2 q4 4 10 2 q7 -8 10 -2 q-4 4 -10 2" fill="none" stroke="#f2c14e" stroke-width="2"/><rect x="146" y="212" width="34" height="26" rx="2" fill="#3b8cff"/><rect x="160.5" y="212" width="5" height="26" fill="#fff"/><rect x="146" y="223.0" width="34" height="4" fill="#fff"/><path d="M163.0 212 q-7 -8 -10 -2 q4 4 10 2 q7 -8 10 -2 q-4 4 -10 2" fill="none" stroke="#fff" stroke-width="2"/><rect x="178" y="222" width="22" height="16" rx="2" fill="#2fd16b"/><rect x="186.5" y="222" width="5" height="16" fill="#d8203a"/><rect x="178" y="228.0" width="22" height="4" fill="#d8203a"/><path d="M189.0 222 q-7 -8 -10 -2 q4 4 10 2 q7 -8 10 -2 q-4 4 -10 2" fill="none" stroke="#d8203a" stroke-width="2"/></svg><div class="cap">Merry Christmas from the Commissioner</div>';c.parentNode.insertBefore(t,c)}lay();var pg=document.querySelector('.page');if(pg&&window.ResizeObserver)new ResizeObserver(lay).observe(pg)}
+  if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
 </body>

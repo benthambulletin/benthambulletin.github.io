@@ -291,6 +291,8 @@ crown/coin/porta potty wait for three finals. Full explanations live on `about/`
 Phones: the page refetches `data/page.json` on load, on return and every 10 minutes; every build stamps a new time;
 when `template.html` changes the page reloads itself once (`tpl` hash). The receipt (`sheet/`) fits one screenshot.
 
+**Holiday look (Garret, Dec 3):** from Dec 1 through Jan 6 the board and Season pages switch themselves to a night-navy "Holiday Edition": twinkling C9 bulbs all around the page border, red-and-green striped rules, and a lit Christmas tree above the sign-off ("Merry Christmas from the Commissioner"). It is all in `template.html` (`html.hol` CSS and the holiday script at the bottom), keyed off the reader's date, so it turns off on its own; add `?holiday` to a URL to preview it off-season. Motion stops for readers who set reduced motion.
+
 ## The Mugshot
 Photo mugshots show full width, square, caption underneath (Garret, Oct 27: "make the mug shot larger").
 The week's winner picks one loser; Garret sends the photo in chat. Crop square around the face (PIL,
