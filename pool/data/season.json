@@ -21370,11 +21370,34 @@
           "kickoff": "2026-12-04T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "live",
+          "status": "final",
           "fav": "Chiefs",
           "line": "Chiefs −2.5",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Thom",
+            "Andy R",
+            "Ariel",
+            "Mrs. Sombloski",
+            "Leah",
+            "Ryan Holovics",
+            "Tom",
+            "Dan",
+            "B-rad",
+            "Walczyk",
+            "Kaylani & Luka",
+            "Mike Sombloski",
+            "Claude"
+          ],
+          "misses": [
+            "Garret",
+            "Devin",
+            "Wendy",
+            "Nate V",
+            "Andy S",
+            "Arod",
+            "Derek",
+            "Josh"
+          ],
           "sides": {
             "Chiefs": [
               "Thom",
@@ -21402,8 +21425,8 @@
               "Josh"
             ]
           },
-          "live": "Rams 10–9 · 3rd qtr",
-          "liveAt": "2026-12-04T03:08:00Z"
+          "winner": "Chiefs",
+          "score": "17–10"
         },
         {
           "away": "Lions",
@@ -21579,10 +21602,10 @@
         {
           "name": "Andy R",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21599,34 +21622,12 @@
           "badges": []
         },
         {
-          "name": "Andy S",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-03T16:16:59+00:00",
-          "firstAt": "2026-12-03T16:16:59+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Ariel",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21643,34 +21644,12 @@
           "badges": []
         },
         {
-          "name": "Arod",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-03T17:59:29+00:00",
-          "firstAt": "2026-12-03T17:59:29+00:00",
-          "free": false,
-          "paypal": true,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "B-rad",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21689,10 +21668,10 @@
         {
           "name": "Claude",
           "house": true,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21711,10 +21690,10 @@
         {
           "name": "Dan",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21731,100 +21710,12 @@
           "badges": []
         },
         {
-          "name": "Derek",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-03T21:41:37+00:00",
-          "firstAt": "2026-12-03T21:41:37+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
-          "name": "Devin",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-03T15:13:31+00:00",
-          "firstAt": "2026-12-03T15:13:31+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
-          "name": "Garret",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-02T17:56:19+00:00",
-          "firstAt": "2026-12-02T17:56:19+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
-          "name": "Josh",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-03T23:03:02+00:00",
-          "firstAt": "2026-12-03T23:03:02+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Kaylani & Luka",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21843,10 +21734,10 @@
         {
           "name": "Leah",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21865,10 +21756,10 @@
         {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21892,10 +21783,10 @@
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21912,34 +21803,12 @@
           "badges": []
         },
         {
-          "name": "Nate V",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 14,
-          "tb": null,
-          "sheet": {
-            "0": "Rams"
-          },
-          "filedAt": "2026-12-03T15:38:28+00:00",
-          "firstAt": "2026-12-03T15:38:28+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Ryan Holovics",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21958,10 +21827,10 @@
         {
           "name": "Thom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -21980,10 +21849,10 @@
         {
           "name": "Tom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -22002,10 +21871,10 @@
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 14,
           "tb": null,
           "sheet": {
@@ -22022,13 +21891,167 @@
           "badges": []
         },
         {
+          "name": "Andy S",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-03T16:16:59+00:00",
+          "firstAt": "2026-12-03T16:16:59+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Arod",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-03T17:59:29+00:00",
+          "firstAt": "2026-12-03T17:59:29+00:00",
+          "free": false,
+          "paypal": true,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Derek",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-03T21:41:37+00:00",
+          "firstAt": "2026-12-03T21:41:37+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Devin",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-03T15:13:31+00:00",
+          "firstAt": "2026-12-03T15:13:31+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Garret",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-02T17:56:19+00:00",
+          "firstAt": "2026-12-02T17:56:19+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-03T23:03:02+00:00",
+          "firstAt": "2026-12-03T23:03:02+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Nate V",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 13,
+          "tb": null,
+          "sheet": {
+            "0": "Rams"
+          },
+          "filedAt": "2026-12-03T15:38:28+00:00",
+          "firstAt": "2026-12-03T15:38:28+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": -13,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Wendy",
           "house": false,
           "correct": 0,
-          "missed": 0,
+          "missed": 1,
           "void": 0,
-          "remaining": 14,
-          "max": 14,
+          "remaining": 13,
+          "max": 13,
           "tb": null,
           "sheet": {
             "0": "Rams"
@@ -22037,8 +22060,8 @@
           "firstAt": "2026-12-03T15:19:49+00:00",
           "free": false,
           "paypal": false,
-          "rank": 1,
-          "delta": 0,
+          "rank": 14,
+          "delta": -13,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -22268,20 +22291,18 @@
               "Arod",
               "Derek",
               "Josh"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 12
           }
         },
         "upsets": 0,
-        "decided": 0,
-        "best": null,
-        "worst": null,
-        "bills": null,
-        "jets": null
-      },
-      "decides": [
-        {
+        "decided": 1,
+        "best": {
           "game": 0,
-          "away": [
+          "n": 12,
+          "who": [
             "Thom",
             "Andy R",
             "Ariel",
@@ -22294,24 +22315,40 @@
             "Walczyk",
             "Kaylani & Luka",
             "Mike Sombloski"
-          ],
-          "home": [
-            "Garret",
-            "Devin",
-            "Wendy",
-            "Nate V",
-            "Andy S",
-            "Arod",
-            "Derek",
-            "Josh"
           ]
-        }
-      ],
+        },
+        "worst": {
+          "game": 0,
+          "n": 12,
+          "who": [
+            "Thom",
+            "Andy R",
+            "Ariel",
+            "Mrs. Sombloski",
+            "Leah",
+            "Ryan Holovics",
+            "Tom",
+            "Dan",
+            "B-rad",
+            "Walczyk",
+            "Kaylani & Luka",
+            "Mike Sombloski"
+          ]
+        },
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
-      "updates": [],
-      "decidedAtLastRun": 0,
+      "updates": [
+        {
+          "at": "2026-12-04T04:09:40.938315+00:00",
+          "note": "1 of 14 final. 11 tied at 1–0."
+        }
+      ],
+      "decidedAtLastRun": 1,
       "outAtLastRun": [],
       "threads": {
         "Ariel": [
@@ -22342,7 +22379,7 @@
       "columnN": 20
     }
   },
-  "updated": "2026-12-04T03:09:35.123942+00:00",
+  "updated": "2026-12-04T04:09:40.938315+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
