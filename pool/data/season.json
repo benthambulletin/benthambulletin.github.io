@@ -21805,7 +21805,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -21886,6 +21886,26 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Walczyk",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-04T00:05:43+00:00",
+          "firstAt": "2026-12-04T00:05:43+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
           "badges": []
         },
         {
@@ -22027,12 +22047,28 @@
           "who": "Josh",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a23e5f92fa83741",
+          "at": "2026-12-04T00:06:20Z",
+          "amt": "5.00",
+          "who": "Mrs. Sombloski",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a23e5f92fa83741~1",
+          "at": "2026-12-04T00:06:20Z",
+          "amt": "5.00",
+          "who": "Mike Sombloski",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 70.0,
-      "paidN": 14,
+      "pot": 75.0,
+      "paidN": 15,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -22104,7 +22140,7 @@
       "columnN": 17
     }
   },
-  "updated": "2026-12-03T23:09:19.680988+00:00",
+  "updated": "2026-12-04T00:06:55.468394+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -22160,7 +22196,9 @@
     "4aMVyGo": "Josh",
     "J1y55e7": "Andy R",
     "GeW6EzQ": "Arod",
-    "0VXVllZ": "Ryan Holovics"
+    "0VXVllZ": "Ryan Holovics",
+    "NqklbrB": "Walczyk",
+    "PRK1ARd": "Josh"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
@@ -22198,12 +22236,6 @@
     "Kaylani & Luka"
   ],
   "columnLog": [
-    {
-      "week": 13,
-      "at": "2026-12-03T13:09:34.257216+00:00",
-      "head": "Andy R files; the Arod series waits",
-      "text": "Andy R is in, Wednesday night, which makes three human sheets plus the house and a four-way tie for first at 0–0. Thom, Garret and Andy R share the top of the board with a robot. Nobody frame it.\n\nAndy R and Arod sit 3–3 head to head with three weeks even, the tightest series in the pool, and Arod hasn't filed. Leah has finished in the bottom three two weeks running; Week 13 is her chance to change the subject. Chiefs at Rams kicks it off Thursday at 8:15. Questions for the commissioner go on the pick sheet."
-    },
     {
       "week": 13,
       "at": "2026-12-03T13:09:53.345166+00:00",
@@ -22245,6 +22277,12 @@
       "at": "2026-12-03T23:09:19.680988+00:00",
       "head": "Derek beats the buzzer by three hours",
       "text": "Derek filed at 4:41 this afternoon, sheet number fifteen, three and a half hours before the first lock. He has played every week since Week 4 and finished everywhere from second to twelfth, so nobody in this pool has any idea which Derek showed up.\n\nFifteen humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15 tonight; anyone still sitting on a blank sheet has until then."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-04T00:06:55.468394+00:00",
+      "head": "B-rad and Josh sneak in at dinnertime",
+      "text": "B-rad filed at 5:50 this evening and Josh at 6:03, the last two sheets through the door before tonight's lock. B-rad walks in trailing Leah 5–3 head-to-head this season, so the household series is back on, and he waited for the dinner bell to join it.\n\nSeventeen humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15; anyone still holding a blank sheet has about two hours."
     }
   ],
   "rivals": [
