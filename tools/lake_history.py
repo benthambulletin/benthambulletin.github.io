@@ -39,6 +39,25 @@ try:
 except Exception as e:
     out["buf_snow_monthly"] = {"error": str(e)[:200]}
 
+# 2b. Buffalo daily snowfall since 1940 (ACIS): first trace, first measurable (0.1") and first inch each season (Jul 1 on)
+try:
+    d = json.loads(get("https://data.rcc-acis.org/StnData", data=json.dumps({"sid": "BUF", "sdate": "1940-07-01", "edate": datetime.date.today().isoformat(),
+        "elems": [{"name": "snow"}]}).encode(), timeout=90))
+    firsts = {}
+    for day, v in d.get("data", []):
+        y, m = int(day[:4]), int(day[5:7])
+        season = f"{y}-{y+1}" if m >= 7 else f"{y-1}-{y}"
+        f = firsts.setdefault(season, {"trace": None, "measurable": None, "inch": None})
+        if v in ("M", "", None): continue
+        amt = 0.001 if v == "T" else float(v)
+        if amt > 0 and not f["trace"]: f["trace"] = day
+        if amt >= 0.1 and not f["measurable"]: f["measurable"] = day
+        if amt >= 1.0 and not f["inch"]: f["inch"] = day
+    out["buf_snow_firsts"] = {"meta": d.get("meta"), "seasons": firsts}
+    log(f"buf firsts: {len(firsts)} seasons")
+except Exception as e:
+    out["buf_snow_firsts"] = {"error": str(e)[:200]}
+
 # 3. Lake Erie daily ice cover, GLERL (columns = ice years named for the January year)
 try:
     raw = get("https://www.glerl.noaa.gov/data/ice/glicd/daily/eri.txt").decode(errors="replace")
