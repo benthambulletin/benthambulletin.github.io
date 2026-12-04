@@ -57,3 +57,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Gregg · form (Dec 2, 11:40Z): "I screwed up. It's not our 50th anniversary of our first date. It's the 47th anniversary of our first date." (No. 161 corrected; not printed as a notice.)
 - Margo call-out: Ariel — whose couch for movie night.
 - Today's poll: best Christmas movie that isn't Christmas Vacation (A Elf, B Home Alone, C Grinch, D It's a Wonderful Life).
+
+## No. 163 · Fri Dec 4
+- Movie poll: Gregg Elf; Ariel Home Alone.
+- Gregg · Ask Margo: "You're telling me to watch my math… today?? You should have told me that yesterday when I couldn't figure out how many years since our first date… jeeze."
+- Ariel · Ask Margo: "Will Margo decorate my house for me?" Margo: no; Saturday morning.
+- Ariel · form: "What are our options for Christmas vacation!!" Margo: tonight, Sunday night or Monday, all rain; still owes a couch.
+- Margo call-out: Kaylani — Elfy's best spot so far.
+- Today's poll: Bills at New England, call it.
