@@ -21905,7 +21905,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -22063,12 +22063,20 @@
           "who": "Mike Sombloski",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a23e6069a6c0dc1",
+          "at": "2026-12-04T00:07:00Z",
+          "amt": "5.00",
+          "who": "Walczyk",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 75.0,
-      "paidN": 15,
+      "pot": 80.0,
+      "paidN": 16,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
@@ -22140,7 +22148,7 @@
       "columnN": 17
     }
   },
-  "updated": "2026-12-04T00:06:55.468394+00:00",
+  "updated": "2026-12-04T00:07:32.896919+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
