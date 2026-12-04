@@ -21362,7 +21362,7 @@
       "rollOut": 0
     },
     "13": {
-      "status": "pre",
+      "status": "live",
       "games": [
         {
           "away": "Chiefs",
@@ -21370,12 +21370,38 @@
           "kickoff": "2026-12-04T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "sealed",
+          "status": "live",
           "fav": "Chiefs",
-          "line": "Chiefs −1.5",
+          "line": "Chiefs −2.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Chiefs": [
+              "Thom",
+              "Andy R",
+              "Ariel",
+              "Mrs. Sombloski",
+              "Leah",
+              "Ryan Holovics",
+              "Tom",
+              "Dan",
+              "B-rad",
+              "Walczyk",
+              "Kaylani & Luka",
+              "Mike Sombloski",
+              "Claude"
+            ],
+            "Rams": [
+              "Garret",
+              "Devin",
+              "Wendy",
+              "Nate V",
+              "Andy S",
+              "Arod",
+              "Derek",
+              "Josh"
+            ]
+          }
         },
         {
           "away": "Lions",
@@ -21557,7 +21583,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T00:08:50+00:00",
           "firstAt": "2026-12-03T00:08:50+00:00",
           "free": false,
@@ -21577,7 +21605,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T16:16:59+00:00",
           "firstAt": "2026-12-03T16:16:59+00:00",
           "free": false,
@@ -21597,7 +21627,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T02:32:49+00:00",
           "firstAt": "2026-12-03T02:32:49+00:00",
           "free": false,
@@ -21617,7 +21649,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T17:59:29+00:00",
           "firstAt": "2026-12-03T17:59:29+00:00",
           "free": false,
@@ -21637,7 +21671,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T22:50:49+00:00",
           "firstAt": "2026-12-03T22:50:49+00:00",
           "free": false,
@@ -21657,7 +21693,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-01T08:54:58+00:00",
           "firstAt": "2026-12-01T08:54:58+00:00",
           "free": false,
@@ -21677,7 +21715,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T15:40:23+00:00",
           "firstAt": "2026-12-03T15:40:23+00:00",
           "free": false,
@@ -21697,7 +21737,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T21:41:37+00:00",
           "firstAt": "2026-12-03T21:41:37+00:00",
           "free": false,
@@ -21717,7 +21759,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T15:13:31+00:00",
           "firstAt": "2026-12-03T15:13:31+00:00",
           "free": false,
@@ -21737,7 +21781,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-02T17:56:19+00:00",
           "firstAt": "2026-12-02T17:56:19+00:00",
           "free": false,
@@ -21757,7 +21803,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T23:03:02+00:00",
           "firstAt": "2026-12-03T23:03:02+00:00",
           "free": false,
@@ -21777,7 +21825,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-04T00:10:55+00:00",
           "firstAt": "2026-12-04T00:10:55+00:00",
           "free": false,
@@ -21797,7 +21847,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T14:08:31+00:00",
           "firstAt": "2026-12-03T14:08:31+00:00",
           "free": false,
@@ -21817,7 +21869,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-04T00:31:25+00:00",
           "firstAt": "2026-12-04T00:31:25+00:00",
           "free": false,
@@ -21842,7 +21896,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T03:51:10+00:00",
           "firstAt": "2026-12-03T03:51:10+00:00",
           "free": false,
@@ -21862,7 +21918,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T15:38:28+00:00",
           "firstAt": "2026-12-03T15:38:28+00:00",
           "free": false,
@@ -21882,7 +21940,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T15:11:18+00:00",
           "firstAt": "2026-12-03T15:11:18+00:00",
           "free": false,
@@ -21902,7 +21962,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-01T17:11:56+00:00",
           "firstAt": "2026-12-01T17:11:56+00:00",
           "free": true,
@@ -21922,7 +21984,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-03T15:12:51+00:00",
           "firstAt": "2026-12-03T15:12:51+00:00",
           "free": false,
@@ -21942,7 +22006,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Chiefs"
+          },
           "filedAt": "2026-12-04T00:05:43+00:00",
           "firstAt": "2026-12-04T00:05:43+00:00",
           "free": false,
@@ -21962,7 +22028,9 @@
           "remaining": 14,
           "max": 14,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Rams"
+          },
           "filedAt": "2026-12-03T15:19:49+00:00",
           "firstAt": "2026-12-03T15:19:49+00:00",
           "free": false,
@@ -22184,7 +22252,23 @@
         }
       ],
       "stats": {
-        "games": {},
+        "games": {
+          "0": {
+            "away": 12,
+            "home": 8,
+            "minority": "Rams",
+            "minorityWho": [
+              "Garret",
+              "Devin",
+              "Wendy",
+              "Nate V",
+              "Andy S",
+              "Arod",
+              "Derek",
+              "Josh"
+            ]
+          }
+        },
         "upsets": 0,
         "decided": 0,
         "best": null,
@@ -22192,7 +22276,35 @@
         "bills": null,
         "jets": null
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 0,
+          "away": [
+            "Thom",
+            "Andy R",
+            "Ariel",
+            "Mrs. Sombloski",
+            "Leah",
+            "Ryan Holovics",
+            "Tom",
+            "Dan",
+            "B-rad",
+            "Walczyk",
+            "Kaylani & Luka",
+            "Mike Sombloski"
+          ],
+          "home": [
+            "Garret",
+            "Devin",
+            "Wendy",
+            "Nate V",
+            "Andy S",
+            "Arod",
+            "Derek",
+            "Josh"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -22209,12 +22321,12 @@
           }
         ]
       },
-      "columnHead": "The champ shows up last, naturally",
-      "column": "Mike Sombloski, last week's winner, filed at 7:31 tonight: sheet number twenty, the last one through the door, forty-four minutes before the lock. Kaylani & Luka beat him in by twenty minutes. A victory lap that long is a choice.\n\nHe walks in 4–2 head-to-head against Ariel, so she has a week to start closing that gap. Twenty humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15.",
+      "columnHead": "Eight take the dog, the commissioner included",
+      "column": "Chiefs at Rams is under way, and the room went 12–8 for Kansas City, with the house on the Chiefs too. The Rams eight: Garret, Devin, Wendy, Nate V, Andy S, Arod, Derek and Josh. Kaylani & Luka took the Chiefs, so the commissioner's own household is split down the middle, and somebody hears about it at breakfast.\n\nThe season's top three split too: Devin rides the Rams, Ryan Holovics and Tom sit with the Chiefs. Kansas City came in a 2.5-point favorite, so if the Rams win, eight people get to call it an upset and twelve get to call it rigged.",
       "columnN": 20
     }
   },
-  "updated": "2026-12-04T01:09:20.322693+00:00",
+  "updated": "2026-12-04T01:20:02.677119+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -22315,18 +22427,6 @@
   "columnLog": [
     {
       "week": 13,
-      "at": "2026-12-03T14:19:24.212471+00:00",
-      "head": "Leah files from the bottom three",
-      "text": "Leah is in, 9:08 Thursday morning, sheet number six. She has spent two straight weeks in the bottom three, so this week is about the escape hatch, not the trophy. That's six humans and the house, all 0–0. Leah also leads B-rad 5–3 head-to-head, and B-rad hasn't filed, which is one way to protect a lead. The reigning champ is still missing too. Chiefs at Rams kicks off at 8:15 tonight.\n\nQuestions for the commissioner go on the pick sheet."
-    },
-    {
-      "week": 13,
-      "at": "2026-12-03T17:09:35.910459+00:00",
-      "head": "The season's top three file inside two minutes",
-      "text": "Thursday morning turned into a stampede: six sheets between 10:11 and 10:40. Ryan Holovics, Tom and Devin, the season's top three, landed at 10:11, 10:12 and 10:13, which is either a group chat or a conspiracy. Ryan is 82–32 on the year, Devin 93–37, Tom 90–40, and everybody else is reading their license plates. Wendy, Nate V and Dan piled in behind them.\n\nThat's twelve humans and the house, all 0–0. Ariel is 1–7 against Tom this season and filed a day early anyway, which is either faith or denial. Chiefs at Rams, 8:15 tonight."
-    },
-    {
-      "week": 13,
       "at": "2026-12-03T18:09:11.925682+00:00",
       "head": "Andy S walks in off the street",
       "text": "New blood: Andy S filed at 11:16 this morning, a first sheet of the season, and walked straight into a league that's been at this since September. Welcome to the deep end. Ryan Holovics is 82–32 and won't notice; the bottom of the season table is where rookies get hazed, and Walczyk has been keeping that seat warm.\n\nThat's thirteen humans and the house, all 0–0. The one name missing is the man holding the $95: Mike Sombloski won Week 12 and still hasn't turned in a sheet. Defending champs don't get a bye. Chiefs at Rams, 8:15 tonight."
@@ -22360,6 +22460,18 @@
       "at": "2026-12-04T00:44:50.121021+00:00",
       "head": "Walczyk files with seventy minutes to spare",
       "text": "Walczyk filed at 7:05 tonight, sheet number eighteen, with a co-signer listed as Timbit. On a 65–52 season, bringing in a doughnut for help isn't the worst idea anyone's had. Meanwhile Nate V has finished top three two weeks running and walks into Thursday night as the sheet everybody else is chasing.\n\nEighteen humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15; the window closes in about an hour."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-04T01:19:42.202140+00:00",
+      "head": "The champ shows up last, naturally",
+      "text": "Mike Sombloski, last week's winner, filed at 7:31 tonight: sheet number twenty, the last one through the door, forty-four minutes before the lock. Kaylani & Luka beat him in by twenty minutes. A victory lap that long is a choice.\n\nHe walks in 4–2 head-to-head against Ariel, so she has a week to start closing that gap. Twenty humans and the house, all 0–0. Chiefs at Rams kicks off at 8:15."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-04T01:20:02.677119+00:00",
+      "head": "Eight take the dog, the commissioner included",
+      "text": "Chiefs at Rams is under way, and the room went 12–8 for Kansas City, with the house on the Chiefs too. The Rams eight: Garret, Devin, Wendy, Nate V, Andy S, Arod, Derek and Josh. Kaylani & Luka took the Chiefs, so the commissioner's own household is split down the middle, and somebody hears about it at breakfast.\n\nThe season's top three split too: Devin rides the Rams, Ryan Holovics and Tom sit with the Chiefs. Kansas City came in a 2.5-point favorite, so if the Rams win, eight people get to call it an upset and twelve get to call it rigged."
     }
   ],
   "rivals": [
