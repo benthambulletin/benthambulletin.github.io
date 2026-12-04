@@ -324,18 +324,18 @@ details.gmore[open]>summary{display:none}
 /* Holiday theme (Garret, Dec 3): on from Dec 1 to Jan 6, class set by script */
 html.hol{background:#08111d}
 html.hol body{--paper:#0f1a2a;--ink:#eef2f7;--red:#ff4d5e;--teal:#5fc28f;--gold:#f2c14e;--soft:#9fb0c3;--rule:#2b3b52;--wash:#16243a;background:#0f1a2a radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1.5px) 0 0/26px 26px}
-html.hol .page{position:relative;padding:3.6rem calc(.7rem + 34px) 3.8rem}
+html.hol .page{position:relative;padding:2.9rem calc(.7rem + 22px) 3rem}
 html.hol .page>.dbl:first-child .a,html.hol .page>.dbl.tight .a{height:6px;background:repeating-linear-gradient(90deg,#d8203a 0 14px,#0f1a2a 14px 18px,#2e9e5b 18px 32px,#0f1a2a 32px 36px)}
-html.hol .tabs{background:#0f1a2a;margin:0 calc(-.7rem - 34px);padding:0 calc(.7rem + 34px)}
+html.hol .tabs{background:#0f1a2a;margin:0 calc(-.7rem - 22px);padding:0 calc(.7rem + 22px)}
 html.hol #poolName{color:#fff;text-shadow:0 0 18px rgba(242,193,78,.35)}
 html.hol #poolName::after{content:'\2744\00a0 Holiday Edition \00a0\2744';display:block;font-family:'AR';font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#f2c14e;margin-top:.55rem;font-weight:800;text-shadow:none}
 html.hol .cta{background:#d8203a;color:#fff}
 html.hol .mug:not(.dark){background:#16243a;border-color:#2e9e5b}
 .lights{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
 .lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lights i{position:absolute;width:16px;height:27px;margin:-2px 0 0 -8px;transform-origin:50% 0;color:#fff;filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 10px currentColor);animation:tw 2.8s ease-in-out infinite;animation-delay:var(--d)}
-.lights i::before{content:'';position:absolute;left:4.5px;top:0;width:7px;height:8px;border-radius:1.5px;background:linear-gradient(#5d8a66 0 25%,#2d4a33 25% 50%,#5d8a66 50% 70%,#2d4a33 70%)}
-.lights i::after{content:'';position:absolute;left:0;top:7px;width:16px;height:20px;clip-path:path('M3.5 0 C-1.5 6 -.5 13.5 8 20 C16.5 13.5 17.5 6 12.5 0 Z');background:radial-gradient(circle at 36% 30%,#ffffffcc 0 14%,currentColor 55%)}
+.lights i{position:absolute;width:11px;height:18px;margin:-1px 0 0 -5.5px;transform-origin:50% 0;color:#fff;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor);animation:tw 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:'';position:absolute;left:3px;top:0;width:5px;height:5.5px;border-radius:1.5px;background:linear-gradient(#5d8a66 0 25%,#2d4a33 25% 50%,#5d8a66 50% 70%,#2d4a33 70%)}
+.lights i::after{content:'';position:absolute;left:0;top:4.8px;width:11px;height:13.4px;clip-path:path('M2.3 0 C-1 4 -.3 9 5.5 13.4 C11.3 9 12 4 8.7 0 Z');background:radial-gradient(circle at 36% 30%,#ffffffcc 0 14%,currentColor 55%)}
 .lights .c0{color:#ff3b3b}.lights .c1{color:#2fd16b}.lights .c2{color:#ffc531}.lights .c3{color:#3b8cff}.lights .c4{color:#ff8a1f}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.6;filter:drop-shadow(0 0 2px currentColor)}}
 @media (prefers-reduced-motion:reduce){.lights i{animation:none}}
@@ -847,8 +847,8 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden) pol
     var pg=document.querySelector('.page');if(!pg)return;
     var L=pg.querySelector('.lights');if(!L){L=document.createElement('div');L.className='lights';pg.appendChild(L)}
     var w=pg.offsetWidth,h=pg.offsetHeight;if(L.dataset.sz==w+'x'+h)return;L.dataset.sz=w+'x'+h;
-    var gap=36,inset=10,pts=[],path='',n,i,k=0,s;
-    function side(x0,y0,x1,y1,rot){var len=Math.hypot(x1-x0,y1-y0),cnt=Math.max(2,Math.round(len/gap)),dx=(x1-x0)/cnt,dy=(y1-y0)/cnt,nx=-dy/gap*7,ny=dx/gap*7;
+    var gap=26,inset=8,pts=[],path='',n,i,k=0,s;
+    function side(x0,y0,x1,y1,rot){var len=Math.hypot(x1-x0,y1-y0),cnt=Math.max(2,Math.round(len/gap)),dx=(x1-x0)/cnt,dy=(y1-y0)/cnt,nx=-dy/gap*5,ny=dx/gap*5;
       if(!path)path='M'+x0+' '+y0;
       for(var j=0;j<cnt;j++){var mx=x0+dx*(j+.5),my=y0+dy*(j+.5);path+=' Q'+(mx+nx)+' '+(my+ny)+' '+(x0+dx*(j+1))+' '+(y0+dy*(j+1));pts.push([mx+nx*.5,my+ny*.5,rot])}}
     side(inset,inset,w-inset,inset,0);side(w-inset,inset,w-inset,h-inset,90);side(w-inset,h-inset,inset,h-inset,180);side(inset,h-inset,inset,inset,270);
