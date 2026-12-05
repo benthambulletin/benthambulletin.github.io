@@ -19,6 +19,7 @@ pre=R(pre,'<div class="v">2</div><div class="k">Days to Bills&ndash;Patriots</di
 COVER=json.load(open('/home/claude/cover164.json'))
 pre=R(pre,'alt="Downtown Omaha, Nebraska, at dusk, office towers lit against a pale sky"','alt="'+COVER['alt']+'"')
 pre=R(pre,'<div class="plate-sub">Omaha, Nebraska, Warren Buffett&rsquo;s hometown, at dusk; file photo. Photo: JNOJ1423, CC0','<div class="plate-sub">'+COVER['cap'])
+pre=R(pre,'<div class="plate-cap">The Cover</div>','<div class="plate-cap">Plate I &middot; The Family Album</div>')
 D='2026-12-05'
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Yesterday, call the Bills game:</b> Bills by 10 or more 1, Bills by less than 10 1, Patriots win 0, overtime 0.</p>
