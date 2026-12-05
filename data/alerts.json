@@ -1,16 +1,30 @@
 {
- "generated_utc": "2026-12-05T10:21Z",
+ "generated_utc": "2026-12-05T18:43Z",
  "source": "National Weather Service",
  "alerts": {
-  "urn:oid:2.49.0.1.840.0.fc5fb4eece44ca725bf6eec4a08f166c880aa98e.001.1": {
-   "event": "High Wind Watch",
-   "headline": "High Wind Watch issued December 5 at 12:07AM EST until December 7 at 1:00AM EST by NWS Buffalo NY",
+  "urn:oid:2.49.0.1.840.0.76bb9b2293397404c29825023facd52ab7702f25.003.1": {
+   "event": "Wind Advisory",
+   "headline": "Wind Advisory issued December 5 at 12:44PM EST until December 7 at 4:00AM EST by NWS Buffalo NY",
+   "severity": "Moderate",
+   "onset": "2026-12-06T16:00:00-05:00",
+   "ends": "2026-12-07T04:00:00-05:00",
+   "sender": "NWS Buffalo NY",
+   "description": "* WHAT...Southeast to south winds up to 20 to 30 mph with gusts up to\n50 mph expected.\n\n* WHERE...Niagara, Orleans, Monroe, Northern Erie, Genesee, Wyoming,\nLivingston, Cattaraugus, and Allegany Counties.\n\n* WHEN...From 4 PM Sunday to 4 AM EST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+   "instruction": "Use extra caution when driving, especially if operating a high\nprofile vehicle. Secure outdoor objects.",
+   "places": [
+    "North Tonawanda",
+    "Scottsville"
+   ]
+  },
+  "urn:oid:2.49.0.1.840.0.76bb9b2293397404c29825023facd52ab7702f25.001.2": {
+   "event": "High Wind Warning",
+   "headline": "High Wind Warning issued December 5 at 12:44PM EST until December 7 at 4:00AM EST by NWS Buffalo NY",
    "severity": "Severe",
    "onset": "2026-12-06T13:00:00-05:00",
-   "ends": "2026-12-07T01:00:00-05:00",
+   "ends": "2026-12-07T04:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Strong south to southeast winds 20 to 30 mph with gusts up\nto 55 mph possible off of the Chautauqua Ridge and higher\nsurrounding terrain.\n\n* WHERE...Chautauqua and Southern Erie Counties.\n\n* WHEN...From Sunday afternoon through late Sunday night.\n\n* IMPACTS...Strong winds may blow down trees and power lines.\nScattered power outages are possible. Travel may be difficult,\nespecially for high profile vehicles.",
-   "instruction": "Monitor the latest forecasts and warnings for updates. Secure or\nshelter objects in a safe location prior to the onset of the strong\nwinds.",
+   "description": "* WHAT...Southeast to south winds up 30 to 40 mph with gusts up to 60\nmph expected along the Chautauqua Ridge to Lake Erie shore and\nalong other higher hilltops in Chautauqua and southern Erie\nCounties.\n\n* WHERE...Chautauqua and Southern Erie Counties.\n\n* WHEN...From 1 PM Sunday to 4 AM EST Monday.\n\n* IMPACTS...Strong winds will blow down trees and power lines.\nScattered power outages are expected. Travel will be difficult,\nespecially for high profile vehicles.",
+   "instruction": "Avoid being outside in forested areas and around trees. If possible,\nremain in the lower levels of your home during the windstorm, and\navoid windows. Use caution if you must drive.",
    "places": [
     "Orchard Park",
     "Dunkirk"
