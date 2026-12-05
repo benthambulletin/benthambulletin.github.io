@@ -65,3 +65,8 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Ariel · form: "What are our options for Christmas vacation!!" Margo: tonight, Sunday night or Monday, all rain; still owes a couch.
 - Margo call-out: Kaylani — Elfy's best spot so far.
 - Today's poll: Bills at New England, call it.
+
+## No. 164 · Sat Dec 5
+- Bills poll: Ariel A (by 10 or more); Leah B (by less than 10).
+- Margo call-out: Tommy — what he's doing with a free Sunday with the Jets on bye.
+- Today's poll: hot cocoa, what goes on top.
