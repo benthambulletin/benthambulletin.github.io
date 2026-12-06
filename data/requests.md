@@ -5,6 +5,7 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Standing
 
+- **Margo's voice, every edition (Garret, Dec 6: "Margo is losing her voice and its disappointing... be disciplined and meet my expectations").** Before the review, read every Margo line (lede, call-out, poll verdict, Ask Margo, Lake School, outlook) against CLAUDE.md's Margo rules: dry, profane, direct, opinions, ribbing. Tame is a miss.
 - **Margo Bentham from Sun Nov 22 (Garret, Nov 21).** Sign-off `&mdash; Margo` replaces `&mdash; G.` in the colophon (`R('<div class="sig">&mdash; G.</div>', '<div class="sig">&mdash; Margo</div>')` in the first build), and the Weather Glass byline per CLAUDE.md "Margo Bentham".
 
 - **From Margo's Desk, every Wednesday from Nov 25 (Garret, Nov 22: "Love it").** Weekly Margo column at the end of The News; rules in CLAUDE.md "From Margo's Desk". **Garret steers it:** Monday-night pitch (two topics, why, angle, both sides researched), he picks, Tuesday-night draft, runs only with his yes. Details in CLAUDE.md.
