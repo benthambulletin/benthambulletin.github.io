@@ -70,3 +70,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Bills poll: Ariel A (by 10 or more); Leah B (by less than 10).
 - Margo call-out: Tommy — what he's doing with a free Sunday with the Jets on bye.
 - Today's poll: hot cocoa, what goes on top.
+
+## No. 165 · Sun Dec 6
+- Cocoa poll: Ariel, Garret, Kaylani, Gregg C (both); Leah, Tommy A (marshmallows).
+- Gregg · family form: "Excellent question of the day… I sure didn't get it" (answer was Silence). Margo: he's heard it maybe twice.
+- Sunday Question answers: Kaylani "Christmas Eve!"; Gregg "Can't be Christmas without Vacation".
+- Margo call-out: Gregg — how long he stood with his hand out before the chickadee trusted him.
+- Today's poll: Christmas tree, real or fake.
