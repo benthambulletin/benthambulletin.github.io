@@ -21821,7 +21821,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -22221,12 +22221,18 @@
           "who": "Ryan Holovics",
           "status": "late",
           "told": "2026-12-06"
+        },
+        {
+          "id": "manual-w13-ryanholovics",
+          "amt": "5.00",
+          "who": "Ryan Holovics",
+          "status": "manual"
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-04T01:15:00Z",
-      "pot": 90.0,
-      "paidN": 18,
+      "pot": 95.0,
+      "paidN": 19,
       "opensAt": "2026-12-01T08:54:58Z",
       "housePicks": {
         "trash": "Fourteen games, four teams off. I'd take a bye too, but someone has to keep score.",
