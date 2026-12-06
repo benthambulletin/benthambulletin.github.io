@@ -21721,12 +21721,37 @@
           "kickoff": "2026-12-06T21:05:00Z",
           "when": "Sun 4:05 PM",
           "tv": "FOX",
-          "status": "sealed",
+          "status": "live",
           "fav": "Broncos",
           "line": "Broncos −15.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Dolphins": [],
+            "Broncos": [
+              "Thom",
+              "Garret",
+              "Andy R",
+              "Ariel",
+              "Mrs. Sombloski",
+              "Leah",
+              "Ryan Holovics",
+              "Tom",
+              "Devin",
+              "Wendy",
+              "Nate V",
+              "Dan",
+              "Andy S",
+              "Arod",
+              "Derek",
+              "B-rad",
+              "Josh",
+              "Walczyk",
+              "Kaylani & Luka",
+              "Mike Sombloski",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Eagles",
@@ -21734,12 +21759,38 @@
           "kickoff": "2026-12-06T21:05:00Z",
           "when": "Sun 4:05 PM",
           "tv": "FOX",
-          "status": "sealed",
+          "status": "live",
           "fav": "Eagles",
           "line": "Eagles −3.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Eagles": [
+              "Thom",
+              "Garret",
+              "Andy R",
+              "Ariel",
+              "Mrs. Sombloski",
+              "Leah",
+              "Ryan Holovics",
+              "Tom",
+              "Devin",
+              "Wendy",
+              "Nate V",
+              "Andy S",
+              "Derek",
+              "B-rad",
+              "Josh",
+              "Walczyk",
+              "Claude"
+            ],
+            "Cardinals": [
+              "Dan",
+              "Arod",
+              "Kaylani & Luka",
+              "Mike Sombloski"
+            ]
+          }
         },
         {
           "away": "Bills",
@@ -21812,7 +21863,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Titans"
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T00:08:50+00:00",
           "firstAt": "2026-12-03T00:08:50+00:00",
@@ -21841,7 +21894,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T02:32:49+00:00",
           "firstAt": "2026-12-03T02:32:49+00:00",
@@ -21870,7 +21925,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Chargers",
-            "7": "Titans"
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T22:50:49+00:00",
           "firstAt": "2026-12-03T22:50:49+00:00",
@@ -21899,7 +21956,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-01T08:54:58+00:00",
           "firstAt": "2026-12-01T08:54:58+00:00",
@@ -21928,7 +21987,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Chargers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Cardinals"
           },
           "filedAt": "2026-12-03T15:40:23+00:00",
           "firstAt": "2026-12-03T15:40:23+00:00",
@@ -21957,7 +22018,9 @@
             "4": "Saints",
             "5": "Giants",
             "6": "Chargers",
-            "7": "Titans"
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Cardinals"
           },
           "filedAt": "2026-12-04T00:10:55+00:00",
           "firstAt": "2026-12-04T00:10:55+00:00",
@@ -21986,7 +22049,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Chargers",
-            "7": "Titans"
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T14:08:31+00:00",
           "firstAt": "2026-12-03T14:08:31+00:00",
@@ -22015,7 +22080,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Cardinals"
           },
           "filedAt": "2026-12-04T00:31:25+00:00",
           "firstAt": "2026-12-04T00:31:25+00:00",
@@ -22049,7 +22116,9 @@
             "4": "Packers",
             "5": "Giants",
             "6": "Buccaneers",
-            "7": "Titans"
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T03:51:10+00:00",
           "firstAt": "2026-12-03T03:51:10+00:00",
@@ -22078,7 +22147,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T15:11:18+00:00",
           "firstAt": "2026-12-03T15:11:18+00:00",
@@ -22107,7 +22178,9 @@
             "4": "Packers",
             "5": "Giants",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-01T17:11:56+00:00",
           "firstAt": "2026-12-01T17:11:56+00:00",
@@ -22136,7 +22209,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T15:12:51+00:00",
           "firstAt": "2026-12-03T15:12:51+00:00",
@@ -22165,7 +22240,9 @@
             "4": "Packers",
             "5": "Giants",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-04T00:05:43+00:00",
           "firstAt": "2026-12-04T00:05:43+00:00",
@@ -22194,7 +22271,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Chargers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T16:16:59+00:00",
           "firstAt": "2026-12-03T16:16:59+00:00",
@@ -22223,7 +22302,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Cardinals"
           },
           "filedAt": "2026-12-03T17:59:29+00:00",
           "firstAt": "2026-12-03T17:59:29+00:00",
@@ -22252,7 +22333,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T21:41:37+00:00",
           "firstAt": "2026-12-03T21:41:37+00:00",
@@ -22281,7 +22364,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T15:13:31+00:00",
           "firstAt": "2026-12-03T15:13:31+00:00",
@@ -22310,7 +22395,9 @@
             "4": "Packers",
             "5": "Giants",
             "6": "Chargers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-02T17:56:19+00:00",
           "firstAt": "2026-12-02T17:56:19+00:00",
@@ -22339,7 +22426,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T23:03:02+00:00",
           "firstAt": "2026-12-03T23:03:02+00:00",
@@ -22368,7 +22457,9 @@
             "4": "Packers",
             "5": "Giants",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T15:38:28+00:00",
           "firstAt": "2026-12-03T15:38:28+00:00",
@@ -22397,7 +22488,9 @@
             "4": "Packers",
             "5": "49ers",
             "6": "Buccaneers",
-            "7": "Commanders"
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles"
           },
           "filedAt": "2026-12-03T15:19:49+00:00",
           "firstAt": "2026-12-03T15:19:49+00:00",
@@ -22728,6 +22821,23 @@
               "B-rad",
               "Kaylani & Luka"
             ]
+          },
+          "8": {
+            "away": 0,
+            "home": 20,
+            "minority": "Dolphins",
+            "minorityWho": []
+          },
+          "9": {
+            "away": 16,
+            "home": 4,
+            "minority": "Cardinals",
+            "minorityWho": [
+              "Dan",
+              "Arod",
+              "Kaylani & Luka",
+              "Mike Sombloski"
+            ]
           }
         },
         "upsets": 0,
@@ -22930,7 +23040,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-06T20:09:57.208559+00:00",
+  "updated": "2026-12-06T21:10:18.424507+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
