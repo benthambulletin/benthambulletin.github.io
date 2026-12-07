@@ -77,3 +77,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Sunday Question answers: Kaylani "Christmas Eve!"; Gregg "Can't be Christmas without Vacation".
 - Margo call-out: Gregg — how long he stood with his hand out before the chickadee trusted him.
 - Today's poll: Christmas tree, real or fake.
+
+## No. 166 · Mon Dec 7
+- Tree poll: Leah, Gregg, Ariel, Garret, Tommy all C (fake). Kaylani didn't vote.
+- Kaylani · Ask Margo: "What kind of tree do you have and how do you decorate it?" Margo: real Scotch pine she cut herself; noted Kaylani didn't vote.
+- Gregg · answering the chickadee call-out: didn't wait long; black oil sunflower seeds; sparrows, white-breasted nuthatches and titmouse have landed on his hands and his head. Sent the bird-landing photo (cover).
+- Margo call-out: Garret — down two at the 1 with two minutes left: kick or sneak again?
+- Today's poll: Christmas cookies.
