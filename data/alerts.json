@@ -1,33 +1,19 @@
 {
- "generated_utc": "2026-12-07T01:31Z",
+ "generated_utc": "2026-12-07T10:21Z",
  "source": "National Weather Service",
  "alerts": {
-  "urn:oid:2.49.0.1.840.0.3c16c9f747331f4910ab6018a22bc950a9101660.003.1": {
+  "urn:oid:2.49.0.1.840.0.12b1e12bb99044c9fd3eb41642162ab5b9cd7bb9.005.1": {
    "event": "Wind Advisory",
-   "headline": "Wind Advisory issued December 6 at 6:29PM EST until December 7 at 4:00AM EST by NWS Buffalo NY",
+   "headline": "Wind Advisory issued December 7 at 3:21AM EST until December 7 at 7:00PM EST by NWS Buffalo NY",
    "severity": "Moderate",
-   "onset": "2026-12-06T18:29:00-05:00",
-   "ends": "2026-12-07T04:00:00-05:00",
+   "onset": "2026-12-07T03:21:00-05:00",
+   "ends": "2026-12-07T19:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...South winds 25 to 35 mph with gusts of 40 to 50 mph.\nLocalized gusts up to 55 mph across the higher terrain and near\nnorthward facing slopes.\n\n* WHERE...Niagara, Orleans, Monroe, Northern Erie, Genesee, Wyoming,\nLivingston, Cattaraugus, and Allegany Counties.\n\n* WHEN...Until 4 AM EST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+   "description": "* WHAT...West winds 25 to 35 mph with gusts up to 50 mph, especially\ncloser to the lake shores of Lake America.\n\n* WHERE...Niagara, Orleans, and Monroe Counties.\n\n* WHEN...Until 7 PM EST this evening.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
    "instruction": "Use extra caution when driving, especially if operating a high\nprofile vehicle. Secure outdoor objects.",
    "places": [
     "North Tonawanda",
     "Scottsville"
-   ]
-  },
-  "urn:oid:2.49.0.1.840.0.3c16c9f747331f4910ab6018a22bc950a9101660.001.1": {
-   "event": "High Wind Warning",
-   "headline": "High Wind Warning issued December 6 at 6:29PM EST until December 7 at 4:00AM EST by NWS Buffalo NY",
-   "severity": "Severe",
-   "onset": "2026-12-06T18:29:00-05:00",
-   "ends": "2026-12-07T04:00:00-05:00",
-   "sender": "NWS Buffalo NY",
-   "description": "* WHAT...South winds 30 to 40 mph with gusts up to 65 mph.\n\n* WHERE...Chautauqua and Southern Erie Counties. The strongest winds\nwill be near the Lake Erie shore and the northwest slopes of the\nChautauqua Ridge.\n\n* WHEN...Until 4 AM EST Monday.\n\n* IMPACTS...Strong winds will blow down trees and power lines.\nScattered power outages are expected. Travel will be difficult,\nespecially for high profile vehicles.",
-   "instruction": "Avoid being outside in forested areas and around trees. If possible,\nremain in the lower levels of your home during the windstorm, and\navoid windows. Use caution if you must drive.",
-   "places": [
-    "Orchard Park",
-    "Dunkirk"
    ]
   }
  }
