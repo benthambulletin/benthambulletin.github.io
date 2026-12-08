@@ -22200,11 +22200,34 @@
           "kickoff": "2026-12-08T01:15:00Z",
           "when": "Mon 8:15 PM",
           "tv": "ESPN",
-          "status": "live",
+          "status": "final",
           "fav": "Seahawks",
           "line": "Seahawks −6",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Thom",
+            "Garret",
+            "Andy R",
+            "Ariel",
+            "Mrs. Sombloski",
+            "Leah",
+            "Ryan Holovics",
+            "Tom",
+            "Devin",
+            "Wendy",
+            "Nate V",
+            "Dan",
+            "Andy S",
+            "Arod",
+            "Derek",
+            "B-rad",
+            "Josh",
+            "Kaylani & Luka",
+            "Mike Sombloski",
+            "Claude"
+          ],
+          "misses": [
+            "Walczyk"
+          ],
           "sides": {
             "Cowboys": [
               "Walczyk"
@@ -22232,18 +22255,18 @@
               "Claude"
             ]
           },
-          "live": "Seahawks 30–10 · 3rd qtr",
-          "liveAt": "2026-12-08T03:07:28Z"
+          "winner": "Seahawks",
+          "score": "36–10"
         }
       ],
       "players": [
         {
           "name": "Andy R",
           "house": false,
-          "correct": 9,
+          "correct": 10,
           "missed": 4,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 10,
           "tb": 49,
           "sheet": {
@@ -22280,10 +22303,10 @@
         {
           "name": "Ariel",
           "house": false,
-          "correct": 9,
+          "correct": 10,
           "missed": 4,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 10,
           "tb": 40,
           "sheet": {
@@ -22324,10 +22347,10 @@
         {
           "name": "B-rad",
           "house": false,
-          "correct": 9,
+          "correct": 10,
           "missed": 4,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 10,
           "tb": 42,
           "sheet": {
@@ -22368,10 +22391,10 @@
         {
           "name": "Dan",
           "house": false,
-          "correct": 9,
+          "correct": 10,
           "missed": 4,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 10,
           "tb": 50,
           "sheet": {
@@ -22412,10 +22435,10 @@
         {
           "name": "Josh",
           "house": false,
-          "correct": 9,
+          "correct": 10,
           "missed": 4,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 10,
           "tb": 48,
           "sheet": {
@@ -22452,10 +22475,10 @@
         {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 9,
+          "correct": 10,
           "missed": 4,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 10,
           "tb": 36,
           "sheet": {
@@ -22500,10 +22523,10 @@
         {
           "name": "Arod",
           "house": false,
-          "correct": 8,
+          "correct": 9,
           "missed": 5,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 9,
           "tb": 52,
           "sheet": {
@@ -22528,22 +22551,26 @@
           "paypal": true,
           "rank": 7,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "homer",
               "note": "took the Bills, who lost"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
           "name": "Claude",
           "house": true,
-          "correct": 8,
+          "correct": 9,
           "missed": 5,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 9,
           "tb": 51,
           "sheet": {
@@ -22575,10 +22602,10 @@
         {
           "name": "Ryan Holovics",
           "house": false,
-          "correct": 8,
+          "correct": 9,
           "missed": 5,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 9,
           "tb": 52,
           "sheet": {
@@ -22603,22 +22630,26 @@
           "paypal": false,
           "rank": 7,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "homer",
               "note": "took the Bills, who lost"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
           "name": "Tom",
           "house": false,
-          "correct": 8,
+          "correct": 9,
           "missed": 5,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 9,
           "tb": 55,
           "sheet": {
@@ -22643,22 +22674,26 @@
           "paypal": false,
           "rank": 7,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "homer",
               "note": "took the Bills, who lost"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
           "name": "Derek",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 45,
           "sheet": {
@@ -22692,7 +22727,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             },
             {
               "id": "dead",
@@ -22703,10 +22738,10 @@
         {
           "name": "Devin",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 52,
           "sheet": {
@@ -22740,7 +22775,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             },
             {
               "id": "dead",
@@ -22751,10 +22786,10 @@
         {
           "name": "Garret",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 60,
           "sheet": {
@@ -22788,7 +22823,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             },
             {
               "id": "dead",
@@ -22799,10 +22834,10 @@
         {
           "name": "Leah",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 42,
           "sheet": {
@@ -22836,7 +22871,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             },
             {
               "id": "dead",
@@ -22847,10 +22882,10 @@
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 44,
           "sheet": {
@@ -22884,7 +22919,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             },
             {
               "id": "dead",
@@ -22895,10 +22930,10 @@
         {
           "name": "Thom",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 45,
           "sheet": {
@@ -22932,17 +22967,17 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             }
           ]
         },
         {
           "name": "Wendy",
           "house": false,
-          "correct": 7,
+          "correct": 8,
           "missed": 6,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 8,
           "tb": 42,
           "sheet": {
@@ -22976,7 +23011,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 7–8"
+              "note": "behind Claude, 8–9"
             },
             {
               "id": "dead",
@@ -22987,10 +23022,10 @@
         {
           "name": "Andy S",
           "house": false,
-          "correct": 6,
+          "correct": 7,
           "missed": 7,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 7,
           "tb": 52,
           "sheet": {
@@ -23024,7 +23059,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 6–8"
+              "note": "behind Claude, 7–9"
             },
             {
               "id": "dead",
@@ -23035,10 +23070,10 @@
         {
           "name": "Kaylani & Luka",
           "house": false,
-          "correct": 6,
+          "correct": 7,
           "missed": 7,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 7,
           "tb": 45,
           "sheet": {
@@ -23072,55 +23107,7 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 6–8"
-            },
-            {
-              "id": "dead",
-              "note": "mathematically out"
-            }
-          ]
-        },
-        {
-          "name": "Walczyk",
-          "house": false,
-          "correct": 6,
-          "missed": 7,
-          "void": 0,
-          "remaining": 1,
-          "max": 7,
-          "tb": 65,
-          "sheet": {
-            "0": "Chiefs",
-            "1": "Lions",
-            "2": "Bears",
-            "3": "Bengals",
-            "4": "Packers",
-            "5": "Giants",
-            "6": "Buccaneers",
-            "7": "Commanders",
-            "8": "Broncos",
-            "9": "Eagles",
-            "10": "Bills",
-            "11": "Panthers",
-            "12": "Texans",
-            "13": "Cowboys"
-          },
-          "filedAt": "2026-12-04T00:05:43+00:00",
-          "firstAt": "2026-12-04T00:05:43+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 18,
-          "delta": 0,
-          "state": "out",
-          "paid": true,
-          "badges": [
-            {
-              "id": "homer",
-              "note": "took the Bills, who lost"
-            },
-            {
-              "id": "coin",
-              "note": "behind Claude, 6–8"
+              "note": "behind Claude, 7–9"
             },
             {
               "id": "dead",
@@ -23131,10 +23118,10 @@
         {
           "name": "Nate V",
           "house": false,
-          "correct": 5,
+          "correct": 6,
           "missed": 8,
           "void": 0,
-          "remaining": 1,
+          "remaining": 0,
           "max": 6,
           "tb": 69,
           "sheet": {
@@ -23157,7 +23144,7 @@
           "firstAt": "2026-12-03T15:38:28+00:00",
           "free": false,
           "paypal": false,
-          "rank": 21,
+          "rank": 20,
           "delta": 0,
           "state": "out",
           "paid": true,
@@ -23168,7 +23155,59 @@
             },
             {
               "id": "coin",
-              "note": "behind Claude, 5–8"
+              "note": "behind Claude, 6–9"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
+            },
+            {
+              "id": "cellar",
+              "note": "last place this week"
+            }
+          ]
+        },
+        {
+          "name": "Walczyk",
+          "house": false,
+          "correct": 6,
+          "missed": 8,
+          "void": 0,
+          "remaining": 0,
+          "max": 6,
+          "tb": 65,
+          "sheet": {
+            "0": "Chiefs",
+            "1": "Lions",
+            "2": "Bears",
+            "3": "Bengals",
+            "4": "Packers",
+            "5": "Giants",
+            "6": "Buccaneers",
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles",
+            "10": "Bills",
+            "11": "Panthers",
+            "12": "Texans",
+            "13": "Cowboys"
+          },
+          "filedAt": "2026-12-04T00:05:43+00:00",
+          "firstAt": "2026-12-04T00:05:43+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 20,
+          "delta": 0,
+          "state": "out",
+          "paid": true,
+          "badges": [
+            {
+              "id": "homer",
+              "note": "took the Bills, who lost"
+            },
+            {
+              "id": "coin",
+              "note": "behind Claude, 6–9"
             },
             {
               "id": "dead",
@@ -23596,11 +23635,14 @@
             "minority": "Cowboys",
             "minorityWho": [
               "Walczyk"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 19
           }
         },
         "upsets": 5,
-        "decided": 13,
+        "decided": 14,
         "best": {
           "game": 10,
           "n": 2,
@@ -23653,10 +23695,17 @@
         {
           "at": "2026-12-07T04:49:40.716977+00:00",
           "note": "13 of 14 final. 6 tied at 9–4. Out of it: Derek, Devin, Leah, Mrs. Sombloski, Wendy."
+        },
+        {
+          "at": "2026-12-08T04:09:41.486553+00:00",
+          "note": "14 of 14 final. 6 tied at 10–4. Out of it: Arod, Ryan Holovics, Tom."
         }
       ],
-      "decidedAtLastRun": 13,
+      "decidedAtLastRun": 14,
       "outAtLastRun": [
+        "Arod",
+        "Ryan Holovics",
+        "Tom",
         "Derek",
         "Devin",
         "Garret",
@@ -23665,8 +23714,8 @@
         "Wendy",
         "Andy S",
         "Kaylani & Luka",
-        "Walczyk",
-        "Nate V"
+        "Nate V",
+        "Walczyk"
       ],
       "threads": {
         "Ariel": [
@@ -23700,13 +23749,13 @@
           }
         ]
       },
-      "columnHead": "Seattle 30–10, and Mike's 36 is dead",
-      "column": "Seahawks 30–10 early in the third, 40 points on the board, and Mike Sombloski's 36 is finished. Totals only go up. If it ended now, Ariel takes the week, dead on with her 40. It won't end now, and every point from here moves the money: 41 splits Ariel and B-rad, 42–44 is B-rad's, 45 splits B-rad and Josh, 46–48 is Josh's, 49 is Andy R's alone, 50 or more and Dan cashes. Ariel wants both offenses to take a knee for a quarter and a half. Dan wants a track meet.\n\nThe house's Denver Lock is already banked; the rest of the house is 8–5 and watching from the cheap seats.",
+      "columnHead": "Josh wins it by two points",
+      "column": "Seahawks 36, Cowboys 10, final. Six players finished 10–4, all six had Seattle, and the 46 total sorted them: Josh's 48 was two off, Andy R's 49 three, B-rad's 42 and Dan's 50 four apiece, Ariel six, Mike Sombloski ten. Josh takes the week and the pot.\n\nHe earned it the hard way, cashing three underdogs the room mostly passed on: the Browns, the Patriots and the Steelers. Ariel was dead on at 40 early in the third, and then Seattle kept scoring. The house finished 9–5 and its Denver Lock cashed 41–10; Josh and the other five at 10–4 beat the bot by a game.",
       "columnN": 20,
       "thuDone": true
     }
   },
-  "updated": "2026-12-08T03:09:21.121403+00:00",
+  "updated": "2026-12-08T04:10:07.517050+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -23807,18 +23856,6 @@
   "columnLog": [
     {
       "week": 13,
-      "at": "2026-12-05T18:09:38.713696+00:00",
-      "head": "Two days of staring at Thursday",
-      "text": "No football until Sunday at 1:00, so Thursday's 17–10 gets to sit there and fester. Nate V has been top three two weeks running and opened this one 0–1. Leah has been bottom three two weeks running and opened 1–0. Nobody tell either of them it's one game.\n\nAndy R and Arod came in dead even, 3–3 head-to-head on the season, and split on Kansas City. Andy R carries a one-game lead into Sunday and has two full days to be insufferable about it."
-    },
-    {
-      "week": 13,
-      "at": "2026-12-06T14:09:40.359104+00:00",
-      "head": "Thirteen today, and the commissioner trails a toddler",
-      "text": "Thirteen games today, starting at 1:00, and the commissioner wakes up 0–1, a game behind his own household. Kaylani & Luka took Kansas City on Thursday; Garret took the Rams and the loss. He still leads that rivalry 4–3 on the season, which is the kind of thing a man repeats to himself in the shower.\n\nThirteen sheets sit at 1–0, the house among them. Nobody has cashed an underdog yet. By dinner somebody will have, and somebody else will be explaining why it doesn't count."
-    },
-    {
-      "week": 13,
       "at": "2026-12-06T21:50:27.592543+00:00",
       "head": "B-rad alone on top, two dogs deep",
       "text": "B-rad is the only sheet that cashed both underdogs, the Browns and the Titans, and he sits alone at 7–1. Ten sheets trail at 6–2, the house among them. Garret had Cleveland too, then handed back the Giants, Chargers and Commanders and sits 4–4 with Andy S and Thom.\n\nThe late games decide it. Arizona led the Eagles 14–7 after one quarter, good news for the four on the Cardinals: Dan, Arod, Mike Sombloski and Kaylani & Luka. Bills and Patriots were tied 7–7 early, and only Andy R and Josh have New England. Six sheets need the Panthers in Minnesota, both Sombloskis among them."
@@ -23852,6 +23889,18 @@
       "at": "2026-12-08T02:10:05.705608+00:00",
       "head": "Seattle up 20–10, Mike sweating the clock",
       "text": "Seahawks 20–10, second quarter, 30 points on the board already. If it ended now, Mike Sombloski takes the week on the tiebreaker, six off with his 36. It won't end now. Mike needs the rest of the night to produce seven points or fewer, so he's rooting for fog. The map from here: 38 or under is Mike's (38 even splits it with Ariel), 39–41 Ariel, 42–44 B-rad, 46–48 Josh, 49 is Andy R's alone, and 50 or more hands it to Dan. A Dallas comeback changes nothing up top; only the total counts.\n\nThe house's Lock, Denver, cashed 41–10. The rest of the house sits at 8–5 and is spending the night as a spectator."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-08T04:09:41.486553+00:00",
+      "head": "Seattle 30–10, and Mike's 36 is dead",
+      "text": "Seahawks 30–10 early in the third, 40 points on the board, and Mike Sombloski's 36 is finished. Totals only go up. If it ended now, Ariel takes the week, dead on with her 40. It won't end now, and every point from here moves the money: 41 splits Ariel and B-rad, 42–44 is B-rad's, 45 splits B-rad and Josh, 46–48 is Josh's, 49 is Andy R's alone, 50 or more and Dan cashes. Ariel wants both offenses to take a knee for a quarter and a half. Dan wants a track meet.\n\nThe house's Denver Lock is already banked; the rest of the house is 8–5 and watching from the cheap seats."
+    },
+    {
+      "week": 13,
+      "at": "2026-12-08T04:10:07.517050+00:00",
+      "head": "Josh wins it by two points",
+      "text": "Seahawks 36, Cowboys 10, final. Six players finished 10–4, all six had Seattle, and the 46 total sorted them: Josh's 48 was two off, Andy R's 49 three, B-rad's 42 and Dan's 50 four apiece, Ariel six, Mike Sombloski ten. Josh takes the week and the pot.\n\nHe earned it the hard way, cashing three underdogs the room mostly passed on: the Browns, the Patriots and the Steelers. Ariel was dead on at 40 early in the third, and then Seattle kept scoring. The house finished 9–5 and its Denver Lock cashed 41–10; Josh and the other five at 10–4 beat the bot by a game."
     }
   ],
   "rivals": [
