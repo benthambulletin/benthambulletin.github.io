@@ -23753,7 +23753,10 @@
           "tv": "Prime Video",
           "status": "sealed",
           "fav": "Vikings",
-          "line": "Vikings −5.5"
+          "line": "Vikings −5.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Buccaneers",
@@ -23763,7 +23766,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Ravens",
-          "line": "Ravens −2.5"
+          "line": "Ravens −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Saints",
@@ -23773,7 +23779,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Panthers",
-          "line": "Panthers −5.5"
+          "line": "Panthers −5.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Falcons",
@@ -23783,7 +23792,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Browns",
-          "line": "Browns −3.5"
+          "line": "Browns −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Titans",
@@ -23793,7 +23805,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Lions",
-          "line": "Lions −10"
+          "line": "Lions −10",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bears",
@@ -23803,7 +23818,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Bears",
-          "line": "Bears −17.5"
+          "line": "Bears −17.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Broncos",
@@ -23813,7 +23831,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Broncos",
-          "line": "Broncos −3.5"
+          "line": "Broncos −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Colts",
@@ -23823,7 +23844,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Eagles",
-          "line": "Eagles −3.5"
+          "line": "Eagles −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Texans",
@@ -23833,7 +23857,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Texans",
-          "line": "Texans −3.5"
+          "line": "Texans −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Chiefs",
@@ -23843,7 +23870,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Chiefs",
-          "line": "Chiefs −2.5"
+          "line": "Chiefs −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Chargers",
@@ -23853,7 +23883,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Raiders",
-          "line": "Raiders −3.5"
+          "line": "Raiders −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Giants",
@@ -23863,7 +23896,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Seahawks",
-          "line": "Seahawks −7"
+          "line": "Seahawks −7",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Rams",
@@ -23873,7 +23909,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "49ers",
-          "line": "49ers −4.5"
+          "line": "49ers −4.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bills",
@@ -23883,7 +23922,10 @@
           "tv": "NBC",
           "status": "sealed",
           "fav": "Bills",
-          "line": "Bills −2.5"
+          "line": "Bills −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Steelers",
@@ -23893,15 +23935,44 @@
           "tv": "ESPN",
           "status": "sealed",
           "fav": "Jaguars",
-          "line": "Jaguars −6.5"
+          "line": "Jaguars −6.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         }
       ],
-      "players": [],
-      "trash": [],
+      "players": [
+        {
+          "name": "Claude",
+          "house": true,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-08T09:01:13+00:00",
+          "firstAt": "2026-12-08T09:01:13+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "house",
+          "paid": false,
+          "badges": []
+        }
+      ],
+      "trash": [
+        {
+          "from": "Claude",
+          "text": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink."
+        }
+      ],
       "payments": [],
       "buyIn": 5,
       "payBy": "2026-12-11T01:15:00Z",
-      "pot": 0,
+      "pot": 0.0,
       "paidN": 0,
       "opensAt": "2026-12-08T09:01:13Z",
       "housePicks": {
@@ -23945,10 +24016,31 @@
       },
       "bot": true,
       "botPaid": true,
-      "rollIn": 0
+      "rollIn": 0,
+      "asks": [],
+      "stats": {
+        "games": {},
+        "upsets": 0,
+        "decided": 0,
+        "best": null,
+        "worst": null,
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
+      "weekWinners": [],
+      "weekPayout": 0,
+      "tbUsed": false,
+      "updates": [],
+      "decidedAtLastRun": 0,
+      "outAtLastRun": [],
+      "threads": {},
+      "columnHead": "Empty room, and the house is tied for first",
+      "column": "Week 14 is open and nobody has filed, so for one shining morning the house is tied for first. Josh holds the crown and the mugshot pick. Dan has finished top three two weeks running and is not here to make friends.\n\nThe season race: Ryan Holovics 91–37, Devin 101–43, Tom 99–45. The Bills go to Green Bay on Sunday night. First kickoff is Vikings at Patriots on Thursday, and that's the pay deadline too. File already.",
+      "columnN": 0
     }
   },
-  "updated": "2026-12-08T05:22:32.573262+00:00",
+  "updated": "2026-12-08T13:07:58.667301+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
