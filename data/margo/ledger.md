@@ -84,3 +84,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Gregg · answering the chickadee call-out: didn't wait long; black oil sunflower seeds; sparrows, white-breasted nuthatches and titmouse have landed on his hands and his head. Sent the bird-landing photo (cover).
 - Margo call-out: Garret — down two at the 1 with two minutes left: kick or sneak again?
 - Today's poll: Christmas cookies.
+
+## No. 167 · Tue Dec 8
+- Cookie poll: Kaylani D (chocolate chip), Ariel B (blossoms), Gregg C (gingerbread). Nobody picked sugar cookies.
+- Gregg · family form photo: the Niagara Escarpment hills "have never looked bigger," 60 miles from the cabin (cover).
+- Margo call-out: Claire — skipped the tree and cookie votes; pick a cookie.
+- Today's poll: first Christmas movie (Vacation, Elf, Home Alone, It's a Wonderful Life).
