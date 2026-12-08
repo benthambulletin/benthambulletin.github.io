@@ -21362,7 +21362,7 @@
       "rollOut": 0
     },
     "13": {
-      "status": "live",
+      "status": "final",
       "games": [
         {
           "away": "Chiefs",
@@ -22261,178 +22261,6 @@
       ],
       "players": [
         {
-          "name": "Andy R",
-          "house": false,
-          "correct": 10,
-          "missed": 4,
-          "void": 0,
-          "remaining": 0,
-          "max": 10,
-          "tb": 49,
-          "sheet": {
-            "0": "Chiefs",
-            "1": "Lions",
-            "2": "Jaguars",
-            "3": "Bengals",
-            "4": "Packers",
-            "5": "49ers",
-            "6": "Buccaneers",
-            "7": "Titans",
-            "8": "Broncos",
-            "9": "Eagles",
-            "10": "Patriots",
-            "11": "Vikings",
-            "12": "Texans",
-            "13": "Seahawks"
-          },
-          "filedAt": "2026-12-03T00:08:50+00:00",
-          "firstAt": "2026-12-03T00:08:50+00:00",
-          "free": false,
-          "paypal": true,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": [
-            {
-              "id": "crown",
-              "note": "leading the week"
-            }
-          ]
-        },
-        {
-          "name": "Ariel",
-          "house": false,
-          "correct": 10,
-          "missed": 4,
-          "void": 0,
-          "remaining": 0,
-          "max": 10,
-          "tb": 40,
-          "sheet": {
-            "0": "Chiefs",
-            "1": "Lions",
-            "2": "Bears",
-            "3": "Bengals",
-            "4": "Packers",
-            "5": "49ers",
-            "6": "Buccaneers",
-            "7": "Commanders",
-            "8": "Broncos",
-            "9": "Eagles",
-            "10": "Bills",
-            "11": "Vikings",
-            "12": "Steelers",
-            "13": "Seahawks"
-          },
-          "filedAt": "2026-12-03T02:32:49+00:00",
-          "firstAt": "2026-12-03T02:32:49+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": [
-            {
-              "id": "homer",
-              "note": "took the Bills, who lost"
-            },
-            {
-              "id": "crown",
-              "note": "leading the week"
-            }
-          ]
-        },
-        {
-          "name": "B-rad",
-          "house": false,
-          "correct": 10,
-          "missed": 4,
-          "void": 0,
-          "remaining": 0,
-          "max": 10,
-          "tb": 42,
-          "sheet": {
-            "0": "Chiefs",
-            "1": "Lions",
-            "2": "Bears",
-            "3": "Browns",
-            "4": "Packers",
-            "5": "49ers",
-            "6": "Chargers",
-            "7": "Titans",
-            "8": "Broncos",
-            "9": "Eagles",
-            "10": "Bills",
-            "11": "Vikings",
-            "12": "Texans",
-            "13": "Seahawks"
-          },
-          "filedAt": "2026-12-03T22:50:49+00:00",
-          "firstAt": "2026-12-03T22:50:49+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": [
-            {
-              "id": "homer",
-              "note": "took the Bills, who lost"
-            },
-            {
-              "id": "crown",
-              "note": "leading the week"
-            }
-          ]
-        },
-        {
-          "name": "Dan",
-          "house": false,
-          "correct": 10,
-          "missed": 4,
-          "void": 0,
-          "remaining": 0,
-          "max": 10,
-          "tb": 50,
-          "sheet": {
-            "0": "Chiefs",
-            "1": "Lions",
-            "2": "Bears",
-            "3": "Browns",
-            "4": "Packers",
-            "5": "49ers",
-            "6": "Chargers",
-            "7": "Commanders",
-            "8": "Broncos",
-            "9": "Cardinals",
-            "10": "Bills",
-            "11": "Panthers",
-            "12": "Steelers",
-            "13": "Seahawks"
-          },
-          "filedAt": "2026-12-03T15:40:23+00:00",
-          "firstAt": "2026-12-03T15:40:23+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": [
-            {
-              "id": "homer",
-              "note": "took the Bills, who lost"
-            },
-            {
-              "id": "crown",
-              "note": "leading the week"
-            }
-          ]
-        },
-        {
           "name": "Josh",
           "house": false,
           "correct": 10,
@@ -22468,7 +22296,162 @@
           "badges": [
             {
               "id": "crown",
-              "note": "leading the week"
+              "note": "won the week on the tiebreaker"
+            }
+          ]
+        },
+        {
+          "name": "Andy R",
+          "house": false,
+          "correct": 10,
+          "missed": 4,
+          "void": 0,
+          "remaining": 0,
+          "max": 10,
+          "tb": 49,
+          "sheet": {
+            "0": "Chiefs",
+            "1": "Lions",
+            "2": "Jaguars",
+            "3": "Bengals",
+            "4": "Packers",
+            "5": "49ers",
+            "6": "Buccaneers",
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Eagles",
+            "10": "Patriots",
+            "11": "Vikings",
+            "12": "Texans",
+            "13": "Seahawks"
+          },
+          "filedAt": "2026-12-03T00:08:50+00:00",
+          "firstAt": "2026-12-03T00:08:50+00:00",
+          "free": false,
+          "paypal": true,
+          "rank": 2,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Ariel",
+          "house": false,
+          "correct": 10,
+          "missed": 4,
+          "void": 0,
+          "remaining": 0,
+          "max": 10,
+          "tb": 40,
+          "sheet": {
+            "0": "Chiefs",
+            "1": "Lions",
+            "2": "Bears",
+            "3": "Bengals",
+            "4": "Packers",
+            "5": "49ers",
+            "6": "Buccaneers",
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Eagles",
+            "10": "Bills",
+            "11": "Vikings",
+            "12": "Steelers",
+            "13": "Seahawks"
+          },
+          "filedAt": "2026-12-03T02:32:49+00:00",
+          "firstAt": "2026-12-03T02:32:49+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 2,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "homer",
+              "note": "took the Bills, who lost"
+            }
+          ]
+        },
+        {
+          "name": "B-rad",
+          "house": false,
+          "correct": 10,
+          "missed": 4,
+          "void": 0,
+          "remaining": 0,
+          "max": 10,
+          "tb": 42,
+          "sheet": {
+            "0": "Chiefs",
+            "1": "Lions",
+            "2": "Bears",
+            "3": "Browns",
+            "4": "Packers",
+            "5": "49ers",
+            "6": "Chargers",
+            "7": "Titans",
+            "8": "Broncos",
+            "9": "Eagles",
+            "10": "Bills",
+            "11": "Vikings",
+            "12": "Texans",
+            "13": "Seahawks"
+          },
+          "filedAt": "2026-12-03T22:50:49+00:00",
+          "firstAt": "2026-12-03T22:50:49+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 2,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "homer",
+              "note": "took the Bills, who lost"
+            }
+          ]
+        },
+        {
+          "name": "Dan",
+          "house": false,
+          "correct": 10,
+          "missed": 4,
+          "void": 0,
+          "remaining": 0,
+          "max": 10,
+          "tb": 50,
+          "sheet": {
+            "0": "Chiefs",
+            "1": "Lions",
+            "2": "Bears",
+            "3": "Browns",
+            "4": "Packers",
+            "5": "49ers",
+            "6": "Chargers",
+            "7": "Commanders",
+            "8": "Broncos",
+            "9": "Cardinals",
+            "10": "Bills",
+            "11": "Panthers",
+            "12": "Steelers",
+            "13": "Seahawks"
+          },
+          "filedAt": "2026-12-03T15:40:23+00:00",
+          "firstAt": "2026-12-03T15:40:23+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 2,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "homer",
+              "note": "took the Bills, who lost"
             }
           ]
         },
@@ -22501,7 +22484,7 @@
           "firstAt": "2026-12-04T00:31:25+00:00",
           "free": false,
           "paypal": false,
-          "rank": 1,
+          "rank": 2,
           "delta": 0,
           "state": "alive",
           "paid": true,
@@ -22513,10 +22496,6 @@
             {
               "id": "buzzer",
               "note": "filed inside the last hour before Thursday kickoff"
-            },
-            {
-              "id": "crown",
-              "note": "leading the week"
             }
           ]
         },
@@ -22952,7 +22931,7 @@
             "12": "Steelers",
             "13": "Seahawks"
           },
-          "filedAt": "2026-12-01T17:11:56+00:00",
+          "filedAt": "2026-12-08T04:13:00+00:00",
           "firstAt": "2026-12-01T17:11:56+00:00",
           "free": true,
           "paypal": false,
@@ -23668,9 +23647,11 @@
         "jets": null
       },
       "decides": [],
-      "weekWinners": [],
-      "weekPayout": 0,
-      "tbUsed": false,
+      "weekWinners": [
+        "Josh"
+      ],
+      "weekPayout": 95.0,
+      "tbUsed": true,
       "updates": [
         {
           "at": "2026-12-04T04:09:40.938315+00:00",
@@ -23699,6 +23680,10 @@
         {
           "at": "2026-12-08T04:09:41.486553+00:00",
           "note": "14 of 14 final. 6 tied at 10–4. Out of it: Arod, Ryan Holovics, Tom."
+        },
+        {
+          "at": "2026-12-08T05:22:32.573262+00:00",
+          "note": "Final: Josh takes Week 13 on the tiebreaker."
         }
       ],
       "decidedAtLastRun": 14,
@@ -23749,13 +23734,15 @@
           }
         ]
       },
-      "columnHead": "Josh wins it by two points",
-      "column": "Seahawks 36, Cowboys 10, final. Six players finished 10–4, all six had Seattle, and the 46 total sorted them: Josh's 48 was two off, Andy R's 49 three, B-rad's 42 and Dan's 50 four apiece, Ariel six, Mike Sombloski ten. Josh takes the week and the pot.\n\nHe earned it the hard way, cashing three underdogs the room mostly passed on: the Browns, the Patriots and the Steelers. Ariel was dead on at 40 early in the third, and then Seattle kept scoring. The house finished 9–5 and its Denver Lock cashed 41–10; Josh and the other five at 10–4 beat the bot by a game.",
+      "columnHead": "Josh fades the Bills and takes the pot",
+      "column": "Josh is the Week 13 champion and $95 richer, and he got there by betting against Buffalo. The Bills were ten-point favorites in Foxborough, lost 26–24, and only Josh and Andy R had the Patriots. Everybody else ate that one, the commissioner included. The house went 9–5, its Denver Lock cashed 41–10, and six players beat the bot.\n\nThe collapse belongs to Mike Sombloski, last week's champ, who tied for the best record again and then finished sixth of six on the tiebreaker. The statue is on hold indefinitely. Dumbest pick of the week: Walczyk, the only sheet in the pool on the Cowboys, who lost 36–10. That's bottom three two weeks running, shared this week with Nate V at 6–8. Josh picks the mugshot.",
       "columnN": 20,
-      "thuDone": true
+      "thuDone": true,
+      "tiebreakTotal": 46,
+      "rollOut": 0
     }
   },
-  "updated": "2026-12-08T04:10:07.517050+00:00",
+  "updated": "2026-12-08T05:22:32.573262+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
