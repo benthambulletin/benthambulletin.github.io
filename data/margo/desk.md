@@ -72,3 +72,13 @@ Sources: Al Jazeera, Dec 1, https://www.aljazeera.com/news/2026/12/1/democrats-p
 - Case for the ban: the 2018 farm bill's loophole let intoxicating products into gas stations and stores where teens could buy them, with no federal testing or age rule; Kevin Sabet (Smart Approaches to Marijuana) calls them dangerous; licensed cannabis sellers call it unfair competition (AJC, https://www.ajc.com/news/2026/10/a-28b-hemp-thc-industry-is-fighting-to-save-itself-from-a-looming-federal-ban/).
 - Case for regulating instead: a Whitney Economics report puts $28.3 billion in sales and 225,000 jobs at risk; the industry offers 21+ sales and package caps; farmers in all 50 states asked Congress for rules, not a ban.
 - Margo's angle (either way): ban the gas-station stuff, or card it and tax it like beer.
+
+
+## Dec 8 — Garret: "Go for it" (topic: inheritance, with the top-10% chart). Side assumed: tax big inheritances more (his Dec 4 lean). DRAFT for approval:
+
+<h2 class="sec">From Margo&rsquo;s Desk</h2>
+[CHART: data/margo/desk-inheritance-chart.html]
+<p>Look at that chart and tell me you&rsquo;re not a little pissed. The richest tenth of Americans take 46.8 percent of the country&rsquo;s income before taxes, about where they were in 1929, by the World Inequality Database&rsquo;s count; it bottomed out at 33.5 percent in 1970. That&rsquo;s the high-end estimate, and economists still fight over how much taxes and benefits soften it, but nobody serious says it went down. And the easiest money in America is the money you get when somebody dies: the federal estate tax now starts at $15 million a person, fewer than 1 in 1,000 estates paid a dime of it in 2021, and the gains on stock and property held until death are never taxed at all. The other side has a real point: that money was taxed once already, and no family should have to sell the farm to pay the government. Fine. Exempt the farm, exempt the first few million, and tax the rest like the paycheck you dragged your ass out of bed for at 6 a.m. in December.</p>
+<div class="sig">&mdash; Margo</div>
+
+Sources: chart values per WID via OWID as charted by Jeremy Ney (Garret sent Dec 8); estate tax $15M (2026), fewer than 0.1% of estates (1 in 1,300) in 2021, step-up untaxed — EconoFact, May 2026 (https://econofact.org/explainer/how-should-the-u-s-tax-the-great-wealth-transfer); farm/double-tax case — NFIB, Feb 2026; dispute over pre-tax measures — Brookings primer (https://www.brookings.edu/articles/measuring-income-inequality-a-primer-on-the-debate). The 24/7 Wall St. top-1%/bottom-half inheritance figures were NOT verified at the Fed and are not used.
