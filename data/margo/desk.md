@@ -57,3 +57,18 @@ Headline: Same Guy, New Majority
 Senate Democrats flipped nine seats this fall, and on Tuesday they spent the win on Chuck Schumer: 38 votes to Chris Van Hollen&rsquo;s 12, by secret ballot, per the AP. Fair&rsquo;s fair: the man is 76, he&rsquo;s run the caucus since 2017, and he just walked them into a majority, and you don&rsquo;t usually fire the coach the week after the parade. But Bernie Sanders, Jeff Merkley, Ed Markey and two of the brand-new senators backed Van Hollen, who said it was time to show &ldquo;it will not be business as usual in Washington.&rdquo; Then Schumer won and told everybody &ldquo;people want real economic change.&rdquo; You can&rsquo;t sell change and re-elect the most business-as-usual guy in the f&#8209;&#8209;&#8209;ing building. Deliver by spring, Chuck, or next time it won&rsquo;t be twelve.
 
 Sources: Al Jazeera, Dec 1, https://www.aljazeera.com/news/2026/12/1/democrats-pick-old-guard-schumer-in-senate-majority-leader-race (38–12 per AP, secret ballot, nine seats picked up, 56 incoming Democrats, age 76, leader since 2017, Van Hollen backers Sanders/Merkley/Markey and senators-elect El-Sayed and Jackson, both quotes; Van Hollen's to CBS's Face the Nation). Also The Hill, CNBC, Fast Company headlines confirm Schumer won.
+
+
+## Week of Dec 9 — pitch (sent Mon Dec 7, 8:30 p.m.)
+
+**Option 1 — Inheritance: should America tax it more?** (Garret, Dec 4: "Shouldnt we be talking about that")
+- Why now: the "great wealth transfer" — Cerulli projects $124 trillion moving through 2048 (EconoFact/Brookings, May 2026, https://econofact.org/explainer/how-should-the-u-s-tax-the-great-wealth-transfer); this year the federal estate tax exemption went to $15 million a person, $30 million a couple, permanently.
+- Margo's angle (either way): taxing it harder above a high line, or leaving it alone.
+- Case for taxing more: fewer than 0.1% of estates paid any estate tax in 2021 (1 in 1,300); a 37% inheritance tax over $1 million could raise about $44 billion a year; gains on assets held till death are never taxed at all ("step-up"); inheritances are lopsided: about $719,000 average for the top 1% vs about $9,700 for the bottom half of recipients (Fed data via 24/7 Wall St., June 2026), and only about 3 in 10 households ever get one.
+- Case against: it taxes money already taxed once; farms and family businesses can be forced to sell land to pay it; land values are hard to predict (NFIB, Feb 2026, https://www.nfib.com/news/analysis/small-business-rundown-explains-estate-tax-changes/); the $15M line already exempts nearly every family.
+
+**Option 2 — The hemp THC ban, Dec 11: ban it or regulate it?** (Garret, Dec 4: "Worth mentioning this at some point on or before 12/11")
+- Why now: Friday the cap drops to 0.4 mg THC per container, ending most gas-station gummies and THC drinks; rescue bills (Klobuchar–Sheehy guardrails; Paul's state opt-out) haven't passed.
+- Case for the ban: the 2018 farm bill's loophole let intoxicating products into gas stations and stores where teens could buy them, with no federal testing or age rule; Kevin Sabet (Smart Approaches to Marijuana) calls them dangerous; licensed cannabis sellers call it unfair competition (AJC, https://www.ajc.com/news/2026/10/a-28b-hemp-thc-industry-is-fighting-to-save-itself-from-a-looming-federal-ban/).
+- Case for regulating instead: a Whitney Economics report puts $28.3 billion in sales and 225,000 jobs at risk; the industry offers 21+ sales and package caps; farmers in all 50 states asked Congress for rules, not a ban.
+- Margo's angle (either way): ban the gas-station stuff, or card it and tax it like beer.
