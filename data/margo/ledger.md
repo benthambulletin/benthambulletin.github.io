@@ -90,3 +90,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Gregg · family form photo: the Niagara Escarpment hills "have never looked bigger," 60 miles from the cabin (cover).
 - Margo call-out: Claire — skipped the tree and cookie votes; pick a cookie.
 - Today's poll: first Christmas movie (Vacation, Elf, Home Alone, It's a Wonderful Life).
+
+## No. 168 · Wed Dec 9
+- Movie poll: Garret, Ariel, Gregg and "Someone else" all A (Christmas Vacation). Nobody picked It's a Wonderful Life.
+- Gregg · family form: "Only 6 more minutes of sunshine loss until it starts the other way." Margo: five (9h 6m today, 9h 1m at the bottom).
+- Margo call-out: Leah — colored lights or white?
+- Today's poll: outdoor Christmas lights.
