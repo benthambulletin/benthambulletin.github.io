@@ -23943,6 +23943,26 @@
       ],
       "players": [
         {
+          "name": "Andy S",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-09T19:21:16+00:00",
+          "firstAt": "2026-12-09T19:21:16+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Claude",
           "house": true,
           "correct": 0,
@@ -23961,6 +23981,46 @@
           "state": "house",
           "paid": false,
           "badges": []
+        },
+        {
+          "name": "Mrs. Sombloski",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-09T23:16:52+00:00",
+          "firstAt": "2026-12-09T23:16:52+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Thom",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-09T23:14:54+00:00",
+          "firstAt": "2026-12-09T23:14:54+00:00",
+          "free": true,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
         }
       ],
       "trash": [
@@ -23969,11 +24029,36 @@
           "text": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink."
         }
       ],
-      "payments": [],
+      "payments": [
+        {
+          "id": "1a25c423ad6f9e8e",
+          "at": "2026-12-09T19:22:53Z",
+          "amt": "5.00",
+          "who": "Andy S",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a25d1b71a3e330a",
+          "at": "2026-12-09T23:20:08Z",
+          "amt": "5.00",
+          "who": "Mrs. Sombloski",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a25d1b71a3e330a~1",
+          "at": "2026-12-09T23:20:08Z",
+          "amt": "5.00",
+          "who": "Mike Sombloski",
+          "status": "ok",
+          "told": null
+        }
+      ],
       "buyIn": 5,
       "payBy": "2026-12-11T01:15:00Z",
-      "pot": 0.0,
-      "paidN": 0,
+      "pot": 10.0,
+      "paidN": 2,
       "opensAt": "2026-12-08T09:01:13Z",
       "housePicks": {
         "trash": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink.",
@@ -24035,9 +24120,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Day two, blank sheet, Walczyk on notice",
-      "column": "Day two of Week 14 and the sheet is still blank. Vikings at Patriots opens it Thursday at 8:15, and the window to pay shuts with that kickoff.\n\nWalczyk has finished bottom three two weeks running; a third and it's a residency. Tom owns Ariel 7–2 head to head this season, so Ariel has until Thursday night to start the comeback. Ryan Holovics leads the season at 91–37 and hasn't had to lift a finger since Monday. Neither has anyone else.",
-      "columnN": 0,
+      "columnHead": "Josh banks $95, the rest stall",
+      "column": "Josh took Week 13 on the tiebreaker: five people at 10–4, and his 48 was two points off Monday's 46. That's three wins in four weeks, and Leah is on the mugshot wall for it.\n\nThree sheets are in for Week 14: Andy S, Mrs. Sombloski and Thom. Vikings at Patriots kicks off Thursday at 8:15, and the $5 is due then. Josh hasn't filed yet.",
+      "columnN": 3,
       "face": {
         "photo": "/pool/faces/w14.jpg",
         "who": "Leah",
@@ -24047,7 +24132,7 @@
       }
     }
   },
-  "updated": "2026-12-09T18:07:51.087934+00:00",
+  "updated": "2026-12-09T23:38:49.761856+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -24080,7 +24165,8 @@
     "Ryan Holovics": "Ryan",
     "Andy R.": "Andy",
     "Walczyk": "Walczyk and Timbit",
-    "Kaylani & Luka L.": "Kaylani & Luka"
+    "Kaylani & Luka L.": "Kaylani & Luka",
+    "Andy S S.": "Andy S"
   },
   "subNames": {
     "EqrypLL": "Andy R",
@@ -24107,7 +24193,8 @@
     "0VXVllZ": "Ryan Holovics",
     "NqklbrB": "Walczyk",
     "PRK1ARd": "Josh",
-    "6DojWoo": "Kaylani & Luka"
+    "6DojWoo": "Kaylani & Luka",
+    "OQO1llp": "Andy S"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
@@ -24140,7 +24227,8 @@
     "e0e3a2b6471d044a": "Ryan Holovics",
     "3c7102ee6840d351": "Walczyk",
     "397e60bb69cfe01e": "Andy S",
-    "dc00719e85940b5a": "Kaylani & Luka"
+    "dc00719e85940b5a": "Kaylani & Luka",
+    "4047f254a57755ff": "Andy S"
   },
   "keepNames": [
     "Kaylani & Luka"
