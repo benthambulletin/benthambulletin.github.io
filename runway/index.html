@@ -247,7 +247,9 @@ td.n{text-align:right;font-family:var(--mono)}
     const byDate={};daily.forEach(r=>byDate[r.date]=r);
     const fresh=!!(g&&g.night_ending===T&&(g.last_night.sleep_h||g.last_night.bb_high));
     const ln=fresh?g.last_night:null; const det=fresh?(g.detail||{}):{};
-    attacks=attacks.filter(a=>a.date).sort((a,b)=>a.date<b.date?1:-1);
+    attacks=attacks.filter(a=>a.date).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
+    {const seen=new Set();attacks=attacks.filter(a=>{const k=a.who+" "+a.date;if(seen.has(k))return false;seen.add(k);return true;});} // a second entry the same day is the same attack coming back
+    attacks.sort((a,b)=>a.date<b.date?1:-1);
     const mine=attacks.filter(a=>/garret/i.test(a.who||""));
     const mineDates=new Set(mine.map(a=>a.date));
     const last=mine[0]; const since=last?dayDiff(today,D(last.date)):null;
