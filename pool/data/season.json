@@ -24121,6 +24121,26 @@
           "state": "alive",
           "paid": false,
           "badges": []
+        },
+        {
+          "name": "Wendy",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-10T19:15:54+00:00",
+          "firstAt": "2026-12-10T19:15:54+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
         }
       ],
       "trash": [
@@ -24185,12 +24205,20 @@
           "who": "Dan",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a26162dd151723d",
+          "at": "2026-12-10T19:16:30Z",
+          "amt": "5.00",
+          "who": "Wendy",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-11T01:15:00Z",
-      "pot": 30.0,
-      "paidN": 6,
+      "pot": 35.0,
+      "paidN": 7,
       "opensAt": "2026-12-08T09:01:13Z",
       "housePicks": {
         "trash": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink.",
@@ -24252,9 +24280,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "B-rad files. Leah's still on the wall.",
-      "column": "B-rad filed at 11:34 this morning, sheet number eight for Week 14. Leah leads him 5–4 head to head this season, and right now she's the one with a blank sheet and her face hanging on the mugshot wall.\n\nLeah, he got in before lunch. Vikings at Patriots shuts the door at 8:15 tonight. Kaylani & Luka are still out too.",
-      "columnN": 8,
+      "columnHead": "Ariel picks on Josh, Josh writes Santa",
+      "column": "Josh took Week 13 on the tiebreaker, his third win in four weeks, and Leah hangs on the mugshot wall for it. Ariel's trash talk this week: \"Josh loves chips.\" Josh, meanwhile, appears to be addressing the mugshot directly.\n\nNine sheets are in. Vikings at Patriots kicks off tonight at 8:15, and the $5 is due then.",
+      "columnN": 9,
       "face": {
         "photo": "/pool/faces/w14.jpg",
         "who": "Leah",
@@ -24264,7 +24292,7 @@
       }
     }
   },
-  "updated": "2026-12-10T19:11:57.765663+00:00",
+  "updated": "2026-12-10T19:18:11.666778+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -24326,7 +24354,8 @@
     "NqklbrB": "Walczyk",
     "PRK1ARd": "Josh",
     "6DojWoo": "Kaylani & Luka",
-    "OQO1llp": "Andy S"
+    "OQO1llp": "Andy S",
+    "zEPxQW1": "Josh"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
