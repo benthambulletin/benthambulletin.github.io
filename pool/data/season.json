@@ -24143,6 +24143,26 @@
           "badges": []
         },
         {
+          "name": "Ryan Holovics",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-10T21:00:42+00:00",
+          "firstAt": "2026-12-10T21:00:42+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Thom",
           "house": false,
           "correct": 0,
@@ -24179,7 +24199,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -24297,12 +24317,20 @@
           "who": "Nate V",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2619dd8a973c27",
+          "at": "2026-12-10T19:45:00Z",
+          "amt": "5.00",
+          "who": "Tom",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-11T01:15:00Z",
-      "pot": 50.0,
-      "paidN": 10,
+      "pot": 55.0,
+      "paidN": 11,
       "opensAt": "2026-12-08T09:01:13Z",
       "housePicks": {
         "trash": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink.",
@@ -24366,7 +24394,7 @@
       "threads": {},
       "columnHead": "Leah files from the mugshot wall",
       "column": "Leah filed at 2:22 this afternoon, straight off the mugshot wall Josh hung her on, and she still leads B-rad 5–4 head to head. Wendy beat her in by six minutes. Then Tom and Nate V hit the door together at 2:39, Tom carrying a 7–2 head-to-head edge over Ariel and the third-best record in the pool this season.\n\nThat's twelve sheets for Week 14. Vikings at Patriots locks at 8:15 tonight.",
-      "columnN": 12,
+      "columnN": 14,
       "face": {
         "photo": "/pool/faces/w14.jpg",
         "who": "Leah",
@@ -24376,7 +24404,7 @@
       }
     }
   },
-  "updated": "2026-12-10T20:12:34.799840+00:00",
+  "updated": "2026-12-10T21:05:41.360282+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -24406,7 +24434,7 @@
     ]
   },
   "displayNames": {
-    "Ryan Holovics": "Ryan",
+    "Ryan Holovics": "Ryan H",
     "Andy R.": "Andy",
     "Walczyk": "Walczyk and Timbit",
     "Kaylani & Luka L.": "Kaylani & Luka",
@@ -24439,7 +24467,8 @@
     "PRK1ARd": "Josh",
     "6DojWoo": "Kaylani & Luka",
     "OQO1llp": "Andy S",
-    "zEPxQW1": "Josh"
+    "zEPxQW1": "Josh",
+    "Ge8lyd2": "Ryan Holovics"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
