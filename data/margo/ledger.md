@@ -96,3 +96,8 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Gregg · family form: "Only 6 more minutes of sunshine loss until it starts the other way." Margo: five (9h 6m today, 9h 1m at the bottom).
 - Margo call-out: Leah — colored lights or white?
 - Today's poll: outdoor Christmas lights.
+
+## No. 169 · Thu Dec 10
+- Lights poll: Kaylani A and Gregg A (colored); Leah B (white only, voted around midnight, answering her call-out); Ariel C (inflatables).
+- Margo call-out: Joanne — what it's like living with a man who lets titmice land on his head.
+- Today's poll: Christmas snow (storm, dusting, green, don't care).
