@@ -23751,11 +23751,32 @@
           "kickoff": "2026-12-11T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "live",
+          "status": "final",
           "fav": "Vikings",
           "line": "Vikings −4.5 (Drake Maye out)",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Thom",
+            "Mrs. Sombloski",
+            "Ariel",
+            "Garret",
+            "B-rad",
+            "Wendy",
+            "Leah",
+            "Tom",
+            "Nate V",
+            "Ryan Holovics",
+            "Walczyk",
+            "Arod",
+            "Devin",
+            "Mike Sombloski",
+            "Claude"
+          ],
+          "misses": [
+            "Josh",
+            "Dan",
+            "Andy R"
+          ],
           "sides": {
             "Vikings": [
               "Andy S",
@@ -23781,8 +23802,8 @@
               "Andy R"
             ]
           },
-          "live": "Vikings 10–9 · 4th qtr",
-          "liveAt": "2026-12-11T04:12:28Z"
+          "winner": "Vikings",
+          "score": "10–9"
         },
         {
           "away": "Buccaneers",
@@ -23969,34 +23990,12 @@
       ],
       "players": [
         {
-          "name": "Andy R",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 15,
-          "max": 15,
-          "tb": null,
-          "sheet": {
-            "0": "Patriots"
-          },
-          "filedAt": "2026-12-10T23:40:26+00:00",
-          "firstAt": "2026-12-10T23:40:26+00:00",
-          "free": false,
-          "paypal": true,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Andy S",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24015,10 +24014,10 @@
         {
           "name": "Ariel",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24037,10 +24036,10 @@
         {
           "name": "Arod",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24059,10 +24058,10 @@
         {
           "name": "B-rad",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24081,10 +24080,10 @@
         {
           "name": "Claude",
           "house": true,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24101,34 +24100,12 @@
           "badges": []
         },
         {
-          "name": "Dan",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 15,
-          "max": 15,
-          "tb": null,
-          "sheet": {
-            "0": "Patriots"
-          },
-          "filedAt": "2026-12-10T14:14:09+00:00",
-          "firstAt": "2026-12-10T14:14:09+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Devin",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24152,10 +24129,10 @@
         {
           "name": "Garret",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24172,34 +24149,12 @@
           "badges": []
         },
         {
-          "name": "Josh",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 15,
-          "max": 15,
-          "tb": null,
-          "sheet": {
-            "0": "Patriots"
-          },
-          "filedAt": "2026-12-09T23:50:30+00:00",
-          "firstAt": "2026-12-09T23:50:30+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Leah",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24218,10 +24173,10 @@
         {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24245,10 +24200,10 @@
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24267,10 +24222,10 @@
         {
           "name": "Nate V",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24289,10 +24244,10 @@
         {
           "name": "Ryan Holovics",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24311,10 +24266,10 @@
         {
           "name": "Thom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24333,10 +24288,10 @@
         {
           "name": "Tom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24355,10 +24310,10 @@
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24377,10 +24332,10 @@
         {
           "name": "Wendy",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 15,
+          "remaining": 14,
           "max": 15,
           "tb": null,
           "sheet": {
@@ -24391,6 +24346,72 @@
           "free": false,
           "paypal": false,
           "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Andy R",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {
+            "0": "Patriots"
+          },
+          "filedAt": "2026-12-10T23:40:26+00:00",
+          "firstAt": "2026-12-10T23:40:26+00:00",
+          "free": false,
+          "paypal": true,
+          "rank": 17,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Dan",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {
+            "0": "Patriots"
+          },
+          "filedAt": "2026-12-10T14:14:09+00:00",
+          "firstAt": "2026-12-10T14:14:09+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 14,
+          "max": 14,
+          "tb": null,
+          "sheet": {
+            "0": "Patriots"
+          },
+          "filedAt": "2026-12-09T23:50:30+00:00",
+          "firstAt": "2026-12-09T23:50:30+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
           "delta": 0,
           "state": "alive",
           "paid": true,
@@ -24587,20 +24608,18 @@
               "Josh",
               "Dan",
               "Andy R"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 15
           }
         },
         "upsets": 0,
-        "decided": 0,
-        "best": null,
-        "worst": null,
-        "bills": null,
-        "jets": null
-      },
-      "decides": [
-        {
+        "decided": 1,
+        "best": {
           "game": 0,
-          "away": [
+          "n": 15,
+          "who": [
             "Andy S",
             "Thom",
             "Mrs. Sombloski",
@@ -24616,23 +24635,47 @@
             "Arod",
             "Devin",
             "Mike Sombloski"
-          ],
-          "home": [
-            "Josh",
-            "Dan",
-            "Andy R"
           ]
-        }
-      ],
+        },
+        "worst": {
+          "game": 0,
+          "n": 15,
+          "who": [
+            "Andy S",
+            "Thom",
+            "Mrs. Sombloski",
+            "Ariel",
+            "Garret",
+            "B-rad",
+            "Wendy",
+            "Leah",
+            "Tom",
+            "Nate V",
+            "Ryan Holovics",
+            "Walczyk",
+            "Arod",
+            "Devin",
+            "Mike Sombloski"
+          ]
+        },
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
-      "updates": [],
-      "decidedAtLastRun": 0,
+      "updates": [
+        {
+          "at": "2026-12-11T04:33:34.766265+00:00",
+          "note": "1 of 15 final. 14 tied at 1–0."
+        }
+      ],
+      "decidedAtLastRun": 1,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Three ride with Tommy DeVito",
-      "column": "The room went Vikings 16–3 tonight, the house included, and the line agreed: Minnesota by four and a half with Drake Maye out and Tommy DeVito under center in Foxborough. The three holdouts are Josh, Dan and Andy R. Josh is fresh off Week 13's money, Dan has been top three two weeks running, and both just bet the hot hand on a backup.\n\nAndy R picked the Patriots, Arod picked the Vikings, so somebody's head-to-head moves by Friday morning. If New England pulls it, three people jump sixteen before Sunday. If not, the dog-lovers spend Sunday digging out.",
+      "columnHead": "DeVito comes up one point short",
+      "column": "Vikings 10, Patriots 9. Sixteen sheets, the house included, wake up 1–0. Josh, Dan and Andy R rode Tommy DeVito into Foxborough and lost by a single point, the cruelest margin the sport offers. Josh, last week's champ, opens his title defense in the basement. Dan's two-week top-three run starts Sunday tied for 17th.\n\nSo it's sixteen tied at the top, three tied at the bottom and fourteen games to go. Picking the favorite on Thursday made nobody a genius. Sunday at 1:00 sorts out who actually knows something.",
       "columnN": 18,
       "face": {
         "photo": "/pool/faces/w14.jpg",
@@ -24640,10 +24683,11 @@
         "by": "Josh",
         "week": 13,
         "line": ""
-      }
+      },
+      "thuDone": true
     }
   },
-  "updated": "2026-12-11T04:12:38.106531+00:00",
+  "updated": "2026-12-11T04:33:59.515267+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -24749,12 +24793,6 @@
   "columnLog": [
     {
       "week": 14,
-      "at": "2026-12-10T18:11:57.101019+00:00",
-      "head": "B-rad files. Leah's still on the wall.",
-      "text": "B-rad filed at 11:34 this morning, sheet number eight for Week 14. Leah leads him 5–4 head to head this season, and right now she's the one with a blank sheet and her face hanging on the mugshot wall.\n\nLeah, he got in before lunch. Vikings at Patriots shuts the door at 8:15 tonight. Kaylani & Luka are still out too."
-    },
-    {
-      "week": 14,
       "at": "2026-12-10T20:12:22.158977+00:00",
       "head": "Ariel picks on Josh, Josh writes Santa",
       "text": "Josh took Week 13 on the tiebreaker, his third win in four weeks, and Leah hangs on the mugshot wall for it. Ariel's trash talk this week: \"Josh loves chips.\" Josh, meanwhile, appears to be addressing the mugshot directly.\n\nNine sheets are in. Vikings at Patriots kicks off tonight at 8:15, and the $5 is due then."
@@ -24794,6 +24832,12 @@
       "at": "2026-12-11T02:12:34.205333+00:00",
       "head": "Three ride with Tommy DeVito",
       "text": "The room went Vikings 16–3 tonight, the house included, and the line agreed: Minnesota by four and a half with Drake Maye out and Tommy DeVito under center in Foxborough. The three holdouts are Josh, Dan and Andy R. Josh is fresh off Week 13's money, Dan has been top three two weeks running, and both just bet the hot hand on a backup.\n\nAndy R picked the Patriots, Arod picked the Vikings, so somebody's head-to-head moves by Friday morning. If New England pulls it, three people jump sixteen before Sunday. If not, the dog-lovers spend Sunday digging out."
+    },
+    {
+      "week": 14,
+      "at": "2026-12-11T04:33:59.515267+00:00",
+      "head": "DeVito comes up one point short",
+      "text": "Vikings 10, Patriots 9. Sixteen sheets, the house included, wake up 1–0. Josh, Dan and Andy R rode Tommy DeVito into Foxborough and lost by a single point, the cruelest margin the sport offers. Josh, last week's champ, opens his title defense in the basement. Dan's two-week top-three run starts Sunday tied for 17th.\n\nSo it's sixteen tied at the top, three tied at the bottom and fourteen games to go. Picking the favorite on Thursday made nobody a genius. Sunday at 1:00 sorts out who actually knows something."
     }
   ],
   "rivals": [
