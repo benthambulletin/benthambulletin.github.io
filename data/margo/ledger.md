@@ -99,5 +99,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 
 ## No. 169 · Thu Dec 10
 - Lights poll: Kaylani A and Gregg A (colored); Leah B (white only, voted around midnight, answering her call-out); Ariel C (inflatables).
-- Margo call-out: Joanne — what it's like living with a man who lets titmice land on his head.
+- Margo call-out: Joanne — Gregg voted colored lights and she didn't vote at all: "Whose damn house is it?"
 - Today's poll: Christmas snow (storm, dusting, green, don't care).
+
+## No. 170 · Fri Dec 11
+- Christmas-snow poll: Gregg B and Tommy B (a dusting). Nobody else voted.
+- Margo call-out: Ariel — what's actually on her lawn (she voted inflatables).
+- Today's poll: Bills at Lambeau.
