@@ -24083,6 +24083,31 @@
           "badges": []
         },
         {
+          "name": "Devin",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-11T00:28:50+00:00",
+          "firstAt": "2026-12-11T00:28:50+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "buzzer",
+              "note": "filed inside the last hour before Thursday kickoff"
+            }
+          ]
+        },
+        {
           "name": "Garret",
           "house": false,
           "correct": 0,
@@ -24141,6 +24166,31 @@
           "state": "alive",
           "paid": true,
           "badges": []
+        },
+        {
+          "name": "Mike Sombloski",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-11T00:41:11+00:00",
+          "firstAt": "2026-12-11T00:41:11+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "buzzer",
+              "note": "filed inside the last hour before Thursday kickoff"
+            }
+          ]
         },
         {
           "name": "Mrs. Sombloski",
@@ -24299,6 +24349,18 @@
       ],
       "payments": [
         {
+          "id": "manual-w14-andyr",
+          "amt": "5.00",
+          "who": "Andy R",
+          "status": "manual"
+        },
+        {
+          "id": "manual-w14-arod",
+          "amt": "5.00",
+          "who": "Arod",
+          "status": "manual"
+        },
+        {
           "id": "1a25c423ad6f9e8e",
           "at": "2026-12-09T19:22:53Z",
           "amt": "5.00",
@@ -24395,22 +24457,18 @@
           "told": null
         },
         {
-          "id": "manual-w14-andyr",
+          "id": "1a2627d5d894a630",
+          "at": "2026-12-11T00:25:12Z",
           "amt": "5.00",
-          "who": "Andy R",
-          "status": "manual"
-        },
-        {
-          "id": "manual-w14-arod",
-          "amt": "5.00",
-          "who": "Arod",
-          "status": "manual"
+          "who": "Devin",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-11T01:15:00Z",
-      "pot": 70.0,
-      "paidN": 14,
+      "pot": 80.0,
+      "paidN": 16,
       "opensAt": "2026-12-08T09:01:13Z",
       "housePicks": {
         "trash": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink.",
@@ -24472,9 +24530,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Andy R and Arod beat the buzzer",
-      "column": "Andy R filed at 6:40 tonight. Arod came in at 6:53, thirteen minutes back, which is also roughly the gap on the season: Andy R leads their head-to-head 4–3, with three weeks dead even. No two people in this pool are closer.\n\nThat's sixteen sheets for Week 14. Vikings at Patriots kicks off at 8:15, and anyone still out has about an hour.",
-      "columnN": 16,
+      "columnHead": "Mike Sombloski shuts the door",
+      "column": "Mike Sombloski filed at 7:41 tonight, last man through the door and riding two straight weeks in the top three. He also leads Mrs. Sombloski 6–4 head to head, so dinner at their place stays tense either way.\n\nDevin slid in at 7:28 carrying 101 wins on the season, the most in the pool. That's eighteen sheets for Week 14, and the Vikings and Patriots have the floor.",
+      "columnN": 18,
       "face": {
         "photo": "/pool/faces/w14.jpg",
         "who": "Leah",
@@ -24484,7 +24542,7 @@
       }
     }
   },
-  "updated": "2026-12-11T00:12:53.269276+00:00",
+  "updated": "2026-12-11T01:12:57.623282+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -24590,12 +24648,6 @@
   "columnLog": [
     {
       "week": 14,
-      "at": "2026-12-10T16:11:50.278002+00:00",
-      "head": "Dan's in. Mike's still out.",
-      "text": "Dan made it, filing at 9:14 this morning with about eleven hours to spare. He has finished top three two weeks running and now gets his shot at a third. That's six sheets in for Week 14.\n\nMike Sombloski, the only other name on a top-three run, still hasn't filed. Vikings at Patriots kicks off at 8:15 tonight, and that's the deadline."
-    },
-    {
-      "week": 14,
       "at": "2026-12-10T16:12:04.691274+00:00",
       "head": "The commissioner files. His own house doesn't.",
       "text": "Garret filed at 10:21 this morning, which makes seven sheets for Week 14 and ends a suspense nobody was feeling. He leads Kaylani & Luka 5–3 head to head this season, and they still haven't filed.\n\nKaylani & Luka, you share a kitchen with the man. Vikings at Patriots closes the door at 8:15 tonight."
@@ -24635,6 +24687,12 @@
       "at": "2026-12-11T00:12:53.269276+00:00",
       "head": "Andy R and Arod beat the buzzer",
       "text": "Andy R filed at 6:40 tonight. Arod came in at 6:53, thirteen minutes back, which is also roughly the gap on the season: Andy R leads their head-to-head 4–3, with three weeks dead even. No two people in this pool are closer.\n\nThat's sixteen sheets for Week 14. Vikings at Patriots kicks off at 8:15, and anyone still out has about an hour."
+    },
+    {
+      "week": 14,
+      "at": "2026-12-11T01:12:57.623282+00:00",
+      "head": "Mike Sombloski shuts the door",
+      "text": "Mike Sombloski filed at 7:41 tonight, last man through the door and riding two straight weeks in the top three. He also leads Mrs. Sombloski 6–4 head to head, so dinner at their place stays tense either way.\n\nDevin slid in at 7:28 carrying 101 wins on the season, the most in the pool. That's eighteen sheets for Week 14, and the Vikings and Patriots have the floor."
     }
   ],
   "rivals": [
