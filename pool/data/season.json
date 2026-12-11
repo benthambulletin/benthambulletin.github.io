@@ -23959,7 +23959,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -24019,7 +24019,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -24393,12 +24393,24 @@
           "who": "Walczyk",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "manual-w14-andyr",
+          "amt": "5.00",
+          "who": "Andy R",
+          "status": "manual"
+        },
+        {
+          "id": "manual-w14-arod",
+          "amt": "5.00",
+          "who": "Arod",
+          "status": "manual"
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-11T01:15:00Z",
-      "pot": 60.0,
-      "paidN": 12,
+      "pot": 70.0,
+      "paidN": 14,
       "opensAt": "2026-12-08T09:01:13Z",
       "housePicks": {
         "trash": "Fifteen games, two weeks to Christmas, and nobody has ever once bought the house a drink.",
