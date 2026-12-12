@@ -73,6 +73,33 @@ if ed:
                     _shared = _ks & _keys(_o)
                     if len(_shared) >= 2:
                         warns.append(f'RAN {_k} DAY(S) AGO? "{_h[:50]}" ~ "{re.sub("<[^>]+>","",_o)[:50]}" (shared: {", ".join(sorted(_shared))}). Label it Update with new facts, or cut it.'); break
+        # item-level repeats (Garret, Dec 12: headline-only matching missed Lockport) and one subject in two sections
+        _sw = set("""about after again against also among another around because been before being between both called could during each every first from have here into just later least made many more most much never night other over people said says since some still such than that their them then there these they this those three through today under until very want were what when where which while will with would year years your morning afternoon evening reports report according gazette wkbw wgrz wivb observer rumblings billboard variety deadline journal news""".split())
+        def _txt(h): return re.sub(r'\s+', ' ', re.sub(r'&[a-z#0-9]+;', ' ', re.sub(r'<[^>]+>', ' ', h))).lower()
+        def _bi(t):
+            w = [x for x in re.findall(r"[a-z][a-z'-]{3,}", t) if x not in _sw]
+            return {(a, b) for a, b in zip(w, w[1:])}
+        def _items(h):
+            return [(re.sub(r'<[^>]+>', '', m.group(1)).strip(), _txt(m.group(0))) for m in re.finditer(r'<div class="wire[^"]*"><div>.*?<h3>(.*?)</h3>.*?</div></div>', h, re.S)]
+        _mine = [(t, b) for t, b in _items(_newshalf)]
+        for _k in range(1, 4):
+            _pf = f'edition-{(dt - datetime.timedelta(days=_k)).isoformat()}.json'
+            _pp = _pf if os.path.exists(_pf) else os.path.join('site', 'data', _pf)
+            if not os.path.exists(_pp): continue
+            _old = _items(json.load(open(_pp))['body_html'])
+            for _t, _b in _mine:
+                if _t.startswith('Update') or 'Sunday Tax' in _t or _t.startswith(('Bills', 'Jets')): continue
+                for _ot, _ob in _old:
+                    _sh = _bi(_b) & _bi(_ob)
+                    if len(_sh) >= 3:
+                        warns.append(f'ITEM RAN {_k} DAY(S) AGO? "{_t[:45]}" ~ "{_ot[:45]}" (shared: {"; ".join(" ".join(x) for x in sorted(_sh)[:4])}). Label it Update with new facts, or cut it.'); break
+        _rest = re.sub(r'<div class="wire[^"]*"><div>.*?</div></div>', ' ', s, flags=re.S)
+        _paras = [_txt(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', _rest, re.S)]
+        for _t, _b in _mine:
+            for _pa in _paras:
+                _sh = _bi(_b) & _bi(_pa)
+                if len(_sh) >= 2:
+                    warns.append(f'SAME SUBJECT IN TWO SECTIONS? "{_t[:45]}" and "{_pa[:50]}" (shared: {"; ".join(" ".join(x) for x in sorted(_sh)[:4])}). One subject, one home.'); break
     except Exception as _e:
         warns.append(f'feed checks skipped: {_e}')
     # riddle: the answer must not have run before (Nov 12: an umbrella repeat got out)
