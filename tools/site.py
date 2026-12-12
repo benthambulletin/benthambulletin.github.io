@@ -609,6 +609,12 @@ def build(edition):
         body = edition['body_html'] + nav
     title = f"The Bentham Bulletin · No. {edition['no']} · {d.strftime('%A, %B %-d, %Y')}"
     html = shell(title, body, plate_rel, edition['headline'], tools=True, audio=f"/audio/{edition['date']}.mp3", date=edition['date'])
+    try:
+        import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)))); _s.path.insert(0, os.path.join(SITE,'tools'))
+        from xmas_scene import christmas
+        html = christmas(html, edition['date'])  # Garret, Dec 12: Christmas masthead, Dec 1-25
+    except ImportError:
+        pass
     open(os.path.join(outdir,'index.html'),'w').write(html)
     # front page = newest issue
     newest = issues[0]

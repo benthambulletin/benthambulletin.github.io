@@ -57,7 +57,7 @@ erie=erie_block(json.load(open(S+'data/climate.json')),48,'Friday')
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """ + BYLINE + f"""
-<p class="wlede">Mostly sunny and 45, and that&rsquo;s your one dry day, so use it. Rain moves in Sunday morning, gets heavy Monday, close to an inch, and doesn&rsquo;t quit until Monday night. Rake, hang the damn lights, walk the dog, whatever. Sunday you&rsquo;re inside, and the Bills are in Green Bay without their best pass rusher, so you&rsquo;ll be pissed and wet. Kaylani. One cookie you make that nobody else in this family can pull off. Name it, and don&rsquo;t say store-bought. <a href="https://tally.so/r/rjxDpl">Answer here.</a><br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Mostly sunny and 45, and that&rsquo;s your one dry day, so use it. Rain moves in Sunday morning, gets heavy Monday, close to an inch, and doesn&rsquo;t quit until Monday night. Rake, hang the damn lights, walk the dog, whatever. Sunday you&rsquo;re inside, and the Bills are in Green Bay without Rousseau, their sack leader, so you&rsquo;ll be pissed and wet. Kaylani. One cookie you make that nobody else in this family can pull off. Name it, and don&rsquo;t say store-bought. <a href="https://tally.so/r/rjxDpl">Answer here.</a><br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">40&deg;</div><div class="s">rising to 46</div></div>
