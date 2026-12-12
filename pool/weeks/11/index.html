@@ -841,7 +841,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden) pol
 <script>
 (function(){
   var d=new Date(),m=d.getMonth()+1,dd=d.getDate();
-  if(!((m==12&&dd>=24)||(m==1&&dd<=6)||/[?&]holiday/.test(location.search)))return;
+  if(!(m==12||(m==1&&dd<=6)||/[?&]holiday/.test(location.search)))return;
   document.documentElement.classList.add('hol');
   function lay(){
     var pg=document.querySelector('.page');if(!pg)return;
