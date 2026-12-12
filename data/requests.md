@@ -63,6 +63,15 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## Dated
 
+- **Sat Dec 12, No. 171 — build sheet (Fri 8:30 p.m. prep).**
+  - **Cover:** `spool/next/` (Luka upside down; Garret: "Unless someone else submits. Use this one tomorrow"). Check rjxDpl for a new form photo first; if none, run it as Plate I &middot; The Family Album with `caption.txt` ("Upside down, and thrilled about it."), no name in the caption, and `git rm -r spool/next`. Family Today not needed for it.
+  - **Weather (NWS, Fri 01:30Z; recheck at dawn):** no alerts. Tonight slight chance of rain/snow showers before 11 p.m., low 29. Saturday mostly sunny, NT 46, Dunkirk 48, Scottsville 45, light south wind. Saturday night partly cloudy, 41. Sunday rain showers likely after 7 a.m., 52, gusts near 28 — the Bills play at Lambeau Sunday night, check Green Bay's forecast if Margo mentions it. Light rain Sunday night into Monday, Monday 53. Snow so far still 0.0 through Dec 11. Lede: one dry, sunny day before a soggy, mild stretch; full Margo.
+  - **Call-out:** Kaylani (last called Dec 4). Specific, answerable, no health/money/Luka-at-risk jokes.
+  - **Poll:** count Friday's "Bills at Lambeau" votes (gbGYaN, poll=2026-12-11). New question, light: e.g. "Real tree or fake?" (A real, cut; B real, cut it ourselves; C fake and proud; D no tree). Check it hasn't run before (grep editions).
+  - **National Wire:** shutdown ran Tue and Thu — run Saturday ONLY if the Senate passed the funding bill (or a shutdown began) overnight, labeled Update, with the vote and the new deadline (CBS Fri night: Senate expected to pass funding through March). Otherwise skip it.
+  - **No Desk, no MMQB, no Sunday Tax** (Saturday).
+- **Sun Dec 13, No. 172 — Spotlight: kids and AI chatbots (named in last Week Ahead).** Research notes in `data/spotlight/kids-ai-notes.md`; Margo's byline, AI-wrote-it line (and the Anthropic disclosure: this paper is made with Anthropic's AI). Draft in Sat 8:30 prep. Also Lake School Lesson 3, Week Ahead, Sunday Question answers to the grandparents-and-TV question, new question.
+
 - **Tue Dec 1, 8:30 p.m. prep — From Margo's Desk draft (Garret, Mon 9:38 p.m.: "Schumer- replace").** Check the result of Tuesday's Senate Democratic leadership vote (Schumer vs. Van Hollen) from a dated source, then draft Wednesday's column: Margo argues for replacing Schumer, fair to the case for keeping him, every fact sourced. Send Garret the full text; run Wednesday only with his yes. See data/margo/desk.md.
 
 - **From Mon Nov 30: Ask Margo and Today's Poll forms sit inside the paper (Garret, Nov 29: mock approved; "Cool" to Ask Margo + poll inside, family form stays a link).** Markup in CLAUDE.md (Ask Margo; Reader participation). The generator's `forms()` loads them on the edition's day only. Check r-slices: on build day the box shows (offline it falls back to the link). Thank-you screens on all five forms now say "Back to the paper →" (done Nov 29).

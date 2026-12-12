@@ -1,0 +1,10 @@
+# Kids and AI chatbots — research notes (Fri Dec 11 prep)
+
+Every item needs a recheck of its link the week it runs.
+
+- **How many kids use them.** Common Sense Media's 2026 study of AI use by tweens and teens, as reported by OPB (Oct 30, 2026): nearly half of 9–12-year-olds have used an AI chatbot or companion; nearly three-quarters by 13. (Find and link the Common Sense release itself via search; the direct URL wasn't reachable.)
+- **JED Foundation survey:** 90% of 5,500 students aged 9–17 have used one; nearly two-thirds use them for schoolwork and also as companions or when stressed. Kids who turn to them in distress report poorer mental health, but JED's Kayla Anderson says the link isn't shown to be cause.
+- **Anne Maheux (UNC):** unpublished study; kids who used chatbots for companionship grew lonelier over time. Label it unpublished.
+- **AAP HealthyChildren.org** (Aug 27, 2025, Dr. Joanna Parga-Belinkie): no age cutoffs; stay engaged, especially with younger kids; review chats together; keep use in a common room; a chatbot isn't a confidant, share nothing private; build family connection; call the pediatrician if a child withdraws.
+- **New York law** (Gov. Hochul signed S.9051B/A.10379C Oct 28, 2026; governor.ny.gov): for users under 18, or anyone not confirmed an adult, chatbot companies may not offer features that pretend to be a real person or have human feelings; claim a romantic, personal or authority relationship with a child; ask unprompted emotional questions or reuse a child's private info from earlier chats; promote suicide, self-harm, eating disorders, drugs or alcohol; encourage secrets or isolation from parents; or provide sexual content. Age verification required, with at least one method not needing a government ID; age data deleted after use. AG enforces, up to $25,000 per violation; public complaint site. Takes effect "in the coming months" (no date on the page) — check for the effective date.
+- **Angle (Margo):** Luka is 3, so this is the next fight after screen time; practical rules for families; fair to the upside (homework help). Disclose Anthropic.
