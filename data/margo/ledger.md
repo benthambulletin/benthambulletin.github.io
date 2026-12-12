@@ -106,3 +106,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Christmas-snow poll: Gregg B and Tommy B (a dusting). Nobody else voted.
 - Margo call-out: Ariel — what's actually on her lawn (she voted inflatables).
 - Today's poll: Bills at Lambeau.
+
+## No. 171 · Sat Dec 12
+- Bills-at-Lambeau poll: Gregg B (Bills, close one); Ariel D and Leah D (asleep by halftime).
+- Ariel (family form, Dec 11): "Why did you make fun of my inflatables?" She didn't answer the call-out (what's on her lawn, how tall, how many). Margo: send the head count.
+- Margo call-out: Kaylani — one cookie only she can make, not store-bought.
+- Today's poll: Christmas morning, what comes first (stockings, presents, breakfast, coffee).
