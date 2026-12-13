@@ -24304,12 +24304,36 @@
           "kickoff": "2026-12-13T21:25:00Z",
           "when": "Sun 4:25 PM",
           "tv": "FOX",
-          "status": "sealed",
+          "status": "live",
           "fav": "Seahawks",
           "line": "Seahawks −7",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Giants": [
+              "Thom",
+              "Mrs. Sombloski",
+              "Dan",
+              "Garret",
+              "Walczyk"
+            ],
+            "Seahawks": [
+              "Andy S",
+              "Ariel",
+              "Josh",
+              "B-rad",
+              "Wendy",
+              "Leah",
+              "Tom",
+              "Nate V",
+              "Ryan Holovics",
+              "Andy R",
+              "Arod",
+              "Devin",
+              "Mike Sombloski",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Rams",
@@ -24317,12 +24341,36 @@
           "kickoff": "2026-12-13T21:25:00Z",
           "when": "Sun 4:25 PM",
           "tv": "FOX",
-          "status": "sealed",
+          "status": "live",
           "fav": "49ers",
           "line": "49ers −4.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Rams": [
+              "Andy S",
+              "Dan",
+              "Leah",
+              "Nate V"
+            ],
+            "49ers": [
+              "Thom",
+              "Mrs. Sombloski",
+              "Ariel",
+              "Josh",
+              "Garret",
+              "B-rad",
+              "Wendy",
+              "Tom",
+              "Ryan Holovics",
+              "Walczyk",
+              "Andy R",
+              "Arod",
+              "Devin",
+              "Mike Sombloski",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Bills",
@@ -24372,7 +24420,9 @@
             "7": "Colts",
             "8": "Commanders",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-09T23:42:09+00:00",
           "firstAt": "2026-12-09T23:42:09+00:00",
@@ -24409,14 +24459,16 @@
             "7": "Colts",
             "8": "Texans",
             "9": "Bengals",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-11T00:41:11+00:00",
           "firstAt": "2026-12-11T00:41:11+00:00",
           "free": false,
           "paypal": false,
           "rank": 1,
-          "delta": 1,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -24450,14 +24502,16 @@
             "7": "Colts",
             "8": "Commanders",
             "9": "Bengals",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Giants",
+            "12": "49ers"
           },
           "filedAt": "2026-12-09T23:16:52+00:00",
           "firstAt": "2026-12-09T23:16:52+00:00",
           "free": false,
           "paypal": false,
           "rank": 1,
-          "delta": 1,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -24487,14 +24541,16 @@
             "7": "Colts",
             "8": "Texans",
             "9": "Bengals",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Giants",
+            "12": "49ers"
           },
           "filedAt": "2026-12-09T23:14:54+00:00",
           "firstAt": "2026-12-09T23:14:54+00:00",
           "free": true,
           "paypal": false,
           "rank": 1,
-          "delta": 1,
+          "delta": 0,
           "state": "alive",
           "paid": false,
           "badges": []
@@ -24519,14 +24575,16 @@
             "7": "Eagles",
             "8": "Commanders",
             "9": "Bengals",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T19:39:08+00:00",
           "firstAt": "2026-12-10T19:39:08+00:00",
           "free": false,
           "paypal": false,
           "rank": 1,
-          "delta": 1,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -24556,14 +24614,16 @@
             "7": "Eagles",
             "8": "Commanders",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "Rams"
           },
           "filedAt": "2026-12-09T19:21:16+00:00",
           "firstAt": "2026-12-09T19:21:16+00:00",
           "free": false,
           "paypal": false,
           "rank": 6,
-          "delta": -4,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24588,14 +24648,16 @@
             "7": "Colts",
             "8": "Texans",
             "9": "Bengals",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T23:53:39+00:00",
           "firstAt": "2026-12-10T23:53:39+00:00",
           "free": false,
           "paypal": true,
           "rank": 6,
-          "delta": 2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24620,14 +24682,16 @@
             "7": "Eagles",
             "8": "Commanders",
             "9": "Bengals",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-09T23:50:30+00:00",
           "firstAt": "2026-12-09T23:50:30+00:00",
           "free": false,
           "paypal": false,
           "rank": 6,
-          "delta": 2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24652,14 +24716,16 @@
             "7": "Colts",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Chargers"
+            "10": "Chargers",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T19:15:54+00:00",
           "firstAt": "2026-12-10T19:15:54+00:00",
           "free": false,
           "paypal": false,
           "rank": 6,
-          "delta": -4,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24684,14 +24750,16 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-08T09:01:13+00:00",
           "firstAt": "2026-12-08T09:01:13+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "house",
           "paid": false,
           "badges": []
@@ -24716,14 +24784,16 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-11T00:28:50+00:00",
           "firstAt": "2026-12-11T00:28:50+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -24753,14 +24823,16 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Giants",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T15:21:48+00:00",
           "firstAt": "2026-12-10T15:21:48+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24785,14 +24857,16 @@
             "7": "Eagles",
             "8": "Commanders",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "Rams"
           },
           "filedAt": "2026-12-10T19:22:01+00:00",
           "firstAt": "2026-12-10T19:22:01+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24817,14 +24891,16 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "Rams"
           },
           "filedAt": "2026-12-10T19:39:22+00:00",
           "firstAt": "2026-12-10T19:39:22+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24849,14 +24925,16 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T21:00:42+00:00",
           "firstAt": "2026-12-10T21:00:42+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": false,
           "badges": []
@@ -24881,14 +24959,16 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Giants",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T22:49:09+00:00",
           "firstAt": "2026-12-10T22:49:09+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24913,7 +24993,9 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T16:34:17+00:00",
           "firstAt": "2026-12-10T16:34:17+00:00",
@@ -24950,7 +25032,9 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Chargers"
+            "10": "Chargers",
+            "11": "Seahawks",
+            "12": "49ers"
           },
           "filedAt": "2026-12-10T23:40:26+00:00",
           "firstAt": "2026-12-10T23:40:26+00:00",
@@ -24991,7 +25075,9 @@
             "7": "Eagles",
             "8": "Texans",
             "9": "Chiefs",
-            "10": "Raiders"
+            "10": "Raiders",
+            "11": "Giants",
+            "12": "Rams"
           },
           "filedAt": "2026-12-10T14:14:09+00:00",
           "firstAt": "2026-12-10T14:14:09+00:00",
@@ -25327,6 +25413,29 @@
               "Wendy",
               "Andy R"
             ]
+          },
+          "11": {
+            "away": 5,
+            "home": 13,
+            "minority": "Giants",
+            "minorityWho": [
+              "Thom",
+              "Mrs. Sombloski",
+              "Dan",
+              "Garret",
+              "Walczyk"
+            ]
+          },
+          "12": {
+            "away": 4,
+            "home": 14,
+            "minority": "Rams",
+            "minorityWho": [
+              "Andy S",
+              "Dan",
+              "Leah",
+              "Nate V"
+            ]
           }
         },
         "upsets": 3,
@@ -25385,6 +25494,56 @@
           ]
         },
         {
+          "game": 11,
+          "away": [
+            "Thom",
+            "Mrs. Sombloski",
+            "Dan",
+            "Garret",
+            "Walczyk"
+          ],
+          "home": [
+            "Andy S",
+            "Ariel",
+            "Josh",
+            "B-rad",
+            "Wendy",
+            "Leah",
+            "Tom",
+            "Nate V",
+            "Ryan Holovics",
+            "Andy R",
+            "Arod",
+            "Devin",
+            "Mike Sombloski"
+          ]
+        },
+        {
+          "game": 12,
+          "away": [
+            "Andy S",
+            "Dan",
+            "Leah",
+            "Nate V"
+          ],
+          "home": [
+            "Thom",
+            "Mrs. Sombloski",
+            "Ariel",
+            "Josh",
+            "Garret",
+            "B-rad",
+            "Wendy",
+            "Tom",
+            "Ryan Holovics",
+            "Walczyk",
+            "Andy R",
+            "Arod",
+            "Devin",
+            "Mike Sombloski"
+          ]
+        },
+        {
           "game": 2,
           "away": [
             "Garret",
@@ -25404,31 +25563,6 @@
             "Ryan Holovics",
             "Walczyk",
             "Andy R",
-            "Arod",
-            "Devin",
-            "Mike Sombloski"
-          ]
-        },
-        {
-          "game": 10,
-          "away": [
-            "Wendy",
-            "Andy R"
-          ],
-          "home": [
-            "Andy S",
-            "Thom",
-            "Mrs. Sombloski",
-            "Ariel",
-            "Josh",
-            "Dan",
-            "Garret",
-            "B-rad",
-            "Leah",
-            "Tom",
-            "Nate V",
-            "Ryan Holovics",
-            "Walczyk",
             "Arod",
             "Devin",
             "Mike Sombloski"
@@ -25468,7 +25602,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-13T21:12:55.720509+00:00",
+  "updated": "2026-12-13T21:29:00.577322+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
