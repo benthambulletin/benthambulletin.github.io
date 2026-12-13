@@ -112,3 +112,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Ariel (family form, Dec 11): "Why did you make fun of my inflatables?" She didn't answer the call-out (what's on her lawn, how tall, how many). Margo: send the head count.
 - Margo call-out: Kaylani — one cookie only she can make, not store-bought.
 - Today's poll: Christmas morning, what comes first (stockings, presents, breakfast, coffee).
+
+## No. 172 · Sun Dec 13
+- Christmas-morning poll: Gregg, Kaylani, Leah: coffee first; Ariel: stockings first.
+- Kaylani (call-out answer): her cookie is "chocolate chip" (Dec 1 poll she voted cut-out sugar cookies; Dec 7 poll she flipped to chocolate chip). Margo told her to pick a cookie and stay married to it; dared her to bring a tin Christmas Day for a blind test against Joanne's.
+- Grandparents-and-TV Sunday Question: no answers.
+- Margo call-out: Tommy — is Leah awake at the end of the Bills game (she voted asleep by halftime Friday)?
+- New Sunday Question: best Christmas present you got as a kid. New poll: gift wrap.
