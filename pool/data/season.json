@@ -24527,12 +24527,36 @@
           "kickoff": "2026-12-14T01:20:00Z",
           "when": "Sun 8:20 PM",
           "tv": "NBC",
-          "status": "sealed",
+          "status": "live",
           "fav": "Bills",
           "line": "Bills −2.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Bills": [
+              "Andy S",
+              "Thom",
+              "Mrs. Sombloski",
+              "Ariel",
+              "Dan",
+              "Garret",
+              "Wendy",
+              "Leah",
+              "Tom",
+              "Nate V",
+              "Walczyk",
+              "Arod",
+              "Devin",
+              "Mike Sombloski",
+              "Claude"
+            ],
+            "Packers": [
+              "Josh",
+              "B-rad",
+              "Ryan Holovics",
+              "Andy R"
+            ]
+          }
         },
         {
           "away": "Steelers",
@@ -24571,7 +24595,8 @@
             "9": "Bengals",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-11T00:41:11+00:00",
           "firstAt": "2026-12-11T00:41:11+00:00",
@@ -24614,7 +24639,8 @@
             "9": "Chiefs",
             "10": "Chargers",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T19:15:54+00:00",
           "firstAt": "2026-12-10T19:15:54+00:00",
@@ -24653,7 +24679,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-09T23:42:09+00:00",
           "firstAt": "2026-12-09T23:42:09+00:00",
@@ -24687,7 +24714,8 @@
             "9": "Bengals",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T23:53:39+00:00",
           "firstAt": "2026-12-10T23:53:39+00:00",
@@ -24721,7 +24749,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "Rams"
+            "12": "Rams",
+            "13": "Bills"
           },
           "filedAt": "2026-12-09T19:21:16+00:00",
           "firstAt": "2026-12-09T19:21:16+00:00",
@@ -24755,7 +24784,8 @@
             "9": "Bengals",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Packers"
           },
           "filedAt": "2026-12-09T23:50:30+00:00",
           "firstAt": "2026-12-09T23:50:30+00:00",
@@ -24789,7 +24819,8 @@
             "9": "Bengals",
             "10": "Raiders",
             "11": "Giants",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-09T23:16:52+00:00",
           "firstAt": "2026-12-09T23:16:52+00:00",
@@ -24823,7 +24854,8 @@
             "9": "Bengals",
             "10": "Raiders",
             "11": "Giants",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-09T23:14:54+00:00",
           "firstAt": "2026-12-09T23:14:54+00:00",
@@ -24857,7 +24889,8 @@
             "9": "Bengals",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T19:39:08+00:00",
           "firstAt": "2026-12-10T19:39:08+00:00",
@@ -24891,7 +24924,8 @@
             "9": "Chiefs",
             "10": "Chargers",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Packers"
           },
           "filedAt": "2026-12-10T23:40:26+00:00",
           "firstAt": "2026-12-10T23:40:26+00:00",
@@ -24930,7 +24964,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-08T09:01:13+00:00",
           "firstAt": "2026-12-08T09:01:13+00:00",
@@ -24964,7 +24999,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-11T00:28:50+00:00",
           "firstAt": "2026-12-11T00:28:50+00:00",
@@ -25007,7 +25043,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "Rams"
+            "12": "Rams",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T19:39:22+00:00",
           "firstAt": "2026-12-10T19:39:22+00:00",
@@ -25046,7 +25083,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Packers"
           },
           "filedAt": "2026-12-10T21:00:42+00:00",
           "firstAt": "2026-12-10T21:00:42+00:00",
@@ -25080,7 +25118,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Giants",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T15:21:48+00:00",
           "firstAt": "2026-12-10T15:21:48+00:00",
@@ -25123,7 +25162,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "Rams"
+            "12": "Rams",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T19:22:01+00:00",
           "firstAt": "2026-12-10T19:22:01+00:00",
@@ -25166,7 +25206,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Giants",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T22:49:09+00:00",
           "firstAt": "2026-12-10T22:49:09+00:00",
@@ -25209,7 +25250,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Seahawks",
-            "12": "49ers"
+            "12": "49ers",
+            "13": "Packers"
           },
           "filedAt": "2026-12-10T16:34:17+00:00",
           "firstAt": "2026-12-10T16:34:17+00:00",
@@ -25252,7 +25294,8 @@
             "9": "Chiefs",
             "10": "Raiders",
             "11": "Giants",
-            "12": "Rams"
+            "12": "Rams",
+            "13": "Bills"
           },
           "filedAt": "2026-12-10T14:14:09+00:00",
           "firstAt": "2026-12-10T14:14:09+00:00",
@@ -25636,6 +25679,17 @@
             "upset": false,
             "roomUpset": false,
             "rightN": 14
+          },
+          "13": {
+            "away": 14,
+            "home": 4,
+            "minority": "Packers",
+            "minorityWho": [
+              "Josh",
+              "B-rad",
+              "Ryan Holovics",
+              "Andy R"
+            ]
           }
         },
         "upsets": 5,
@@ -25664,7 +25718,25 @@
           "won": false
         }
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 13,
+          "away": [
+            "Andy S",
+            "Thom",
+            "Mrs. Sombloski",
+            "Ariel",
+            "Wendy",
+            "Tom",
+            "Arod",
+            "Mike Sombloski"
+          ],
+          "home": [
+            "Josh",
+            "Ryan Holovics"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -25715,7 +25787,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-14T01:11:54.970717+00:00",
+  "updated": "2026-12-14T01:24:20.375496+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
