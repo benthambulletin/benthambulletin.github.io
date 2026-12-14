@@ -119,3 +119,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Grandparents-and-TV Sunday Question: no answers.
 - Margo call-out: Tommy — is Leah awake at the end of the Bills game (she voted asleep by halftime Friday)?
 - New Sunday Question: best Christmas present you got as a kid. New poll: gift wrap.
+
+## No. 173 · Mon Dec 14
+- Gift-wrap poll: Kaylani and Tommy: paper and perfect corners; Leah: gift bags; Ariel: leftovers plus the Sunday paper; Gregg: the store wraps it.
+- Sunday Question answers in (run Sun Dec 20): Gregg — "A Sears Silvertone electric guitar when I was 14"; Kaylani — "Barbie jeep that I could drive".
+- Tommy's call-out (is Leah awake at the end of the Bills game): no answer yet.
+- Margo call-out: Garret — real tree or fake, and who won that fight?
