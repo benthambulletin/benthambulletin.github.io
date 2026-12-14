@@ -24291,7 +24291,6 @@
           "fav": "Chiefs",
           "line": "Chiefs −2.5",
           "hits": [
-            "Andy S",
             "Thom",
             "Mrs. Sombloski",
             "Josh",
@@ -24300,6 +24299,7 @@
             "Mike Sombloski"
           ],
           "misses": [
+            "Andy S",
             "Ariel",
             "Dan",
             "Garret",
@@ -24315,6 +24315,7 @@
           ],
           "sides": {
             "Chiefs": [
+              "Andy S",
               "Ariel",
               "Dan",
               "Garret",
@@ -24329,7 +24330,6 @@
               "Claude"
             ],
             "Bengals": [
-              "Andy S",
               "Thom",
               "Mrs. Sombloski",
               "Josh",
@@ -24557,8 +24557,8 @@
               "Andy R"
             ]
           },
-          "live": "Packers 10–7 · 2nd qtr",
-          "liveAt": "2026-12-14T02:12:11Z"
+          "live": "Halftime · Packers 23–13",
+          "liveAt": "2026-12-14T03:10:59Z"
         },
         {
           "away": "Steelers",
@@ -24660,41 +24660,6 @@
           ]
         },
         {
-          "name": "Andy S",
-          "house": false,
-          "correct": 10,
-          "missed": 3,
-          "void": 0,
-          "remaining": 2,
-          "max": 12,
-          "tb": null,
-          "sheet": {
-            "0": "Vikings",
-            "1": "Buccaneers",
-            "2": "Panthers",
-            "3": "Browns",
-            "4": "Lions",
-            "5": "Bears",
-            "6": "Broncos",
-            "7": "Eagles",
-            "8": "Commanders",
-            "9": "Bengals",
-            "10": "Raiders",
-            "11": "Seahawks",
-            "12": "Rams",
-            "13": "Bills"
-          },
-          "filedAt": "2026-12-09T19:21:16+00:00",
-          "firstAt": "2026-12-09T19:21:16+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 3,
-          "delta": 2,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Ariel",
           "house": false,
           "correct": 10,
@@ -24765,6 +24730,41 @@
           "badges": []
         },
         {
+          "name": "Andy S",
+          "house": false,
+          "correct": 9,
+          "missed": 4,
+          "void": 0,
+          "remaining": 2,
+          "max": 11,
+          "tb": null,
+          "sheet": {
+            "0": "Vikings",
+            "1": "Buccaneers",
+            "2": "Panthers",
+            "3": "Browns",
+            "4": "Lions",
+            "5": "Bears",
+            "6": "Broncos",
+            "7": "Eagles",
+            "8": "Commanders",
+            "9": "Chiefs",
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "Rams",
+            "13": "Bills"
+          },
+          "filedAt": "2026-12-09T19:21:16+00:00",
+          "firstAt": "2026-12-09T19:21:16+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 5,
+          "delta": -2,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Josh",
           "house": false,
           "correct": 9,
@@ -24793,8 +24793,8 @@
           "firstAt": "2026-12-09T23:50:30+00:00",
           "free": false,
           "paypal": false,
-          "rank": 6,
-          "delta": -1,
+          "rank": 5,
+          "delta": 1,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24828,8 +24828,8 @@
           "firstAt": "2026-12-09T23:16:52+00:00",
           "free": false,
           "paypal": false,
-          "rank": 6,
-          "delta": -1,
+          "rank": 5,
+          "delta": 1,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -24863,8 +24863,8 @@
           "firstAt": "2026-12-09T23:14:54+00:00",
           "free": true,
           "paypal": false,
-          "rank": 6,
-          "delta": -1,
+          "rank": 5,
+          "delta": 1,
           "state": "alive",
           "paid": false,
           "badges": []
@@ -24898,8 +24898,8 @@
           "firstAt": "2026-12-10T19:39:08+00:00",
           "free": false,
           "paypal": false,
-          "rank": 6,
-          "delta": -1,
+          "rank": 5,
+          "delta": 1,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -25626,11 +25626,10 @@
             "rightN": 6
           },
           "9": {
-            "away": 11,
-            "home": 7,
+            "away": 12,
+            "home": 6,
             "minority": "Bengals",
             "minorityWho": [
-              "Andy S",
               "Thom",
               "Mrs. Sombloski",
               "Josh",
@@ -25640,7 +25639,7 @@
             ],
             "upset": true,
             "roomUpset": true,
-            "rightN": 7
+            "rightN": 6
           },
           "10": {
             "away": 2,
@@ -25790,7 +25789,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-14T02:12:36.700720+00:00",
+  "updated": "2026-12-14T03:12:35.289949+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
