@@ -1,5 +1,5 @@
 # Adds this hour's tent readings to grow/live.json and pushes it. It makes its own small clone of the repo.
-# usage: python3 publish.py ACI_OUT GV_OUT
+# usage: python3 publish.py ACI_OUT GV_OUT [CLONE_DIR]
 #   ACI_OUT, GV_OUT: files holding the JSON lines printed by the hourly check's two read-only scripts.
 # It only ever changes grow/live.json. It holds no logins. It never force-pushes.
 import json, os, shutil, subprocess, sys, tempfile, time
@@ -72,11 +72,13 @@ def main():
     aci, gv = lines(sys.argv[1]), lines(sys.argv[2])
     if not aci and not gv:
         print('nothing to publish'); return
-    work = tempfile.mkdtemp(prefix='garden-')
-    site = os.path.join(work, 'site')
+    given = sys.argv[3] if len(sys.argv) > 3 else None     # an existing clone of the repo to use, if the caller made one
+    work = None if given else tempfile.mkdtemp(prefix='garden-')
+    site = given or os.path.join(work, 'site')
     try:
-        git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, site)
-        git('sparse-checkout', 'set', 'grow', cwd=site)
+        if not given:
+            git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, site, cwd='/')
+            git('sparse-checkout', 'set', 'grow', cwd=site)
         git('config', 'user.email', 'noreply@anthropic.com', cwd=site)
         git('config', 'user.name', 'Claude', cwd=site)
         path = os.path.join(site, FILE)
@@ -97,7 +99,7 @@ def main():
                 git('pull', '-q', '--depth', '1', '--rebase', 'origin', 'main', cwd=site)
                 time.sleep(2)
     finally:
-        shutil.rmtree(work, ignore_errors=True)
+        if work: shutil.rmtree(work, ignore_errors=True)
 
 if __name__ == '__main__':
     main()
