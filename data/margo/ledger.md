@@ -125,3 +125,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Sunday Question answers in (run Sun Dec 20): Gregg — "A Sears Silvertone electric guitar when I was 14"; Kaylani — "Barbie jeep that I could drive".
 - Tommy's call-out (is Leah awake at the end of the Bills game): no answer yet.
 - Margo call-out: Garret — real tree or fake, and who won that fight?
+
+## No. 174 · Tue Dec 15
+- Bills-game poll (where were you at the end): Tommy up every second; Ariel asleep; Kaylani and Gregg turned it off down 17 and didn't come back. Margo called them quitters.
+- Joanne · Ask Margo: "Where can I find some Christmas spirit?" Margo threw the zero-vote cookie poll and the lights poll she skipped back at her; told her to stand in the driveway for the first snow and bake anyway.
+- Luka (via Garret): front-page report on a scratch on his back that "really hurts"; the father "seemed quite inept" and made an unprintable remark about Luka and his mother.
+- Garret's call-out (real tree or fake): no answer yet.
+- Margo call-out: Gregg — best Bills quarterback before Josh Allen, and not Kelly just because everybody says it.
+- New poll: when the Christmas lights come down.
