@@ -82,3 +82,19 @@ Sources: Al Jazeera, Dec 1, https://www.aljazeera.com/news/2026/12/1/democrats-p
 <div class="sig">&mdash; Margo</div>
 
 Sources: chart values per WID via OWID as charted by Jeremy Ney (Garret sent Dec 8); estate tax $15M (2026), fewer than 0.1% of estates (1 in 1,300) in 2021, step-up untaxed — EconoFact, May 2026 (https://econofact.org/explainer/how-should-the-u-s-tax-the-great-wealth-transfer); farm/double-tax case — NFIB, Feb 2026; dispute over pre-tax measures — Brookings primer (https://www.brookings.edu/articles/measuring-income-inequality-a-primer-on-the-debate). The 24/7 Wall St. top-1%/bottom-half inheritance figures were NOT verified at the Fed and are not used.
+
+
+## Week of Dec 16 — pitch (sent Mon Dec 14, 8:30 p.m.)
+
+**Option 1 — Balcony solar: should Hochul sign it?**
+- Why now: the SUNNY Act lets New Yorkers plug up to 1,200 watts of solar panels into a wall outlet without the utility's permission (notify within 30 days; panels must be lab-certified). Hochul has until Dec. 19 to sign or veto; untouched, it becomes law (Canary Media, Dec 9, https://www.canarymedia.com/articles/balcony-solar/new-york-governor-balcony-solar-bill).
+- Case for: a system under $3,000 could save $400 to $800 a year (Solar United Neighbors, via Canary); Sen. Liz Krueger says about 10% of a monthly bill; nine states already signed similar laws, Germany has more than a million balcony systems (Stateline, Sept 30, https://stateline.org/2026/09/30/states-want-balcony-solar-safety-guidelines-havent-caught-up/); backers include Suffolk County Executive Ed Romaine, a Republican.
+- Case against: home outlets aren't built to carry power both ways, so experts warn of overloaded wires, fire and shock; utilities worry about line workers in blackouts; the safety standard is still in committee and the electrical code won't change until 2029 (Stateline); small landlords fear liability and higher insurance if a panel falls (Canary).
+- Margo's angle (either way): sign it, people are drowning in power bills; or veto it until the safety rules catch up.
+
+**Option 2 — The Ten Commandments in classrooms**
+- Why now: the Supreme Court on Monday declined to hear challenges to Texas and Louisiana laws requiring the Commandments in every public school classroom, leaving them in place; no reasons given, no national precedent (BBC, Dec 14, https://www.bbc.co.uk/news/articles/cq702ddk8w4xo).
+- Case for the laws: supporters say the Commandments are part of the country's legal and historical foundation, and teachers aren't required to teach them (PBS NewsHour, Dec 14, https://www.pbs.org/newshour/show/news-wrap-supreme-court-allows-states-to-require-ten-commandments-in-classrooms).
+- Case against: families of several faiths sued under the First Amendment; the court struck down a similar Kentucky law in 1980; Texas mandates the King James wording, one tradition's version (BBC; NPR, https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments).
+- Margo's angle (either way): keep religion off public school walls, or let states decide.
+- Note: it's Tuesday's lead as news; a Wednesday column would be opinion on it, labeled, and Wednesday's news wouldn't rerun it.
