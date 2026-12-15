@@ -211,6 +211,8 @@ An occasional signed feature where the paper makes a real prediction and lives w
 
 **`/vape/` is Garret's Vape Price Watch (Nov 21), a Black Friday price page for the Arizer Solo 2 MAX vs the PAX Plus, not part of the paper:** never link it from the paper, never edit it during an edition run, never remove its `noindex`. Its scheduled task ("Vape price watch …") rewrites `vape/prices.json` only.
 
+**`/grow/` is the public copy of the Bentham Garden Board (Garret, Dec 15: "I want my grow site live so i can share it"; "On GitHub"), not part of the paper:** never link it from the paper or from any other page, never edit it during an edition run, never remove its `noindex`. It is a read-only snapshot of his private board on claude.ai: `grow/index.html` is the board's own page plus a small script that reads `grow/data.json`. It is rebuilt from the Grow project's chat, not from here. Nothing with his name, his supply, a login or a health note goes into it.
+
 **No analytics, by decision.** Don't add a counter or suggest one.
 
 ## Design

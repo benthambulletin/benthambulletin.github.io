@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bentham Garden Board</title>
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* Public copy: the board reads a saved snapshot (data.json). Nothing here can write. */
+(function(){var DATA=null,ready=fetch('data.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){DATA=j}).catch(function(){DATA={}});
+var ro=function(){return Promise.reject(new Error('This copy is read-only'))};
+function docs(c){var o=(DATA&&DATA[c])||{};return Object.keys(o).map(function(id){return {id:id,exists:true,data:function(){return o[id]}}})}
+function doc(p){var i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1),snap=function(){var d=DATA&&DATA[c]&&DATA[c][id];return {id:id,exists:!!d,data:function(){return d}}};
+ return {onSnapshot:function(cb){ready.then(function(){cb(snap())});return function(){}},get:function(){return ready.then(snap)},set:ro,update:ro,delete:ro}}
+function q(c,ord,lim){return {orderBy:function(f,d){return q(c,[f,d||'asc'],lim)},limit:function(n){return q(c,ord,n)},where:function(){return q(c,ord,lim)},
+ onSnapshot:function(cb){ready.then(function(){var D=docs(c);if(ord){D=D.filter(function(d){return d.data()[ord[0]]!=null}).sort(function(a,b){var x=a.data()[ord[0]],y=b.data()[ord[0]];return (x<y?-1:x>y?1:0)*(ord[1]==='desc'?-1:1)})}if(lim)D=D.slice(0,lim);cb({docs:D})});return function(){}},
+ get:function(){return ready.then(function(){return {docs:docs(c)}})},add:ro,doc:function(id){return doc(c+'/'+id)}}}
+window.claude={use:function(n){return Promise.resolve(n==='db'?{collection:function(c){return q(c)},doc:doc}:null)}};})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,800;125,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and obvious — a board you can use with one thumb in the basement.
+   IDEA: a tent tag on each zipper: tap a tent, see what's happening, log right there.
+   PICTURE: colour-coded tent cards with a labelled run bar.
+   COLOUR and TYPE: deep leaf-green header, white cards, amber = flower/due, green = veg, red = warnings; Archivo + Inter.
+   LAYOUT: one column. Home = Today + Tents + Harvests. Tent page = status, to-do, log, climate, watch, history. */
+:root{color-scheme:light;--bg:#f1f3ef;--card:#fff;--ink:#142017;--mute:#5a665c;--line:#d6ded5;--leaf:#1f5a32;--field:#173f25;--amber:#a86200;--warn:#b3261e;--rh:#2b6cb0;--tmp:#8a4fc7;--tri1:#c9d2ca;--tri2:#7f9388;--cure:#8a6d3b;--tint:#f3f6f2;--ring:#b4c0b5;--sh:0 1px 2px rgba(20,32,23,.05);--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1510;--card:#172219;--ink:#e6ece5;--mute:#98a69a;--line:#29372c;--leaf:#7fc48f;--field:#09100b;--amber:#f0a83a;--warn:#ff8a80;--rh:#7fb3ef;--tmp:#c3a5f2;--tri1:#4a5a4e;--tri2:#93a79b;--cure:#c9a46a;--tint:#1d2a20;--ring:#4a5c4d;--sh:none;--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230e1510' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1510;--card:#172219;--ink:#e6ece5;--mute:#98a69a;--line:#29372c;--leaf:#7fc48f;--field:#09100b;--amber:#f0a83a;--warn:#ff8a80;--rh:#7fb3ef;--tmp:#c3a5f2;--tri1:#4a5a4e;--tri2:#93a79b;--cure:#c9a46a;--tint:#1d2a20;--ring:#4a5c4d;--sh:none;--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230e1510' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px}.sec>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font:700 17px Archivo,Inter,sans-serif;cursor:pointer;min-height:44px}.sec>summary::-webkit-details-marker{display:none}.sec>summary::after{content:'+';color:var(--mute);font-weight:400;font-size:22px;line-height:1}.sec[open]>summary::after{content:'\2212'}.sec>summary small{font:400 14px Inter,sans-serif;color:var(--mute);margin-left:auto}.sec>.in{padding:0 16px 16px}
+.reslink{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}.reslink:first-child{border-top:0;padding-top:0}.reslink:last-child{padding-bottom:0}.reslink b{display:block}.reslink small{color:var(--mute);font-size:14px}.reslink i{font-style:normal;color:var(--mute);font-size:22px}
+.res h3{font-size:17px;margin:0 0 8px}.res .card{margin-bottom:12px}.res p{margin:0 0 8px}.res ol,.res ul{margin:0;padding-left:22px}.res li{margin:0 0 7px}.res .kv{padding:9px 0;border-top:1px solid var(--line)}.res .kv:first-of-type{border-top:0;padding-top:0}.res .kv:last-child{padding-bottom:0}.res .kv b{display:block}.res .kv span{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+.mute{color:var(--mute)}.sm{font-size:14px}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--field);color:#eef3ec;padding:22px 0 18px}
+.top{position:relative;overflow:hidden;background:linear-gradient(160deg,#1d4a2b 0%,#0f2a18 100%)}
+.top .leaf{position:absolute;right:-34px;top:-6px;width:210px;color:#8fd19e;opacity:.16;transform:rotate(14deg);pointer-events:none}
+.top .wrap{position:relative}
+.top h1.mast{font:800 36px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.01em}
+.top h1.mast span{color:#9fdcae}
+.sumrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sumrow span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.1);color:#e6efe7;white-space:nowrap}
+.sumrow span b{color:#f0a83a}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:26px;font-weight:800}
+.top .sub{color:#b9c9bb;font-size:14px}
+.back{background:none;border:0;color:#eef3ec;font-weight:600;min-height:44px;padding:0;cursor:pointer;font-size:16px}
+h2{font-size:19px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.task:first-child{border-top:0;padding-top:0}.task:last-child{padding-bottom:0}
+.task input{width:30px;height:30px;margin:0;accent-color:var(--leaf);flex:none}
+.task .t{font-weight:600}.task .w{font-size:14px;color:var(--mute)}
+.task.done .t{text-decoration:line-through;color:var(--mute)}
+.when{font:700 12px Archivo,sans-serif;padding:2px 8px;border-radius:99px;margin-right:6px;white-space:nowrap;background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.when.late{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.when.soon{background:var(--tint);color:var(--mute)}
+.tents{display:grid;gap:10px}
+.tc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px 16px;cursor:pointer}
+.tc .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tc .nm{font:700 18px Archivo,sans-serif}.tc .go{color:var(--c);font-weight:700;font-size:22px;line-height:1}
+.badge{width:56px;min-height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:start;gap:1px;padding:4px 2px;font:800 17px Archivo,sans-serif;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);white-space:nowrap;overflow:hidden}
+.badge small{font:600 9.5px Inter,sans-serif;letter-spacing:.01em;white-space:normal;text-align:center;line-height:1.1;max-width:52px;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-top:4px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.dy{font:700 14px Archivo,sans-serif;margin-left:8px;color:var(--mute)}
+.nx{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{position:relative;height:8px;border-radius:99px;background:var(--tint);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c,var(--leaf));border-radius:99px}
+.bar b{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--amber) 45%,transparent)}
+.barlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;gap:8px}.barlab span{white-space:nowrap}
+.flag{margin-top:8px;font-size:14px;font-weight:600;color:var(--warn)}
+.kd{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 8px}
+.kd span{flex:1 1 auto;font-size:12px;font-weight:600;text-align:center;padding:5px 8px;border-radius:8px;background:var(--tint);color:var(--mute);white-space:nowrap}
+.kd span.ok{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
+.kd span.now{background:var(--amber);color:#1a1206}
+</style>
+<div id="app"><div id="scr">
+<header class="top"><div class="wrap">
+  <div class="row"><div id="hdl"><h1>Bentham Garden</h1></div><div class="sub" id="sync"></div></div>
+</div></header>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.act{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;cursor:pointer;padding:6px}
+.act[aria-pressed=true]{background:var(--leaf);color:var(--card);border-color:var(--leaf)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.f textarea{min-height:64px;resize:vertical}
+.drop{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);cursor:pointer;font-weight:600}
+.drop.has{border-color:var(--leaf);color:var(--ink)}
+.prev{display:flex;flex-wrap:wrap;gap:6px}.prev img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.save{background:var(--leaf);color:var(--card);border:0;border-radius:10px;min-height:50px;font-weight:700;cursor:pointer}
+.save:disabled{opacity:.55}
+.anyway{background:none;border:2px solid var(--warn);color:var(--warn);border-radius:10px;min-height:44px;font-weight:700;cursor:pointer;margin-top:8px;width:100%}
+.alarm{border:2px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.msg{font-size:14px;min-height:1.2em}.msg.err{color:var(--warn)}
+#view{padding-bottom:4px}
+.an .anv{display:flex;gap:9px;align-items:baseline;font:700 16px/1.3 Archivo,Inter,sans-serif;margin:0 0 10px}.an .anv i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.af{position:relative;padding:10px 0 10px 17px;border-top:1px solid var(--line)}.af::before{content:'';position:absolute;left:1px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--ring)}
+.af.af-good::before{background:var(--leaf)}.af.af-watch::before{background:var(--amber)}.af.af-act::before{background:var(--warn)}
+.af{padding:8px 0 8px 17px}.af::before{top:14px}.af b{display:block;font-size:14.5px;line-height:1.3}.af span{display:block;margin-top:1px;font-size:13px;line-height:1.4;color:var(--mute)}.af a{font-weight:700;color:var(--leaf);text-decoration:none;white-space:nowrap}
+.anm>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:40px;padding-top:6px;border-top:1px solid var(--line);font:700 13px Inter,sans-serif;color:var(--leaf)}.anm>summary::-webkit-details-marker{display:none}.anm>summary::after{content:'+';font-weight:400;font-size:20px;line-height:1;color:var(--mute)}.anm[open]>summary::after{content:'–'}.anm .ab{margin-top:2px}.anl{margin-top:12px}.anl .af:first-child{border-top:1px solid var(--line)}.anm .nt{margin:2px 0 6px;font-size:14px;line-height:1.5}.dx .anm:first-of-type>summary{margin-top:0}
+.ab{border-top:1px solid var(--line);padding-top:13px}.ab .abt{font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.abr{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:end;gap:10px;margin-top:10px}.abr small{font-size:12.5px;line-height:1.25;color:var(--mute);padding-bottom:15px}.abr small b{display:block;color:var(--ink);font-size:13px}
+.abs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.abs span{display:flex;flex-direction:column;align-items:center;gap:4px}.abs u{display:flex;align-items:flex-end;width:100%;height:30px;background:var(--tint);border-radius:4px;overflow:hidden;text-decoration:none}.abs u i{display:block;width:100%;background:var(--leaf);border-radius:4px 4px 0 0}.abs em{font:600 10.5px/1 Inter,sans-serif;font-style:normal;color:var(--mute)}.abs span.td em{color:var(--ink);font-weight:800}
+.ans{margin:12px 0 0;font-size:12px;line-height:1.4;color:var(--mute)}
+.top .leaf{position:absolute!important;width:0!important;height:0!important;overflow:hidden;opacity:0}
+.brand{display:flex;align-items:center;gap:8px;font:800 19px/1 Archivo,Inter,sans-serif;letter-spacing:-.01em;color:#eef3ec}.brand>span{color:#9fdcae}
+.brand .lg{flex:none;width:28px;height:28px;display:grid;place-items:center;color:#8fd19e}.brand .lg svg{width:28px;height:24px;display:block}.brand .lg img{width:28px;height:28px;object-fit:contain;display:block}
+.pt{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-top:10px}.pt b{font:800 24px/1.1 Archivo,Inter,sans-serif;color:#fff}.pt span{font-size:13.5px;color:#c9d9cc}
+.top{padding:11px 0 11px!important;background:linear-gradient(165deg,#171b17 0%,#0b0d0b 100%)!important;border-bottom:1px solid rgba(201,169,110,.34)}.top .back{min-height:34px}
+.hb{display:grid;grid-template-columns:78px minmax(0,1fr);gap:13px;align-items:center}.hb .lg{display:block;width:78px;height:78px;margin:-3px 0 -3px -4px}.hb .lg img{display:block;width:78px;height:78px}
+.bw{font:800 25px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em;color:#f3efe6}.bw span{color:#c9a96e}
+.top .hb .nd1{margin-top:7px;color:#cfc9bc}.top .hb .pt{margin:0;display:block}.top .hb .pt b{font:800 27px/1.1 Archivo,Inter,sans-serif;color:#f3efe6}.ps{margin-top:3px;font-size:13.5px;color:#cfc9bc}
+.top .sub{color:#cfc9bc}
+.bas .kv b{display:flex;justify-content:space-between;gap:12px;font-weight:500;color:var(--mute);font-size:14px}.bas .kv b i{font-style:normal;font-weight:700;color:var(--ink);text-align:right}.bas .kv{padding:7px 0}.bas h3 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:2px}.bas .mine{margin:10px 0 0;padding:9px 11px;border-radius:9px;background:var(--tint);font-size:13.5px;line-height:1.4}
+.first{margin-top:16px}.msg.gap{margin:8px 2px 0}.msg.gap:empty{display:none}.upd{margin:10px 4px 8px;font-size:12px;line-height:1.2;color:var(--mute);text-align:right}.upd.old{color:var(--amber);font-weight:600}.dyh{display:flex;align-items:baseline;gap:7px}.dyh b{font:700 24px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em}.dyh span{font-size:14px;color:var(--mute)}.dyh em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--mute);white-space:nowrap}.dyp{margin:8px 0 0;font-size:14px;line-height:1.45}.dyp b{font-weight:600}.tsp{margin:10px 0 0;font-size:14.5px;line-height:1.45}.tsp b{font-weight:600}.tsp+.rows{margin-top:10px}.tsp+.rows .rw small{flex:1 1 auto}.tsp+.rows .rw small i{display:block;font-style:normal;font-size:12px;margin-top:1px}.tsp+.rows .v{flex:none;white-space:nowrap}.dyp.mute{color:var(--mute);font-size:13px}.tph{display:grid;grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center}.tph.nop{display:block}.tc2 .tph.nop .hd{display:flex}.tc2 .tph.nop .hd em{text-align:right}.tpi{display:block;width:84px;height:84px;object-fit:cover;border-radius:12px;background:var(--tint)}.tc2 .tph .hd{display:block}.tc2 .tph .hd em{display:block;text-align:left;margin-top:1px}.tc2 .tph .sb{margin-top:2px}.tpp{margin:0 0 16px}.tpp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--tint)}.tpp figcaption{margin-top:7px;font-size:12px;color:var(--mute)}.clc{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.task .w.d{display:block;margin-top:3px;line-height:1.35}
+.tabs{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding:0 8px}
+.tabs .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 2px;border:0;background:none;color:var(--mute);font:600 13px/1 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs button[aria-current]{color:var(--leaf);font-weight:700}
+.tabs button[aria-current]::before{content:'';position:absolute;bottom:-1px;left:12%;right:12%;height:3px;border-radius:3px 3px 0 0;background:var(--leaf)}
+.tabs .ti{position:relative;display:block;width:20px;height:20px}.tabs svg{width:20px;height:20px;display:block}
+.tabs .ti b{position:absolute;top:-7px;left:11px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--amber);color:var(--card);font:700 10.5px/16px Archivo,Inter,sans-serif;text-align:center;box-sizing:border-box}
+.tabs .ti i{position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;border:2px solid var(--card)}.tabs .ti i.r{background:var(--warn)}.tabs .ti i.y{background:var(--amber)}
+.tabs.tabs-b{position:static;margin-top:28px;border-bottom:0;border-top:1px solid var(--line)}
+body.shell{overflow:hidden}
+body.shell #app{height:var(--vh);height:min(var(--vh),100dvh);display:flex;flex-direction:column;overflow:hidden}
+body.shell #scr{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.shell #scr>nav.tabs{display:none}
+body.shell .tabs.tabs-b{flex:none;margin-top:0;box-shadow:0 -6px 16px -12px rgba(0,0,0,.35)}
+body.shell #view{padding-bottom:22px}.tabs.tabs-b button{min-height:54px}.tabs.tabs-b button[aria-current]::before{bottom:auto;top:-1px;border-radius:0 0 3px 3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ent{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.ent:first-child{border-top:0;padding-top:0}
+.ent .d{font:700 13px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.ent .k{font-weight:600}.ent p{margin:2px 0;font-size:14px;white-space:pre-wrap}
+.pics{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:6px}.pics a{flex:none;scroll-snap-align:start}
+.pics img{height:110px;width:auto;max-width:180px;object-fit:cover;border-radius:8px;display:block}
+.del{background:none;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px;cursor:pointer;min-height:36px;padding:0 12px;margin-top:6px}
+.tg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px}
+.tg div{white-space:nowrap}.tg b{font:800 20px Archivo,sans-serif;display:block}.tg small{font-size:12px;color:var(--mute)}
+.note{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:15px}
+.ck{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ck:first-child{border-top:0;padding-top:0}
+.ck i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
+details.w{border-top:1px solid var(--line)}details.w:first-of-type{border-top:0}
+details.w summary,details.add summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+details.w summary::-webkit-details-marker,details.add summary::-webkit-details-marker{display:none}
+details.w summary::after,details.add summary::after{content:"+";color:var(--mute);font-size:20px}
+details[open].w summary::after,details[open].add summary::after{content:"–"}
+details.add summary{color:var(--leaf)}
+details.w p{margin:0 0 10px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
+.stats div{font:800 22px/1 Archivo,sans-serif;white-space:nowrap}.stats small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--k)}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--leaf);color:var(--leaf);font-weight:600;cursor:pointer;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.runs td:first-child,.runs td:nth-child(2){white-space:normal}.runs td:nth-child(2){font-size:13.5px;color:var(--mute)}
+tr.best td{background:color-mix(in srgb,var(--amber) 10%,transparent)}tr.hs td{border-bottom:0;padding-bottom:2px}tr.sb2 td{white-space:normal;font-size:12.5px;line-height:1.4;color:var(--mute);padding-top:0}td small.rn{display:block;font-size:12px;color:var(--mute);white-space:normal}
+.btn2{display:block;width:100%;min-height:48px;margin-top:12px;border:1px solid var(--c,var(--leaf));color:var(--c,var(--leaf));background:var(--card);border-radius:10px;font-weight:700;cursor:pointer}
+.warnb{border-color:var(--warn);color:var(--warn)}
+.ask{border:2px solid var(--amber)}.row2{display:grid;gap:8px;margin-top:4px}
+.mic{min-width:64px;min-height:48px;border:1px solid var(--leaf);color:var(--leaf);background:var(--card);border-radius:10px;font-weight:700;cursor:pointer}
+.sayprev{margin-top:10px}.sayline{font-weight:700;color:var(--leaf)}
+.msnl{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
+footer{padding:22px 0 40px;font-size:13px;color:var(--mute)}
+
+/* polish pass: one type scale, one card, one row style */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{padding:20px 0 16px}.top h1.mast{font-size:30px}.top h1{font-size:24px;line-height:1.15}.top .sub{margin-top:4px}
+h2{font:700 12.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:28px 2px 10px}
+.card,.sec,.tc{border-radius:16px;box-shadow:var(--sh)}
+.sub2{font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);padding:14px 0 2px;margin-top:6px;border-top:1px solid var(--line)}
+.sub2+.task{border-top:0}
+.task{gap:14px;align-items:center;padding:12px 0}
+.task input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--ring);border-radius:50%;background:var(--card);cursor:pointer}
+.task input:checked{background:var(--leaf) var(--check) center/15px no-repeat;border-color:var(--leaf)}
+.tb{display:grid;gap:2px}
+.task .t{font-weight:600;line-height:1.3;text-wrap:pretty}
+.task .w{font-size:13.5px;line-height:1.4;color:var(--mute)}
+.task .w .late{color:var(--warn);font-weight:600}.task .w .now{color:var(--amber);font-weight:600}
+.tents{gap:10px}
+.tc{display:block;border:1px solid var(--line);border-left:1px solid var(--line);padding:14px 16px 15px}
+.tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tc-size{display:inline-flex;align-items:center;gap:7px;font:700 12.5px/1 Archivo,Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.tc-size i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tc-size small{font:500 12.5px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+.tc-stage{font-size:13px;color:var(--mute);text-align:right}
+.tc-name{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 19px/1.2 Archivo,Inter,sans-serif;margin-top:8px;text-wrap:balance}
+.tc-name .go{color:var(--ring);font-weight:400;font-size:22px;line-height:1}
+.tc .bar,.tc .barlab{display:none}
+.tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tf>span{display:block;min-width:0}
+.tf small,.tnext small{display:block;font:700 10.5px/1 Archivo,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tf b{display:block;font:700 18px/1.2 Archivo,Inter,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.tf em{display:block;font-style:normal;font-size:12px;line-height:1.3;color:var(--mute);margin-top:2px}
+.tf.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.tf b .tr{font-style:normal;font-weight:500;font-size:15px;color:var(--mute);margin-left:5px}
+.st{display:block;margin-top:12px}
+.st i{display:block;height:6px;border-radius:3px;background:var(--c)}
+.st span{display:block;margin-top:7px;font-size:13.5px;line-height:1.35;font-weight:600;color:var(--c)}
+.st-green span{font-weight:500;color:var(--mute)}
+.st-yellow i{background:#e3a008}
+.top{padding:26px 0 20px;background:radial-gradient(120% 140% at 0% 0%,#24583a 0%,#143522 55%,#0c2114 100%)}
+.top .leaf{right:-26px;top:-2px;width:230px;opacity:.13}
+.top h1.mast{font-size:32px;letter-spacing:-.015em}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tl{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:13px;line-height:1;color:#d7e4d9}
+.tl b{font:700 13.5px/1 Archivo,Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.tl i{width:8px;height:8px;border-radius:50%}
+.tl.r i{background:#ff7a66}.tl.y i{background:#f2c14e}.tl.g i{background:#7fd596}
+.card.compact{padding-top:12px;padding-bottom:12px}
+.card.compact .task{padding:8px 0;gap:11px}
+.card.compact .task input{width:21px;height:21px}
+.card.compact .task input:checked{background-size:12px}
+.card.compact .task .t{font-size:14.5px;font-weight:500;line-height:1.3}
+.card.compact .task .w{font-size:12.5px}
+.card.compact .sub2{padding-top:11px;font-size:10.5px}
+.ll{display:block;margin-top:5px;font-size:12.5px;color:var(--mute)}
+.dx .st span small{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.35;color:var(--mute)}
+.ent .del{border:0;background:none;padding:4px 0;font-size:12px;font-weight:400;color:var(--mute);text-decoration:underline;opacity:.8}
+.nd1{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px;font-size:13.5px;color:#c9d9cc}
+.nd1>span{margin-right:2px}.nd1 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.nd1 button{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px 6px 10px;border:0;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font:700 13.5px/1 Archivo,Inter,sans-serif;cursor:pointer}
+.nd1 .r i{background:#ff7a66}.nd1 .y i{background:#f2c14e}.nd1 .g i{background:#7fd596}
+.nums.old b{color:var(--mute)!important}.tc2 .cap .stale{color:var(--amber)}
+.card.seed1{display:flex;flex-direction:column;gap:3px;padding-top:13px;padding-bottom:13px;font-size:14.5px}
+.card.seed1 b{font:700 16px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;margin-right:6px}.card.seed1 small{font-size:12.5px;color:var(--mute)}
+.cta em .now{color:var(--amber);font-weight:600}
+.card.rot{padding:14px 14px 13px}.card.rot svg{display:block;width:100%;height:auto}
+.rot .rl{font:600 11px Inter,sans-serif;fill:var(--mute)}.rot .rn{font:700 11.5px Archivo,Inter,sans-serif;fill:var(--ink)}.rot .rt{font:700 10.5px Inter,sans-serif;fill:var(--ink)}
+.rot .rb{font:700 11px Inter,sans-serif;fill:var(--card)}.rot .rb.k{fill:var(--ink)}
+.rot .rhit{cursor:pointer;outline:none}.rot .rhit:focus-visible{outline:3px solid var(--amber);outline-offset:-2px}
+.rk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--mute)}
+.rk span{display:inline-flex;align-items:center;gap:5px}.rk i{width:14px;height:10px;border-radius:3px;background:var(--leaf)}.rk i.rv{opacity:.42}.rk i.rdr{background:repeating-linear-gradient(45deg,var(--leaf) 0 2px,color-mix(in srgb,var(--leaf) 22%,transparent) 2px 5px)}
+.rd{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.rd .rh{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:32px}.rd .rh b{font:700 14px Archivo,Inter,sans-serif}.rd .rh span{font-size:12px;color:var(--mute)}
+.rd .rh button{background:none;border:0;padding:6px 0 6px 12px;font:700 13px Inter,sans-serif;color:var(--leaf);cursor:pointer;min-height:36px}
+.rm{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;padding:3px 0;font-size:14px;line-height:1.35}.rm b{font-weight:700;font-variant-numeric:tabular-nums}.rm.now b,.rm.now span{color:var(--mute)}
+.rs{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--mute)}
+.rs i{display:inline-block;vertical-align:middle;margin-right:5px}.rs i.oh{width:14px;height:8px;border-radius:4px;background:var(--cure)}.rs i.nj{width:10px;height:10px;border-radius:50%;border:3px solid var(--cure);box-sizing:border-box}
+.rs b{color:var(--ink);font-weight:600}.rs strong{color:var(--warn)}.rs .ok{color:var(--leaf);font-weight:600}
+.mrc{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:10px}
+.mrc span{padding:5px 10px;border-radius:12px;background:color-mix(in srgb,var(--leaf) 15%,transparent);color:var(--leaf);font-size:12.5px;font-weight:600;line-height:1.3}
+.mrc span.un{background:var(--tint);color:var(--mute);text-decoration:line-through}
+.mrc button{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:12.5px;padding:6px 6px;cursor:pointer}
+.tc2{border-left:5px solid var(--c);padding:13px 14px 13px 13px;text-align:left}
+.tc2 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tc2 .hd b{font:700 21px/1.15 Archivo,Inter,sans-serif;letter-spacing:-.01em}
+.tc2 .hd em{font-style:normal;font-size:13px;line-height:1.3;color:var(--mute);text-align:right}
+.tc2 .sb{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.nums>span{display:block;min-width:0;padding:9px 10px 8px;border-radius:10px;background:var(--tint)}
+.nums b{display:block;font:700 22px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.nums b i{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
+.nums small{display:block;margin-top:6px;font:700 10.5px/1 Archivo,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.nums em{display:block;font-style:normal;font-size:11.5px;line-height:1.2;color:var(--mute);margin-top:4px}
+.tc2 .cap{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.tc2 .cap b{font-weight:700;color:var(--ink)}
+.tl2{display:block;margin-top:13px}
+.trk{display:block;position:relative;height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
+.trk b{position:absolute;top:0;bottom:0;right:0;background:color-mix(in srgb,var(--amber) 38%,transparent)}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--leaf)}
+.tll{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:7px;font-size:14px;line-height:1.3}
+.tll b{font-weight:700}
+.tll em{flex:none;font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.kd2{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.kd2 span{flex:1 1 auto;font-size:12.5px;font-weight:600;text-align:center;padding:6px 6px;border-radius:8px;background:var(--tint);color:var(--mute);white-space:nowrap}
+.kd2 .ok{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
+.kd2 .now{box-shadow:inset 0 0 0 2px var(--amber);color:var(--ink)}
+.kd2 .late{background:var(--warn);color:var(--card)}
+.ctas{display:block;margin-top:12px}
+.cta{display:flex;align-items:baseline;gap:9px;padding:9px 11px;border-radius:10px;font-size:14px;line-height:1.3;margin-top:8px}
+.cta:first-child{margin-top:0}
+.cta>span{min-width:0}
+.cta i{flex:none;width:9px;height:9px;border-radius:50%;transform:translateY(-1px)}
+.cta.r{background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--warn);font-weight:600}.cta.r i{background:var(--warn)}
+.cta.y{background:color-mix(in srgb,var(--amber) 16%,transparent);font-weight:600}.cta.y i{background:var(--amber)}
+.cta.g{padding:0 2px}
+.cta.g small{flex:none;font:700 10.5px/1 Archivo,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cta.g em{font-style:normal;color:var(--mute);font-size:13px;margin-left:7px;white-space:nowrap}
+.cta em .late{color:var(--warn);font-weight:600}.cta em .now{color:var(--amber);font-weight:600}
+.nextup{margin-top:12px;font-size:13.5px;color:#c9d9cc}
+.seedline{display:block;padding-top:12px;margin-top:4px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.4;color:var(--mute)}
+.seedline b{display:block;font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.seedline strong{color:var(--warn)}
+.ctl{margin-top:12px;font-size:13.5px;line-height:1.4}
+.ctl b{font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.grp{display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;font:700 10.5px/1 Archivo,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gh em{font:400 12px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;font-style:normal}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.big>span{display:block;min-width:0}
+.big b{display:block;font:700 22px/1.1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.big b .tr{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-left:5px}
+.big small{display:block;margin-top:5px;font-size:12.5px;font-weight:600}
+.big em{display:block;font-style:normal;font-size:12px;line-height:1.3;color:var(--mute);margin-top:1px}
+.rows{display:block;margin-top:10px}
+.big+.rows{margin-top:14px}
+.rw{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px;line-height:1.3}
+.rows .rw:first-child{border-top:0;padding-top:0}.rows .rw:last-child{padding-bottom:0}
+.rw small{flex:none;font-size:13.5px;color:var(--mute)}
+.rw .v{text-align:right;min-width:0}
+.rw .v b{font-weight:600}
+.rw .v em{font-style:normal;color:var(--mute);font-size:13px;margin-left:7px;white-space:nowrap}
+.rw .v em .late{color:var(--warn);font-weight:600}.rw .v em .now{color:var(--amber);font-weight:600}
+.card.seeds .rw{font-size:15px;padding:9px 0}.card.seeds .rw small{font-size:15px;color:inherit;font-weight:600}
+.card.seeds .rw .v b{font:700 16px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.card.seeds .rw:first-child{border-top:0;padding-top:0}
+.seedfoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:11px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.seedfoot .ok{font-weight:600;color:var(--leaf)}.seedfoot strong{color:var(--warn)}
+.needs{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.nd{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:11px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#dbe7dd;font-size:14px;line-height:1.3;cursor:pointer}
+div.nd{cursor:default}
+.nd i{flex:none;width:8px;height:8px;border-radius:50%;transform:translateY(-1px)}
+.nd.r i{background:#ff7a66}.nd.y i{background:#f2c14e}.nd.g i{background:#7fd596}
+.nd b{flex:none;font:700 14px/1.3 Archivo,Inter,sans-serif;color:#fff}
+.nd span{min-width:0}
+.dx .st{margin-top:0}.dx .st span{font-size:15px}
+.iss{margin-top:6px}
+.is{display:flex;gap:11px;padding:12px 0;border-top:1px solid var(--line)}.iss .is:first-child{border-top:0}
+.is>i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px}
+.is b{font-weight:650;line-height:1.3;display:block}
+.is p{margin:3px 0 0;font-size:14px;line-height:1.45}
+.is .why{color:var(--mute)}
+.rg{display:flex;gap:6px;margin-bottom:6px}
+.rg button{flex:1;min-height:38px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer}
+.rg button[aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:var(--ring)}
+.ct{display:flex;align-items:baseline;gap:8px;margin:16px 0 6px;font:700 15px/1.2 Archivo,Inter,sans-serif}
+.ct small{font:400 12.5px/1.3 Inter,sans-serif;color:var(--mute)}
+.cw{position:relative}.cw svg,.card>svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg .ax{font:11px Inter,sans-serif;fill:var(--mute)}svg .lab{font:700 12px Archivo,Inter,sans-serif;fill:var(--ink)}
+.tip{position:absolute;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:var(--card);font-size:12.5px;line-height:1;padding:6px 8px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.key{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:6px;vertical-align:-1px}
+.wstrip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.wstrip i{height:14px;border-radius:4px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line)}
+.wstrip i.on{background:var(--rh);box-shadow:none}
+.lm{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
+.lmw{display:grid;gap:4px;justify-items:center}.lmw small{font-size:11.5px;color:var(--mute);line-height:1}
+.lmg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%}
+.lmg span{display:grid;place-items:center;aspect-ratio:1.25;border-radius:4px;background:color-mix(in srgb,var(--leaf) var(--a),var(--card))}
+.lmg b{font:700 12.5px/1 Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.lmg span.ok{box-shadow:inset 0 0 0 2px var(--leaf)}
+.lmt b{display:block;font-size:14.5px;line-height:1.3}.lmt p{margin:4px 0 0;font-size:13px;line-height:1.4}
+.li{display:inline-block;width:15px;height:15px;margin-left:7px;vertical-align:-2px}.li.on{color:var(--amber)}.li.off{color:var(--mute)}#hdl .li.on{color:#f0a83a}#hdl .li.off{color:#c9d9cc}
+.at{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.at small{position:relative;padding-left:16px;font:600 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.at small::before{content:'';position:absolute;left:1px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--ring)}
+.at-good small::before{background:var(--leaf)}.at-watch small::before{background:var(--amber)}.at-act small::before{background:var(--warn)}
+.at b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}.at b em{font-style:normal;font-weight:400;color:var(--mute);margin-left:7px;white-space:nowrap}
+.at span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}.at a{font-weight:700;color:var(--leaf);text-decoration:none;white-space:nowrap}
+.atg{margin:12px 0 0;font:600 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.atg+.af{border-top:0;padding-top:4px}.chg>summary{list-style:none;cursor:pointer;padding:8px 0 8px 17px;border-top:1px solid var(--line);font:600 13px Inter,sans-serif;color:var(--leaf)}.chg>summary::-webkit-details-marker{display:none}.chg[open]>summary{display:none}
+.phb{display:block;width:100%;aspect-ratio:3/2;margin:10px 0 14px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--line);cursor:zoom-in}.phb img{display:block;width:100%;height:100%;object-fit:cover}.phb:empty{display:none}
+.tpb{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 12px;background:var(--line)}
+.lb{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:10px;padding:6px;background:rgba(10,14,11,.93);cursor:zoom-out}.lb img{max-width:100%;max-height:78vh;border-radius:12px}.lb span{font-size:13px;color:#dfe7e1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;font:600 12px/1.2 Inter,sans-serif;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--leaf)}.chip.c-yellow i{background:var(--amber)}.chip.c-red i{background:var(--warn)}
+.tpw{position:relative;display:block}.tpw .chip{position:absolute;left:10px;top:10px;box-shadow:0 1px 4px rgba(0,0,0,.3)}.tpw.nop .chip{position:static;box-shadow:none;margin-bottom:8px}
+.tc3 .hd{align-items:center}.tc3 .ctas{margin-top:10px}
+.tc3 .nums{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:11px}.tc3 .nums>span{display:flex;align-items:baseline;gap:5px;padding:0;background:none;border:0;border-radius:0}
+.tc3 .nums .n-temp small,.tc3 .nums .n-humidity small{display:none}.tc3 .nums .n-vpd small{order:-1;text-transform:uppercase;font-weight:600;font-size:11.5px;letter-spacing:.04em}
+.tc3 .nums b{font-size:21px}.tc3 .nums small{margin:0;font:500 12.5px/1 Inter,sans-serif;letter-spacing:0;color:var(--mute)}.tc3 .nums em{margin:0;font-size:11.5px}
+.nd1.upd2{font-size:13.5px}.nd1.upd2.old{color:#f2c14e;font-weight:600}.nd1.upd2+.nd1{margin-top:9px}
+.wk>small{display:block;font:600 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.wkb{margin:6px 0 0;font-size:15.5px;font-weight:600;line-height:1.4}
+.wk h3{margin:14px 0 4px;font:600 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.wk ul{margin:0;padding-left:18px}.wk li{margin:4px 0;font-size:14px;line-height:1.45}.wk details{margin-top:10px}
+.phs{display:flex;gap:8px;margin:-4px 0 14px}.phs button{flex:1 1 0;min-width:0;padding:0;border:0;background:none;cursor:zoom-in;text-align:center}.phs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--line)}.phs small{display:block;margin-top:3px;font-size:11.5px;color:var(--mute)}
+.tdl{padding-top:6px;padding-bottom:6px}.tdr{border-top:1px solid var(--line)}.tdl>.tdr:first-child{border-top:0}
+.tdr>summary,.tds{display:grid;grid-template-columns:86px minmax(0,1fr) 14px;gap:10px;align-items:start;padding:11px 0;list-style:none;font-size:14.5px;line-height:1.35}
+.tdr>summary{cursor:pointer}.tdr>summary::-webkit-details-marker{display:none}.tdr>summary::after{content:'+';color:var(--mute);font-size:18px;line-height:1.1;text-align:right}.tdr[open]>summary::after{content:'–'}
+.tdr b{font-weight:700;font-variant-numeric:tabular-nums}.tdr b.past{color:var(--mute);font-weight:600}.tdr span{font-weight:600}.tdr small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--mute)}
+.tdr p{margin:0 0 12px 96px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tdm{border-top:1px solid var(--line)}.tdm>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;font:700 13px Inter,sans-serif;color:var(--leaf)}.tdm>summary::-webkit-details-marker{display:none}.tdm>summary::after{content:'+';font-weight:400;font-size:20px;color:var(--mute)}.tdm[open]>summary::after{content:'–'}
+.plr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.plr:first-child{border-top:0;padding-top:2px}.plr:last-child{padding-bottom:2px}
+.plr b{display:block;font-size:15px;font-weight:600;line-height:1.3}.plr small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mute)}
+.plr>span{flex:0 0 42%;text-align:right;font-size:13.5px;line-height:1.35}.plr>span em{display:block;font-style:normal;color:var(--mute);font-size:12.5px}.plr>span.open{color:var(--amber);font-weight:600}
+div.card+details.sec{margin-top:22px}
+.pb{margin-top:2px}
+.pbi{display:flex;gap:11px;padding:9px 0;border-top:1px dashed var(--line)}.pb .pbi:first-child{border-top:0}
+.pbi>i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;box-shadow:inset 0 0 0 2px var(--ring)}
+.pbi.on>i{background:var(--leaf);box-shadow:none}
+.pbi b{display:block;font-weight:600;font-size:14.5px;line-height:1.3}
+.pbi span{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+.pbi p{margin:3px 0 0;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.tnext{display:flex;gap:10px;align-items:baseline;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.tnext .t{flex:1;min-width:0;font-weight:600}.tnext .w{color:var(--mute);white-space:nowrap}
+.tnext .late{color:var(--warn);font-weight:600}.tnext .now{color:var(--amber);font-weight:600}
+.bar{display:block;height:6px;border:0;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);margin-top:12px}
+.barlab{display:flex;margin-top:6px}
+.flag{display:block;margin-top:10px;font-size:13.5px}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;margin-top:8px}
+.tg b{font-size:21px;font-variant-numeric:tabular-nums}
+.tg div:nth-child(4){grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tg div:nth-child(4) b{display:inline}
+.note{border-radius:12px;padding:12px 14px;line-height:1.45}
+.note b{font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:5px}
+.sec>summary{font-size:16px;padding:15px 16px}
+.btn2{border-radius:12px}
+.reslink b{font-weight:600}
+#say{border-radius:12px}
+#saymsg:empty,.sayprev:empty{display:none}
+#sayf .msg{margin-top:8px}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
+<main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
+</div><nav class="tabs tabs-b" aria-label="Sections"><div class="in" id="tabs2"></div></nav></div>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fd=(s,o)=>pd(s).toLocaleDateString(undefined,o||{weekday:'short',month:'short',day:'numeric'});
+const md=s=>fd(s,{month:'short',day:'numeric'});
+const cmpDate=(a,b)=>(a.date||'').localeCompare(b.date||'');
+const SQ={'4x4':16,'3x3':9,'2x3':5,'2x2':4};
+const ACTS=[['spray','Spray'],['water','Water'],['photo','Photo'],['feed','Feed / amend'],['scope','Scope check'],['note','Note']];
+const AMBER_GOAL=15;
+let tents=[],events=[],logs=[],runs=[],env={},db=null,assets=null,loaded=false,liveAll=[],seeds=null;
+let plan=null;let weekly=null;let plants=[];let ctrlP=null;let changes=[];
+let files=[],act=null,armed=false,saving=false,showDone=false,dateDirty=false,flash={},keep={},keepRoute=null,pending=false;
+
+const sorted=()=>tents.slice().sort((a,b)=>(a.order??9)-(b.order??9));
+const tById=id=>tents.find(t=>t.id===id);
+const tName=id=>{const t=tById(id);return t?(t.size||id):String(id||'').replace('x','×')};
+const sqOf=k=>{const t=tById(k);if(t&&Number(t.sqft))return Number(t.sqft);const z=String(t?(t.size||t.id):(k||'')).replace('×','x').split(' ')[0];return SQ[z]||SQ[k]||0};
+const dayOf=t=>t.startDate?dd(t.startDate,today())+(Number(t.dayOffset)||0):null;
+const route=()=>{const m=/^#tent-([A-Za-z0-9-]+)$/.exec(location.hash);return m&&tById(m[1])?m[1]:null};
+const resRoute=()=>{const m=/^#res-([a-z-]+)$/.exec(location.hash);return m&&RES[m[1]]?m[1]:null};
+/* four tabs along the bottom; tent pages and guide pages open on top of them */
+const hb=inner=>`<div class="hb"><span class="lg"><img src="logo.png" alt="" width="78" height="78"></span><div>${inner}</div></div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
+/* Tent photos, newest first, at most four per tent. To add one: crop to 1200x900 JPEG, save as photos/<tent id>-MMDD.jpg,
+   put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
+const PHOTOS={'4x4':[{src:'photos/4x4-1213.jpg',d:'2026-12-13'}],'seedlings':[{src:'photos/seedlings-1213.jpg',d:'2026-12-13'}],'aci632':[{src:'photos/aci632-1213.jpg',d:'2026-12-13'}]};
+const phs=id=>{const p=PHOTOS[id];return (!p?[]:Array.isArray(p)?p:[p]).slice(0,4)};
+const TABS=[['tents','Tents'],['plan','Plan'],['guides','Guides']];let lastTab='tents';
+const tab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'tents'};
+const rkey=()=>route()||resRoute()||'tab-'+tab();
+const TICON={tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<path d="M4 6.5h9M8.5 12H20M4 17.5h7.5" stroke-width="2.6"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
+function drawTabs(){const cur=route()?'tents':resRoute()?'guides':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
+  const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='tents'&&dot?`<i class="${dot}"></i>`:''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='tents'&&dot?'<span class="vh">, a tent needs you</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
+
+/* stage guide: one source for targets */
+const GUIDE={
+  veg:{name:'Veg',day:[75,82],night:[68,75],rh:[55,70],watch:[
+    ['Spider mites','Pale speckles (stippling) on leaf tops, fine webbing at tips. Scope 3–4 leaf undersides twice a week — eggs are tiny clear spheres.'],
+    ['Overwatering','Leaves droop and feel firm, soil stays dark for days. Let the top inch dry before watering.'],
+    ['Light stress','Bleached or tacoed leaves near the top — raise the light or dim it.']]},
+  early:{name:'Early flower (weeks 1–4)',day:[72,80],night:[65,72],rh:[45,55],watch:[
+    ['Stretch','Plants can double in height. Keep tops off the light; tie down or tuck, don’t top now.'],
+    ['Nanners / male flowers','Yellow banana shapes or little ball sacs at bud sites. Pinch off and mist the spot; check daily for a week.'],
+    ['Light leaks','Any light in the dark period can cause nanners. Dark test: lights off, wait 2 min — if you can see your hand, it’s too bright.']]},
+  late:{name:'Late flower (week 5 on)',day:[68,78],night:[62,70],rh:[40,55],watch:[
+    ['Bud rot','Starts inside the cola at the stem. A single brown, dead-looking leaf poking out of a fat bud, or gray fuzz inside. Cut it out with a margin and get humidity down.'],
+    ['Trichomes (harvest timing)','Scope the calyxes, not sugar leaves. Mostly cloudy with 10–20% amber = harvest. Pistil color is not reliable.'],
+    ['Nanners','Stress can still cause them late. Pinch off any yellow banana shapes.'],
+    ['Fade','Yellowing fan leaves now is normal — leave them.']]},
+  curing:{name:'Curing',rh:[58,62],rhLabel:'Inside the jar',watch:[
+    ['Smell','Hay or ammonia = too wet. Lid off an hour or two.'],
+    ['Jar humidity','58–62%. Crispy buds = too dry, add a 62% Boveda.'],
+    ['Burping','Week 1: once or twice a day, 10–15 min. Week 2: daily. Weeks 3–4: every few days.']]},
+  drying:{name:'Drying',day:[58,65],night:[58,65],rh:[55,62],watch:[
+    ['Too fast','Leaves crispy within 3–4 days = too dry/warm. Aim 60°F / 60% RH, 10–14 days.'],
+    ['Mold','Musty smell or fuzz on buds — more airflow, never fans blowing directly on buds.'],
+    ['Done?','Small stems snap instead of bend. Then into jars.']]},
+  resting:{name:'Soil resting',watch:[
+    ['Moisture','Keep the soil lightly moist, never soggy, so the amendments break down.'],
+    ['Pests','Leave the tent lit and empty so any leftover mites starve. Wipe poles and corners.']]}
+};
+/* stage goals, with seedling goals for a tent whose stage says seedling, and per-tent overrides in tent.goals */
+const SEEDG={day:[72,84],night:[66,78],rh:[65,85],vpd:[0.4,0.8]};
+function guideOf(t){const g=GUIDE[stageKey(t)];if(!g)return g;const o=/seedling/i.test(t?.stage||'')?SEEDG:null,c=['drying','curing','resting'].includes(stageKey(t))?null:(t?.goals||null);return o||c?{...g,...(o||{}),...(c||{})}:g}
+/* the temperature goal that applies at a moment: day or night by the light schedule, or the whole span when the tent has no schedule */
+function tempGoal(t,ms){const g=guideOf(t);if(!g)return null;const lit=litAt(t,ms);return lit===false?(g.night||g.day):lit===true?(g.day||g.night):(g.day&&g.night?[Math.min(g.day[0],g.night[0]),Math.max(g.day[1],g.night[1])]:g.day||g.night||null)}
+function vpdGoal(t){const b=basOf(t);if(b)return b.vpd;const g=guideOf(t);return (g&&g.vpd)||VPDG[stageKey(t)]}
+function stageKey(t){const s=(t?.stage||'').toLowerCase();if(/cur/.test(s))return'curing';if(/dry/.test(s))return'drying';if(/rest|empty/.test(s))return'resting';if(/flower/.test(s)){const n=dayOf(t);return /late/.test(s)||(n!=null&&n>=35)?'late':'early'}if(/veg|seed/.test(s))return'veg';return null}
+const isFlower=t=>/early|late/.test(stageKey(t)||'');
+const rng=r=>r?`${r[0]}–${r[1]}`:'—';
+function tColor(t){const k=stageKey(t);if(/fruit/i.test(t.stage||''))return'var(--rh)';return isFlower(t)?'var(--amber)':k==='veg'?'var(--leaf)':k==='curing'||k==='drying'?'var(--cure)':'var(--mute)'}
+function defaultAct(t){const k=stageKey(t);return k==='veg'?'spray':isFlower(t)?'photo':'note'}
+const sprayAllowed=t=>!isFlower(t)&&!['curing','drying','resting'].includes(stageKey(t))&&t.group!=='jar';
+
+/* readings: newest of controller export and manual logs */
+const logTime=l=>l.date===ymd(new Date(l.ts||0))?l.ts:pd(l.date).getTime()+12*36e5;
+function readings(id,since){
+  const a=(env[id]?.points||[]).map(p=>({t:p[0],f:p[1],h:p[2],hx:p[3]??null,src:'export'}));
+  logs.filter(l=>l.tent===id&&(l.temp!=null||l.rh!=null)).forEach(l=>a.push({t:logTime(l),f:l.temp??null,h:l.rh??null,src:'you'}));
+  return a.filter(r=>!since||r.t>=since).sort((x,y)=>x.t-y.t);
+}
+const latest=id=>{const r=readings(id);return r.length?r[r.length-1]:null};
+const clk=ms=>{const d=new Date(ms),t=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}).toLowerCase();return ymd(d)===today()?t:d.toLocaleDateString(undefined,{weekday:'short'})+' '+t};
+const ago=t=>{const h=(Date.now()-t)/36e5;return h<1?Math.max(1,Math.round(h*60))+' min ago':h<24?Math.round(h)+'h ago':Math.round(h/24)+'d ago'};
+
+/* shared bits */
+function whenTag(d,soft){const n=dd(today(),d);if(n<0)return`<span class="${soft?'now':'late'}">Overdue</span>`;if(n===0)return`<span class="now">Today</span>`;if(n===1)return`Tomorrow`;return esc(fd(d))}
+function taskRow(e,showTent,full){const m=[showTent&&e.tent&&tById(e.tent)?esc(tName(e.tent)):'',e.done||!e.date?'':whenTag(e.date,!e.product),!showTent&&e.detail?esc(e.detail):''].filter(Boolean).join(' · ');return `<label class="task ${e.done?'done':''}"><input type="checkbox" data-ev="${esc(e.id)}" ${e.done?'checked':''}><span class="tb"><span class="t">${esc(e.title)}</span>${m?`<span class="w">${m}</span>`:''}${full&&showTent&&e.detail?`<span class="w d">${esc(e.detail)}</span>`:''}</span></label>`}
+/* trend vs the reading about 3 hours earlier; last or current lights-off humidity range */
+function trend(id,k,th){const a=readings(id).filter(x=>x[k]!=null);if(a.length<2)return'';const l=a[a.length-1],p=a.filter(x=>l.t-x.t>=2*36e5&&l.t-x.t<=5*36e5).pop();if(!p)return'';const d=l[k]-p[k];return d>=th?'↑':d<=-th?'↓':'→'}
+const nightPeak=(id,V,b,open)=>{const tail=open?null:readings(id,b).find(x=>x.t>b&&x.t<=b+70*6e4&&x.hx!=null);return Math.max(...V.map(x=>x.hx??x.h),tail?tail.hx:-Infinity)};
+function nightRange(t){const on=t.lightsOn??10,off=t.lightsOff??22,len=((on-off+24)%24)||12,n=new Date(),d=new Date(n);d.setHours(on,0,0,0);if(d>n)d.setDate(d.getDate()-1);
+  const lastOn=d.getTime(),h=n.getHours()+n.getMinutes()/60,dark=off>on?(h>=off||h<on):(h>=off&&h<on);let a,b,now=false;
+  if(dark){const o=new Date(n);o.setHours(off,0,0,0);if(o>n)o.setDate(o.getDate()-1);a=o.getTime();b=n.getTime();now=true}else{b=lastOn;a=b-len*36e5}
+  let V=readings(t.id,a).filter(x=>x.t<=b&&x.h!=null);
+  if(now&&!V.length){b=lastOn;a=b-len*36e5;now=false;V=readings(t.id,a).filter(x=>x.t<=b&&x.h!=null)}
+  return V.length?{lo:Math.round(Math.min(...V.map(x=>x.h))),hi:Math.round(nightPeak(t.id,V,b,now)),now}:null}
+/* attention level for a tent card: red = act now, yellow = something today or drifting, green = on track */
+function attention(t){const R=[],Y=[],td=today(),g=guideOf(t),r=latest(t.id),age=r?Date.now()-r.t:null,fresh=r&&age<864e5,k=stageKey(t),fl=isFlower(t),dry=k==='drying',grow=fl||k==='veg';
+  /* climate and equipment first */
+  if(fresh&&r.f!=null){const tg=tempGoal(t,r.t);
+    if(grow&&(r.f>85||r.f<60))R.push('Temp '+Math.round(r.f)+'°');
+    else if(dry&&tg&&(r.f>tg[1]+5||r.f<tg[0]-5))R.push('Temp '+Math.round(r.f)+'°, goal '+rng(tg));
+    else if(dry&&tg&&(r.f>tg[1]+1||r.f<tg[0]-1))Y.push('Temp '+Math.round(r.f)+'°, goal '+rng(tg))}
+  if(fresh&&r.h!=null&&g&&g.rh){const o=r.h-g.rh[1],u=g.rh[0]-r.h,lab='Humidity '+Math.round(r.h)+'%, goal '+rng(g.rh);
+    const seed=/seed/i.test(t.stage||'');
+    if(seed){if(r.h>=95)Y.push(lab);else if(u>5)Y.push(lab)}
+    else if(o>=10)R.push(lab);else if(o>3)Y.push(lab);
+    else if(dry&&u>=8)R.push(lab);else if(dry&&u>3)Y.push(lab);
+    /* veg in a winter basement runs in the mid 40s and grows fine; yellow is for a tent dry enough to act on */
+    else if(k==='veg'&&r.h<40)Y.push(lab)}
+  const nt=fresh&&fl?nightRange(t):null;if(nt&&g&&g.rh&&nt.hi-g.rh[1]>3)Y.push((nt.now?'Tonight':'Last night')+' up to '+nt.hi+'%, goal '+rng(g.rh));
+  const lf=lightFault(t);if(lf)R.push(lf);
+  const pg=progFault(t);if(pg)(pg.lvl==='red'?R:Y).push(pg.title);
+  const fg=fanProgFault(t);if(fg)Y.push(fg.title);
+  const cg=circFault(t);if(cg)Y.push(cg.title);
+  const tf=timerFault(t);if(tf)(tf.lvl==='red'?R:Y).push(tf.title);
+  const pf=panelFault(t);if(pf)Y.push(pf.title);
+  if(r&&t.group!=='jar'&&age>8*36e5&&age<14*864e5)Y.push('No reading for '+(age<48*36e5?Math.round(age/36e5)+' hours':Math.round(age/864e5)+' days'));
+  /* dates */
+  if(t.endDate&&dd(td,t.endDate)<0&&(fl||dry))R.push(fl?'Past the harvest window':'Past the dry date: try the snap test');
+  
+  if(fl){const TL=triLogs(t.id),z=TL[TL.length-1];if(z&&(z.tri.clear===0||z.tri.amber>=AMBER_GOAL))Y.push('Ready to cut: '+triShort(z.tri))}
+  /* a missed spray is red, because the spacing rule depends on it; no other chore ever colours a card */
+  const ev=events.filter(e=>e.tent===t.id&&!e.done&&e.date&&e.date<td);
+  ev.filter(e=>e.product).forEach(e=>R.push('Spray overdue: '+(e.short||e.product)));
+  
+  const why=[...R,...Y],lvl=R.length?'red':Y.length?'yellow':'green';
+  return{lvl,why,color:lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)',text:why.length?why[0]+(why.length>1?' · +'+(why.length-1)+' more':''):'On track'}}
+/* air VPD (kPa) and dew point (°F) from temperature °F and humidity % */
+const VPDG={veg:[0.8,1.2],early:[1.0,1.4],late:[1.2,1.7]};
+function vpd(f,h){if(f==null||h==null)return null;const c=(f-32)/1.8;return 0.6108*Math.exp(17.27*c/(c+237.3))*(1-h/100)}
+function dewF(f,h){if(f==null||h==null||h<=0)return null;const c=(f-32)/1.8,g=Math.log(h/100)+17.27*c/(237.3+c);return 237.3*g/(17.27-g)*1.8+32}
+/* light schedule: is the tent meant to be lit at time ms; controller snapshot; next milestone */
+const hr12=h=>{h=((h%24)+24)%24;return (h%12||12)+(h<12?' am':' pm')};
+function litAt(t,ms){if(t.lightsOn==null||t.lightsOff==null)return null;const d=new Date(ms),h=d.getHours()+d.getMinutes()/60,on=t.lightsOn,off=t.lightsOff;return on<off?(h>=on&&h<off):(h>=on||h<off)}
+/* ---------- light hours read from the temperature: a lit tent runs warmer, so the daily step shows when the light is on ---------- */
+function tempLight(t){const now=Date.now(),R=readings(t.id,now-72*36e5).filter(r=>r.src!=='you'&&r.f!=null);if(R.length<30)return null;const z=R[R.length-1].t;if(z-R[0].t<40*36e5||now-z>6*36e5)return null;
+  const days=Math.max(1,Math.round((z-R[0].t)/864e5)),W=R.filter(r=>r.t>z-days*864e5),s=W.map(r=>r.f).sort((a,b)=>a-b),q=p=>s[Math.min(s.length-1,Math.floor(p*s.length))],lo=q(.1),hi=q(.9),swing=hi-lo,avg=s.reduce((a,b)=>a+b,0)/s.length;
+  if(swing<5)return{flat:true,swing:Math.max(1,Math.round(s[s.length-1]-s[0])),days,avg};
+  const mid=(lo+hi)/2,band=(hi-lo)/6;if(W.filter(r=>Math.abs(r.f-mid)<band).length/W.length>.25)return null;
+  return{flat:false,hours:Math.round(W.filter(r=>r.f>mid).length/W.length*24),days,avg}}
+/* a tent with no controller: flag it when the temperature says the light is not keeping the schedule on file */
+function timerFault(t){const k=stageKey(t),fl=isFlower(t);if(!(fl||k==='veg')||t.alwaysOn)return null;if(t.lightsOn==null||t.lightsOff==null){const L0=tempLight(t);return L0&&L0.flat&&L0.avg>=74?{lvl:'yellow',title:`No lights-off dip in ${L0.days} days`,why:`Temperature has stayed within ${L0.swing}° around the clock, so the light looks on day and night.`,fix:'Check the timer. This tent has no controller, so it is read from temperature alone.'}:null}const c=ctrl(t.id);if(c&&c.light!=null)return null;const n=dayOf(t);if(n!=null&&n<3)return null;if(panelFault(t))return null;
+  const L=tempLight(t);if(!L)return null;const exp=((t.lightsOff-t.lightsOn)%24+24)%24,fix='Check the timer today. This tent has no controller, so it is read from temperature alone.';
+  if(L.flat)return{lvl:fl?'red':'yellow',title:`No lights-off dip in ${L.days} days`,why:`Temperature has stayed within ${L.swing}° around the clock. The schedule on file is ${exp} hours of light.`,fix};
+  if(Math.abs(L.hours-exp)>=2)return{lvl:fl?'red':'yellow',title:`Lights look on about ${L.hours} hours a day, not ${exp}`,why:`Read from the temperature step over ${L.days} days, good to about an hour.`,fix};
+  return null}
+/* ---------- watering, read from humidity: wet soil lifts the air a few points within the hour and it stays up ---------- */
+function waterEvents(t){const k=stageKey(t);if(t.group==='jar'||k==='drying'||k==='curing'||/seed/i.test(t.stage||''))return[];
+  const R=liveAll.filter(l=>l.tent===t.id&&l.t&&l.h!=null&&l.t>=Date.now()-7*864e5).sort((a,b)=>a.t-b.t),lit=r=>r.light!=null?Number(r.light)>0:litAt(t,r.t),E=[];
+  for(let i=1;i<R.length-1;i++){const a=R[i-1],b=R[i],c=R[i+1],p=R[i-2];
+    if(b.t-a.t>100*6e4||c.t-b.t>100*6e4||lit(a)!==lit(b)||lit(b)!==lit(c)||(p&&lit(p)!==lit(a)))continue;
+    const base=p&&a.t-p.t<=100*6e4?Math.max(a.h,p.h):a.h;if(b.h-base<3.5||c.h-base<1.5)continue;
+    if(a.fan!=null&&b.fan!=null&&a.fan-b.fan>=3)continue;
+    const at=(a.t+b.t)/2;if(!E.length||at-E[E.length-1].t>6*36e5)E.push({t:at,up:b.h-base})}
+  return E}
+function wateredLine(t){const E=waterEvents(t),e=E[E.length-1];if(!e)return'';const d=new Date(e.t+30*6e4),n=dd(ymd(d),today());
+  return `${n===0?'Today':n===1?'Yesterday':d.toLocaleDateString(undefined,{weekday:'short'})} about ${hr12(d.getHours())}`}
+/* a tent with a schedule and no controller: the lights-on warmth dropping by about half points at a panel that quit */
+function panelFault(t){const k=stageKey(t);if(!(isFlower(t)||k==='veg')||t.lightsOn==null||t.lightsOff==null)return null;const c=ctrl(t.id);if(c&&c.light!=null)return null;const dn=dayOf(t);if(dn!=null&&dn<3)return null;
+  const now=Date.now(),R=readings(t.id,now-72*36e5).filter(r=>r.src!=='you'&&r.f!=null);if(R.length<60||now-R[R.length-1].t>6*36e5)return null;
+  const settled=r=>litAt(t,r.t)===litAt(t,r.t-75*6e4),step=A=>{const L=A.filter(r=>settled(r)&&litAt(t,r.t)).map(r=>r.f),D=A.filter(r=>settled(r)&&!litAt(t,r.t)).map(r=>r.f),m=a=>a.reduce((x,y)=>x+y,0)/a.length;return L.length>=5&&D.length>=4?m(L)-m(D):null};
+  const was=step(R.filter(r=>r.t<now-864e5)),is=step(R.filter(r=>r.t>=now-864e5));if(was==null||is==null||was<6)return null;const q=is/was,LL=R.filter(r=>r.t>=now-864e5&&settled(r)&&litAt(t,r.t)).map(r=>r.f);if(Math.max(...LL)-Math.min(...LL)>was*.5)return null;
+  return q>.25&&q<=.65?{title:'Lights-on warmth is down by about half',why:`The step from dark to lit was ${Math.round(was)}° and has been ${Math.round(is)}° over the last day.`,fix:'Check that both panels are lit and at their usual power. This is read from temperature alone, so a cold room can mimic it.'}:null}
+/* sun when the light is on, moon when it is off: the controller if there is one, else the schedule on file, else the temperature */
+function lightState(t){const k=stageKey(t);if(t.group==='jar'||!k||k==='curing'||k==='resting')return null;if(k==='drying')return'off';
+  const c=ctrl(t.id);if(c&&c.light!=null&&Date.now()-c.t<3*36e5)return Number(c.light)>0?'on':'off';
+  const lit=litAt(t,Date.now());if(lit!=null)return lit?'on':'off';
+  const L=tempLight(t);return L&&L.flat&&L.avg>=74?'on':null}
+function lightIcon(t){const s=lightState(t);if(!s)return'';
+  return s==='on'?`<svg class="li on" viewBox="0 0 16 16" role="img" aria-label="Lights on"><title>Lights on</title><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 .9v2M8 13.1v2M.9 8h2M13.1 8h2M3 3l1.4 1.4M11.6 11.6 13 13M13 3l-1.4 1.4M4.4 11.6 3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    :`<svg class="li off" viewBox="0 0 16 16" role="img" aria-label="Lights off"><title>Lights off</title><path d="M13.6 9.9A6 6 0 0 1 6.1 2.4a6 6 0 1 0 7.5 7.5Z" fill="currentColor"/></svg>`}
+function lightLine(t){const lit=litAt(t,Date.now());if(lit==null||t.group==='jar'||['resting','curing','drying'].includes(stageKey(t)))return'';return lit?'Lights on until '+hr12(t.lightsOff):'Dark until '+hr12(t.lightsOn)+(isFlower(t)?' · keep it closed':'')}
+const ctrl=id=>liveAll.filter(l=>l.tent===id&&l.t&&(l.light!=null||l.fan!=null)).sort((a,b)=>b.t-a.t)[0]||null;
+/* upstream of the readings: what the controller is programmed to do. Checked against the stage, so a light left on "On" in flower shows within the hour */
+const prog=t=>ctrlP&&ctrlP.tent===t.id&&ctrlP.t&&Date.now()-ctrlP.t<3*36e5?ctrlP:null,mclk=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?' am':' pm')};
+const schedHours=L=>L&&L.mode==='Schedule'&&L.on!=null&&L.off!=null&&L.on<1440&&L.off<1440?((L.off-L.on+1440)%1440)/60:null;
+function progFault(t){const P=prog(t),L=P&&P.light;if(!L||!L.mode)return null;const k=stageKey(t),hrs=schedHours(L),app='in the AC Infinity app';
+  if(isFlower(t)){if(hrs==null)return{lvl:'red',title:`Light is set to ${L.mode}, not a schedule`,why:'Read from the controller’s own settings. In flower the light has to go off every day.',fix:`Put the light port back on its schedule ${app}.`};
+    if(hrs>13)return{lvl:'red',title:`Light schedule is ${hrs} hours a day`,why:`The controller is set ${mclk(L.on)} to ${mclk(L.off)}. Flower needs 12.`,fix:`Fix the schedule ${app}.`}}
+  if(k==='drying'&&(L.mode!=='Off'||Number(L.level)>0))return{lvl:'red',title:'Light is not off for the dry',why:`The controller has the light port set to ${L.mode}.`,fix:`Set the light port to Off ${app}. Light degrades drying buds.`};
+  if(k==='veg'&&L.mode==='Off')return{lvl:'yellow',title:'Light is set to Off',why:'Read from the controller’s own settings.',fix:`Put the light port on its schedule ${app}.`};
+  return null}
+/* the dry plan, held here so the card can check the controller against it: gentle air, stepping up only if the tent gets damp */
+const DRYFAN={trigger:60,low:2,max:3};
+function fanProgFault(t){const P=prog(t),F=P&&P.fan;if(!F||!F.mode||stageKey(t)!=='drying')return null;
+  const fix=`In the AC Infinity app set the fan to Auto, humidity trigger ${DRYFAN.trigger}%, lowest speed ${DRYFAN.low}.`,why='Read from the controller. A dry wants slow air: too much and the buds dry in days and lose their smell.';
+  if(F.mode==='On'&&Number(F.onSpeed)>DRYFAN.max)return{lvl:'yellow',title:`Fan is fixed at ${F.onSpeed}, set for flower not the dry`,why,fix};
+  if(F.mode==='Auto'&&Number(F.offSpeed)>DRYFAN.max)return{lvl:'yellow',title:`Fan idles at ${F.offSpeed}, too much air for the dry`,why,fix};
+  return null}
+/* the pole fans run by default whenever they have power; the controller can only switch them off. So a port that is not connected is not a fault, and a connected port set to Off (or On at 0) is */
+function circFault(t){const P=prog(t),C=P&&P.circ;if(!C)return null;const k=stageKey(t);if(!(isFlower(t)||k==='veg'||k==='drying'))return null;
+  const off=Number(C.online)&&(C.mode==='Off'||(C.mode==='On'&&!(Number(C.level)>0)));
+  return off?{lvl:'yellow',title:'Pole fans are switched off',why:'Read from the controller: the pole-fan port is connected and set to off. Still air inside a dense canopy is where mold starts.',fix:'Set that port to On in the AC Infinity app.'}:null}
+function progLine(t){const P=prog(t);if(!P)return'';const L=P.light,F=P.fan,o=[];
+  if(L&&L.mode&&!(L.mode==='Schedule'&&schedHours(L)!=null&&lightLine(t)))o.push(L.mode==='Schedule'&&schedHours(L)!=null?`light scheduled ${mclk(L.on)} to ${mclk(L.off)}`:L.mode==='Off'?'light off':`light set to ${L.mode}`);
+  if(F&&F.mode)o.push(F.mode==='On'?`fan fixed at ${F.onSpeed??F.level}`:F.mode==='Auto'?`fan on auto, ${F.offSpeed} to ${F.onSpeed}${F.humTrigger?', trigger '+F.humTrigger+'%':''}`:F.mode==='Off'?'fan off':`fan set to ${F.mode}`);
+  const C=P.circ;if(C&&Number(C.online))o.push(C.mode==='Off'||(C.mode==='On'&&!(Number(C.level)>0))?'pole fans switched off':'pole fans on');
+  return o.join(' · ')}
+function lightFault(t){if(['drying','curing','resting'].includes(stageKey(t)))return'';const c=ctrl(t.id);if(!c||c.light==null||Date.now()-c.t>4*36e5)return'';const g=40*6e4,a=litAt(t,c.t-g),b=litAt(t,c.t+g);if(a==null||a!==b)return'';
+  return a&&Number(c.light)===0?'Light was off during light hours':!a&&Number(c.light)>0?'Light was on during dark hours':''}
+/* goal colours: green inside the goal, amber outside it, red when far outside */
+/* a number is coloured amber or red only when it is what coloured the card; a small miss the card ignores stays plain */
+const flagged=at=>({t:at.why.some(w=>/^Temp/.test(w)),h:at.why.some(w=>/^Humidity/.test(w)),n:at.why.some(w=>/night/i.test(w))}),colF=(v,r,far,flag)=>{const c=colG(v,r,far);return c==='var(--leaf)'||flag?c:''};
+const colG=(v,r,far)=>v==null||!r?'':(v>=r[0]&&v<=r[1])?'var(--leaf)':(v>r[1]+far||v<r[0]-far)?'var(--warn)':'var(--amber)';
+function endRange(t){const a=pd(t.windowStart||t.endDate),b=pd(t.endDate);return t.windowStart?(a.getMonth()===b.getMonth()?`${md(t.windowStart)}–${b.getDate()}`:`${md(t.windowStart)}–${md(t.endDate)}`):md(t.endDate)}
+function barHTML(t){
+  if(!t.startDate||!t.endDate)return'';
+  const td=today(),span=Math.max(1,dd(t.startDate,t.endDate)),p=Math.min(100,Math.max(0,dd(t.startDate,td)/span*100)),ws=t.windowStart?Math.max(0,dd(t.startDate,t.windowStart)/span*100):null;
+  const raw=t.endLabel||'Done',until=/\suntil\s*$/i.test(raw),lab=raw.replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),d=dd(td,t.windowStart||t.endDate),past=dd(td,t.endDate)<0;
+  const win=/harvest window/i.test(raw)&&t.windowStart,when=past?lab+' was due':win?(d>1?'Window in '+d+' days':d===1?'Window tomorrow':'Window open'):lab+(until?' ends':'')+(d>1?' in '+d+' days':d===1?' tomorrow':t.windowStart?' open now':' today');
+  return `<span class="bar">${ws!=null?`<b style="left:${ws}%;right:0"></b>`:''}<i style="width:${p}%"></i></span><span class="barlab"><span>${esc(md(t.startDate))}</span><span>${esc(when+' · '+endRange(t))}</span></span>`;
+}
+/* spray cycle as steps: done, next (outlined, or red when late), then the rest */
+function kdStrip(id,openOnly){const k=curCycle(id),td=today(),nx=k.find(e=>!e.done);if(!k.length||(openOnly&&!nx))return'';
+  return `<span class="kd2" aria-label="Spray cycle">${k.map(e=>`<span class="${e.done?'ok':e===nx?(e.date<td?'late':'now'):''}">${e.done?'✓ ':''}${esc(e.short||e.title.split(' ')[0])}${e.done?'':' '+esc(Math.abs(dd(td,e.date))<7?fd(e.date,{weekday:'short'}):md(e.date))}</span>`).join('')}</span>`}
+
+/* ---------- helpers for new features ---------- */
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const sprayDates=id=>[...logs.filter(l=>l.tent===id&&l.type==='spray'&&l.date).map(l=>l.date),...events.filter(e=>e.tent===id&&e.product&&e.date&&!e.done).map(e=>e.date)];
+function firstFreeDay(id,from){let d=from;const S=sprayDates(id);for(let i=0;i<10;i++){if(!S.some(x=>Math.abs(dd(x,d))<=1))return d;d=addDays(d,1)}return d}
+function curCycle(id){const k=events.filter(e=>e.tent===id&&e.kd&&e.date).sort(cmpDate);if(!k.length)return[];const c=k[k.length-1].cycle||'c1';return k.filter(e=>(e.cycle||'c1')===c)}
+async function makeCycle(id,plan,label){
+  const c='k'+Date.now(),start=firstFreeDay(id,today());
+  const ops=plan.map(([off,short,title,product,scope],i)=>db.collection('events').doc(c+'-'+i).set({tent:id,date:addDays(start,off),title,short,kd:true,cycle:c,...(product?{product}:{}),...(scope?{scope:true,detail:'Check day '+off+'–'+(off+2)+'. Tick it, then say if you saw mites.'}:{detail:label}),done:false}));
+  for(const o of ops)await o;return start;
+}
+const KNOCK=[[0,'Neem','Neem — knockdown day 0','Neem'],[3,'Soap','Insecticidal soap — day 3','Insecticidal soap'],[6,'Neem','Neem — day 6','Neem'],[8,'Scope','Scope check — day 8–10',null,true]];
+const FOLLOW=[[0,'Spinosad','Spinosad — follow-up','Spinosad'],[5,'Soap','Insecticidal soap — follow-up','Insecticidal soap'],[10,'Spinosad','Spinosad — follow-up','Spinosad'],[15,'Soap','Insecticidal soap — follow-up','Insecticidal soap'],[17,'Scope','Scope check — after follow-up',null,true]];
+
+/* trichome percentages from words like "10 clear 80 cloudy 10 amber" */
+function triParse(raw){const s=String(raw||'').toLowerCase().replace(/milky/g,'cloudy').replace(/\d\s*[x×]\s*\d/g,' '),T=[],o={};let m;
+  const re=/\b(\d{1,3})\b|\b(clear|cloudy|amber)\b/g;while((m=re.exec(s)))T.push(m[1]!=null?Number(m[1]):m[2]);
+  if(!T.some(x=>typeof x==='string')||!T.some(x=>typeof x==='number'))return null;
+  const numFirst=typeof T[T.length-1]==='string';
+  T.forEach((x,i)=>{if(typeof x!=='string'||o[x]!=null)return;const n=T[numFirst?i-1:i+1];if(typeof n==='number')o[x]=Math.min(100,n)});
+  const k=Object.keys(o);if(!k.length)return null;
+  if(k.length===2){const miss=['clear','cloudy','amber'].find(x=>o[x]==null),rest=100-k.reduce((t,x)=>t+o[x],0);if(rest>=0)o[miss]=rest}
+  return o}
+const triShort=t=>t.clear>0?t.clear+'% clear':t.clear===0?'no clear heads':'amber '+t.amber+'%';
+const triText=t=>t?['clear','cloudy','amber'].filter(k=>t[k]!=null).map(k=>t[k]+'% '+k).join(', '):'';
+const triLogs=id=>logs.filter(l=>l.tent===id&&l.tri&&l.tri.amber!=null&&l.date).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));
+function triProject(id){const L=triLogs(id);if(L.length<2)return null;const z=L[L.length-1],a=L.slice().reverse().find(l=>l.date<z.date);if(!a)return null;const days=dd(a.date,z.date),rate=(z.tri.amber-a.tri.amber)/days;if(z.tri.amber>=AMBER_GOAL||rate<=0)return null;return addDays(z.date,Math.ceil((AMBER_GOAL-z.tri.amber)/rate))}
+
+/* ---------- rotation: every tent on one calendar, from meta/plan ---------- */
+const RK={veg:['var(--leaf)','Veg'],flower:['var(--amber)','Flower'],dry:['var(--tmp)','Dry'],rest:['var(--mute)','Rest or empty']};
+const kindOf=t=>{const k=stageKey(t);return k==='early'||k==='late'?'flower':k==='veg'?'veg':k==='drying'?'dry':k==='resting'?'rest':null};
+/* plan rows, slid later when a tent is still in the stage before the planned one, or earlier when it has already moved on */
+function planRows(){if(!plan||!Array.isArray(plan.rows))return[];const td=today();
+  return plan.rows.map(r=>{const t=tById(r.tent),S=(r.segs||[]).filter(g=>g&&g.from&&g.to&&RK[g.k]).map(g=>({...g})).sort((a,b)=>a.from.localeCompare(b.from)),kn=t?kindOf(t):null,ts=t&&t.startDate&&t.startDate<=td?t.startDate:null;
+    const shift=(from,n)=>{for(let j=from;j<S.length;j++){S[j].from=addDays(S[j].from,n);S[j].to=addDays(S[j].to,n)}};
+    let i=S.findIndex(g=>g.from<=td&&td<g.to);if(i<0)i=S.reduce((m,g,j)=>g.to<=td?j:m,-1);
+    if(kn&&i>=0){
+      if(S[i].k===kn){ /* in the planned stage: line its start up with the day the tent really entered it */
+        if(ts&&i>0&&ts>S[i-1].from&&ts!==S[i].from){const n=dd(S[i].from,ts);S[i-1].to=ts;shift(i,n)}}
+      else{let b=-1,f=-1;for(let j=i-1;j>=0;j--)if(S[j].k===kn){b=j;break}for(let j=i+1;j<S.length;j++)if(S[j].k===kn){f=j;break}
+        if(f>=0&&(b<0||(ts&&ts>=S[i].from))){ /* already moved on to a later stage */
+          const at=ts&&ts>S[i].from?ts:td;S[i].to=at;S.splice(i+1,f-i-1);shift(i+1,-dd(at,S[i+1].from))}
+        else if(b>=0){ /* still in an earlier stage: it ends tomorrow at the soonest, and everything after waits */
+          const lag=dd(S[b].to,td)+1;S[b].to=addDays(S[b].to,lag);shift(b+1,lag)}}}
+    return{tent:r.tent,label:r.label||(t?t.size:r.tent),segs:S}})}
+/* how long the stock of one strain lasts against the next time it is dried */
+function supplyInfo(R){const u=plan&&plan.supply;if(!u||!u.strain||!u.weeks||!u.asOf)return null;const out=addDays(u.asOf,Math.round(u.weeks*7)),td=today();let ready=null;
+  R.forEach(r=>r.segs.forEach((g,j)=>{if(g.k!=='flower'||!String(g.what||'').toLowerCase().includes(String(u.strain).toLowerCase()))return;const nx=r.segs[j+1],d=nx&&nx.k==='dry'?nx.to:addDays(g.to,12);if(d<td)return;if(!ready||d<ready)ready=d}));
+  return{strain:u.strain,out,ready,gap:ready?dd(out,ready):null}}
+let rotSel=null;
+/* the dated steps still ahead for one row of the plan */
+function rotMiles(r,full){const t=tById(r.tent),td=today(),o=[];
+  r.segs.forEach((q,j)=>{const p=r.segs[j-1],nx=r.segs[j+1],nm=String(q.what||'').trim()||'Plants';
+    if(q.k==='veg'){if(!p||p.k!=='veg')o.push({d:q.from,x:nm+' planted'});if(!nx||nx.k!=='flower')o.push({d:q.to,x:nm+' moved out'})}
+    else if(q.k==='flower'){if(p&&p.k==='veg')o.push({d:q.from,x:'Flip to flower'});
+      const win=t&&isFlower(t)&&t.windowStart&&t.endDate&&q.from<=td;o.push({d:win?t.windowStart:q.to,e:win?t.endDate:q.to,x:'Harvest',w:win?endRange(t):''})}
+    else if(q.k==='dry'){if(full&&(!p||p.k!=='flower'))o.push({d:q.from,x:(nm!=='Plants'&&nm!=='Dry'?nm:'Harvest')+' hangs here to dry'});o.push({d:q.to,x:'Dry done, into jars'})}});
+  return o.filter(m=>(m.e||m.d)>=td).sort((a,b)=>a.d.localeCompare(b.d))}
+function todoHTML(){const td=today(),from=addDays(td,-7),E=events.filter(e=>!e.done&&e.date&&e.date>=from);
+  tents.forEach(t=>playbook(t).filter(x=>x.d>td&&dd(td,x.d)<=45&&!/window opens/i.test(x.title)).forEach((x,i)=>E.push({id:'pb-'+t.id+'-'+x.d+'-'+i,date:x.d,title:x.title,detail:x.why,tent:t.id})));
+  /* the rotation feeds the list: every planting, flip, harvest and jar date it holds appears here on its own, unless a written to-do already covers it */
+  const KW=[[/planted/i,/plant|soil ready|goes in|seedling/i],[/flip/i,/flip/i],[/harvest/i,/harvest|scope|cut/i],[/jars/i,/jar/i]];
+  planRows().forEach(r=>rotMiles(r).filter(m=>m.d>td&&dd(td,m.d)<=45&&!/moved out/i.test(m.x)).forEach(m=>{const kw=KW.find(k=>k[0].test(m.x));
+    if(kw&&E.some(e=>e.tent===r.tent&&Math.abs(dd(e.date,m.d))<=1&&kw[1].test(e.title||'')))return;
+    const t=tById(r.tent);E.push({id:'rot-'+r.tent+'-'+m.d,date:m.d,title:/^harvest$/i.test(m.x)&&m.w?'Harvest window opens':m.x.replace(/^(.*) planted$/,'Plant: $1'),detail:/flip/i.test(m.x)&&t&&t.experiment?'This tent runs the test: '+t.experiment+'.':'',tent:r.tent})}));
+  E.sort(cmpDate);if(!E.length)return'';
+  /* a weekly to-do shows once, at its next date */
+  {const seen=new Set();for(let i=0;i<E.length;i++){const k=(E[i].tent||'')+'|'+E[i].title;if(seen.has(k)){E.splice(i,1);i--}else seen.add(k)}}
+  const row=e=>{const n=dd(td,e.date),when=n===0?'Today':n===1?'Tomorrow':fd(e.date,{weekday:'short',month:'short',day:'numeric'}),tn=e.tent&&tById(e.tent)?tName(e.tent):'',body=`<b${n<0?' class="past"':''}>${esc(when)}</b><span>${esc(e.title)}${tn?`<small>${esc(tn)}</small>`:''}</span>`;
+    return e.detail?`<details class="tdr" data-k="td-${esc(e.id)}"><summary>${body}</summary><p>${esc(e.detail)}</p></details>`:`<div class="tdr"><div class="tds">${body}</div></div>`};
+  const top=E.slice(0,6),rest=E.slice(6);
+  return `<h2>To do</h2><div class="card tdl">${top.map(row).join('')}${rest.length?`<details class="tdm" data-k="td-more"><summary>${rest.length} more, through ${esc(md(rest[rest.length-1].date))}</summary>${rest.map(row).join('')}</details>`:''}</div>`}
+function rotationHTML(){const R=planRows();if(!R.length)return'';
+  const td=today(),n=new Date(),d0=ymd(new Date(n.getFullYear(),n.getMonth(),1)),last=R.reduce((m,r)=>r.segs.reduce((q,g)=>g.to>q?g.to:q,m),td),U=supplyInfo(R);
+  const span=Math.min(200,Math.max(120,dd(d0,U&&U.ready&&U.ready>last?U.ready:last)+8)),W=340,L=74,PR=6,RH=30,T=20,x=d=>L+Math.max(0,Math.min(span,dd(d0,d)))/span*(W-L-PR),rows=R.length+(U?1:0),B=T+rows*RH,H=B+14;
+  if(rotSel&&!R.some(r=>r.tent===rotSel))rotSel=null;
+  let g=`<defs><pattern id="rotHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--leaf)" opacity=".22"/><rect width="2" height="5" fill="var(--leaf)"/></pattern></defs>`;
+  R.forEach((r,i)=>{g+=`<rect x="${L}" y="${T+i*RH+4}" width="${W-L-PR}" height="20" rx="5" fill="var(--tint)"/>`});
+  for(let m=new Date(n.getFullYear(),n.getMonth(),1),k=0;k<9;k++,m=new Date(m.getFullYear(),m.getMonth()+1,1)){const d=ymd(m);if(dd(d0,d)>span-6)break;
+    g+=`<line x1="${x(d).toFixed(1)}" x2="${x(d).toFixed(1)}" y1="16" y2="${B}" stroke="var(--line)" stroke-width="1"/>${x(d)<W-26?`<text x="${(x(d)+3).toFixed(1)}" y="11" class="rl">${esc(m.toLocaleDateString(undefined,{month:'short'}))}</text>`:''}`}
+  R.forEach((r,i)=>{const y=T+i*RH,on=rotSel===r.tent;g+=`<text x="0" y="${y+18}" class="rn">${esc(r.label)}</text>`;
+    r.segs.forEach(q=>{if(q.k==='rest'||dd(d0,q.to)<=0||dd(d0,q.from)>=span)return;const a=x(q.from),b=x(q.to),w=Math.max(2,b-a-1.5),la=q.from<td&&q.to>td?Math.max(a,x(td)+3):a,lw=a+w-la,lab=q.k==='dry'?'':[q.what,q.short].map(v=>String(v||'')).find(v=>v&&v.length*6.1+10<lw)||'';
+      g+=`<rect x="${a.toFixed(1)}" y="${y+4}" width="${w.toFixed(1)}" height="20" rx="5" fill="${q.k==='dry'?'url(#rotHatch)':'var(--leaf)'}"${q.k==='veg'?' opacity=".42"':''}/>${lab?`<text x="${(la+lw/2).toFixed(1)}" y="${y+18}" text-anchor="middle" class="rb${q.k==='veg'?' k':''}">${esc(lab)}</text>`:''}`});
+    if(on)g+=`<rect x="${L-1.5}" y="${y+2.5}" width="${W-L-PR+3}" height="23" rx="6.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`});
+  if(U){const y=T+R.length*RH;g+=`<text x="0" y="${y+18}" class="rn">${esc(U.strain)}</text>`;
+    if(U.out>td)g+=`<rect x="${x(td).toFixed(1)}" y="${y+9}" width="${Math.max(2,x(U.out)-x(td)).toFixed(1)}" height="10" rx="5" fill="var(--cure)"/>`;
+    if(U.ready)g+=`<circle cx="${x(U.ready).toFixed(1)}" cy="${y+14}" r="4.5" fill="var(--card)" stroke="var(--cure)" stroke-width="3"/>`}
+  g+=`<line x1="${x(td).toFixed(1)}" x2="${x(td).toFixed(1)}" y1="16" y2="${B+1}" stroke="var(--ink)" stroke-width="1.5"/><text x="${Math.max(L+15,x(td)).toFixed(1)}" y="${H-2}" text-anchor="middle" class="rt">Today</text>`;
+  R.forEach((r,i)=>{g+=`<rect class="rhit" data-rot="${esc(r.tent)}" x="0" y="${T+i*RH+1}" width="${W}" height="${RH-2}" fill="transparent" tabindex="0" role="button" aria-pressed="${rotSel===r.tent}" aria-label="${esc(r.label)}: show its dates"/>`});
+  const used=new Set(R.flatMap(r=>r.segs.map(q=>q.k))),row=m=>`<div class="rm"><b>${esc(m.w||md(m.d))}</b><span>${esc(m.x)}</span></div>`,S=rotSel&&R.find(r=>r.tent===rotSel);let pan;
+  if(S){const t=tById(S.tent),now=t?(t.tagline||[t.stage,t.strain].filter(Boolean).join(' · ')):'';
+    pan=`<div class="rh"><b>${esc(tName(S.tent))}</b>${t?`<button type="button" data-open="${esc(S.tent)}">Open tent ›</button>`:''}</div>${now?`<div class="rm now"><b>Now</b><span>${esc(now)}</span></div>`:''}${rotMiles(S,true).map(row).join('')||'<div class="rm now"><b></b><span>Nothing planned after this.</span></div>'}`}
+  else{const all=[];R.forEach(r=>rotMiles(r).forEach(m=>all.push({...m,x:r.label+' · '+m.x})));all.sort((a,b)=>a.d.localeCompare(b.d));
+    pan=`<div class="rh"><span>Tap a tent for its dates</span></div>`}
+  const sup=U?`<div class="rs">${U.out>td?`<i class="oh"></i>${esc(U.strain)} in jars to about <b>${esc(md(U.out))}</b>`:`${esc(U.strain)} in jars has run out by the plan`}${U.ready?` · <i class="nj"></i>next jars about <b>${esc(md(U.ready))}</b>`:''}</div>`:'';
+  return `<div id="rotw"><h2>Rotation</h2><div class="card rot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Every tent on one calendar"><title>Every tent on one calendar. The dark line is today.</title>${g}</svg>
+    <div class="rk"><span><i class="rv"></i>Veg</span><span><i></i>Flower</span>${used.has('dry')?'<span><i class="rdr"></i>Drying</span>':''}</div>
+    <div class="rd">${pan}</div>${sup}</div></div>`}
+
+/* HOME */
+function home(){
+  const live=tents.filter(x=>x.group!=='jar'),cnt=k=>live.filter(x=>k.includes(stageKey(x))).length,fl=cnt(['early','late']),vg=cnt(['veg']),dr=cnt(['drying']),jr=tents.filter(x=>x.group==='jar').length;
+  const win=live.filter(x=>x.windowStart&&(x.endDate||x.windowStart)>=today()).sort((a,b)=>a.windowStart.localeCompare(b.windowStart))[0];
+  const chips=[fl?`${fl} flowering`:'',vg?`${vg} in veg`:'',dr?`${dr} drying`:'',jr?`${jr} curing`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('')+(win?`<span>Harvest window <b>${esc(dd(today(),win.windowStart)<=0?'open now':'in '+dd(today(),win.windowStart)+' days')}</b></span>`:'');
+  const need=sorted().map(x=>({x,a:attention(x)})).filter(o=>o.a.lvl!=='green').sort((p,q)=>(p.a.lvl==='red'?0:1)-(q.a.lvl==='red'?0:1));
+  const lastRead=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0})),stale=lastRead&&Date.now()-lastRead>100*6e4;
+  const mast=hb('<div class="bw">Bentham <span>Garden</span></div><div class="nd1 upd2'+(stale?' old':'')+'">'+(lastRead?'Updated '+esc(clk(lastRead))+' · '+esc(ago(lastRead)):'No readings yet')+'</div>');
+  const t=today(),open=events.filter(e=>!e.done&&e.date);
+  const due=open.filter(e=>e.date<=t).sort(cmpDate);
+  let h='';
+  /* every plant, where it is and where it goes next; Claude keeps this list from what Garret reports */
+  const plantsHTML=()=>{const P=plants.filter(p=>p&&typeof p.name==='string'&&p.name.trim()&&!p.gone).sort((a,b)=>(a.order??9)-(b.order??9));if(!P.length)return'';
+    return `<h2>Plants</h2><div class="card pl">${P.map(p=>`<div class="plr"><div><b>${esc(p.name)}</b><small>${esc([p.tent?tName(p.tent):'',p.note||''].filter(Boolean).join(' · '))}</small></div>${p.next?`<span${p.open?' class="open"':''}>${esc(p.next)}</span>`:''}</div>`).join('')}</div>`};
+  /* the Sunday overview, written to meta/weekly by the weekly scheduled run: one line up front, the rest folded */
+  const weeklyHTML=()=>{const w=weekly;if(!w||typeof w.bottom!=='string'||!w.bottom.trim())return'';const S=Array.isArray(w.sections)?w.sections.filter(x=>x&&typeof x.title==='string'&&Array.isArray(x.items)&&x.items.some(i=>typeof i==='string'&&i.trim())).slice(0,8):[];
+    return `<h2>This week</h2><div class="card wk"><small>Sunday overview${w.date?' · '+esc(md(String(w.date))):''}</small><p class="wkb">${esc(w.bottom.slice(0,400))}</p>${S.length?`<details class="more" data-k="weekly"><summary>The full overview</summary>${S.map(x=>`<h3>${esc(x.title.slice(0,60))}</h3><ul>${x.items.filter(i=>typeof i==='string'&&i.trim()).slice(0,12).map(i=>`<li>${esc(i.slice(0,300))}</li>`).join('')}</ul>`).join('')}</details>`:''}</div>`};
+  /* tent card, read top to bottom: which tent, three numbers against their goals, where it is on the calendar, what needs you */
+  const card=tn=>{const at=attention(tn),n=dayOf(tn),g=guideOf(tn),r=latest(tn.id),age=r?Date.now()-r.t:null,fresh=r&&age<864e5,B=[],td=today();
+    const vp=fresh?vpd(r.f,r.h):null,vg=fresh&&litAt(tn,r.t)===false?null:vpdGoal(tn);
+    const tg=fresh?tempGoal(tn,r.t):null,FL=flagged(at);
+    if(fresh&&r.f!=null)B.push(['Temp',Math.round(r.f)+'°',tg?'goal '+rng(tg):'',colF(Math.round(r.f),tg,5,FL.t),trend(tn.id,'f',1.5)]);
+    if(fresh&&r.h!=null)B.push(['Humidity',Math.round(r.h)+'%',g&&g.rh?'goal '+rng(g.rh):'',g?colF(Math.round(r.h),g.rh,10,FL.h):'',trend(tn.id,'h',2)]);
+    if(vp!=null&&!['drying','resting'].includes(stageKey(tn)))B.push(['VPD',vp.toFixed(2),vg?'goal '+vr(vg):'',colF(vp==null?null:Number(vp.toFixed(2)),vg,.3,false),'']);
+    const old=fresh&&age>3*36e5,nums=B.length?`<span class="nums${old?' old':''}">${B.map(f=>`<span class="n-${f[0].toLowerCase()}"><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i>${f[4]}</i>`:''}</b><small>${esc(f[0])}</small>${f[2]&&f[3]&&f[3]!=='var(--leaf)'?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'';
+    const nt=fresh&&isFlower(tn)?nightRange(tn):null,ntc=nt&&g?colF(nt.hi,g.rh,10,FL.n):'';
+    const dS=dryStats(tn);
+    const cap=[dS&&dS.n?`In range <b>${dS.pct}%</b> of the dry`:'',nt?`${nt.now?'Tonight':'Last night'} <b${ntc?` style="color:${ntc}"`:''}>${nt.lo===nt.hi?nt.hi:nt.lo+'–'+nt.hi}%</b>`:'',fresh&&age>90*6e4?(old?'<b class="stale">Old reading: '+esc(ago(r.t))+'</b>':'read '+esc(ago(r.t))):''].filter(Boolean).join(' · ');
+    /* calendar: progress bar to the end date with the harvest window shaded */
+    let tl='';
+    if(tn.endDate){const ws=tn.windowStart||tn.endDate,d=dd(td,ws),past=dd(td,tn.endDate)<0,raw=tn.endLabel||'Done',until=/\suntil\s*$/i.test(raw),lab=raw.replace('Harvest window','Harvest').replace(/\s*(until|by|~|around)\s*$/i,''),hard=isFlower(tn)||stageKey(tn)==='drying';
+      const win=/harvest window/i.test(raw)&&tn.windowStart,when=past?(hard?lab+' is past due':lab+' was due '+md(tn.endDate)):win?(d>1?'Window in '+d+' days':d===1?'Window tomorrow':'Window open'):lab+(until?' ends':'')+(d>1?' in '+d+' days':d===1?' tomorrow':tn.windowStart?' open now':' today'),wc=past&&hard?'var(--warn)':!past&&d<=0?'var(--amber)':'';
+      const TL=isFlower(tn)?triLogs(tn.id):[],z=TL.length?TL[TL.length-1]:null;
+      let bar='';if(tn.startDate){const span=Math.max(1,dd(tn.startDate,tn.endDate)),pc=Math.min(100,Math.max(0,dd(tn.startDate,td)/span*100)),w=tn.windowStart?Math.min(100,Math.max(0,dd(tn.startDate,tn.windowStart)/span*100)):null;
+        bar=`<span class="trk">${w!=null?`<b style="left:${w}%"></b>`:''}<i style="width:${pc}%"></i></span>`}
+      tl=`<span class="tl2">${bar}<span class="tll"><b${wc?` style="color:${wc}"`:''}>${esc(when)}</b><em>${esc((past&&!hard?'':endRange(tn))+(z?(past&&!hard?'':' · ')+triShort(z.tri):''))}</em></span></span>`}
+    const kd=kdStrip(tn.id,true);
+    /* what needs you: the attention line when there is one, otherwise the next task */
+    const nx=events.filter(e=>e.tent===tn.id&&!e.done&&e.date).sort(cmpDate)[0];
+    const nw=nx?(nx.date<td?`<span class="${nx.product?'late':'now'}">Overdue</span>`:whenTag(nx.date)):'';
+    const nxt=nx?`<span class="cta g"><small>Next</small><span>${esc(nx.title)}<em>${nw}</em></span></span>`:'';
+    /* card v3: the status chip is the signal; the reason sits right under the name; the next task shows only when the calendar bar does not already say it */
+    const chip=`<span class="chip c-${at.lvl}"><i></i>${at.lvl==='red'?'Needs you':at.lvl==='yellow'?'Worth a look':'On track'}</span>`;
+    const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
+    const nxt2='';
+    const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0];
+    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}</b>${ph?'':chip}</span><span class="sb">${esc(sub)}</span>${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}</button>`};
+  const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1 class="pt"><b>${ti}</b></h1><div class="ps">${sub}</div>`);lastTab=tb;
+  if(tb==='tents'){$('hdl').innerHTML=mast;
+    const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
+    h=`<div class="tents first">${sorted().filter(x=>x.group!=='jar').map(card).join('')||'<div class="mute">No tents yet.</div>'}</div>${jars.length?`<h2>Jars</h2><div class="tents">${jars.map(card).join('')}</div>`:''}`}
+  else if(tb==='today'){const later=open.filter(e=>e.date>t).sort(cmpDate).slice(0,8),ov=due.filter(e=>e.date<t).length;
+    $('hdl').innerHTML=head('Today',esc(fd(t,{weekday:'long',month:'short',day:'numeric'}))+' · '+(due.length?due.length+' to do'+(ov?', '+ov+' overdue':''):'nothing due'));
+    h=`<div class="card compact first">${due.length?due.map(e=>taskRow(e,true,true)).join(''):'<div class="mute">Nothing due today.</div>'}</div><div class="msg gap" id="tmsg"></div>${weeklyHTML()}${later.length?`<h2>Coming up</h2><div class="card compact">${later.map(e=>taskRow(e,true)).join('')}</div>`:''}`}
+  else if(tb==='plan'){$('hdl').innerHTML=head('Plan','To do, rotation and harvests');
+    const one=seeds&&/^\$[\d.,]+$/.test(String(seeds.price||'').trim());
+    const sd=seeds&&seeds.price?(one&&!seeds.sale?`<h2>Seed prices</h2><div class="card seed1"><span><b>${esc(seeds.price)}</b> Stardawg and Kushberry Moonrocks</span><small>MSNL feminized, 5 seeds · no sale${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</small></div>`
+      :`<h2>Seed prices</h2><div class="card seeds">${one?['Stardawg','Kushberry Moonrocks'].map(n=>`<div class="rw"><small>${n}</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`).join(''):`<div class="rw"><small>Prices</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`}<div class="seedfoot"><strong>On sale: ${esc(seeds.sale||'')}</strong><span>MSNL feminized, 5 seeds${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</span></div></div>`):'';
+    h=todoHTML()+plantsHTML()+rotationHTML()+(runs.length?`<h2>Harvests</h2><div class="card">${runsTable()}</div>`:'')+sd}
+  else{$('hdl').innerHTML=head('Guides','Procedures and research');
+    h=`<div class="card first">${Object.entries(RES).map(([k,r])=>`<a class="reslink" href="#res-${k}"><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><i>›</i></a>`).join('')}</div>`}
+  $('view').innerHTML=h;
+}
+/* RESOURCES */
+const kv=rows=>rows.map(r=>`<div class="kv"><b>${r[0]}</b>${r[1]?`<span>${r[1]}</span>`:''}</div>`).join('');
+const RES_MAX={title:'Maximizing the garden',sub:'What the research says pays off, tent by tent.',body:()=>`
+<div class="card"><h3>The seven levers, biggest first</h3><ul>
+<li><b>A 13-hour flowering day.</b> Two cultivars yielded 35% and 50% more than at 12 hours, with no loss of potency. It depends on the cultivar, so it gets a test tent first.</li>
+<li><b>More plants, not longer veg.</b> Doubling the plant count in the same space raised yield per area by 28–44%. Fill the bed with plants and training, and still flip early.</li>
+<li><b>Nitrogen through mid-flower.</b> Organic inputs take two to three weeks to arrive. Top-dress ahead of need.</li>
+<li><b>Phosphorus: enough, not more.</b> Extra bloom phosphorus adds no yield and no potency. Craft Blend already carries enough, so nothing goes on top.</li>
+<li><b>Light to the lower buds.</b> Lollipop at flip, cleanup at day 21, then hands off. It evens out quality; it does not add grams.</li>
+<li><b>Patience at harvest.</b> Flower weight rises every week. Cut on trichomes, not the date.</li>
+<li><b>A slow dry on the stem.</b> Whole branches, 58–65°F, 55–62% humidity, 10–14 days.</li></ul></div>
+<div class="card"><h3>Living soil</h3><ul><li>Mycorrhizae on the roots at every transplant.</li><li>No tilling unless pests force it. Top-dress and mulch.</li><li>Water 5–10% of the soil volume at a time. Evenly damp.</li><li>One to five inches of mulch on every bed.</li><li>The soil program stays as written.</li></ul></div>
+<div class="card"><h3>Not worth the effort</h3><ul><li>Bloom boosters and extra phosphorus</li><li>Heavy defoliation for yield</li><li>Flushing</li><li>Fast or warm drying</li></ul></div>
+<div class="card"><h3>One change per run</h3><p>Each tent tests one thing per run, and the harvest table compares grams per square foot. The current test is listed on that tent’s page.</p></div>`};
+/* BuildASoil schedule (2022, version 1): light and climate rows. Temperatures are night/day in °F. */
+const BAS=[
+ {name:'Seedlings or rooted cuts',wk:'Week 1',photo:'20 on, 4 off',hours:20,ppfdR:[200,300],ppfd:'200–300',dli:'15–20',night:75,day:85,rh:[75,85],vpd:[0.5,1.0]},
+ {name:'Veg',wk:'Week 2 to the end of veg',photo:'18 on, 6 off',hours:18,ppfdR:[500,600],ppfd:'500–600',dli:'30–40',night:70,day:85,rh:[72,80],vpd:[0.8,1.1]},
+ {name:'Pre-bloom',wk:'The week before flower',photo:'16 on, 8 off',hours:16,ppfdR:[550,700],ppfd:'550–700',dli:'30–40',night:70,day:85,rh:[68,73],vpd:[1.1,1.3]},
+ {name:'Stretch and early flower',wk:'Flower weeks 1–4',photo:'12 on, 12 off',hours:12,ppfdR:[900,1400],ppfd:'900–1,400',dli:'40–60',night:70,day:80,rh:[57,65],vpd:[1.2,1.5]},
+ {name:'Mid flower',wk:'Flower weeks 5–8',photo:'11 on, 13 off',hours:11,ppfdR:[900,1400],ppfd:'900–1,400',dli:'35–55',night:60,day:75,rh:[40,50],vpd:[1.5,1.7]},
+ {name:'Ripening',wk:'Flower week 9 on',photo:'11 on, 13 off',hours:11,ppfdR:[650,1000],ppfd:'650–1,000',dli:'25–40',night:60,day:70,rh:[30,40],vpd:[1.5,1.7]}];
+const basOf=t=>{const k=stageKey(t),n=dayOf(t),st=t.stage||'';if(k==='veg')return /seed/i.test(st)?BAS[0]:BAS[1];if(k==='early')return BAS[3];if(k==='late')return n!=null&&n>=57?BAS[5]:BAS[4];return null};
+const RES_BAS={title:'BuildASoil chart',sub:'Their light and climate targets, stage by stage.',body:()=>{
+  const mine=b=>{const T=tents.filter(x=>x.group!=='jar'&&basOf(x)===b);return T.length?`<p class="mine"><b>Yours here now:</b> ${T.map(x=>{const r=latest(x.id),ok=r&&Date.now()-r.t<864e5;return esc(tName(x.id))+(ok&&r.f!=null&&r.h!=null?` at ${Math.round(r.f)}° and ${Math.round(r.h)}%, VPD ${vpd(r.f,r.h).toFixed(2)}`:'')}).join(' · ')}</p>`:''};
+  return `<div class="bas">
+<div class="card"><p style="margin:0">BuildASoil's own schedule for a living-soil run, from their 2022 chart. The board takes its VPD and light targets from here. Humidity and temperature alerts stay on your own goals.</p></div>
+${BAS.map(b=>`<div class="card"><h3>${b.name}<small>${b.wk}</small></h3>${[['Day length',b.photo],['Light at the canopy (PPFD)',b.ppfd],['Daily light (DLI)',b.dli],['Temperature, night / day',b.night+'° / '+b.day+'°'],['Humidity',b.rh[0]+'–'+b.rh[1]+'%'],['VPD',b.vpd[0].toFixed(1)+'–'+b.vpd[1].toFixed(1)]].map(r=>`<div class="kv"><b>${r[0]}<i>${r[1]}</i></b></div>`).join('')}${mine(b)}</div>`).join('')}
+<div class="card"><h3>Their notes on the chart</h3><ul>
+<li>Shorten the day as flower goes on.</li>
+<li>Stay under 1,000 PPFD late for the best quality.</li>
+<li>A daily light total above 60 needs added CO₂.</li>
+<li>VPD is a lights-on number. They do not chase it at night.</li>
+<li>Water about 10% of the soil's volume at a time: 1 gallon for every 10 gallons of soil.</li>
+<li>Dry in the dark at 60° and 60% for 14 to 21 days, with air moving but not on the buds.</li></ul></div>
+<div class="card"><h3>For the products you already use</h3>${kv([['Craft Blend','⅛ cup per plant the week before flower, and ⅛ cup once more in flower weeks 1–4. One ⅛ cup in veg only if veg runs long.'],['BuildAFlower','A ¼ to ½ inch layer the week before flower. Handfuls in weeks 1–4 only if needed.'],['Mulch and worms','1 to 3 inches of straw mulch, and 10 to 20 worms per container.']])}</div>
+<div class="card"><h3>How the board uses this chart</h3>${kv([['VPD','Each tent’s VPD goal is this chart’s range for its stage, read with the lights on.'],['Light','PPFD, daily light and day length are scored against this chart. A light number marked as an estimate has not been measured with the meter yet.'],['Humidity and temperature','Alerts still use your own goals, which come from the bud rot research: 40–60% in late flower against their 30–40%. When the two disagree, VPD settles it.'],['Drying','They dry at 60° and 60% for 14–21 days. Your sheet says 58–65°, 55–62%, 10–14 days.'],['Feeding','Your program is Craft Blend, with BuildAFlower at flip and week 3. Their chart also lists a dozen optional add-ons, which are left out here.']])}</div>
+<p class="mute sm" style="margin:12px 2px 0">Source: BuildASoil schedule, 2022, version 1. Their chart prints seven stage names over six columns, so the stages here follow its week ranges.</p></div>`}};
+const RES_SEEDS={title:'Starting seeds',sub:'Soak, paper towel, then soil. A dud shows in days, not a week.',body:()=>`
+<div class="card"><h3>Why this way</h3><p>You see the tail before the seed goes into the mix. A dead seed shows itself in about three days, not eight, and the rotation does not wait on it.</p></div>
+<div class="card"><h3>What you need</h3><ul><li>A glass of plain water</li><li>A paper towel</li><li>A zip bag, or two plates</li><li>A small cup of barely damp seedling mix</li><li>The dome</li></ul></div>
+<div class="card"><h3>Step by step</h3><ol><li><b>Soak.</b> Seed in a glass of plain room-temperature water for 12 to 18 hours. Never past 24, or it drowns.</li><li><b>Towel.</b> Wet a paper towel and wring it out. Damp, not dripping. Fold the seed inside and slide it into the zip bag. Seal the bag with a little air left in it, not pressed flat. It gets fresh air when you open it each day.</li><li><b>Warm and out of the light.</b> Put the bag on the floor of the tiny tent with a plate or a cup turned over it. That tent runs about 83°F, which is fine, and the cover keeps the light off. Anywhere from the high 60s to the mid 80s works. Cooler only means slower, by a day or two. Never straight on a heat mat.</li><li><b>Look once a day.</b> Dampen the towel again if it is drying. A live seed cracks and shows a white tail in one to three days.</li><li><b>Plant when the tail is a quarter to half an inch.</b> Hold the seed by its shell and never touch the tail. Hole a quarter inch deep, tail down, covered loosely.</li><li><b>Into the dome.</b> Barely damp mix, 75 to 80°F. It should be up two to four days after planting.</li></ol></div>
+<div class="card"><h3>When to call it</h3>${kv([['No tail after three days','Start a second seed. Keep the first one going.'],['No tail after five days','It is a dud. Toss it.'],['Planted and nothing up after a week','Dig gently. Mushy or unchanged means start over.']])}</div>
+<div class="card"><h3>How seeds get lost</h3>${kv([['Too wet','A soaked towel or a soggy cup rots the seed. Damp only.'],['Left in the glass','Past 24 hours under water it drowns.'],['The tail gets touched','That is the root. Handle the shell.'],['Planted too deep','A quarter inch is enough.']])}</div>
+<div class="card"><h3>Why it is here</h3><p>The Stardawg seed planted on December 7, 2026 went straight into the mix and never came up. Eight days went by before it was called. This method started with the next seed on December 15.</p></div>`};
+const RES={max:RES_MAX,seeds:RES_SEEDS,cloning:{title:'Dome cloning guide',sub:'Your proven dome protocol. No mother plants.',body:()=>`
+<div class="card"><h3>How it works</h3><p>This is the dome protocol from your manual, the one that took 28 cuts to about 18 survivors. The only change is where cuttings come from: when you top a plant in veg, the tops go in the dome, root while the parent flowers, and become the next run.</p><ul><li><b>Cut in veg only</b>, a week or more before flip.</li><li><b>Take two or three every time.</b></li><li><b>Scope the donor first.</b> No cuttings from a plant on the knockdown cycle, or within 3 days of any spray.</li><li><b>Keep a few seeds as backup</b>, Stardawg first.</li></ul></div>
+<div class="card"><h3>What you need</h3><ul><li>AC Infinity dome kit: dome, heat mat with dial, LED bar</li><li>Straight perlite</li><li>Clonex gel, decanted into a small cup</li><li>New razor blade, 70% isopropyl</li><li>Thermometer with a probe</li><li>Pencil, labels</li></ul></div>
+<div class="card"><h3>Taking the cuttings</h3><ol><li>Water the donor thoroughly the night before. No amendments beforehand.</li><li>Perlite in the tray, watered to field capacity. Make the holes with a pencil.</li><li>Cut early in the morning, shortly after lights-on.</li><li>Small cuts: 3–4 nodes, 4–6 inches.</li><li>Cut at 45° just below a node.</li><li><b>Scrape the bottom inch right away</b> to expose the green layer. The step most often skipped, and it matters most.</li><li>Dip in the decanted Clonex and wipe off the excess. A thin coat, not a blob.</li><li>Strip everything below halfway. Cut every remaining fan leaf in half.</li><li>Into the holes, firm the perlite, close the dome, label it.</li></ol></div>
+<div class="card"><h3>Dome settings</h3>${kv([['Root zone: 72–75°F','By the probe in the perlite. Do not trust the mat dial.'],['Humidity: 80–95%','Inside the dome.'],['Light: LED bar on low','18 hours on, 6 off.'],['Dome sealed, vents closed','For the first five days.'],['No feeding, no sprays','Nothing until there are roots.']])}</div>
+<div class="card"><h3>Day by day</h3>${kv([['Days 1–5','Do not open the dome. Vents closed.'],['Days 5–7','Vents 25% open.'],['Days 7–10','Vents 50% open.'],['Days 10–14','Vents fully open.'],['Roots','Expect them in 7–14 days. Firm and green with no roots at day 14 gets until day 21. Slimy or yellow comes out immediately.'],['Transplant','Raise the seedling tent to 90% humidity or more before the clones go in, then step it down over several days.']])}</div>
+<div class="card"><h3>What went wrong before</h3>${kv([['Rooting powder','Fixed by Clonex gel.'],['Nutrient soil as the medium','Fixed by straight perlite.'],['Cuts too large','Fixed by 3–4 nodes and leaves cut in half.'],['Water cloner with a strong air pump','It knocked the hormone off the stems. Fixed by the dome.'],['Dry tent straight after the dome','Fixed by 90% humidity at transplant, stepped down.']])}</div>`},
+mites:{title:'Mite strategy',sub:'Sprays only. Neem, soap, spinosad. Veg only.',body:()=>`
+<div class="card"><h3>The rules</h3><ul><li><b>Scope before you treat.</b> Red under the 1200× scope means two-spotted spider mites, which is what neem and soap work on. Weeks were lost once on an assumed ID.</li><li><b>Sprays only.</b> No live predators.</li><li><b>Never two products on the same day or on back-to-back days.</b></li><li><b>Leaves only, never the soil.</b> Undersides first, then tops.</li><li><b>Veg only.</b> Stop once flowers get dense, whatever the label allows.</li><li><b>Lights off or dimmed.</b> Oil scorches under direct light.</li><li><b>Never spray a wilted or stressed plant.</b></li></ul></div>
+<div class="card"><h3>The three sprays</h3>${kv([['Captain Jack’s Neem Oil','Smothers on contact and cuts egg-laying. Slow: full effect about 5 days after spraying.'],['Natria Insecticidal Soap','Kills only what it wets and leaves nothing behind. Underside coverage is everything.'],['Captain Jack’s Deadbug Brew (spinosad)','A different mode of action. Used when the scope still finds activity.']])}</div>
+<div class="card"><h3>Knockdown cycle</h3>${kv([['Day 0: Neem','Undersides of every leaf, full coverage. Light pass on the tops.'],['Day 3: Insecticidal soap','Undersides first, then tops.'],['Day 6: Neem','Same again, plus a light pass on stems and leaf nodes.'],['Day 8–10: Scope check','Clean means go to prevention. Any activity at all means go straight to the follow-up. Do not repeat neem and soap.']])}</div>
+<div class="card"><h3>Follow-up if the scope finds activity</h3><p>Spinosad alternating with soap, every 5 days. Every 4 if the tent runs near 80°F.</p>${kv([['Day 0: Spinosad',''],['Day 5: Insecticidal soap',''],['Day 10: Spinosad',''],['Day 15: Insecticidal soap',''],['Day 17: Scope check','Still active means run the follow-up again.']])}</div>
+<div class="card"><h3>Prevention once clear</h3><ul><li>Alternate neem and soap weekly during veg.</li><li>Scope the undersides of any plant that has been in veg 3 weeks or more.</li><li>Silica in every watering in veg.</li><li>Flip sooner. Mites build with long veg: at 80°F a generation takes about a week.</li></ul></div>
+<div class="card"><h3>Where they hide</h3><ul><li><b>The wood bed frame is the prime suspect.</b> Short days and cool air send females dormant. They turn orange, stop feeding and tuck into joints and screw holes, where sprays never reach.</li><li><b>At every reset:</b> 70% isopropyl on the wood, into the joints and crevices. Then leave the tent lit, warm and empty, not dark.</li><li><b>Tents on one fan are one mite zone.</b> The 2×2 and the 2×3 Vivosun share a fan: don’t plant one until the other scopes clean.</li><li><b>Clones carry mites.</b> No cuttings from a plant on a spray cycle.</li><li><b>A tent in flower:</b> spray nothing inside it. Scope, and do the full wipe-down after harvest.</li></ul></div>
+<div class="card"><h3>On this board</h3><p>Tell Claude when you want a knockdown started and the cycle goes on that tent's to-do list. Tick each spray as you do it and the board blocks back-to-back sprays. After the scope check, tell Claude what you saw and the follow-up gets scheduled if it is needed.</p></div>`},bas:RES_BAS};
+function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(r.title)}</h1><div class="sub">${esc(r.sub)}</div>`;$('view').innerHTML=`<div class="res" style="margin-top:16px">${r.body()}</div>`}
+function runsTable(){
+  const R=scored(),P=R.filter(r=>r.g&&!r.experiment),bp=P.slice().sort((a,b)=>b.g-a.g)[0],pc=(a,b)=>{const v=Math.round((a/b-1)*100);return (v>=0?'+':'−')+Math.abs(v)+'%'};
+  const vs=r=>{if(!r.experiment||!r.g||!bp)return'';const sm=P.filter(x=>x.tent===r.tent).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''))[0];const w=/13/.test(r.experiment)?'12-hour':'plain';return (sm&&sm!==bp?pc(r.g,sm.g)+' on this tent’s last '+w+' run ('+sm.g.toFixed(1)+'), ':'')+pc(r.g,bp.g)+' on the best '+w+' run ('+bp.g.toFixed(1)+')'};
+  const best=Math.max(0,...R.map(r=>r.g||0));
+  const rows=R.sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')).map(r=>{const bst=r.g&&r.g===best&&R.length>1?' best':'',clim=r.n60!=null?`${r.n60} of ${r.nRec} recorded nights over 60% humidity${r.nNote?' · '+r.nNote:''}.`:'',sub=[r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':''):'',clim].filter(Boolean).join(' ');
+    return `<tr class="${sub?'hs':''}${bst}"><td>${esc(r.strain)}${(()=>{const m=[r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':'',r.quality?'rated '+String(r.quality).toLowerCase():'',!sub&&r.note?r.note:''].filter(Boolean).join(' · ');return m?`<small class="rn">${esc(m)}</small>`:''})()}</td><td>${esc(r.tentName||tName(r.tent))}</td><td class="n">${r.dryG!=null&&r.dryG!==''?esc(r.dryG):`<span class="mute">${r.harvest?'drying':'growing'}</span>`}</td><td class="n"><b>${r.g?r.g.toFixed(1):'—'}</b></td></tr>${sub?`<tr class="sb2${bst}"><td colspan="4">${esc(sub)}</td></tr>`:''}`}).join('');
+  return `${rows?`<table class="runs"><thead><tr><th>Strain</th><th>Tent</th><th class="n">Dry g</th><th class="n">g/sq ft</th></tr></thead><tbody>${rows}</tbody></table>`:''}`;
+}
+
+
+function msnlHTML(t){const M=Array.isArray(t.msnl)?t.msnl:[];if(!M.length)return'';
+  const wk=isFlower(t)&&dayOf(t)!=null?Math.floor((dayOf(t)-(Number(t.lostDays)||0))/7)+1:null;
+  return `<div class="msnl"><div class="sm" style="font-weight:700">Seed bank (MSNL)</div>${M.map(m=>`<div class="sm"><b>${esc(m.strain)}</b>: ${esc([m.weeks?m.weeks+' wk flower':'',m.height||'',m.gsq?m.gsq+' g/sq ft potential':''].filter(Boolean).join(' · '))}</div>`).join('')}${wk&&M[0].weeks?`<div class="sm mute">Effective flower week ${wk} of ${esc(M[0].weeks)}${Number(t.lostDays)?` (${Number(t.lostDays)} days taken off for the light run)`:''}</div>`:''}</div>`}
+/* TENT PAGE */
+/* ===== tent page: diagnosis, forecast, charts ===== */
+let crange='3d';
+function nightsData(t,n=7){const on=t.lightsOn??10,off=t.lightsOff??22,len=((on-off+24)%24)||12,out=[],now=Date.now(),R=readings(t.id,now-(n+2)*864e5);
+  const d=new Date();d.setHours(on,0,0,0);if(d.getTime()>now)d.setDate(d.getDate()-1);
+  if(litAt({lightsOn:on,lightsOff:off},now)===false){const o=new Date();o.setHours(off,0,0,0);if(o.getTime()>now)o.setDate(o.getDate()-1);const v=R.filter(x=>x.t>=o.getTime()&&x.h!=null);if(v.length)out.push({a:o.getTime(),b:now,now:true,v})}
+  for(let i=0;i<n+1&&out.length<n;i++){const b=d.getTime()-i*864e5,a=b-len*36e5,v=R.filter(x=>x.t>=a&&x.t<=b&&x.h!=null);if(v.length)out.push({a,b,v})}
+  return out.map(o=>({...o,hi:nightPeak(t.id,o.v,o.b,!!o.now),lo:Math.min(...o.v.map(x=>x.h))})).reverse()}
+function diagnose(t){const I=[],k=stageKey(t),g=guideOf(t),td=today(),r=latest(t.id),age=r?Date.now()-r.t:null,fresh=r&&age<864e5,fl=isFlower(t);
+  const add=(lvl,title,why,fix)=>I.push({lvl,title,why,fix});
+  events.filter(e=>e.tent===t.id&&!e.done&&e.date&&e.date<td&&e.product).sort(cmpDate).forEach(e=>add('red','Spray overdue: '+(e.short||e.product),'Was due '+md(e.date)+'.','Spray at the next lights-dimmed moment and tell Claude. A late spray moves the rest of the cycle so the spacing holds.'));
+  const pg=progFault(t);if(pg)add(pg.lvl,pg.title,pg.why,pg.fix);
+  const fg=fanProgFault(t);if(fg)add(fg.lvl,fg.title,fg.why,fg.fix);
+  const cg=circFault(t);if(cg)add(cg.lvl,cg.title,cg.why,cg.fix);
+  const tf=timerFault(t);if(tf)add(tf.lvl,tf.title,tf.why,tf.fix);
+  const pf=panelFault(t);if(pf)add('yellow',pf.title,pf.why,pf.fix);
+  const lf=lightFault(t);if(lf)add('red',lf,'From the controller reading '+ago(ctrl(t.id).t)+'.','Check the light timer and the controller schedule now. Light in the dark period can cause hermies, and a dark day stalls the plant.');
+  if(g&&g.rh&&fresh&&r.h!=null){const max=g.rh[1],N=(fl&&t.lightsOn!=null?nightsData(t,7):[]).filter(n=>!n.now),last=N[N.length-1],prev=N[N.length-2];let streak=0;for(let i=N.length-1;i>=0&&N[i].hi>max;i--)streak++;
+    if(last&&last.hi>max){const d=prev?Math.round(last.hi-prev.hi):null;let fix;
+      if(!fl)fix='Raise the exhaust a step overnight and water right after lights-on.';
+      else if(d!=null&&d<=-3)fix=`It’s working: down ${-d} points from the night before. Keep the dehumidifier at 45–50% beside the intakes and the unused duct branches capped.`;
+      else if(streak>=5||last.hi>=max+15)fix='This has run long enough to check for rot. Open the fattest colas and look for gray or brown inside. Then drop the dehumidifier to 40–45%, set it right at the lower intake, and pull crowded inner leaves so air moves through.';
+      else if(streak>=3)fix=`No real change in ${streak} nights. Next step: lower the dehumidifier to 40–45%, put it right beside the lower intake, and water only at lights-on so the soil surface dries before dark.`;
+      else fix='Run the dehumidifier at 45–50% beside the intakes, starting an hour before lights-off, and keep unused duct branches capped.';
+      add(last.hi>=max+10?'red':'yellow',`Nights too humid: peaked at ${Math.round(last.hi)}%`,`Goal ${rng(g.rh)}%. ${streak} night${streak===1?'':'s'} in a row over${d!=null?(d>0?`, up ${d} from the night before`:d<0?`, down ${-d} from the night before`:', no change from the night before'):''}.`,fix)}
+    if(litAt(t,Date.now())){const J=[];N.forEach(n=>{const b=readings(t.id,n.a-6*36e5).filter(x=>x.t<n.a&&x.h!=null).pop();if(b)J.push(n.hi-b.h)});
+      if(J.length){const j=J.reduce((a,b)=>a+b,0)/J.length,pred=Math.round(r.h+j);if(j>1&&pred>max)add(pred>=max+10?'yellow':'info',`Tonight will likely peak near ${pred}%`,`Humidity has climbed about ${Math.round(j)} points after lights-off on recent nights. It is ${Math.round(r.h)}% now.`,`Start the dehumidifier before ${hr12(t.lightsOff)}, not after.`)}
+      if(r.h-max>3)add(r.h-max>=10?'red':'yellow',`Humidity ${Math.round(r.h)}% with the lights on`,`Goal ${rng(g.rh)}%.`,fl?'Lights-on humidity this high usually means wet soil or weak exhaust. Hold off watering until the top inch dries, and confirm the fan is pulling from this tent.':'Raise the exhaust a step.')}
+    if(k==='drying'&&r.h-max>3)add(r.h-max>=8?'red':'yellow',`Humidity high: ${Math.round(r.h)}%`,`Goal ${rng(g.rh)}%.`,'Open this tent’s duct port a step and give it three hours. The room dehumidifier is the second lever. A full day above 65% is mold weather.');
+    if(!fl&&r.h<g.rh[0]-(k==='drying'?3:5))add(k==='drying'&&r.h<g.rh[0]-8?'red':'yellow',`Humidity low: ${Math.round(r.h)}%`,`Goal ${rng(g.rh)}%.`,k==='drying'?'Close the duct port a step and ease the fan. Buds that dry too fast lose their smell.':'Lower the exhaust a step. Dry air is where spider mites breed fastest.');
+    if(fl&&last){const w=last.v.filter(x=>x.f!=null).map(x=>x.f-dewF(x.f,x.h)).sort((a,b)=>a-b)[0];if(w!=null&&w<8)add('yellow','Close to condensation at night',`The air came within ${Math.round(w)}° of its dew point. Buds and tent walls run cooler than the air.`,'Drier night air fixes this: dehumidifier on before lights-off.')}}
+  if(fresh&&r.f!=null&&g){const lit=litAt(t,r.t),tg=tempGoal(t,r.t),w=lit===false?'in the dark':lit===true?'with the lights on':'';if(tg){if(r.f>tg[1]+2)add(r.f>85?'red':'info',`Warm: ${Math.round(r.f)}°`,`Goal ${rng(tg)}°${w?' '+w:''}.`,'More exhaust, or raise or dim the light a step.');else if(r.f<tg[0]-2)add(r.f<60?'red':'info',`Cool: ${Math.round(r.f)}°`,`Goal ${rng(tg)}°${w?' '+w:''}.`,lit?'Check the light is at its usual power, or ease the exhaust a step.':'With the light off the tent follows the basement. Lower the exhaust overnight; cold nights also push humidity up.')}}
+  if(r&&t.group!=='jar'&&age>8*36e5&&age<14*864e5)add('yellow',`No reading for ${age<48*36e5?Math.round(age/36e5)+' hours':Math.round(age/864e5)+' days'}`,'Claude’s automatic check or the controller has stalled.','Nothing for you to do unless the controller shows offline in its own app.');
+  if(fl&&t.windowStart){const n=dd(td,t.windowStart),TL=triLogs(t.id),z=TL[TL.length-1];
+    if(z&&(z.tri.clear===0||z.tri.amber>=AMBER_GOAL))add('yellow',`Ready to cut: ${triShort(z.tri)}`,`Scoped ${md(z.date)}: ${triText(z.tri)}.`,'Cut when you have a clear day, and tell Claude that you did.');
+    else if(n<=7&&(!z||dd(z.date,td)>=3))add(n<=0?'yellow':'info',n<=0?'Harvest window is open':`Harvest window opens in ${n} day${n===1?'':'s'}`,z?`Last scope ${md(z.date)}: ${triText(z.tri)}.`:'No trichome reading on file yet.','Scope a mid-height bud, not a sugar leaf, and tell Claude what you see: clear, cloudy, amber.')}
+  {const c=curCycle(t.id),nx=c.find(e=>!e.done);if(nx&&nx.date>td)add('info',`Next spray: ${(nx.short||nx.title)} on ${md(nx.date)}`,`${c.filter(e=>e.done).length} of ${c.length} done in this cycle.`,'Leaves only, lights dimmed. Never two products on the same or back-to-back days.')}
+  const rank={red:0,yellow:1,info:2};return I.sort((a,b)=>rank[a.lvl]-rank[b.lvl])}
+/* charts: one measure per chart, goal band, dark hours shaded */
+const CH={};
+function chartSVG(t,key){const span={'24h':864e5,'3d':3*864e5,'7d':7*864e5}[crange],to=Date.now(),from=to-span,P=readings(t.id,from).filter(x=>x[key]!=null);
+  if(P.length<2)return'<div class="mute sm" style="padding:8px 0">Not enough readings in this range yet.</div>';
+  const g=guideOf(t)||{},W=340,H=150,L=30,R=12,T=14,B=22,bandOf=lit=>key==='h'?g.rh:(lit===false?g.night:g.day);
+  const vals=P.map(p=>p[key]),bs=[bandOf(true),bandOf(false)].filter(Boolean).flat();let lo=Math.min(...vals,...bs),hi=Math.max(...vals,...bs);const pad=Math.max(2,(hi-lo)*.12);lo=Math.floor(lo-pad);hi=Math.ceil(hi+pad);
+  const x=ms=>L+(ms-from)/(to-from)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),sch=t.lightsOn!=null&&t.lightsOff!=null;let bg='';
+  if(sch){let a=from;while(a<to){const lit=litAt(t,a+6e4),d=new Date(a),c=[];for(let i=0;i<2;i++){[t.lightsOn,t.lightsOff].forEach(h=>{const e=new Date(d);e.setDate(d.getDate()+i);e.setHours(h,0,0,0);if(e.getTime()>a+6e4)c.push(e.getTime())})}
+      const b=Math.min(to,Math.min(...c)),bd=bandOf(lit);if(!lit)bg+=`<rect x="${x(a).toFixed(1)}" y="${T}" width="${(x(b)-x(a)).toFixed(1)}" height="${H-T-B}" fill="currentColor" opacity=".07"/>`;
+      if(bd)bg+=`<rect x="${x(a).toFixed(1)}" y="${y(bd[1]).toFixed(1)}" width="${(x(b)-x(a)).toFixed(1)}" height="${(y(bd[0])-y(bd[1])).toFixed(1)}" fill="var(--leaf)" opacity=".16"/>`;a=b}}
+  else{const bd=bandOf(true);if(bd)bg+=`<rect x="${L}" y="${y(bd[1]).toFixed(1)}" width="${W-L-R}" height="${(y(bd[0])-y(bd[1])).toFixed(1)}" fill="var(--leaf)" opacity=".16"/>`}
+  let ax='';[lo+(hi-lo)*.1,(lo+hi)/2,hi-(hi-lo)*.1].map(v=>Math.round(v)).forEach(v=>{ax+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" class="ax">${v}</text>`});
+  const d0=new Date(from);if(crange==='24h'){d0.setMinutes(0,0,0);for(let h=d0.getTime()+36e5;h<to;h+=36e5){const hh=new Date(h).getHours();if(hh%6===0&&x(h)>L+14&&x(h)<W-R-14)ax+=`<text x="${x(h).toFixed(1)}" y="${H-6}" text-anchor="middle" class="ax">${hr12(hh)}</text>`}}
+  else{d0.setHours(24,0,0,0);for(let m=d0.getTime();m<to;m+=864e5)ax+=`<line x1="${x(m).toFixed(1)}" x2="${x(m).toFixed(1)}" y1="${T}" y2="${H-B}" stroke="var(--line)" stroke-width="1"/>${x(m)<W-R-26?`<text x="${(x(m)+4).toFixed(1)}" y="${H-6}" class="ax">${new Date(m).toLocaleDateString(undefined,{weekday:'short'})}</text>`:''}`}
+  const col=key==='h'?'var(--rh)':'var(--tmp)',path=P.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(p[key]).toFixed(1)).join(''),z=P[P.length-1],u=key==='h'?'%':'°';
+  CH[key]={P,from,to,L,R,W,lo,hi,T,B,H,u};
+  return `<div class="cw" data-ch="${key}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${key==='h'?'Humidity':'Temperature'}, last ${crange==='24h'?'24 hours':crange==='3d'?'3 days':'7 days'}">${bg}${ax}<path d="${path}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${P.map(p=>`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p[key]).toFixed(1)}" r="${P.length>40?1.6:2.8}" fill="${col}" stroke="var(--card)" stroke-width="1.2"/>`).join('')}<text x="${Math.min(W-R,x(z.t)).toFixed(1)}" y="${Math.max(T+2,y(z[key])-9).toFixed(1)}" text-anchor="end" class="lab">${Math.round(z[key])}${u}</text><g class="cur" style="display:none"><line y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-width="1"/><circle r="4.5" fill="${col}" stroke="var(--card)" stroke-width="2"/></g></svg><div class="tip" hidden></div></div>`}
+function nightBars(t){const g=guideOf(t),N=nightsData(t,7);if(!N.length||!g||!g.rh)return'';const W=340,H=146,L=8,R=8,T=34,B=22,max=g.rh[1],top=Math.max(max+8,...N.map(n=>n.hi))+4,bot=Math.min(g.rh[0]-5,...N.map(n=>n.hi))-4,y=v=>T+(top-v)/(top-bot)*(H-T-B),bw=Math.min(34,(W-L-R)/7-6),slot=(W-L-R)/7;
+  let s=`<rect x="${L}" y="${y(max).toFixed(1)}" width="${W-L-R}" height="${(y(g.rh[0])-y(max)).toFixed(1)}" fill="var(--leaf)" opacity=".14"/><text x="${L}" y="11" class="ax">Green band is the goal, up to ${max}%</text>`;
+  N.forEach((n,i)=>{const cx=L+slot*(7-N.length+i)+slot/2,yy=y(n.hi),c=colG(Math.round(n.hi),g.rh,10),lab=n.now?'Tonight':new Date(n.a).toLocaleDateString(undefined,{weekday:'short'});
+    s+=`<path d="M${(cx-bw/2).toFixed(1)} ${H-B}V${(yy+4).toFixed(1)}a4 4 0 0 1 4-4h${(bw-8).toFixed(1)}a4 4 0 0 1 4 4V${H-B}Z" fill="${c}"${n.now?' opacity=".55"':''}><title>${lab}: ${Math.round(n.lo)}–${Math.round(n.hi)}%</title></path><text x="${cx.toFixed(1)}" y="${(yy-5).toFixed(1)}" text-anchor="middle" class="lab">${Math.round(n.hi)}</text><text x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle" class="ax">${lab}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Highest humidity each night">${s}<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/></svg>`}
+function triChart(id){const TL=triLogs(id).slice(-6);if(!TL.length)return'';const W=340,H=120,T=18,B=22,slot=Math.min(56,(W-16)/TL.length),bw=slot-14,x0=(W-slot*TL.length)/2,K=[['clear','var(--tri1)'],['cloudy','var(--tri2)'],['amber','var(--amber)']];let s='';
+  TL.forEach((l,i)=>{const cx=x0+slot*i+slot/2;let yy=H-B;K.forEach(([k,c])=>{const v=l.tri[k]||0,h=v/100*(H-T-B);if(h>0){s+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${(yy-h+1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,h-2).toFixed(1)}" rx="2" fill="${c}"><title>${md(l.date)}: ${v}% ${k}</title></rect>`;yy-=h}});
+    s+=`<text x="${cx.toFixed(1)}" y="${T-5}" text-anchor="middle" class="lab">${esc(l.tri.amber)}%</text><text x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle" class="ax">${md(l.date)}</text>`});
+  return `<div class="sm mute" style="margin:14px 0 2px;font-weight:600">Trichomes by scope <span style="font-weight:400">(number is amber)</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trichome mix at each scope check">${s}</svg><div class="key"><span style="--k:var(--tri1)">Clear</span><span style="--k:var(--tri2)">Cloudy</span><span style="--k:var(--amber)">Amber</span></div>`}
+function wireCharts(){document.querySelectorAll('.cw').forEach(w=>{const c=CH[w.dataset.ch],svg=w.querySelector('svg'),cur=w.querySelector('.cur'),tip=w.querySelector('.tip');if(!c)return;
+  const mv=e=>{const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*c.W,ms=c.from+(px-c.L)/(c.W-c.L-c.R)*(c.to-c.from);let n=c.P[0];c.P.forEach(p=>{if(Math.abs(p.t-ms)<Math.abs(n.t-ms))n=p});const k=w.dataset.ch,X=c.L+(n.t-c.from)/(c.to-c.from)*(c.W-c.L-c.R),Y=c.T+(c.hi-n[k])/(c.hi-c.lo)*(c.H-c.T-c.B);
+    cur.style.display='';cur.querySelector('line').setAttribute('x1',X);cur.querySelector('line').setAttribute('x2',X);cur.querySelector('circle').setAttribute('cx',X);cur.querySelector('circle').setAttribute('cy',Y);
+    tip.hidden=false;tip.textContent=new Date(n.t).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+' · '+(Math.round(n[k]*10)/10)+c.u;tip.style.left=Math.min(Math.max(X/c.W*100,18),82)+'%'};
+  svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',()=>{cur.style.display='none';tip.hidden=true})})}
+/* research-timed milestones for a run, computed from the flip or hang date */
+function playbook(t){const k=stageKey(t),P=[],A=(d,title,why)=>P.push({d,title,why}),G=t.grid&&t.startDate&&(!t.grid.from||t.startDate>=t.grid.from);
+  /* a tent with a dowel grid (tent doc: grid:{from:'YYYY-MM-DD'}) gets the training steps for runs started on or after that date */
+  if(G&&k==='veg'){A(t.startDate,'Tuck branches under the grid','Steer each one to an empty square, working outward from the plant.');
+    A(addDays(t.startDate,7),'Last topping','They need about ten days to recover before the flip.');
+    A(addDays(t.startDate,18),'Flip at about 24 of 36 squares','The stretch fills the rest. Anything that cannot reach the grid comes off.')}
+  if(isFlower(t)&&t.startDate){const f=t.startDate,ws=t.windowStart||t.endDate;
+    if(G){A(f,'Flip: strip everything below the grid','Branches, shoots and leaves. Bare stems under the dowels.');
+      A(addDays(f,1),'Tuck every day or two','One top per square. If two share a square, cut the weaker one.');
+      A(addDays(f,14),'Day 14: stop tucking','Let every top go straight up from here.');
+      A(addDays(f,21),'Day 21: cleanup pass','Anything new below the grid, and fan leaves shading a bud site. After this, hands off.')}
+    else{A(f,'Flip: lollipop below the net','Lower buds get too little light to be worth keeping.');
+    A(addDays(f,21),'Day 21: cleanup pass','Last pruning of the run. After this, hands off.')}
+    A(addDays(f,28),'Last useful top-dress','Organic inputs take two to three weeks to reach the plant.');
+    if(ws){A(addDays(ws,-14),'Scope every 2–3 days','Tell Claude what you see: clear, cloudy, amber.');A(addDays(ws,-10),'Water at the low end','Top two inches dry between waterings. Never to wilting.');A(ws,'Harvest window opens','Weight still rises every week. Cut on trichomes, not the date.')}
+}
+  if(k==='drying'&&t.startDate){A(t.startDate,'Hang whole branches','Dark, 58–65°F, 55–62% humidity, air moving but not on the buds.');A(addDays(t.startDate,10),'Start the snap test','Small stems snap instead of bend: into jars.');A(addDays(t.startDate,14),'Latest into jars','')}
+  return P.sort((a,b)=>a.d.localeCompare(b.d))}
+function playbookHTML(t){const P=playbook(t),td=today();if(!P.length)return'';const past=P.filter(x=>x.d<=td),up=P.filter(x=>x.d>td),show=[...past.slice(-2),...up.slice(0,2)];
+  return `<div class="sm mute" style="margin:16px 0 4px;font-weight:600">This run’s playbook</div><div class="pb">${show.map(x=>{const n=dd(td,x.d);return `<div class="pbi ${n<=0?'on':''}"><i></i><div><b>${esc(x.title)}</b>${n<=0?(x.why?`<p>${esc(x.why)}</p>`:''):`<span>in ${n} day${n===1?'':'s'} · ${esc(md(x.d))}</span>`}</div></div>`}).join('')}</div>`}
+/* ---------- the light, as measured: nine PPFD readings, back row first ---------- */
+function lightMapHTML(t){const L=t.light,G=L&&Array.isArray(L.grid)&&L.grid.length===9?L.grid.map(Number):null;if(!G||G.some(v=>!(v>0)))return'';
+  const [lo,hi]=BAS[3].ppfdR,n=G.filter(v=>v>=lo).length,mx=Math.max(...G,hi),avg=Math.round(G.reduce((a,v)=>a+v,0)/9);
+  const cell=v=>`<span style="--a:${(8+Math.round(v/mx*52))}%"${v>=lo?' class="ok"':''}><b>${Math.round(v).toLocaleString()}</b></span>`;
+  const said=n===9?'Every spot reaches the flowering chart.':n===0?'No spot reaches the flowering chart.':n===1&&G[4]>=lo?'Only the center reaches the flowering chart.':`${n} of 9 spots reach the flowering chart.`;
+  return `<details class="sec" data-k="light"><summary>Light<small>averages ${avg.toLocaleString()} PPFD</small></summary><div class="in"><div class="lm"><div class="lmw"><small>Back</small><div class="lmg" role="img" aria-label="PPFD at nine spots, back row first: ${G.join(', ')}">${G.map(cell).join('')}</div><small>Door</small></div>
+    <div class="lmt"><b>${esc(said)}</b><p>Most of flower asks for ${lo.toLocaleString()}–${hi.toLocaleString()} PPFD. These nine average ${avg.toLocaleString()}.</p><p class="mute">Measured ${esc(L.date?md(L.date):'')}${L.height?` · board ${esc(L.height)} in above the tops`:''}${L.est?' · estimate':''}</p></div></div></div></details>`}
+/* ---------- the dry: days hanging, share of the time in range, and which way the misses lean ---------- */
+function dryStats(t){const g=guideOf(t);if(stageKey(t)!=='drying'||!t.startDate||!g||!g.rh)return null;
+  const tg=g.day||g.night,run=runs.find(r=>r.id===t.runId),t0=run&&run.ts&&ymd(new Date(run.ts))===t.startDate?run.ts:pd(t.startDate).getTime()+12*36e5;
+  const R=readings(t.id,t0).filter(r=>r.src!=='you'&&r.h!=null&&r.f!=null),ok=r=>r.h>=g.rh[0]&&r.h<=g.rh[1]&&(!tg||(r.f>=tg[0]&&r.f<=tg[1]));
+  if(R.length<4)return{n:0};
+  const B={};R.forEach(r=>{const k=ymd(new Date(r.t));(B[k]=B[k]||[]).push(r)});
+  const days=Object.keys(B).sort().slice(-15).map(k=>({d:k,n:B[k].length,hm:B[k].reduce((a,r)=>a+r.h,0)/B[k].length,pct:Math.round(B[k].filter(ok).length/B[k].length*100)}));
+  const n=R.length,avg=f=>R.reduce((a,r)=>a+r[f],0)/n,sh=f=>R.filter(f).length/n,L=R.filter(r=>r.t>=Date.now()-864e5),h24=L.length>=3?L.reduce((a,r)=>a+r.h,0)/L.length:null;
+  return{n,days,h24,pct:Math.round(sh(ok)*100),h:avg('h'),f:avg('f'),wet:sh(r=>r.h>g.rh[1]),dry:sh(r=>r.h<g.rh[0]),warm:tg?sh(r=>r.f>tg[1]):0,cool:tg?sh(r=>r.f<tg[0]):0,late:R[0].t-t0>18*36e5,g,tg}}
+function dryBars(S){const D=S.days,W=340,H=118,L=4,R=4,T=18,B=22,slot=Math.min(44,(W-L-R)/D.length),bw=Math.max(8,Math.min(30,slot-8)),x0=L+((W-L-R)-slot*D.length)/2,y=v=>T+(100-v)/100*(H-T-B),td=today();
+  let s='';D.forEach((d,i)=>{const cx=x0+slot*i+slot/2,yy=Math.min(y(d.pct),H-B-5),c=d.pct>=75?'var(--leaf)':d.pct>=50?'var(--amber)':'var(--warn)',lab=fd(d.d,{weekday:D.length>9?'narrow':'short'});
+    s+=`<path d="M${(cx-bw/2).toFixed(1)} ${H-B}V${(yy+4).toFixed(1)}a4 4 0 0 1 4-4h${(bw-8).toFixed(1)}a4 4 0 0 1 4 4V${H-B}Z" fill="${c}"${d.d===td?' opacity=".55"':''}><title>${esc(fd(d.d))}: in range ${d.pct}% of ${d.n} readings</title></path><text x="${cx.toFixed(1)}" y="${(yy-5).toFixed(1)}" text-anchor="middle" class="lab">${d.pct}</text><text x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle" class="ax">${esc(lab)}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of each day in range">${s}<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/></svg>`}
+/* as buds give up water the tent's humidity falls, then levels off; a duct port change moves it too, so this is a lead and not a verdict */
+function dryTrend(S,n){const D=S.days.filter(d=>d.d<today()&&d.n>=12);if(D.length<3)return'';const a=D[D.length-1].hm,b=D[D.length-2].hm,c=D[D.length-3].hm,pk=Math.max(...D.map(d=>d.hm)),r=v=>Math.round(v);
+  const say=Math.abs(a-b)<1&&Math.abs(b-c)<1&&pk-a>=3&&n>=5?`Humidity has held level for two days after falling ${r(pk-a)} points. That can mean the buds have given up most of their water. A snap test today will tell you.`
+    :b-a>=1?`Yesterday averaged ${r(b-a)||1} point${r(b-a)>1?'s':''} lower than the day before, so the buds are still giving up water.`:a-b>=2?`Yesterday averaged ${r(a-b)} points higher than the day before. That is the room or the duct port, not the buds.`:'';
+  return say?`<p class="dyp mute">${say} A port change shifts this read.</p>`:''}
+function dryHTML(t){const S=dryStats(t);if(!S)return'';const n=dayOf(t)||0,rd=v=>Math.round(v);
+  let body;
+  if(!S.n)body=`<p class="dyp">The scorecard starts once a few hours of readings are in.</p>`;
+  else{const lo=S.g.rh[0],hi=S.g.rh[1],fast=S.h<lo||S.dry-S.wet>.3,slow=!fast&&(S.h>hi||S.wet-S.dry>.3),snap=addDays(t.startDate,fast?7:slow?12:10);
+    const pace=fast?`It has run dry, so expect the short end: start the snap test ${fd(snap)}.`:slow?`It has run humid, so expect the long end: snap test from ${fd(snap)}.`:`On pace: start the snap test ${fd(snap)}.`;
+    const own=!!ctrl(t.id),port=S.h24==null?'':own?(S.h24>hi?' Humid over the last day: raise the fan’s lowest speed a step.':S.h24<lo?' Dry over the last day: lower the fan a step.':' In range over the last day, so leave the fan where it is.'):(S.h24>hi?' Humid over the last day: open the duct port a step.':S.h24<lo?' Dry over the last day: close the duct port a step.':' In range over the last day, so leave the duct port where it is.');
+    const temp=S.tg&&S.f>S.tg[1]?` Warm for a dry: smell leaves faster above ${S.tg[1]}°.`:S.tg&&S.f<S.tg[0]?' Cool, which slows the dry.':'';
+    body=`<div class="ct">In range ${S.pct}% of the time<small>${S.late?'since readings began':'since it was hung'}</small></div>${dryBars(S)}
+      <p class="dyp"><b>Averaging ${rd(S.f)}° and ${rd(S.h)}%.</b> ${pace}${port}${temp}</p>${dryTrend(S,n)}`}
+  body+=`<p class="dyp mute">Done when small stems snap, not bend. Weigh it as it goes into jars.</p>`;
+  return `<div class="dyh"><b>Day ${n}</b><span>of 10–14</span><em>goal ${rng(S.g?S.g.day:[58,65])}° and ${rng(S.g?S.g.rh:[55,62])}%</em></div>${barHTML(t)}${body}`}
+/* ---------- the one test a tent is running, and the plain runs it has to beat ---------- */
+const scored=()=>runs.map(r=>({...r,sq:Number(r.sqft)||sqOf(r.tent)})).map(r=>({...r,g:r.sq&&r.dryG?r.dryG/r.sq:null}));
+function testHTML(t){if(!t.experiment)return'';
+  const R=scored().filter(r=>r.g&&!r.experiment),same=R.filter(r=>r.tent===t.id).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''))[0],best=R.slice().sort((a,b)=>b.g-a.g)[0];
+  const k=stageKey(t),n=dayOf(t),fl=isFlower(t),is13=/13/.test(t.experiment),td=today(),row=(plan&&Array.isArray(plan.rows)?plan.rows:[]).find(r=>r.tent===t.id),seg=row?(row.segs||[]).find(g=>g.k==='flower'&&g.from>td):null;
+  const hrs=t.lightsOn!=null&&t.lightsOff!=null?((Number(t.lightsOff)-Number(t.lightsOn))%24+24)%24:null,ms=(t.msnl||[]).find(m=>m.gsq&&m.strain===t.strain);
+  let state,sub='';
+  if(fl){state=`Day ${n} of flower`+(hrs?` on ${hrs} hours of light`:'');
+    if(is13)sub=hrs&&hrs!==13?`The schedule on file is ${hrs} hours, not 13. Check the timer.`:n<=14?`Pistils should show by day 14, ${md(addDays(t.startDate,14))}. None by then: go back to 12 hours.`:'Expect amber about a week later than a 12-hour run. Trichomes still decide the cut.'}
+  else{state=k==='veg'?'Starts at the flip'+(seg?', around '+md(seg.from):''):'Starts when the next plant flips'+(seg?', around '+md(seg.from):'');
+    if(is13)sub='Timer to 13 hours on, 11 off. Nothing else changes.'}
+  const rw=(a,r)=>`<span class="rw"><small>${a}<i>${esc(r.strain+(r.note?' · '+r.note.charAt(0).toLowerCase()+r.note.slice(1):''))}</i></small><span class="v"><b>${r.g.toFixed(1)}</b> g/sq ft</span></span>`;
+  return `<details class="sec" data-k="test"><summary>Test<small>${esc(t.experiment)}</small></summary><div class="in"><span class="gh">${esc(t.experiment)}<em>one change this run</em></span>
+    <p class="tsp"><b>${esc(state)}.</b>${sub?' '+esc(sub):''}</p>
+    ${same||best||ms?`<span class="rows">${same?rw(is13?'This tent at 12 hours':'This tent, last plain run',same):''}${best&&best!==same?rw(is13?'Best 12-hour run':'Best plain run',best):''}${ms?`<span class="rw"><small>Seed bank range</small><span class="v"><b>${esc(ms.gsq)}</b> g/sq ft</span></span>`:''}</span>`:''}
+    <p class="mute sm" style="margin:10px 0 0">${R.length?'Those runs were other strains, so one result is a lead, not proof. ':''}The result lands on the Plan tab when the harvest is weighed into jars.</p></div></details>`}
+/* ---------- analysis: a verdict and the three lines that matter most; the rest folds away ---------- */
+function analysisParts(t,cardLvl){const id=t.id,k=stageKey(t),g=guideOf(t),now=Date.now(),since=(isFlower(t)||k==='veg')&&t.startDate?pd(t.startDate).getTime()+864e5:0,R7=readings(id,Math.max(now-7*864e5,since)).filter(r=>r.src!=='you'),R1=R7.filter(r=>r.t>=now-864e5),P1=R7.filter(r=>r.t<now-864e5&&r.t>=now-2*864e5);
+  if(t.group==='jar'||R1.length<6)return null;
+  const sch=t.lightsOn!=null&&t.lightsOff!=null,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rd=v=>Math.round(v),pl=(n,w)=>n+' '+w+(n===1?'':'s'),
+    part=(A,lit)=>A.filter(r=>!sch||litAt(t,r.t)===lit),mean=(A,key)=>avg(A.filter(r=>r[key]!=null).map(r=>r[key])),
+    hOK=r=>g&&g.rh&&r.h!=null?rd(r.h)>=g.rh[0]&&rd(r.h)<=g.rh[1]:null,fOK=r=>{const tg=g?tempGoal(t,r.t):null;return tg&&r.f!=null?rd(r.f)>=tg[0]&&rd(r.f)<=tg[1]:null},
+    clock=ms=>new Date(ms).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}).toLowerCase(),F=[],add=(rank,lvl,head,sub,link)=>F.push({rank,lvl,head,sub,link}),bs=basOf(t);
+  const H=R1.filter(r=>r.h!=null),T=R1.filter(r=>r.f!=null);let outH=0,outT=0;
+  if(g&&g.rh&&H.length){const bad=H.filter(r=>!hOK(r)),hi=bad.filter(r=>rd(r.h)>g.rh[1]),lo=bad.filter(r=>rd(r.h)<g.rh[0]),pk=H.reduce((a,b)=>b.h>a.h?b:a),bt=H.reduce((a,b)=>b.h<a.h?b:a);outH=bad.filter(r=>rd(r.h)-g.rh[1]>=3||g.rh[0]-rd(r.h)>=3).length;
+    if(!bad.length)add(1,'good','Humidity in goal all day',`${rd(bt.h)}–${rd(pk.h)}% against a goal of ${rng(g.rh)}%`);
+    else if(hi.length>=lo.length)add(1,rd(pk.h)-g.rh[1]>=10?'act':'watch',`Humidity over goal in ${hi.length} of ${H.length} readings`,`Peak ${pk.h.toFixed(1)}% at ${clock(pk.t)} · goal ${rng(g.rh)}%`);
+    else add(1,g.rh[0]-rd(bt.h)>=10?'act':'watch',`Humidity under goal in ${lo.length} of ${H.length} readings`,`Low ${bt.h.toFixed(1)}% at ${clock(bt.t)} · goal ${rng(g.rh)}%`)}
+  if(g&&T.length){const C=T.filter(r=>fOK(r)!=null),bad=C.filter(r=>!fOK(r));
+    if(C.length&&!bad.length){const fs=C.map(r=>r.f);add(6,'good','Temperature in goal all day',`${rd(Math.min(...fs))}–${rd(Math.max(...fs))}°`)}
+    else if(C.length){const w=bad.reduce((a,b)=>{const tg=tempGoal(t,b.t),d=Math.max(rd(b.f)-tg[1],tg[0]-rd(b.f));return d>a.d?{d,r:b,hot:rd(b.f)>tg[1]}:a},{d:0,r:null,hot:true}),far=`Furthest ${rd(w.r.f)}° at ${clock(w.r.t)}, ${w.d}° ${w.hot?'over':'under'} ${rng(tempGoal(t,w.r.t))}°`;
+      outT=bad.filter(r=>{const tg=tempGoal(t,r.t);return Math.max(rd(r.f)-tg[1],tg[0]-rd(r.f))>=3}).length;
+      if(w.d<=2)add(6,'info',`Temperature within ${w.d}° of goal all day`,far);else add(2,w.d>=5?'act':'watch',`Temperature out of goal in ${bad.length} of ${C.length} readings`,far)}}
+  {const A=(sch?part(R1,true):R1).filter(r=>r.f!=null&&r.h!=null),vg=vpdGoal(t);if(A.length&&vg){const v=avg(A.map(r=>vpd(r.f,r.h))),v2=Number(v.toFixed(2)),low=v2<vg[0],off=low?vg[0]-v2:v2>vg[1]?v2-vg[1]:0,G=`${vg[0].toFixed(1)}–${vg[1].toFixed(1)}`,ref=bs?'the chart':'goal';
+    add(3,off>0?'info':'good',`VPD ${v.toFixed(2)}, ${off>.15?(low?'under ':'over ')+ref:off>0?'a touch '+(low?'under ':'over ')+ref:bs?'on the chart':'in goal'}`,`${bs?`BuildASoil lists ${G} for ${bs.name.toLowerCase()}`:`Goal ${G}`}${sch?' · lights on':''}${off>.15?(low?' · air too wet to pull water well':' · air pulling water fast'):''}`,bs?'bas':null)}}
+  if(k==='resting'){const src=tents.find(x=>x.dryIn===id&&isFlower(x)),f=mean(R1,'f'),h=mean(R1,'h'),dg=GUIDE.drying;
+    if(src&&f!=null&&h!=null){const dh=rd(h)<dg.rh[0]?pl(dg.rh[0]-rd(h),'point')+' under on humidity':rd(h)>dg.rh[1]?pl(rd(h)-dg.rh[1],'point')+' over on humidity':'humidity already in range',df=rd(f)<dg.day[0]?(dg.day[0]-rd(f))+'° under':rd(f)>dg.day[1]?(rd(f)-dg.day[1])+'° over':'in range';
+      add(1,'info',`For the dry: ${dh}`,`Needs ${rng(dg.day)}° and ${rng(dg.rh)}% · temperature ${df}${rd(h)<dg.rh[0]?' · wet branches will lift it':''}`)}}
+  if(isFlower(t)){const W=R7.filter(r=>r.h!=null),hiW=W.filter(r=>r.h>=60),n65=W.filter(r=>r.h>=65).length,lastHi=hiW[hiW.length-1];
+    if(W.length>=24){const rec=lastHi?now-lastHi.t:0,clear=lastHi&&rec>48*36e5;
+      if(!hiW.length)add(7,'good','No reading reached 60% this week',`${W.length} readings, all under the bud rot line`);
+      else add(clear?7:2,clear?'info':rec<864e5&&lastHi.h>=65?'act':'watch',`${hiW.length} of ${W.length} readings at 60% or higher this week`,`${n65?n65+' were 65% or higher · ':''}last one ${fd(ymd(new Date(lastHi.t)))} at ${clock(lastHi.t)}${clear?', none since':''}`)}}
+  {const A=sch?part(R1,true):R1,B=sch?part(P1,true):P1,a=mean(A,'h'),b=mean(B,'h');if(a!=null&&b!=null&&B.filter(r=>r.h!=null).length>=6){const d=rd(a-b);
+    add(Math.abs(d)>=2?4:8,'info',Math.abs(d)>=2?`Humidity ${pl(Math.abs(d),'point')} ${d<0?'lower':'higher'} than yesterday`:'Humidity same as yesterday',`${a.toFixed(1)}% against ${b.toFixed(1)}%${sch?' · lights on':''}`)}}
+  if(sch){const D=part(R1,true),N=part(R1,false),df=mean(D,'f'),dh=mean(D,'h'),nf=mean(N,'f'),nh=mean(N,'h');
+    if(df!=null&&nf!=null&&dh!=null&&nh!=null){const rise=rd(nh-dh);add(rise>=10?2:5,rise>=10?'watch':'info',`Lights on ${rd(df)}° and ${rd(dh)}% · dark ${rd(nf)}° and ${rd(nh)}%`,`Cools ${rd(df-nf)}° in the dark${rise>0?`, humidity up ${pl(rise,'point')}`:rise<0?`, humidity down ${pl(-rise,'point')}`:''}`)}}
+  else{const fs=T.map(r=>r.f),hs=H.map(r=>r.h);if(fs.length&&hs.length)add(5,'info',`Averaged ${rd(avg(fs))}° and ${rd(avg(hs))}% over the day`,`${rd(Math.min(...fs))}–${rd(Math.max(...fs))}° and ${rd(Math.min(...hs))}–${rd(Math.max(...hs))}%${Math.max(...fs)-Math.min(...fs)<=4&&Math.max(...hs)-Math.min(...hs)<=5?' · very steady':''}`)}
+  {const L=liveAll.filter(l=>l.tent===id&&l.fan!=null&&l.t>=now-864e5).map(l=>Number(l.fan));if(L.length>=6){const mx=Math.max(...L),mn=Math.min(...L);
+    const PF=prog(t)&&prog(t).fan;
+    if(PF&&PF.mode==='On')add(7,'info',`Fan fixed at ${PF.onSpeed??mx}`,`Set to On on the controller, so it does not respond to humidity${PF.humTrigger?`. The ${PF.humTrigger}% trigger is saved but not running`:''}`);
+    else if(PF&&PF.mode==='Auto')add(mx>=PF.onSpeed?2:7,mx>=PF.onSpeed?'watch':'info',`Fan on auto, ${PF.offSpeed} to ${PF.onSpeed}`,`${PF.humTrigger?'Steps up at '+PF.humTrigger+'% humidity · ':''}ran at ${mn===mx?mx:mn+' to '+mx} today${mx>=PF.onSpeed?' and hit its top setting':''}`);
+    else add(mx>=10?2:7,mx>=10?'watch':'info',`Fan at ${mn===mx?mx:mn+' to '+mx} of 10`,mx>=10?'It hit its top setting':'Room left before it tops out')}}
+  {const TL=(isFlower(t)||k==='veg')&&!timerFault(t)&&!panelFault(t)?tempLight(t):null;if(TL){const exp=sch?((t.lightsOff-t.lightsOn+24)%24):(bs?bs.hours:null),what=sch?'schedule on file':'chart';
+    if(TL.flat)add(sch?2:6,sch?'watch':'info','No dark period showing',`Temperature held within ${TL.swing}° for ${TL.days} days, so the light looks ${TL.avg>=74?'on around the clock':'stuck on or stuck off'}${exp?` · ${what} ${exp} hours`:''}`);
+    else if(exp!=null&&Math.abs(TL.hours-exp)>=2)add(1,'watch',`Lights look on about ${TL.hours} hours a day`,`The ${what} says ${exp} · read from the temperature step`);
+    else add(8,'good',`Lights on about ${TL.hours} hours a day`,`Read from the temperature step${exp!=null?` · matches the ${exp}-hour ${sch?'schedule':'chart'}`:''}`)}}
+  if(bs){const hrs=sch?((t.lightsOff-t.lightsOn+24)%24):null,L=t.light&&Number(t.light.ppfd)>0?t.light:null;
+    if(L){const p=Number(L.ppfd),pos=p<bs.ppfdR[0]?'under the chart':p>bs.ppfdR[1]?'over the chart':'on the chart',dli=hrs?p*hrs*.0036:null;
+      add(7,'info',`Light ${L.est?'about ':'averages '}${p.toLocaleString()} PPFD${L.est?' (estimate)':''}, ${pos}`,`Chart ${bs.ppfd}${dli?` · ${rd(dli)} mol a day, chart ${bs.dli}`:''}${hrs?` · ${hrs}-hour day, chart ${bs.hours}`:''}`,'bas')}
+    else if(hrs)add(8,'info',`Day length ${hrs} hours`,`Chart lists ${bs.hours} · no light reading on file`,'bas');
+    const A=(sch?part(R1,true):R1).filter(r=>r.f!=null&&r.h!=null);if(A.length){const dh=mean(A,'h'),hr=rd(dh)>bs.rh[1]?pl(rd(dh)-bs.rh[1],'point')+' wetter than the chart':rd(dh)<bs.rh[0]?pl(bs.rh[0]-rd(dh),'point')+' drier than the chart':'Humidity inside the chart’s band';
+      add(9,'info',hr.charAt(0).toUpperCase()+hr.slice(1),`They list ${bs.night}° / ${bs.day}° and ${bs.rh[0]}–${bs.rh[1]}% · VPD settles it`,'bas')}}
+  if(!F.length)return null;
+  const wt={act:0,watch:1,good:2,info:2};F.sort((a,b)=>wt[a.lvl]-wt[b.lvl]||a.rank-b.rank);
+  const noGoal=!g||(!g.rh&&!g.day&&!g.night),worst=F[0].lvl==='act'?'var(--warn)':F[0].lvl==='watch'?'var(--amber)':'var(--leaf)';
+  const verdict=noGoal?'Empty. These are the room’s numbers.':outH+outT===0?'In range all day.':(outH>H.length/2||outT>T.length/2)?`Out of range most of the day: ${outH>=outT?'humidity':'temperature'}.`:`In range most of the day, ${pl(outH+outT,'reading')} outside.`;
+  let bars='';
+  if(!noGoal){const days=[];for(let i=6;i>=0;i--)days.push(ymd(new Date(now-i*864e5)));const by={};R7.forEach(r=>{const d=ymd(new Date(r.t));(by[d]||(by[d]=[])).push(r)});
+    const rowFor=(ok,label)=>{const C=days.map(d=>{const A=(by[d]||[]).map(ok).filter(v=>v!=null);return A.length>=3?A.filter(Boolean).length/A.length:null});if(C.filter(v=>v!=null).length<2)return'';const tdv=C[6];
+      return `<div class="abr"><small><b>${label}</b>${tdv!=null?'today '+rd(tdv*100)+'%':''}</small><div class="abs">${C.map((v,i)=>`<span${i===6?' class="td"':''} title="${esc(fd(days[i]))}: ${v==null?'no readings':rd(v*100)+'% in goal'}"><u>${v==null?'':`<i style="height:${Math.max(v>0?8:0,rd(v*100))}%"></i>`}</u><em>${esc(fd(days[i],{weekday:'narrow'}))}</em></span>`).join('')}</div></div>`};
+    const r1=g.rh?rowFor(hOK,'Humidity'):'',r2=rowFor(fOK,'Temperature');if(r1||r2)bars=`<div class="ab"><div class="abt">Share of each day in goal</div>${r1}${r2}</div>`}
+  /* one row per subject, always in the same order; the worst finding on a subject speaks for it and the rest fold under More detail */
+  const capL=l=>cardLvl==='red'||!/^(act|watch)$/.test(l)?l:cardLvl==='yellow'?'watch':'info';
+  const row=f=>`<div class="af af-${capL(f.lvl)}"><b>${esc(f.head)}</b>${f.sub?`<span>${esc(f.sub)}${f.link?` · <a href="#res-${f.link}">chart ›</a>`:''}</span>`:''}</div>`;
+  const TOP=['Humidity','Temperature','VPD','Light','Fan'],topicOf=f=>/^VPD/.test(f.head)?'VPD':/^Fan/.test(f.head)?'Fan':/^(Light |Lights look|Lights on about|Day length|No dark period)/.test(f.head)?'Light':/^(Temp|Lights on \d|Averaged)/.test(f.head)?'Temperature':'Humidity';
+  const short=(f,tp)=>{let h=f.head.replace(/^Lights look /,'Looks ').replace(new RegExp('^'+(tp==='Light'?'Lights? ':tp+' ')),'');return h.charAt(0).toUpperCase()+h.slice(1)};
+  const val=f=>{const m=(f.sub||'').match(/^(\d[\d.,]*(?:–\d[\d.,]*)?(?:%|°))(?=\s|$)/);return m?m[1]:''};
+  const G={};F.forEach(f=>{const tp=topicOf(f);(G[tp]||(G[tp]=[])).push(f)});Object.keys(G).forEach(tp=>{const own=f=>f.head.indexOf(tp==='Light'?'Light':tp)===0?0:1;G[tp].sort((a,b)=>wt[a.lvl]-wt[b.lvl]||own(a)-own(b)||a.rank-b.rank)});
+  const at=tp=>{const f=G[tp][0],calm=f.lvl==='good'||f.lvl==='info',v=calm?val(f):'';
+    return `<div class="at at-${f.lvl}"><small>${tp}</small><div><b>${esc(short(f,tp))}${v?`<em>${esc(v)}</em>`:''}</b>${!calm&&f.sub?`<span>${esc(f.sub)}${f.link?` · <a href="#res-${f.link}">chart ›</a>`:''}</span>`:''}</div></div>`};
+  const have=TOP.filter(tp=>G[tp]),moreRows=have.map(tp=>{const R=G[tp];return R.length?`<div class="atg">${tp}</div>${R.map(row).join('')}`:''}).join('');
+  return {verdict,top:'',more:moreRows||bars?`${moreRows}${bars}<p class="ans">From ${pl(R1.length,'hourly reading')} in the last day${R7.length>R1.length?' and '+R7.length+' in the last week':''}.</p>`:''}}
+/* controller changes: one dated line each time a fan or light setting moved, written by the hourly check from the controller's own log */
+function changesHTML(id){
+  const C=changes.filter(c=>c.tent===id&&c.t&&c.text).sort((a,b)=>b.t-a.t);if(!C.length)return'';
+  const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\s?([AP])M$/,(m,a)=>' '+a.toLowerCase()+'m');
+  const row=c=>`<div class="af af-info"><b>${esc(c.text)}</b><span>${esc(when(c.t))}</span></div>`,top=C.slice(0,6),old=C.slice(6);
+  return `<div class="atg">Controller changes</div>${top.map(row).join('')}${old.length?`<details class="chg"><summary>${old.length} older</summary>${old.map(row).join('')}</details>`:''}`}
+function tentPage(id){
+  const t=tById(id),k=stageKey(t),g=guideOf(t),c=tColor(t);
+  if(!act||(act==='spray'&&!sprayAllowed(t)))act=defaultAct(t);
+  $('hdl').innerHTML=`<button class="back" data-home>‹ ${lastTab==='plan'?'Plan':'Tents'}</button><h1>${esc(t.size||t.id)} · ${esc(t.strain||'Empty')}</h1><div class="sub">${esc([t.stage,dayOf(t)!=null?'day '+dayOf(t):''].filter(Boolean).join(' · '))}${lightIcon(t)}</div>`;
+  const tasks=events.filter(e=>e.tent===id&&(!e.done||showDone)).sort(cmpDate),doneN=events.filter(e=>e.tent===id&&e.done).length;
+  const L=logs.filter(l=>l.tent===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+  const lr=latest(id),fresh=lr&&Date.now()-lr.t<864e5,D=diagnose(t),AT=attention(t),lvl=AT.lvl,sc=lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)';
+  const dotc={red:'var(--warn)',yellow:'#e3a008',info:'var(--ring)'};
+  /* one verdict: the issues listed are the ones that coloured the card; everything else is detail, shown without alarm colours */
+  const subj=x=>/^(Temp|Warm|Cool)/.test(x)?'T':/humid|night/i.test(x)?'H':/cut|amber|trichome/i.test(x)?'A':x;
+  const DM=lvl==='green'?[]:D.filter(x=>x.lvl!=='info').map(x=>lvl==='yellow'&&x.lvl==='red'?{...x,lvl:'yellow'}:x),DI=D.filter(x=>lvl==='green'||x.lvl==='info');
+  const rest=AT.why.filter(w=>!DM.some(x=>x.title===w||subj(x.title)===subj(w)));
+  const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=extra+(AN&&AN.more?AN.more:'')+changesHTML(id);
+  const PH=phs(id),ph0=PH[0];
+  let h=`<div class="card dx" style="margin-top:16px;--c:${sc}">${ph0?`<button class="phb" data-zoom="${esc(ph0.src)}" data-cap="Photo · ${esc(md(ph0.d))}" aria-label="Open the latest photo of the ${esc(t.size||id)}"><img data-ph src="${esc(ph0.src)}" alt=""></button>${PH.length>1?`<div class="phs">${PH.slice(1).map(p=>`<button data-zoom="${esc(p.src)}" data-cap="Photo · ${esc(md(p.d))}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}</small></button>`).join('')}</div>`:''}`:''}<span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:lvl==='green'?'<small>Nothing to act on.</small>':''}</span></span>
+    ${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
+    ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
+    </div>`;
+  const hasClim=readings(id,Date.now()-7*864e5).length>0,dryH=k==='drying'?dryHTML(t):'';
+  const jarForm=`<form class="f" id="jarf" style="margin-top:12px"><label>Dry weight (g)<input id="jarg" type="number" inputmode="decimal" step="0.1" required></label><span></span><button class="save full" type="submit">Into jars</button><div class="msg full" id="jarmsg"></div></form>`;
+  if(dryH){const ph=null;h+=`<h2>Dry</h2><div class="card" style="--c:${c}">${ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of the ${esc(t.size||id)}"><figcaption>Photo · ${esc(md(ph.d))}</figcaption></figure>`:''}${dryH}</div>`}
+  if(hasClim){const dp=fresh?dewF(lr.f,lr.h):null,vp=fresh?vpd(lr.f,lr.h):null,vgA=vpdGoal(t),dark=fresh&&litAt(t,lr.t)===false,vg=dark?null:vgA,tg=fresh?tempGoal(t,lr.t):null,c0=ctrl(id);
+    const FLp=flagged(AT),big=fresh?[['Temp',lr.f!=null?Math.round(lr.f)+'°':'—',tg?'goal '+rng(tg):'',colF(lr.f==null?null:Math.round(lr.f),tg,5,FLp.t),trend(id,'f',1.5)],['Humidity',lr.h!=null?Math.round(lr.h)+'%':'—',g&&g.rh?'goal '+rng(g.rh):'',g?colF(lr.h==null?null:Math.round(lr.h),g.rh,10,FLp.h):'',trend(id,'h',2)],['VPD',vp!=null?vp.toFixed(2):'—',vgA?(dark?'lights-on goal ':'goal ')+vr(vgA):'',colF(vp==null?null:Number(vp.toFixed(2)),vg,.3,false),'']].filter(f=>!['drying','resting'].includes(k)||f[0]!=='VPD'):[];
+    const pl=progLine(t),cap=pl?[lightLine(t),pl].filter(Boolean).join(' · '):[lightLine(t),c0&&c0.fan!=null?'fan '+c0.fan+' of 10':'',c0&&c0.light!=null&&Number(c0.light)>0?'light '+c0.light+' of 10':''].filter(Boolean).join(' · '),nb=t.lightsOn!=null&&isFlower(t)?nightBars(t):'';
+    h+=`<h2>Climate</h2><div class="card"><span class="gh">Now<em>${lr?esc(clk(lr.t)+' · '+ago(lr.t)):''}</em></span>${big.length?`<span class="big">${big.map(f=>`<span><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i class="tr">${f[4]}</i>`:''}</b><small>${esc(f[0])}</small>${f[2]?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'<p class="mute sm" style="margin-top:8px">No reading in the last day.</p>'}
+      ${cap?`<p class="clc">${esc(cap)}</p>`:''}
+      <div class="rg" role="group" aria-label="Chart range" style="margin-top:14px">${[['24h','24 hours'],['3d','3 days'],['7d','7 days']].map(([a,l])=>`<button type="button" data-range="${a}" aria-pressed="${crange===a}">${l}</button>`).join('')}</div>
+      <div class="ct">Humidity<small>%, green band is the goal${t.lightsOn!=null?', shaded is lights off':''}</small></div>${chartSVG(t,'h')}
+      <div class="ct">Temperature<small>°F</small></div>${chartSVG(t,'f')}
+      ${nb?`<div class="ct">Highest humidity each night<small>%</small></div>${nb}`:''}</div>`}
+  h+=lightMapHTML(t);
+  const TLp=isFlower(t)?triLogs(id):[],zz=TLp[TLp.length-1],pj=triProject(id),PR=[];
+  if(t.endDate&&!barHTML(t)){const ws=t.windowStart||t.endDate,d=dd(today(),ws),past=dd(today(),t.endDate)<0;PR.push([(t.endLabel||'Done').replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),(past?'Past due':d>1?'in '+d+' days':d===1?'Tomorrow':t.windowStart?'Open now':'Today')+' · '+endRange(t)])}
+  {const wl=wateredLine(t);if(wl)PR.push(['Watered, read from humidity',wl])}
+  if(zz)PR.push(['Trichomes',triText(zz.tri)+' · scoped '+md(zz.date)]);
+  const plantBits=barHTML(t)+(PR.length?`<span class="rows" style="margin-top:14px">${PR.map(r=>`<span class="rw"><small>${esc(r[0])}</small><span class="v"><b>${esc(r[1])}</b></span></span>`).join('')}</span>`:'')+triChart(id)+(curCycle(id).length?`<div class="sm mute" style="margin:14px 0 0;font-weight:600">Spray cycle</div>${kdStrip(id)}`:'');
+  const acts='';/* harvest, jarring and cure-finished are set by Claude from the chat, not tapped here */
+  const ph=null,phAge=0,phH=ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of the ${esc(t.size||id)}"><figcaption>Photo · ${esc(md(ph.d))}${phAge>9?' · '+phAge+' days old':''}</figcaption></figure>`:'';
+  if(!dryH&&plantBits)h+=`<details class="sec" data-k="plant" style="--c:${c}"><summary>${t.group==='jar'?'Cure':k==='resting'?'Bed':'Plant'}<small>${dayOf(t)!=null?'day '+dayOf(t):''}</small></summary><div class="in">${plantBits}</div></details>`;
+  const cyc=curCycle(id),needResult=cyc.find(e=>e.scope&&e.done&&!e.result),openCyc=cyc.some(e=>!e.done);
+  h+=testHTML(t);
+  /* to-dos live on the Plan tab as one dated list, not on each tent */
+
+  if(t.watch||(t.msnl&&t.msnl.length)){h+=`<details class="sec" data-k="watch"><summary>Notes</summary><div class="in">${t.watch?`<div class="note" style="margin-top:0"><b>Claude&rsquo;s note</b> ${esc(t.watch)}</div>`:''}${msnlHTML(t)}</div></details>`}
+  h+=`<details class="sec" data-k="hist"><summary>History<small>${L.length?L.length+(L.length===1?' entry':' entries'):'empty'}</small></summary><div class="in">${L.length?L.slice(0,50).map(entHTML).join(''):'<div class="mute">Nothing logged yet.</div>'}</div></details>`;
+  $('view').innerHTML=h;
+  applyAct();wireCharts();
+}
+
+function entHTML(l){
+  const lab=(ACTS.find(a=>a[0]===l.type)||[0,l.type==='water'?'Water':'Note'])[1];
+  const bits=[l.product,l.amount,triText(l.tri),l.temp!=null?l.temp+'°F':'',l.rh!=null?l.rh+'% RH':''].filter(Boolean).join(' · ');
+  const pics=(Array.isArray(l.photos)?l.photos:[]).filter(p=>/^[A-Za-z0-9_-]+$/.test(p)).map(p=>`<a href="/_blob/${p}" target="_blank" rel="noopener"><img src="/_blob/${p}" alt="Grow photo" loading="lazy"></a>`).join('');
+  return `<div class="ent"><div class="d">${esc(md(l.date||today()))}</div><div><div class="k" style="${l.type==='spray'?'color:var(--warn)':''}">${esc(lab)}</div>${bits?`<p>${esc(bits)}</p>`:''}${l.note?`<p>${esc(l.note)}</p>`:''}${pics?`<div class="pics">${pics}</div>`:''}</div></div>`;
+}
+
+
+/* logging */
+function applyAct(){
+  document.querySelectorAll('.act').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===act));
+  const show=(cls,on)=>document.querySelectorAll(cls).forEach(x=>x.classList.toggle('hide',!on));
+  show('.w-spray',act==='spray');show('.w-read',act==='reading');show('.w-feed',act==='feed');show('.w-photo',['photo','scope','note','water'].includes(act));
+  if($('lgo'))$('lgo').textContent='Save '+((ACTS.find(x=>x[0]===act)||[0,'entry'])[1]).toLowerCase().replace(' / rh',' / RH');
+  checkRules();
+}
+function setAct(a){act=a;armed=false;applyAct()}
+function checkRules(){
+  const al=$('alarm');if(!al)return 0;const id=route(),t=tById(id),w=[];
+  if(act==='spray'&&t){const d=$('ldate').value||today();
+    logs.filter(l=>l.tent===id&&l.type==='spray'&&l.date&&Math.abs(dd(l.date,d))<=1).forEach(l=>w.push(`${l.product||'A spray'} was logged ${md(l.date)}. Your rule: never two sprays same or back-to-back days.`));}
+  $('alarmwrap').classList.toggle('hide',!w.length);al.textContent=w.join(' ');$('lgo').classList.toggle('hide',!!w.length&&!armed);$('anyway').classList.toggle('hide',armed);
+  return w.length;
+}
+async function shrink(f){try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch(e){return f}}
+let prevURLs=[];
+function showPrev(){const p=$('prev'),d=$('drop');if(!p)return;prevURLs.forEach(u=>URL.revokeObjectURL(u));prevURLs=[];p.innerHTML='';
+  files.forEach(f=>{const i=document.createElement('img'),u=URL.createObjectURL(f);prevURLs.push(u);i.alt='Selected photo';i.src=u;p.appendChild(i)});
+  d.classList.toggle('has',!!files.length);d.textContent=!assets?'Photo uploads are for the board’s owner':files.length?files.length+' photo'+(files.length>1?'s':'')+' ready — tap to change':'Tap to choose photos'}
+function setFlash(id,text,err){flash[id]={text,err,until:Date.now()+8000};const m=$(id);if(m){m.textContent=text;m.classList.toggle('err',!!err)}}
+
+const V=$('view');
+V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-rot]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+V.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}
+  {const rr=e.target.closest('[data-rot]');if(rr){const id=rr.dataset.rot;rotSel=rotSel===id?null:id;const w=$('rotw');if(w){w.outerHTML=rotationHTML();if(e.detail===0){const f=document.querySelector('[data-rot="'+id+'"]');if(f)f.focus({preventScroll:true})}}return}}
+  const a=e.target.closest('.act');if(a){setAct(a.dataset.a);return}
+  if(e.target.id==='anyway'){armed=true;checkRules();return}
+  {const rb=e.target.closest('[data-range]');if(rb){crange=rb.dataset.range;render(true);return}}
+  if(e.target.closest('[data-toggledone]')){showDone=!showDone;render(true);return}
+  const twoTap=(el,label)=>{if(el.dataset.armed!=='1'){el.dataset.armed='1';el.dataset.orig=el.textContent;el.textContent=label;setTimeout(()=>{if(el.isConnected){el.dataset.armed='';el.textContent=el.dataset.orig}},5000);return false}return true};
+  const B=e.target.closest('button');if(!B||!db)return;const id=route(),t=tById(id);
+  if(B.dataset.kd==='start'){B.disabled=true;makeCycle(id,KNOCK,'Leaves only, lights dimmed').then(d=>setFlash('tmsg','Knockdown starts '+(d===today()?'today':md(d))+'.')).catch(()=>{B.disabled=false});return}
+  if(B.dataset.kd==='cancel'){if(!twoTap(B,'Tap again to cancel the open sprays'))return;curCycle(id).filter(x=>!x.done).forEach(x=>db.doc('events/'+x.id).delete());return}
+  if(B.dataset.scope){const ev=events.find(x=>x.id===B.dataset.ev);B.disabled=true;
+    if(B.dataset.scope==='yes')db.doc('events/'+ev.id).update({result:'activity'}).then(()=>makeCycle(id,FOLLOW,'Leaves only, lights dimmed'));
+    else db.doc('events/'+ev.id).update({result:'clean'});return}
+  if(B.hasAttribute('data-harvest')){if(!twoTap(B,'Tap again — harvested today?'))return;B.disabled=true;
+    (async()=>{try{const td=today(),want=t.dryIn&&t.dryIn!==id?tById(t.dryIn):null,dt=want&&kindOf(want)==='rest'?want:null;
+      const r=await db.collection('runs').add({strain:t.strain||'',tent:id,tentName:t.size||id,sqft:sqOf(id),flip:t.startDate||null,harvest:td,dryG:null,experiment:t.experiment||null,ts:Date.now()});
+      const hang={stage:'Drying',startDate:td,endDate:addDays(td,14),windowStart:addDays(td,10),endLabel:'Jar window',dayOffset:0,runId:r.id,goals:null,experiment:null};
+      if(dt){await db.doc('tents/'+dt.id).update({...hang,strain:t.strain||'',tagline:'',dryFor:id,status:'The '+(t.size||id)+' harvest, hung '+md(td)+'. Dark, 58–65°F and 55–62% humidity for 10–14 days, until small stems snap.'});
+        await db.doc('tents/'+id).update({strain:'Empty',tagline:'',stage:'Soil resting',startDate:td,endDate:addDays(td,14),windowStart:null,endLabel:'Plant by',dayOffset:0,runId:null,goals:null,experiment:null,status:'Harvested '+md(td)+', drying in the '+(dt.size||dt.id)+'. Re-amend: stalk flush, Craft Blend + feather meal, castings, mulch, water in.'})}
+      else await db.doc('tents/'+id).update({...hang,status:'Harvested '+md(td)+'.'+(want?' The '+(want.size||want.id)+' was not empty, so it is drying here.':'')+' Dark, 58–65°F and 55–62% humidity for 10–14 days, until small stems snap.'});
+      /* the run is over: close its scope and harvest tasks so they do not sit as overdue on an empty bed */
+      for(const e of events.filter(e=>e.tent===id&&!e.done&&!e.kd&&/scope|trichome|harvest/i.test(e.title||'')))await db.doc('events/'+e.id).update({done:true,doneAt:td});
+    }catch(err){B.disabled=false;setFlash('tmsg','Couldn’t record the harvest. Check the connection and tap again.',true)}})();return}
+  if(B.hasAttribute('data-jardone')){if(!twoTap(B,'Tap again to remove the jars'))return;db.doc('tents/'+id).delete().then(()=>{location.hash=''});return}
+  const del=e.target.dataset.del;if(del&&db){if(e.target.dataset.armed!=='1'){e.target.dataset.armed='1';e.target.textContent='Tap again to delete';e.target.style.color='var(--warn)';return}db.doc('logs/'+del).delete().catch(()=>{e.target.textContent='Couldn’t delete'})}
+});
+document.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){lb.remove();return}const z=e.target.closest('[data-zoom]');if(z&&z.querySelector('img')){const d=document.createElement('div');d.className='lb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Latest photo');const i=new Image();i.src=z.dataset.zoom;i.alt='Latest tent photo';const c=document.createElement('span');c.textContent=(z.dataset.cap||'Photo')+' · tap to close';d.append(i,c);document.body.appendChild(d)}});
+window.addEventListener('error',e=>{const i=e.target;if(!i||!i.getAttribute||!i.hasAttribute('data-ph'))return;const src=i.getAttribute('src');for(const k of Object.keys(PHOTOS)){PHOTOS[k]=phs(k).filter(p=>p.src!==src);if(!PHOTOS[k].length)delete PHOTOS[k]}const sb=i.closest('.phs button');if(sb){sb.remove();return}const f=i.closest('.tpp');if(f){f.remove();return}const w=i.closest('.tph,.tpw');if(w)w.classList.add('nop');i.remove()},true);
+$('hdl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}if(e.target.closest('[data-home]'))location.replace('#'+(resRoute()?'guides':lastTab==='plan'?'plan':'tents'))});
+['tabs','tabs2'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab;if(!route()&&!resRoute()&&tab()===k){const c=scroller();if(c)c.scrollTo({top:0,behavior:'smooth'});else{window.scrollTo({top:0,behavior:'smooth'});toTop()}return}location.replace('#'+k)}));
+const scroller=()=>document.body.classList.contains('shell')?$('scr'):null,getY=()=>{const c=scroller();return c?c.scrollTop:scrollY},setY=y=>{const c=scroller();if(c)c.scrollTop=y;else window.scrollTo(0,y)};
+function toTop(){if(scroller())return;try{document.querySelector('header.top').scrollIntoView({block:'start'})}catch(e){}}
+/* Freeze the tab bar: measure how much of this page is really on screen, make the app exactly that tall, and scroll inside it.
+   Works whether the page sits in a screen-sized frame or in one the host stretches to the page's full height. Falls back to tabs in the page flow. */
+let fitW=0,fitAt=0,fitBusy=false,fitH=0;
+function fitShell(){if(fitBusy||!('IntersectionObserver' in window))return;fitBusy=true;const y=getY();document.body.classList.remove('shell');
+  const p=document.createElement('div');p.style.cssText='position:absolute;left:0;top:0;width:2px;height:6000px;pointer-events:none;visibility:hidden';document.body.appendChild(p);
+  setTimeout(()=>{let done=false;const end=v=>{if(done)return;done=true;io.disconnect();p.remove();const cap=Math.max(screen.height||0,screen.width||0)+2;fitW=innerWidth;fitAt=Date.now();fitBusy=false;
+      if(v>=320&&v<=cap){fitH=v;document.documentElement.style.setProperty('--vh',v+'px');document.body.classList.add('shell')}else fitH=0;setY(y)};
+    const io=new IntersectionObserver(es=>{const e=es[es.length-1];end(e&&e.isIntersecting?Math.floor(e.intersectionRect.height):0)});io.observe(p);setTimeout(()=>end(0),2000)},450)}
+addEventListener('resize',()=>{if(fitBusy||Date.now()-fitAt<1500)return;if(Math.abs(innerWidth-fitW)>40||(fitH&&innerHeight>fitH+40)){clearTimeout(fitShell.t);fitShell.t=setTimeout(fitShell,350)}});
+V.addEventListener('input',e=>{if(e.target.id==='ldate')dateDirty=true});
+V.addEventListener('change',async e=>{
+  const el=e.target;
+  if(el.dataset.ev&&db){el.disabled=true;const ev=events.find(x=>x.id===el.dataset.ev);
+    try{if(el.checked&&ev&&ev.product&&!ev.logId){const td=today(),t=tById(ev.tent),near=logs.filter(l=>l.tent===ev.tent&&l.type==='spray'&&l.date&&Math.abs(dd(l.date,td))<=1),same=near.find(l=>l.date===td&&l.product===ev.product&&!events.some(x=>x.logId===l.id));
+        const no=m=>{el.checked=false;el.disabled=false;setFlash('tmsg',m,true)};
+        if(!same&&near.length){no((near[0].product||'A spray')+' is already logged for '+md(near[0].date)+'. Your rule: never the same day or back-to-back days. Not ticked.');return}
+        if(!same&&t&&!sprayAllowed(t)){no((t.size||t.id)+' is '+String(t.stage||'not in veg').toLowerCase()+'. Your rule: sprays in veg only. Not ticked.');return}
+        const lid=same?same.id:(await db.collection('logs').add({tent:ev.tent,date:td,type:'spray',product:ev.product,note:'Ticked off: '+ev.title,photos:[],ts:Date.now()})).id;
+        await db.doc('events/'+ev.id).update({done:true,doneAt:td,logId:lid,linked:same?true:null});
+        const delta=dd(ev.date,td);if(ev.kd&&delta>0){const rest=curCycle(ev.tent).filter(x=>!x.done&&x.id!==ev.id&&x.date>ev.date);
+          for(const x of rest){const nt=String(x.title||'').replace(/\s*\((window|day)[^)]*\)/i,'');await db.doc('events/'+x.id).update(nt!==x.title?{date:addDays(x.date,delta),title:nt}:{date:addDays(x.date,delta)})}
+          if(rest.length)setFlash('tmsg','Ticked. The rest of the cycle moved '+delta+(delta===1?' day':' days')+' to keep the spacing.')}}
+      else if(!el.checked&&ev&&ev.logId){if(!ev.linked)await db.doc('logs/'+ev.logId).delete();await db.doc('events/'+ev.id).update({done:false,doneAt:null,logId:null,linked:null})}
+      else{await db.doc('events/'+el.dataset.ev).update({done:el.checked,doneAt:el.checked?today():null});if(el.checked&&ev&&ev.scope&&route()!==ev.tent)location.hash='tent-'+ev.tent}}catch(err){el.checked=!el.checked}
+    el.disabled=false;return}
+  if(el.id==='lfile'){files=[...el.files];showPrev();return}
+  if(el.id==='ldate'||el.id==='lprod'){dateDirty=dateDirty||el.id==='ldate';armed=false;checkRules();return}
+});
+V.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(e.target.id==='jarf'){const id=route(),t=tById(id),g=Number($('jarg').value);if(!g)return;
+    try{const src=t.dryFor&&tById(t.dryFor)?t.dryFor:id,td=today();
+      /* the weight always lands in a run, even if no harvest was recorded first */
+      if(t.runId)await db.doc('runs/'+t.runId).update({dryG:g});
+      else await db.collection('runs').add({strain:t.strain||'',tent:src,tentName:tName(src),sqft:sqOf(src),flip:null,harvest:t.startDate||null,dryG:g,ts:Date.now()});
+      await db.doc('tents/jar-'+(t.runId||Date.now())).set({group:'jar',order:8,size:'Jars',strain:t.strain||'',stage:'Curing',startDate:td,endDate:addDays(td,28),windowStart:addDays(td,14),endLabel:'Ready',status:'In jars '+md(td)+'. Burp 1–2× a day this week.'});
+      if(t.dryFor)await db.doc('tents/'+id).update({strain:'Empty',tagline:'',stage:'Empty',startDate:td,endDate:null,windowStart:null,endLabel:null,runId:null,dryFor:null,status:'The dry finished '+md(td)+'. Wipe the tent down before the next plant goes in.'});
+      else await db.doc('tents/'+id).update({strain:'Empty',tagline:'',stage:'Soil resting',startDate:td,endDate:addDays(td,14),windowStart:null,endLabel:'Plant by',runId:null,status:'Re-amend: stalk flush, Craft Blend + feather meal, castings, mulch, water in. Clean the tent.'});
+      setFlash('jarmsg','Saved.')}catch(err){setFlash('jarmsg',err.message||'Couldn’t save.',true)}return}
+  if(e.target.id!=='lf'||saving)return;
+  if(!db){setFlash('lmsg','The board can’t be reached right now.',true);return}
+  if(checkRules()&&!armed)return;
+  const temp=$('ltemp').value.trim(),rh=$('lrh').value.trim(),note=$('lnote').value.trim(),amount=$('lamt').value.trim(),date=$('ldate').value||today(),tent=route();
+  if(act==='photo'&&!files.length){setFlash('lmsg','Choose at least one photo.',true);return}
+  if(act==='reading'&&!temp&&!rh){setFlash('lmsg','Enter a temperature or humidity.',true);return}
+  if(act==='note'&&!note&&!files.length){setFlash('lmsg','Write a note first.',true);return}
+  saving=true;$('lgo').disabled=true;
+  try{
+    const photos=[],F=files.slice();if(F.length){if(!assets)throw new Error('Photo uploads aren’t available in this view.');for(let i=0;i<F.length;i++){setFlash('lmsg',`Uploading photo ${i+1} of ${F.length}…`);photos.push((await assets.upload(await shrink(F[i]))).id)}}
+    const doc={tent,date,type:act,note,photos,ts:Date.now()};
+    if(act==='spray')doc.product=$('lprod').value;if(act==='feed'&&amount)doc.amount=amount;if(act==='reading'){if(temp)doc.temp=Number(temp);if(rh)doc.rh=Number(rh)}if(act==='scope'){const tr=triParse(note);if(tr)doc.tri=tr}
+    await db.collection('logs').add(doc);
+    files=[];armed=false;dateDirty=false;keep={};['ltemp','lrh','lnote','lamt'].forEach(k=>{if($(k))$(k).value=''});if($('ldate'))$('ldate').value=today();showPrev();setFlash('lmsg','Saved.');
+  }catch(err){setFlash('lmsg',err.code==='quota_exceeded'?'The board is full — delete old entries.':err.message||'Couldn’t save — try again.',true)}
+  saving=false;if($('lgo'))$('lgo').disabled=false;checkRules();
+});
+V.addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!V.contains(document.activeElement)||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()},50)});
+
+const FIELDS=['ltemp','lrh','lnote','lamt','lprod','jarg'];
+function render(force){
+  if(!loaded)return;
+  const ae=document.activeElement;
+  if(!force&&ae&&V.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.type!=='checkbox'&&ae.type!=='file'){pending=true;return}
+  pending=false;
+  const id=route();
+  if(keepRoute===rkey()){FIELDS.forEach(k=>{if($(k))keep[k]=$(k).value});if(dateDirty&&$('ldate'))keep.ldate=$('ldate').value;keep.rdet=$('rdet')?.open;keep.cdet=$('cdet')?.open}else{keep={};dateDirty=false;armed=false;act=null}
+  const openK=keepRoute===rkey()?[...V.querySelectorAll('details[data-k]')].filter(d=>d.open).map(d=>d.dataset.k):[];
+  keepRoute=rkey();const sy=getY();
+  const rk=resRoute();
+  rk?resPage(rk):id?tentPage(id):home();drawTabs();
+  FIELDS.concat(dateDirty?['ldate']:[]).forEach(k=>{if($(k)&&keep[k]!=null)$(k).value=keep[k]});
+  openK.forEach(k=>{const d=V.querySelector('details[data-k="'+k+'"]');if(d)d.open=true});
+  if($('rdet')&&keep.rdet)$('rdet').open=true;if($('cdet')&&keep.cdet)$('cdet').open=true;
+  Object.entries(flash).forEach(([k,f])=>{if(f.until<Date.now())delete flash[k];else if($(k)){$(k).textContent=f.text;$(k).classList.toggle('err',!!f.err)}});
+  if(saving&&$('lgo'))$('lgo').disabled=true;
+  showPrev();checkRules();setY(sy);
+}
+addEventListener('hashchange',()=>{files=[];showDone=false;flash={};render(true);setY(0);toTop()});
+
+(async()=>{
+  const timer=setTimeout(()=>$('sync').textContent='Can’t reach the board — check your connection.',10000);
+  db=await claude.use('db');
+  if(!db){clearTimeout(timer);$('view').innerHTML='<p class="mute" style="margin-top:20px">Sign in to see the board.</p>';return}
+  assets=await claude.use('assets');
+  let fitted=false;const ok=()=>{clearTimeout(timer);$('sync').textContent='';loaded=true;render();if(!fitted){fitted=true;setTimeout(fitShell,600)}};
+  const fail=()=>{clearTimeout(timer);$('sync').textContent='Lost connection — reopen the page.'};
+  db.collection('tents').onSnapshot(s=>{tents=s.docs.map(d=>({id:d.id,...d.data()}));ok()},fail);
+  db.collection('events').onSnapshot(s=>{events=s.docs.map(d=>({id:d.id,...d.data()}));ok()},fail);
+  db.collection('logs').orderBy('ts','desc').limit(300).onSnapshot(s=>{logs=s.docs.map(d=>({id:d.id,...d.data()}));ok()},fail);
+  db.collection('runs').onSnapshot(s=>{runs=s.docs.map(d=>({id:d.id,...d.data()}));ok()},fail);
+  let envRaw={},live=[];
+  const mergeEnv=()=>{env={};Object.entries(envRaw).forEach(([k,v])=>{env[k]={updated:v.updated,points:v.points.slice()}});
+    live.forEach(l=>{if(!l.tent||!l.t)return;const e=env[l.tent]||(env[l.tent]={points:[]});e.points.push([Number(l.t),l.f==null?null:Number(l.f),l.h==null?null:Number(l.h),l.hx==null?null:Number(l.hx)]);e.live=Math.max(e.live||0,Number(l.t))});
+    Object.values(env).forEach(e=>e.points.sort((a,b)=>a[0]-b[0]))};
+  db.collection('env').onSnapshot(s=>{envRaw={};s.docs.forEach(d=>{const v=d.data();envRaw[d.id]={updated:v.updated,points:(Array.isArray(v.points)?v.points:[]).map(p=>[Number(p.t),p.f==null?null:Number(p.f),p.h==null?null:Number(p.h)])}});mergeEnv();ok()},fail);
+  db.collection('live').orderBy('t','desc').limit(900).onSnapshot(s=>{live=s.docs.map(d=>d.data());liveAll=live;mergeEnv();ok()},fail);
+  db.doc('meta/seeds').onSnapshot(d=>{seeds=d.exists?d.data():null;ok()},()=>{});
+  db.doc('meta/ctrl').onSnapshot(d=>{ctrlP=d.exists?d.data():null;ok()},()=>{});
+  db.collection('changes').orderBy('t','desc').limit(80).onSnapshot(s=>{changes=s.docs.map(d=>({id:d.id,...d.data()}));ok()},()=>{});
+  db.doc('meta/plan').onSnapshot(d=>{plan=d.exists?d.data():null;ok()},()=>{});
+  db.collection('plants').onSnapshot(s=>{plants=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  db.doc('meta/weekly').onSnapshot(d=>{weekly=d.exists?d.data():null;render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
