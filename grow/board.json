@@ -1,0 +1,483 @@
+{
+ "tents": {
+  "4x4": {
+   "clockNote": "of flower · ~9 fewer effective (24/7 light days)",
+   "dayOffset": 0,
+   "doNow": "Water only. Scoped Dec 15: about 90% cloudy, 10% clear, no amber. Next scope Thursday Dec 17. Cut when no clear heads are left.",
+   "dryIn": "4x4",
+   "endDate": "2026-12-28",
+   "endLabel": "Harvest window",
+   "goals": {
+    "rh": [
+     40,
+     60
+    ]
+   },
+   "grid": {
+    "from": "2027-01-01"
+   },
+   "light": {
+    "date": "2026-12-12",
+    "est": false,
+    "grid": [
+     460,
+     645,
+     490,
+     685,
+     1081,
+     493,
+     468,
+     715,
+     321
+    ],
+    "height": 20,
+    "note": "Measured Dec 12 with the PPFD meter at nine points. The right side reads lower than the left.",
+    "ppfd": 595,
+    "spread": "Center 1,081 · sides 493–715 · corners 321–490 · board 20 in above the tops"
+   },
+   "lightsOff": 22,
+   "lightsOn": 10,
+   "lostDays": 9,
+   "msnl": [
+    {
+     "gsq": "46–56",
+     "height": "100–180 cm",
+     "strain": "Kushberry Moonrocks",
+     "weeks": "8–10"
+    }
+   ],
+   "order": 1,
+   "size": "4×4",
+   "stage": "Late flower",
+   "startDate": "2026-09-27",
+   "status": "Nights came in at 56–58% on Dec 15, the first under 60% in a week, after the basement air dried out. The harvest will dry right here with the light off, since the AC Infinity 2×3 has a plant in it. Cover the bed while it dries.",
+   "strain": "Kushberry Moonrocks",
+   "updated": "2026-12-15",
+   "watch": "Trichomes decide the day, not the calendar. The colas stay as they lie until harvest. Fade at the back right is normal for late flower.",
+   "windowStart": "2026-12-15"
+  },
+  "2x3": {
+   "clockNote": "since harvest",
+   "clockPrefix": "Rest",
+   "dayOffset": 0,
+   "doNow": "Leave it lit and empty. Girl Scout Cookies goes in around Dec 19.",
+   "endDate": "2026-12-19",
+   "endLabel": "Plant by",
+   "experiment": "13-hour flowering day",
+   "order": 3,
+   "size": "2×3 Vivosun",
+   "sqft": 5,
+   "stage": "Soil resting",
+   "startDate": "2026-12-05",
+   "status": "Resting, lit and empty. Girl Scout Cookies goes in around Dec 19 and runs the 13-hour flowering day test.",
+   "strain": "Empty",
+   "tagline": "Empty, soil resting",
+   "updated": "2026-12-10",
+   "watch": "Keep the soil lightly moist while it rests. This tent shares an exhaust fan with the 2×2."
+  },
+  "aci632": {
+   "doNow": "Water it in: a slow ring around the stem, half a gallon to a gallon. Do not soak the whole bed.",
+   "endDate": "2026-12-27",
+   "endLabel": "Flip",
+   "lightsOff": 0,
+   "lightsOn": 6,
+   "msnl": [
+    {
+     "gsq": "46–56",
+     "height": "100–180 cm",
+     "strain": "Kushberry Moonrocks",
+     "weeks": "8–10"
+    }
+   ],
+   "order": 3.5,
+   "size": "2×3 AC Infinity",
+   "sqft": 5.8,
+   "stage": "Veg",
+   "startDate": "2026-12-13",
+   "status": "One Kushberry Moonrocks planted deep in the center of the bed on Dec 13, with the long bare stem buried. Light runs 6 am to midnight, 18 hours. It gets topped around Dec 17 and flips Sunday Dec 27, two weeks after planting: it went in tall, and a longer veg would outgrow the tent in the stretch.",
+   "strain": "Kushberry Moonrocks",
+   "tagline": "Kushberry Moonrocks",
+   "updated": "2026-12-13",
+   "watch": "The droop is transplant shock and should lift in two or three days. If it is still drooping Wednesday with wet soil, it is overwatered. The bed soil was amended and mixed the same day, so watch new growth for burnt tips."
+  },
+  "curing": {
+   "clockNote": "in jars",
+   "clockPrefix": "Cure",
+   "dayOffset": 0,
+   "doNow": "Jars ¾ full, dark, 60–70°F. Burp once a day this week for 10–15 minutes. From Dec 19, every few days. Aim for 58–62% inside the jar.",
+   "endDate": "2027-01-02",
+   "endLabel": "Ready",
+   "group": "jar",
+   "msnl": [
+    {
+     "gsq": "56+",
+     "height": "180–220 cm",
+     "strain": "Gorilla Glue (GG4)",
+     "weeks": "8–10"
+    }
+   ],
+   "order": 2,
+   "size": "Jars",
+   "stage": "Curing",
+   "startDate": "2026-12-05",
+   "status": "Jarred Dec 5. Usable about Dec 19, best from Jan 2. No weight is recorded for this run; the baseline starts with the Moonrocks harvest.",
+   "strain": "Gorilla Glue",
+   "updated": "2026-12-13",
+   "watch": "Hay or ammonia smell or damp buds → lid off an hour or two. Crispy → add a 62% Boveda.",
+   "windowStart": "2026-12-19"
+  },
+  "seedlings": {
+   "alwaysOn": true,
+   "doNow": "Check the towel seed once a day. Keep the replanted seed barely damp in the dome.",
+   "msnl": [
+    {
+     "gsq": "46–56",
+     "height": "100–180 cm",
+     "strain": "Kushberry Moonrocks",
+     "weeks": "8–10"
+    },
+    {
+     "gsq": "37–46",
+     "height": "100–180 cm",
+     "strain": "Girl Scout Cookies",
+     "weeks": "8–10"
+    }
+   ],
+   "order": 4,
+   "size": "2×2",
+   "stage": "Seedlings · veg",
+   "status": "One Kushberry Moonrocks and a Girl Scout Cookies in veg. The Stardawg seed planted Dec 7 was dug up on Dec 15 with a tail and replanted shallow. A second seed is in a damp towel. The light stays on around the clock on purpose, to keep the tent mild for germinating.",
+   "strain": "Kushberry Moonrocks + Girl Scout Cookies",
+   "tagline": "Moonrocks, Girl Scout Cookies",
+   "updated": "2026-12-15",
+   "watch": "Humidity came down to the mid 50s on Dec 15, close to what the Girl Scout Cookies gets in the Vivosun on Dec 19. The remaining Moonrocks is big for its pot and should not wait in it until January."
+  }
+ },
+ "events": {
+  "e07": {
+   "date": "2026-12-19",
+   "done": false,
+   "tent": "2x3",
+   "title": "Vivosun 2×3: soil ready to plant"
+  },
+  "e45": {
+   "date": "2026-12-31",
+   "detail": "Do this the day the dried harvest comes down, before the seedlings go in. Center the board over the bed, level it, then take the same nine PPFD readings at 16, 18 and 20 inches. Keep the height that gives the edges of the 3×3 the most light without the center passing 1,400.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Center and level the light, then re-measure the empty tent"
+  },
+  "e46": {
+   "date": "2027-01-01",
+   "detail": "Frame built Dec 12. Before it goes in: dowels trimmed to 40 inches, a screw eye in each corner block, wood sealed. Hang it from the top bars by the four corners, a rope from each corner down and out, 10–12 inches above the soil. Both plants train into it; anything that cannot reach it comes off at the flip.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Hang the dowel grid over the middle 3×3 feet"
+  },
+  "e47": {
+   "date": "2026-12-27",
+   "detail": "Set the timer to 12 on and 12 off. Two weeks after planting, not four: this plant went in tall, and it will about double in the stretch. Strip the weak shoots off the lower stem the same day.",
+   "done": false,
+   "tent": "aci632",
+   "title": "Flip the AC Infinity 2×3 to 12 hours"
+  },
+  "e48": {
+   "date": "2026-12-19",
+   "detail": "It is about two feet tall in a small pot. Move it to a bigger pot and top it so it stays short until the 4×4 opens.",
+   "done": false,
+   "tent": "seedlings",
+   "title": "Pot up the second Moonrocks and hold it for the 4×4"
+  },
+  "e49": {
+   "date": "2026-12-17",
+   "detail": "Once the droop from the transplant has lifted. Cut just above a pair of side branches. It needs about ten days to recover before the flip on Dec 27.",
+   "done": false,
+   "tent": "aci632",
+   "title": "Top the Moonrocks in the AC Infinity 2×3"
+  },
+  "e50": {
+   "date": "2026-12-31",
+   "detail": "The day the dried harvest comes down. Cut the old stalks flush. Wipe the bed frame with alcohol, into the joints and screw holes, then the poles and corners. Mites have come back from that wood before. Then the soil: break the dry crust up with your fingers, do not till. Wet the whole surface slowly until the top two inches are damp, top-dress, and cover it with an inch or two of mulch so it stays damp. The worms are already in the bed.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Reset the 4×4 before the seedlings go in"
+  },
+  "e56": {
+   "date": "2026-12-31",
+   "detail": "Once the dried harvest is down, not before: the dry wants about 60%. At night the 4×4 runs within about 2 points of the basement air, so a drier basement is what gets the next run's nights under 60%. Leave it at the new setting for the run.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Turn the dehumidifier down about 5 points"
+  },
+  "e58": {
+   "date": "2026-12-22",
+   "detail": "250 European nightcrawlers, ordered Dec 14. Bring the box in the day it lands. Dig a hole past the crust to damp soil, tip them in, and cover them back over. No watering the bed while the harvest is drying above it.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Worms arrive: into the 4×4 bed"
+  },
+  "e59": {
+   "date": "2026-12-17",
+   "detail": "A swollen calyx on a top cola and one mid-canopy, not a sugar leaf. On Dec 15 it read about 90% cloudy, 10% clear, no amber. Cut when no clear heads are left.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Scope the 4×4 again"
+  }
+ },
+ "plants": {
+  "gsc": {
+   "date": "2026-12-19",
+   "name": "Girl Scout Cookies",
+   "next": "Into the Vivosun",
+   "note": "small pot",
+   "order": 4,
+   "tent": "seedlings"
+  },
+  "moonrocks-a": {
+   "date": "2026-12-27",
+   "name": "Moonrocks A",
+   "next": "Top, then flip Dec 27",
+   "note": "planted in the bed Dec 13",
+   "order": 2,
+   "tent": "aci632"
+  },
+  "moonrocks-b": {
+   "date": "2026-12-19",
+   "name": "Moonrocks B",
+   "next": "Bigger pot, held for the 4×4",
+   "note": "about two feet tall, small pot",
+   "open": false,
+   "order": 3,
+   "tent": "seedlings"
+  },
+  "moonrocks-harvest": {
+   "name": "Kushberry Moonrocks, the harvest",
+   "next": "Cut when the scope says so",
+   "note": "late flower, flipped Sep 27",
+   "order": 1,
+   "tent": "4x4"
+  },
+  "stardawg-1": {
+   "date": "2027-01-01",
+   "name": "Stardawg",
+   "next": "Into the 4×4 once it is up",
+   "note": "the Dec 7 seed was dug up Dec 15 with a tail and replanted shallow; a second seed is in the towel",
+   "order": 5,
+   "tent": "seedlings"
+  }
+ },
+ "runs": {
+  "fall26-moonrocks": {
+   "dryG": null,
+   "experiment": null,
+   "flip": "2026-09-27",
+   "harvest": null,
+   "hours": 12,
+   "n60": 23,
+   "nNote": "Nov 14 to Dec 13, late flower. Target for the next run: 0",
+   "nRec": 30,
+   "sqft": 16,
+   "strain": "Kushberry Moonrocks",
+   "tent": "4x4",
+   "tentName": "4×4",
+   "ts": 4
+  },
+  "may26-pineapple": {
+   "dryG": 200,
+   "experiment": null,
+   "flip": "2026-05-07",
+   "harvest": null,
+   "hours": 12,
+   "note": "Cut early for mites",
+   "sqft": 5,
+   "strain": "Pineapple Express",
+   "tent": "2x3",
+   "tentName": "2×3 Vivosun",
+   "ts": 1
+  },
+  "may26-skywalker": {
+   "dryG": 350,
+   "experiment": null,
+   "flip": "2026-05-07",
+   "harvest": null,
+   "hours": 12,
+   "sqft": 9,
+   "strain": "Skywalker OG",
+   "tent": "3x3",
+   "tentName": "3×3",
+   "ts": 2
+  },
+  "may26-stardawg": {
+   "dryG": 387,
+   "experiment": null,
+   "flip": "2026-05-07",
+   "harvest": null,
+   "hours": 12,
+   "note": "One plant in the 4×4",
+   "sqft": 16,
+   "strain": "Stardawg",
+   "tent": "4x4",
+   "tentName": "4×4",
+   "ts": 3
+  }
+ },
+ "logs": {
+  "scope-2026-12-11": {
+   "date": "2026-12-11",
+   "note": "Mostly cloudy, some clear, no amber. Read from a photo of the scope screen, so the split is rough.",
+   "photos": [],
+   "tent": "4x4",
+   "tri": {
+    "amber": 0,
+    "clear": 20,
+    "cloudy": 80
+   },
+   "ts": 1797025150000,
+   "type": "scope"
+  },
+  "scope-2026-12-13": {
+   "date": "2026-12-13",
+   "note": "No amber. Heads look glassy to cloudy, with some still clear. The photo of the scope screen was too soft to count heads, so the split is carried from Dec 11 and is rough.",
+   "photos": [],
+   "tent": "4x4",
+   "tri": {
+    "amber": 0,
+    "clear": 20,
+    "cloudy": 80
+   },
+   "ts": 1797177660000,
+   "type": "scope"
+  },
+  "scope-2026-12-15": {
+   "date": "2026-12-15",
+   "note": "Mostly cloudy. A few heads at the edge of the frame still look glassy. No amber; the yellow spot is glare on the screen. Read from a photo of the scope screen, so the split is rough.",
+   "photos": [],
+   "tent": "4x4",
+   "tri": {
+    "amber": 0,
+    "clear": 10,
+    "cloudy": 90
+   },
+   "ts": 1797367200000,
+   "type": "scope"
+  }
+ },
+ "meta": {
+  "plan": {
+   "rows": [
+    {
+     "label": "4×4",
+     "segs": [
+      {
+       "from": "2026-09-27",
+       "k": "flower",
+       "to": "2026-12-17",
+       "what": "Moonrocks"
+      },
+      {
+       "from": "2026-12-17",
+       "k": "dry",
+       "to": "2026-12-31",
+       "what": "Dry"
+      },
+      {
+       "from": "2027-01-01",
+       "k": "veg",
+       "short": "Seedlings",
+       "to": "2027-01-23",
+       "what": "Two seedlings"
+      },
+      {
+       "from": "2027-01-23",
+       "k": "flower",
+       "short": "Seedlings",
+       "to": "2027-04-03",
+       "what": "Two seedlings"
+      }
+     ],
+     "tent": "4x4"
+    },
+    {
+     "label": "AC Infinity",
+     "segs": [
+      {
+       "from": "2026-12-08",
+       "k": "rest",
+       "to": "2026-12-13"
+      },
+      {
+       "from": "2026-12-13",
+       "k": "veg",
+       "short": "Moonrocks",
+       "to": "2026-12-27",
+       "what": "Moonrocks"
+      },
+      {
+       "from": "2026-12-27",
+       "k": "flower",
+       "short": "Moonrocks",
+       "to": "2027-03-06",
+       "what": "Moonrocks"
+      },
+      {
+       "from": "2027-03-06",
+       "k": "dry",
+       "to": "2027-03-20",
+       "what": "Dry"
+      }
+     ],
+     "tent": "aci632"
+    },
+    {
+     "label": "Vivosun",
+     "segs": [
+      {
+       "from": "2026-12-05",
+       "k": "rest",
+       "to": "2026-12-19"
+      },
+      {
+       "from": "2026-12-19",
+       "k": "veg",
+       "short": "GSC",
+       "to": "2027-01-02",
+       "what": "Girl Scout Cookies"
+      },
+      {
+       "from": "2027-01-02",
+       "k": "flower",
+       "short": "GSC",
+       "to": "2027-03-13",
+       "what": "Girl Scout Cookies"
+      },
+      {
+       "from": "2027-03-13",
+       "k": "dry",
+       "to": "2027-03-27",
+       "what": "Dry"
+      }
+     ],
+     "tent": "2x3"
+    },
+    {
+     "label": "2×2",
+     "segs": [
+      {
+       "from": "2026-11-15",
+       "k": "veg",
+       "to": "2027-01-01",
+       "what": "Seedlings"
+      }
+     ],
+     "tent": "seedlings"
+    }
+   ],
+   "updated": "2026-12-13"
+  },
+  "seeds": {
+   "checked": "2026-12-15",
+   "price": "$70.85",
+   "sale": ""
+  }
+ }
+}

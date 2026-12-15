@@ -6,16 +6,28 @@
 <title>Bentham Garden Board</title>
 <meta name="robots" content="noindex,nofollow">
 <script>
-/* Public copy: the board reads a saved snapshot (data.json). Nothing here can write. */
-(function(){var DATA=null,ready=fetch('data.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){DATA=j}).catch(function(){DATA={}});
-var ro=function(){return Promise.reject(new Error('This copy is read-only'))};
-function docs(c){var o=(DATA&&DATA[c])||{};return Object.keys(o).map(function(id){return {id:id,exists:true,data:function(){return o[id]}}})}
-function doc(p){var i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1),snap=function(){var d=DATA&&DATA[c]&&DATA[c][id];return {id:id,exists:!!d,data:function(){return d}}};
- return {onSnapshot:function(cb){ready.then(function(){cb(snap())});return function(){}},get:function(){return ready.then(snap)},set:ro,update:ro,delete:ro}}
-function q(c,ord,lim){return {orderBy:function(f,d){return q(c,[f,d||'asc'],lim)},limit:function(n){return q(c,ord,n)},where:function(){return q(c,ord,lim)},
- onSnapshot:function(cb){ready.then(function(){var D=docs(c);if(ord){D=D.filter(function(d){return d.data()[ord[0]]!=null}).sort(function(a,b){var x=a.data()[ord[0]],y=b.data()[ord[0]];return (x<y?-1:x>y?1:0)*(ord[1]==='desc'?-1:1)})}if(lim)D=D.slice(0,lim);cb({docs:D})});return function(){}},
- get:function(){return ready.then(function(){return {docs:docs(c)}})},add:ro,doc:function(id){return doc(c+'/'+id)}}}
-window.claude={use:function(n){return Promise.resolve(n==='db'?{collection:function(c){return q(c)},doc:doc}:null)}};})();
+/* The board's data: board.json holds the tents, plan and notes; live.json holds the hourly readings. Nothing here can write. */
+(function(){var B={},L={},subs=[];
+function get(f){return fetch(f+'?'+Date.now()).then(function(r){return r.json()})}
+function load(){return Promise.all([get('board.json'),get('live.json')]).then(function(a){B=a[0]||{};L=a[1]||{}})}
+var ready=load().catch(function(){});
+function coll(c){
+ if(c==='live'){var o={},R=L.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
+   if(tent==='4x4'){if(r[3]!=null)d.fan=r[3];if(r[4]!=null)d.light=r[4];if(r[5]!=null)d.hx=r[5];if(r[6]!=null)d.hn=r[6]}else d.src='govee';o[(tent==='4x4'?'r':'g'+tent+'-')+r[0]]=d})});return o}
+ if(c==='changes')return L.changes||{};
+ if(c==='meta'){var m={},s=B.meta||{};Object.keys(s).forEach(function(k){m[k]=s[k]});if(L.ctrl)m.ctrl=L.ctrl;if(L.seeds)m.seeds=L.seeds;return m}
+ return B[c]||{}}
+var ro=function(){return Promise.reject(new Error('This board is read-only'))};
+function docs(c){var o=coll(c);return Object.keys(o).map(function(id){return {id:id,exists:true,data:function(){return o[id]}}})}
+function sub(fn){subs.push(fn);ready.then(fn);return function(){}}
+function doc(p){var i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1),snap=function(){var d=coll(c)[id];return {id:id,exists:!!d,data:function(){return d}}};
+ return {onSnapshot:function(cb){return sub(function(){cb(snap())})},get:function(){return ready.then(snap)},set:ro,update:ro,delete:ro}}
+function q(c,ord,lim){var run=function(){var D=docs(c);if(ord){D=D.filter(function(d){return d.data()[ord[0]]!=null}).sort(function(a,b){var x=a.data()[ord[0]],y=b.data()[ord[0]];return (x<y?-1:x>y?1:0)*(ord[1]==='desc'?-1:1)})}if(lim)D=D.slice(0,lim);return {docs:D}};
+ return {orderBy:function(f,d){return q(c,[f,d||'asc'],lim)},limit:function(n){return q(c,ord,n)},where:function(){return q(c,ord,lim)},
+  onSnapshot:function(cb){return sub(function(){cb(run())})},get:function(){return ready.then(run)},add:ro,doc:function(id){return doc(c+'/'+id)}}}
+window.claude={use:function(n){return Promise.resolve(n==='db'?{collection:function(c){return q(c)},doc:doc}:null)}};
+setInterval(function(){if(document.hidden)return;load().then(function(){subs.forEach(function(f){try{f()}catch(e){}})}).catch(function(){})},600000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load().then(function(){subs.forEach(function(f){try{f()}catch(e){}})}).catch(function(){})});})();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
