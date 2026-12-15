@@ -1,16 +1,16 @@
-# Adds this hour's tent readings to grow/live.json through the GitHub API. No clone needed.
+# Adds this hour's tent readings to grow/live.json and pushes it. It makes its own small clone of the repo.
 # usage: python3 publish.py ACI_OUT GV_OUT
 #   ACI_OUT, GV_OUT: files holding the JSON lines printed by the hourly check's two read-only scripts.
-# It only ever writes grow/live.json. It holds no logins.
-import base64, json, subprocess, sys, time
-REPO = 'benthambulletin/benthambulletin.github.io'
+# It only ever changes grow/live.json. It holds no logins. It never force-pushes.
+import json, os, shutil, subprocess, sys, tempfile, time
+URL = 'https://github.com/benthambulletin/benthambulletin.github.io'
 FILE = 'grow/live.json'
 KEEP_MS = 8 * 86400 * 1000
 
-def gh(*args, inp=None):
-    r = subprocess.run(['gh', 'api', *args], input=inp, capture_output=True, text=True)
+def git(*args, cwd=None):
+    r = subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True)
     if r.returncode:
-        raise RuntimeError('gh api failed: ' + (r.stderr or r.stdout)[:300])
+        raise RuntimeError('git %s failed: %s' % (args[0], (r.stderr or r.stdout)[-300:]))
     return r.stdout
 
 def lines(path):
@@ -72,18 +72,32 @@ def main():
     aci, gv = lines(sys.argv[1]), lines(sys.argv[2])
     if not aci and not gv:
         print('nothing to publish'); return
-    for attempt in (1, 2):
-        cur = json.loads(gh('repos/%s/contents/%s' % (REPO, FILE)))
-        L = json.loads(base64.b64decode(cur['content']).decode('utf-8'))
-        L = merge(L, aci, gv, int(time.time() * 1000))
-        body = json.dumps({'message': 'Garden: readings', 'branch': 'main', 'sha': cur['sha'],
-                           'content': base64.b64encode(json.dumps(L, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).decode('ascii')})
-        try:
-            gh('-X', 'PUT', 'repos/%s/contents/%s' % (REPO, FILE), '--input', '-', inp=body)
-            print('published', {k: len(v) for k, v in L['readings'].items()}); return
-        except RuntimeError as e:
-            if attempt == 2: raise
-            time.sleep(3)
+    work = tempfile.mkdtemp(prefix='garden-')
+    site = os.path.join(work, 'site')
+    try:
+        git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, site)
+        git('sparse-checkout', 'set', 'grow', cwd=site)
+        git('config', 'user.email', 'noreply@anthropic.com', cwd=site)
+        git('config', 'user.name', 'Claude', cwd=site)
+        path = os.path.join(site, FILE)
+        now = int(time.time() * 1000)
+        for attempt in (1, 2, 3):
+            L = merge(json.load(open(path, encoding='utf-8')), aci, gv, now)
+            json.dump(L, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            git('add', FILE, cwd=site)
+            if not git('status', '--porcelain', FILE, cwd=site).strip():
+                print('no change'); return
+            git('commit', '-q', '-m', 'Garden: readings', cwd=site)
+            try:
+                git('-c', 'push.negotiate=true', 'push', '-q', 'origin', 'HEAD:main', cwd=site)
+                print('published', {k: len(v) for k, v in L['readings'].items()}); return
+            except RuntimeError:
+                if attempt == 3: raise
+                git('reset', '-q', '--hard', 'HEAD~1', cwd=site)     # drop our commit, take theirs, merge again
+                git('pull', '-q', '--depth', '1', '--rebase', 'origin', 'main', cwd=site)
+                time.sleep(2)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 if __name__ == '__main__':
     main()
