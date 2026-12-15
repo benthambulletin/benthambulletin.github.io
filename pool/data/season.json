@@ -23743,7 +23743,7 @@
       "rollOut": 0
     },
     "14": {
-      "status": "live",
+      "status": "final",
       "games": [
         {
           "away": "Vikings",
@@ -24644,51 +24644,6 @@
       ],
       "players": [
         {
-          "name": "Mike Sombloski",
-          "house": false,
-          "correct": 13,
-          "missed": 2,
-          "void": 0,
-          "remaining": 0,
-          "max": 13,
-          "tb": 47,
-          "sheet": {
-            "0": "Vikings",
-            "1": "Buccaneers",
-            "2": "Panthers",
-            "3": "Browns",
-            "4": "Lions",
-            "5": "Bears",
-            "6": "Broncos",
-            "7": "Colts",
-            "8": "Texans",
-            "9": "Bengals",
-            "10": "Raiders",
-            "11": "Seahawks",
-            "12": "49ers",
-            "13": "Bills",
-            "14": "Jaguars"
-          },
-          "filedAt": "2026-12-11T00:41:11+00:00",
-          "firstAt": "2026-12-11T00:41:11+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": [
-            {
-              "id": "buzzer",
-              "note": "filed inside the last hour before Thursday kickoff"
-            },
-            {
-              "id": "crown",
-              "note": "leading the week"
-            }
-          ]
-        },
-        {
           "name": "Wendy",
           "house": false,
           "correct": 13,
@@ -24725,7 +24680,48 @@
           "badges": [
             {
               "id": "crown",
-              "note": "leading the week"
+              "note": "won the week on the tiebreaker"
+            }
+          ]
+        },
+        {
+          "name": "Mike Sombloski",
+          "house": false,
+          "correct": 13,
+          "missed": 2,
+          "void": 0,
+          "remaining": 0,
+          "max": 13,
+          "tb": 47,
+          "sheet": {
+            "0": "Vikings",
+            "1": "Buccaneers",
+            "2": "Panthers",
+            "3": "Browns",
+            "4": "Lions",
+            "5": "Bears",
+            "6": "Broncos",
+            "7": "Colts",
+            "8": "Texans",
+            "9": "Bengals",
+            "10": "Raiders",
+            "11": "Seahawks",
+            "12": "49ers",
+            "13": "Bills",
+            "14": "Jaguars"
+          },
+          "filedAt": "2026-12-11T00:41:11+00:00",
+          "firstAt": "2026-12-11T00:41:11+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 2,
+          "delta": 1,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "buzzer",
+              "note": "filed inside the last hour before Thursday kickoff"
             }
           ]
         },
@@ -25871,9 +25867,11 @@
         }
       },
       "decides": [],
-      "weekWinners": [],
-      "weekPayout": 0,
-      "tbUsed": false,
+      "weekWinners": [
+        "Wendy"
+      ],
+      "weekPayout": 80.0,
+      "tbUsed": true,
       "updates": [
         {
           "at": "2026-12-11T04:33:34.766265+00:00",
@@ -25902,6 +25900,14 @@
         {
           "at": "2026-12-15T04:12:39.198228+00:00",
           "note": "15 of 15 final. Mike Sombloski and Wendy tied at 13–2. Out of it: Arod, Ariel."
+        },
+        {
+          "at": "2026-12-15T05:22:22.461152+00:00",
+          "note": "Final: Wendy takes Week 14 on the tiebreaker."
+        },
+        {
+          "at": "2026-12-15T05:22:47.504374+00:00",
+          "note": "Final: Wendy takes Week 14 on the tiebreaker."
         }
       ],
       "decidedAtLastRun": 15,
@@ -25922,8 +25928,8 @@
         "Dan"
       ],
       "threads": {},
-      "columnHead": "Wendy wins Week 14 by six points",
-      "column": "Final: Jaguars 27, Steelers 9, and Wendy takes Week 14. She and Mike Sombloski both finished 13–2, so it went to the tiebreaker: 36 points on the board, Wendy guessed 42, Mike guessed 47. Six off beats eleven off. Her Chargers pick, one of only two sheets on Los Angeles, is what got her into the tie at all.\n\nMike led alone early Sunday and gets nothing for it. Ariel needed Pittsburgh to score; the Steelers managed nine all night. Arod finished third at 12–3. The house went 10–5, and its Lock, the Bears, held on 29–23 against a 1–11 Dolphins team. The commissioner went 9–6 and would like it noted that this is not a crime.",
+      "columnHead": "Wendy by six, Mike by nothing",
+      "column": "Wendy wins Week 14 at 13–2 and takes the $80. Mike Sombloski also went 13–2, so it came down to Monday night: Jacksonville and Pittsburgh put up 36, Wendy guessed 42, Mike guessed 47. Both of them were among the six sheets that took the Colts in Philadelphia, and Indianapolis won 27–0, so this one really was settled by a number typed into a box on Wednesday.\n\nDumbest pick of the week: the Giants in Seattle. Five sheets — Garret, Dan, Walczyk, Mrs. Sombloski and Thom — rode New York into a 38–10 beating. Dan and B-rad share the cellar at 7–8. Ryan Holovics, who leads the season, went 9–6, same as the commissioner, which should worry him. The house finished 10–5, and its Lock, Chicago in Miami, came through, if only by six.",
       "columnN": 18,
       "face": {
         "photo": "/pool/faces/w14.jpg",
@@ -25932,10 +25938,12 @@
         "week": 13,
         "line": ""
       },
-      "thuDone": true
+      "thuDone": true,
+      "tiebreakTotal": 36,
+      "rollOut": 0
     }
   },
-  "updated": "2026-12-15T04:12:58.638236+00:00",
+  "updated": "2026-12-15T05:22:47.504374+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -26041,12 +26049,6 @@
   "columnLog": [
     {
       "week": 14,
-      "at": "2026-12-13T14:12:37.637243+00:00",
-      "head": "Dan opens Sunday in a hole",
-      "text": "Dan finished top three the last two weeks and opens Sunday at 0–1, one of three who trusted Tommy DeVito. Walczyk finished bottom three the last two weeks and opens 1–0. The board is lying to both of them until about 4 o'clock.\n\nSeason race: Ryan Holovics leads at 91–37, with Devin at 101–43 and Tom at 99–45 chasing. Nine games kick off at 1:00. Kaylani & Luka still haven't filed, and every game locks at its own kickoff."
-    },
-    {
-      "week": 14,
       "at": "2026-12-13T21:54:46.976998+00:00",
       "head": "Mike Sombloski cashes the underdogs",
       "text": "Mike Sombloski is 9–1 and alone on top, and he got there the hard way: Buccaneers, Colts and Bengals, three underdogs, three wins. Tampa trailed Baltimore 32–27 with two minutes left and won 33–32. Eight sheets had the Bucs; everybody else is still watching the replay. Six sit one back at 8–2, and B-rad brings up the rear at 4–6.\n\nThe afternoon turns on two games. Wendy and Andy R are the only two on the Chargers, up 14–6 in Las Vegas in the second quarter, and that's Wendy's road to catching Mike. In Seattle, Garret, Mrs. Sombloski, Thom, Walczyk and Dan took the Giants against 13 on the Seahawks."
@@ -26086,6 +26088,12 @@
       "at": "2026-12-15T04:12:58.638236+00:00",
       "head": "Wendy wins Week 14 by six points",
       "text": "Final: Jaguars 27, Steelers 9, and Wendy takes Week 14. She and Mike Sombloski both finished 13–2, so it went to the tiebreaker: 36 points on the board, Wendy guessed 42, Mike guessed 47. Six off beats eleven off. Her Chargers pick, one of only two sheets on Los Angeles, is what got her into the tie at all.\n\nMike led alone early Sunday and gets nothing for it. Ariel needed Pittsburgh to score; the Steelers managed nine all night. Arod finished third at 12–3. The house went 10–5, and its Lock, the Bears, held on 29–23 against a 1–11 Dolphins team. The commissioner went 9–6 and would like it noted that this is not a crime."
+    },
+    {
+      "week": 14,
+      "at": "2026-12-15T05:22:47.504374+00:00",
+      "head": "Wendy by six, Mike by nothing",
+      "text": "Wendy wins Week 14 at 13–2 and takes the $80. Mike Sombloski also went 13–2, so it came down to Monday night: Jacksonville and Pittsburgh put up 36, Wendy guessed 42, Mike guessed 47. Both of them were among the six sheets that took the Colts in Philadelphia, and Indianapolis won 27–0, so this one really was settled by a number typed into a box on Wednesday.\n\nDumbest pick of the week: the Giants in Seattle. Five sheets — Garret, Dan, Walczyk, Mrs. Sombloski and Thom — rode New York into a 38–10 beating. Dan and B-rad share the cellar at 7–8. Ryan Holovics, who leads the season, went 9–6 and spent the week down there with the commissioner. The house finished 10–5, and its Lock, Chicago in Miami, came through, if only by six."
     }
   ],
   "rivals": [
