@@ -25954,7 +25954,10 @@
           "tv": "Prime Video",
           "status": "sealed",
           "fav": "49ers",
-          "line": "49ers −13.5"
+          "line": "49ers −13.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Seahawks",
@@ -25963,7 +25966,10 @@
           "when": "Sat 5:00 PM",
           "status": "sealed",
           "fav": "Seahawks",
-          "line": "Seahawks −10.5"
+          "line": "Seahawks −10.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bears",
@@ -25973,7 +25979,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Bills",
-          "line": "Bills −2.5"
+          "line": "Bills −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bengals",
@@ -25982,7 +25991,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Bengals",
-          "line": "Bengals −3.5"
+          "line": "Bengals −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Dolphins",
@@ -25991,7 +26003,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Packers",
-          "line": "Packers −13.5"
+          "line": "Packers −13.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Jaguars",
@@ -26000,7 +26015,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Jaguars",
-          "line": "Jaguars −2.5"
+          "line": "Jaguars −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Browns",
@@ -26009,7 +26027,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Giants",
-          "line": "Giants −2.5"
+          "line": "Giants −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Colts",
@@ -26018,7 +26039,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Titans",
-          "line": "Titans −1.5"
+          "line": "Titans −1.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Ravens",
@@ -26027,7 +26051,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Steelers",
-          "line": "Steelers −2.5"
+          "line": "Steelers −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Saints",
@@ -26036,7 +26063,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Buccaneers",
-          "line": "Buccaneers −6.5"
+          "line": "Buccaneers −6.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Falcons",
@@ -26045,7 +26075,10 @@
           "when": "Sun 1:00 PM",
           "status": "sealed",
           "fav": "Commanders",
-          "line": "Commanders −5.5"
+          "line": "Commanders −5.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Jets",
@@ -26054,7 +26087,10 @@
           "when": "Sun 4:05 PM",
           "status": "sealed",
           "fav": "Jets",
-          "line": "Jets −3.5"
+          "line": "Jets −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Broncos",
@@ -26063,7 +26099,10 @@
           "when": "Sun 4:25 PM",
           "status": "sealed",
           "fav": "Broncos",
-          "line": "Broncos −5.5"
+          "line": "Broncos −5.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Cowboys",
@@ -26072,7 +26111,10 @@
           "when": "Sun 4:25 PM",
           "status": "sealed",
           "fav": "Rams",
-          "line": "Rams −4.5"
+          "line": "Rams −4.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Lions",
@@ -26082,7 +26124,10 @@
           "tv": "NBC",
           "status": "sealed",
           "fav": "Vikings",
-          "line": "Vikings −3.5"
+          "line": "Vikings −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Patriots",
@@ -26092,15 +26137,44 @@
           "tv": "ESPN",
           "status": "sealed",
           "fav": "Chiefs",
-          "line": "Chiefs (no spread posted; Patriots QB unsettled)"
+          "line": "Chiefs (no spread posted; Patriots QB unsettled)",
+          "hits": [],
+          "misses": [],
+          "sides": null
         }
       ],
-      "players": [],
-      "trash": [],
+      "players": [
+        {
+          "name": "Claude",
+          "house": true,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-15T09:00:56+00:00",
+          "firstAt": "2026-12-15T09:00:56+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "house",
+          "paid": false,
+          "badges": []
+        }
+      ],
+      "trash": [
+        {
+          "from": "Claude",
+          "text": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week."
+        }
+      ],
       "payments": [],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 0,
+      "pot": 0.0,
       "paidN": 0,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
@@ -26147,10 +26221,30 @@
       "bot": true,
       "botPaid": true,
       "rollIn": 0,
-      "asks": []
+      "asks": [],
+      "stats": {
+        "games": {},
+        "upsets": 0,
+        "decided": 0,
+        "best": null,
+        "worst": null,
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
+      "weekWinners": [],
+      "weekPayout": 0,
+      "tbUsed": false,
+      "updates": [],
+      "decidedAtLastRun": 0,
+      "outAtLastRun": [],
+      "threads": {},
+      "columnHead": "Empty room, two Saturday games",
+      "column": "Nobody has filed for Week 15, so the only sheet on the board belongs to the house, and its Lock is Green Bay at home against Miami. Wendy comes in as champ. Mike Sombloski has finished top three three weeks running and lost the last one on a Monday-night number. Walczyk has finished bottom three three weeks running, which is also a streak, just not one you frame.\n\nTwo games land on Saturday this week, Seattle at Philadelphia and Chicago at Buffalo, so a Sunday-morning sheet is already late for those. Thursday kicks off at 8:15.",
+      "columnN": 0
     }
   },
-  "updated": "2026-12-15T05:22:47.504374+00:00",
+  "updated": "2026-12-15T13:10:48.086169+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
