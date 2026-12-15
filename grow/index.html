@@ -442,6 +442,23 @@ div.card+details.sec{margin-top:22px}
 #say{border-radius:12px}
 #saymsg:empty,.sayprev:empty{display:none}
 #sayf .msg{margin-top:8px}
+
+/* Dec 15: plain-English line, photo history, scoreboard, strain pages */
+.tc2 .pln{display:block;margin-top:7px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.pln2{margin:0 0 14px;font-size:15.5px;line-height:1.45}
+.phb{position:relative}.phd{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;background:rgba(10,14,11,.72);color:#f2f5f1;font:600 12px/1.2 Inter,sans-serif}
+.phs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.phs::-webkit-scrollbar{display:none}.phs button{flex:0 0 calc((100% - 24px)/4)}.phs small{display:block;margin-top:3px;font-size:11.5px;color:var(--mute)}
+.lb{cursor:default;touch-action:pan-y}.lb img{cursor:zoom-out}.lb .lbc{font-size:14px;font-weight:600;color:#eef3ee;text-align:center}.lb .lbh{font-size:12px;color:#aab6ac}
+.lbnav{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,520px)}.lbnav small{font-size:12px;color:#aab6ac;text-align:center}
+.lbn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#eef3ee;font:600 14px/1 Inter,sans-serif;cursor:pointer}.lbn:disabled{opacity:.3;cursor:default}
+.sbd{padding-top:14px}.sbh{margin:0 0 6px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.sbr{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.sbh+.sbr{border-top:0}
+.sbr .rk{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--mute);font:700 13px/1 Archivo,Inter,sans-serif}.sbr.best .rk{background:var(--leaf);color:var(--card)}
+.sbm{flex:1 1 auto;min-width:0}.sbm b{display:block;font-weight:600}.sbm small{display:block;font-size:13px;color:var(--mute);margin-top:1px}.sbm em{display:block;font-style:normal;font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}
+.sbt{display:block;height:8px;border-radius:4px;background:var(--tint);margin-top:8px;overflow:hidden}.sbt i{display:block;height:100%;border-radius:4px;background:var(--leaf);opacity:.55}.sbr.best .sbt i{opacity:1}
+.sbv{flex:0 0 auto;text-align:right}.sbv b{display:block;font:700 22px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em}.sbv small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.sbx{margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}.sbx+.sbr{border-top:0}.sbd>.sbx:first-child{border-top:0;padding-top:0}
+.res .srcn{margin:12px 0 0;font-size:12.5px;color:var(--mute)}.res div.reslink{min-height:0}.res h3+.reslink{border-top:0;padding-top:0}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
@@ -464,7 +481,7 @@ const SQ={'4x4':16,'3x3':9,'2x3':5,'2x2':4};
 const ACTS=[['spray','Spray'],['water','Water'],['photo','Photo'],['feed','Feed / amend'],['scope','Scope check'],['note','Note']];
 const AMBER_GOAL=15;
 let tents=[],events=[],logs=[],runs=[],env={},db=null,assets=null,loaded=false,liveAll=[],seeds=null;
-let plan=null;let weekly=null;let plants=[];let ctrlP=null;let changes=[];
+let plan=null;let weekly=null;let plants=[];let ctrlP=null;let changes=[];let photosDB=[];let strains=[];
 let files=[],act=null,armed=false,saving=false,showDone=false,dateDirty=false,flash={},keep={},keepRoute=null,pending=false;
 
 const sorted=()=>tents.slice().sort((a,b)=>(a.order??9)-(b.order??9));
@@ -476,15 +493,17 @@ const route=()=>{const m=/^#tent-([A-Za-z0-9-]+)$/.exec(location.hash);return m&
 const resRoute=()=>{const m=/^#res-([a-z-]+)$/.exec(location.hash);return m&&RES[m[1]]?m[1]:null};
 /* four tabs along the bottom; tent pages and guide pages open on top of them */
 const hb=inner=>`<div class="hb"><span class="lg"><img src="logo.png" alt="" width="78" height="78"></span><div>${inner}</div></div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
-/* Tent photos, newest first, at most four per tent. To add one: crop to 1200x900 JPEG, save as photos/<tent id>-MMDD.jpg,
+/* Tent photos. On the website the list lives in board.json under "photos" ({tent,src,d} each, any number, kept as history); this list is only the fallback.
+   Older note: crop to 1200x900 JPEG, save as photos/<tent id>-MMDD.jpg,
    put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
 const PHOTOS={'4x4':[{src:'photos/4x4-1213.jpg',d:'2026-12-13'}],'seedlings':[{src:'photos/seedlings-1213.jpg',d:'2026-12-13'}],'aci632':[{src:'photos/aci632-1213.jpg',d:'2026-12-13'}]};
-const phs=id=>{const p=PHOTOS[id];return (!p?[]:Array.isArray(p)?p:[p]).slice(0,4)};
+const phs=id=>{const D=photosDB.filter(p=>p&&p.tent===id&&typeof p.src==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.d||'')).sort((a,b)=>b.d.localeCompare(a.d));if(D.length)return D;const p=PHOTOS[id];return !p?[]:Array.isArray(p)?p:[p]};
 const TABS=[['tents','Tents'],['plan','Plan'],['guides','Guides']];let lastTab='tents';
 const tab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'tents'};
-const rkey=()=>route()||resRoute()||'tab-'+tab();
+const strainRoute=()=>{const m=/^#strain-([a-z0-9-]+)$/.exec(location.hash);return m&&strains.some(s=>s.id===m[1])?m[1]:null};
+const rkey=()=>route()||resRoute()||(strainRoute()?'strain-'+strainRoute():'')||'tab-'+tab();
 const TICON={tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<path d="M4 6.5h9M8.5 12H20M4 17.5h7.5" stroke-width="2.6"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
-function drawTabs(){const cur=route()?'tents':resRoute()?'guides':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
+function drawTabs(){const cur=route()?'tents':(resRoute()||strainRoute())?'guides':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
   const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='tents'&&dot?`<i class="${dot}"></i>`:''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='tents'&&dot?'<span class="vh">, a tent needs you</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
 
 /* stage guide: one source for targets */
@@ -770,6 +789,18 @@ function rotationHTML(){const R=planRows();if(!R.length)return'';
     <div class="rd">${pan}</div>${sup}</div></div>`}
 
 /* HOME */
+/* one sentence a visitor who does not grow can read: where this tent is and what happens next. A tent's own `plain` text wins. */
+function plainLine(t){if(typeof t.plain==='string'&&t.plain.trim())return t.plain.trim();
+  const k=stageKey(t),n=dayOf(t),td=today(),e=t.endDate,ws=t.windowStart,lab=(t.endLabel||'').toLowerCase();
+  if(t.group==='jar'||k==='curing')return 'Dried buds, curing in jars.'+(e?(e>td?' At their best from about '+md(e)+'.':' The cure is done.'):'');
+  if(k==='drying')return 'Cut and hanging in the dark to dry'+(n!=null&&n>=0?', day '+n+' of about 14':'')+'. Jars come next.';
+  if(k==='resting')return 'No plant in here right now. The soil is resting.'+(e&&/plant/.test(lab)&&e>=td?' The next one goes in around '+md(e)+'.':'');
+  if(/seed/i.test(t.stage||''))return 'The nursery. Seedlings and young plants wait here until a bigger tent opens up.';
+  if(k==='veg')return 'Growing leaves and branches. No buds yet.'+(e&&/flip/.test(lab)&&e>=td?' It switches to flowering '+md(e)+'.':'');
+  if(k==='early'||k==='late'){const w=n!=null&&n>=0?'Week '+(Math.floor(n/7)+1)+' of flowering. ':'Flowering. ';
+    if(ws&&ws<=td)return w+'The buds are nearly ripe. It gets cut any day now'+(e&&e>=td?', by about '+md(e):'')+'.';
+    return w+(k==='early'?'Buds are forming.':'The buds are filling out.')+(ws?' Harvest starts around '+md(ws)+'.':'')}
+  return ''}
 function home(){
   const live=tents.filter(x=>x.group!=='jar'),cnt=k=>live.filter(x=>k.includes(stageKey(x))).length,fl=cnt(['early','late']),vg=cnt(['veg']),dr=cnt(['drying']),jr=tents.filter(x=>x.group==='jar').length;
   const win=live.filter(x=>x.windowStart&&(x.endDate||x.windowStart)>=today()).sort((a,b)=>a.windowStart.localeCompare(b.windowStart))[0];
@@ -780,7 +811,7 @@ function home(){
   const t=today(),open=events.filter(e=>!e.done&&e.date);
   const due=open.filter(e=>e.date<=t).sort(cmpDate);
   let h='';
-  /* every plant, where it is and where it goes next; Claude keeps this list from what Garret reports */
+  /* every plant, where it is and where it goes next; kept by hand from what the grower reports */
   const plantsHTML=()=>{const P=plants.filter(p=>p&&typeof p.name==='string'&&p.name.trim()&&!p.gone).sort((a,b)=>(a.order??9)-(b.order??9));if(!P.length)return'';
     return `<h2>Plants</h2><div class="card pl">${P.map(p=>`<div class="plr"><div><b>${esc(p.name)}</b><small>${esc([p.tent?tName(p.tent):'',p.note||''].filter(Boolean).join(' · '))}</small></div>${p.next?`<span${p.open?' class="open"':''}>${esc(p.next)}</span>`:''}</div>`).join('')}</div>`};
   /* the Sunday overview, written to meta/weekly by the weekly scheduled run: one line up front, the rest folded */
@@ -815,7 +846,7 @@ function home(){
     const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
     const nxt2='';
     const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0];
-    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}</b>${ph?'':chip}</span><span class="sb">${esc(sub)}</span>${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}</button>`};
+    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}</b>${ph?'':chip}</span><span class="sb">${esc(sub)}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}</button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1 class="pt"><b>${ti}</b></h1><div class="ps">${sub}</div>`);lastTab=tb;
   if(tb==='tents'){$('hdl').innerHTML=mast;
     const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
@@ -827,9 +858,9 @@ function home(){
     const one=seeds&&/^\$[\d.,]+$/.test(String(seeds.price||'').trim());
     const sd=seeds&&seeds.price?(one&&!seeds.sale?`<h2>Seed prices</h2><div class="card seed1"><span><b>${esc(seeds.price)}</b> Stardawg and Kushberry Moonrocks</span><small>MSNL feminized, 5 seeds · no sale${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</small></div>`
       :`<h2>Seed prices</h2><div class="card seeds">${one?['Stardawg','Kushberry Moonrocks'].map(n=>`<div class="rw"><small>${n}</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`).join(''):`<div class="rw"><small>Prices</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`}<div class="seedfoot"><strong>On sale: ${esc(seeds.sale||'')}</strong><span>MSNL feminized, 5 seeds${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</span></div></div>`):'';
-    h=todoHTML()+plantsHTML()+rotationHTML()+(runs.length?`<h2>Harvests</h2><div class="card">${runsTable()}</div>`:'')+sd}
-  else{$('hdl').innerHTML=head('Guides','Procedures and research');
-    h=`<div class="card first">${Object.entries(RES).map(([k,r])=>`<a class="reslink" href="#res-${k}"><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><i>›</i></a>`).join('')}</div>`}
+    h=todoHTML()+plantsHTML()+rotationHTML()+(runs.length?`<h2>Harvest scoreboard</h2><div class="card sbd">${runsTable()}</div>`:'')+sd}
+  else{$('hdl').innerHTML=head('Guides',strains.length?'Procedures, research and strains':'Procedures and research');
+    h=`<div class="card first">${Object.entries(RES).map(([k,r])=>`<a class="reslink" href="#res-${k}"><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><i>›</i></a>`).join('')}</div>${strains.length?`<h2>Strains</h2><div class="card">${strains.slice().sort((a,b)=>(a.order??9)-(b.order??9)).map(s=>`<a class="reslink" href="#strain-${esc(s.id)}"><span><b>${esc(s.name)}</b><small>${esc([s.type,s.lineage].filter(Boolean).join(' · '))}</small></span><i>›</i></a>`).join('')}</div>`:''}`}
   $('view').innerHTML=h;
 }
 /* RESOURCES */
@@ -896,13 +927,25 @@ function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data
 function runsTable(){
   const R=scored(),P=R.filter(r=>r.g&&!r.experiment),bp=P.slice().sort((a,b)=>b.g-a.g)[0],pc=(a,b)=>{const v=Math.round((a/b-1)*100);return (v>=0?'+':'−')+Math.abs(v)+'%'};
   const vs=r=>{if(!r.experiment||!r.g||!bp)return'';const sm=P.filter(x=>x.tent===r.tent).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''))[0];const w=/13/.test(r.experiment)?'12-hour':'plain';return (sm&&sm!==bp?pc(r.g,sm.g)+' on this tent’s last '+w+' run ('+sm.g.toFixed(1)+'), ':'')+pc(r.g,bp.g)+' on the best '+w+' run ('+bp.g.toFixed(1)+')'};
-  const best=Math.max(0,...R.map(r=>r.g||0));
-  const rows=R.sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')).map(r=>{const bst=r.g&&r.g===best&&R.length>1?' best':'',clim=r.n60!=null?`${r.n60} of ${r.nRec} recorded nights over 60% humidity${r.nNote?' · '+r.nNote:''}.`:'',sub=[r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':''):'',clim].filter(Boolean).join(' ');
-    return `<tr class="${sub?'hs':''}${bst}"><td>${esc(r.strain)}${(()=>{const m=[r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':'',r.quality?'rated '+String(r.quality).toLowerCase():'',!sub&&r.note?r.note:''].filter(Boolean).join(' · ');return m?`<small class="rn">${esc(m)}</small>`:''})()}</td><td>${esc(r.tentName||tName(r.tent))}</td><td class="n">${r.dryG!=null&&r.dryG!==''?esc(r.dryG):`<span class="mute">${r.harvest?'drying':'growing'}</span>`}</td><td class="n"><b>${r.g?r.g.toFixed(1):'—'}</b></td></tr>${sub?`<tr class="sb2${bst}"><td colspan="4">${esc(sub)}</td></tr>`:''}`}).join('');
-  return `${rows?`<table class="runs"><thead><tr><th>Strain</th><th>Tent</th><th class="n">Dry g</th><th class="n">g/sq ft</th></tr></thead><tbody>${rows}</tbody></table>`:''}`;
+  const W=R.filter(r=>r.g).sort((a,b)=>b.g-a.g),G=R.filter(r=>!r.g).sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')),top=W.length?W[0].g:0,mo=s=>fd(s,{month:'short',year:'numeric'});
+  const meta=r=>[r.tentName||tName(r.tent),r.flip?'flowered from '+mo(r.flip):'',r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':'',r.quality?'rated '+String(r.quality).toLowerCase():''].filter(Boolean).join(' · ');
+  const sub=r=>[r.note?String(r.note).replace(/\.?$/,'.'):'',r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':'.'):'',r.n60!=null?`${r.n60} of ${r.nRec} recorded nights over 60% humidity${r.nNote?' · '+r.nNote:''}.`:''].filter(Boolean).join(' ');
+  const row=(r,i)=>`<div class="sbr${i===0&&W.length>1?' best':''}"><span class="rk">${i+1}</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small><span class="sbt"><i style="width:${Math.max(4,r.g/top*100).toFixed(1)}%"></i></span>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><b>${r.g.toFixed(1)}</b><small>${esc(String(r.dryG))} g dry</small></span></div>`;
+  const pend=r=>`<div class="sbr pend"><span class="rk">–</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><small>${r.harvest?'drying':'growing'}</small></span></div>`;
+  return (W.length?`<p class="sbh">Dry grams per square foot of tent floor, so a small tent and a big one compare fairly. Best first.</p>${W.map(row).join('')}`:'')+(G.length?`<div class="sbx">Not weighed yet</div>${G.map(pend).join('')}`:'');
 }
-
-
+/* strain pages: what the strain is (from the seed bank's listing, kept in the board's data) and what it has done in this garden (runs and tents, read live) */
+function strainPage(k){const s=strains.find(x=>x.id===k),low=String(s.name||'').toLowerCase();
+  $('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(s.name)}</h1><div class="sub">${esc(s.type||'')}</div>`;
+  const facts=[['Parents',s.lineage],['Flowering time, by the seed bank',s.flower],['Smell and taste',s.taste],['Main terpenes',s.terps]].filter(r=>r[1]).map(r=>[esc(r[0]),esc(r[1])]);
+  const RU=scored().filter(r=>String(r.strain||'').toLowerCase()===low).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''));
+  const T=sorted().filter(t=>String(t.strain||'').toLowerCase().includes(low)),PL=plants.filter(p=>p&&!p.gone&&typeof p.name==='string'&&p.name.toLowerCase().includes(low)&&!T.some(t=>t.id===p.tent));
+  const now=T.map(t=>`<a class="reslink" href="#tent-${esc(t.id)}"><span><b>${esc(t.size||t.id)}</b><small>${esc([t.stage,dayOf(t)!=null&&(isFlower(t)||stageKey(t)==='veg')?'day '+dayOf(t):''].filter(Boolean).join(' · '))}</small></span><i>›</i></a>`).join('')+PL.map(p=>`<div class="reslink"><span><b>${esc(p.tent?tName(p.tent):p.name)}</b><small>${esc(p.next||'')}</small></span></div>`).join('');
+  $('view').innerHTML=`<div class="res" style="margin-top:16px">
+<div class="card"><h3>What it is</h3>${s.what?`<p>${esc(s.what)}</p>`:''}${kv(facts)}${s.src?`<p class="srcn">${esc(s.src)}</p>`:''}</div>
+${Array.isArray(s.here)&&s.here.length?`<div class="card"><h3>How it has grown here</h3><ul>${s.here.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+${RU.length?`<div class="card"><h3>Harvests here</h3>${kv(RU.map(r=>[esc((r.tentName||tName(r.tent))+(r.flip?' · flowered from '+fd(r.flip,{month:'short',year:'numeric'}):'')),r.g?esc(r.g.toFixed(1)+' g per sq ft · '+r.dryG+' g dry'+(r.note?' · '+r.note:'')):esc(r.harvest?'Drying, not weighed yet':'Still growing')]))}</div>`:''}
+${now?`<div class="card"><h3>In the garden now</h3>${now}</div>`:''}</div>`}
 function msnlHTML(t){const M=Array.isArray(t.msnl)?t.msnl:[];if(!M.length)return'';
   const wk=isFlower(t)&&dayOf(t)!=null?Math.floor((dayOf(t)-(Number(t.lostDays)||0))/7)+1:null;
   return `<div class="msnl"><div class="sm" style="font-weight:700">Seed bank (MSNL)</div>${M.map(m=>`<div class="sm"><b>${esc(m.strain)}</b>: ${esc([m.weeks?m.weeks+' wk flower':'',m.height||'',m.gsq?m.gsq+' g/sq ft potential':''].filter(Boolean).join(' · '))}</div>`).join('')}${wk&&M[0].weeks?`<div class="sm mute">Effective flower week ${wk} of ${esc(M[0].weeks)}${Number(t.lostDays)?` (${Number(t.lostDays)} days taken off for the light run)`:''}</div>`:''}</div>`}
@@ -1133,7 +1176,7 @@ function tentPage(id){
   const rest=AT.why.filter(w=>!DM.some(x=>x.title===w||subj(x.title)===subj(w)));
   const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=extra+(AN&&AN.more?AN.more:'')+changesHTML(id);
   const PH=phs(id),ph0=PH[0];
-  let h=`<div class="card dx" style="margin-top:16px;--c:${sc}">${ph0?`<button class="phb" data-zoom="${esc(ph0.src)}" data-cap="Photo · ${esc(md(ph0.d))}" aria-label="Open the latest photo of the ${esc(t.size||id)}"><img data-ph src="${esc(ph0.src)}" alt=""></button>${PH.length>1?`<div class="phs">${PH.slice(1).map(p=>`<button data-zoom="${esc(p.src)}" data-cap="Photo · ${esc(md(p.d))}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}</small></button>`).join('')}</div>`:''}`:''}<span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:lvl==='green'?'<small>Nothing to act on.</small>':''}</span></span>
+  let h=`<div class="card dx" style="margin-top:16px;--c:${sc}">${ph0?`<button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of the ${esc(t.size||id)}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>1?`<div class="phs">${PH.slice(1).map(p=>`<button data-zoom="${esc(p.src)}" data-zt="${esc(id)}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph loading="lazy" src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}</small></button>`).join('')}</div>`:''}`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}<span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:lvl==='green'?'<small>Nothing to act on.</small>':''}</span></span>
     ${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
     ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
     </div>`;
@@ -1228,10 +1271,25 @@ V.addEventListener('click',e=>{
   if(B.hasAttribute('data-jardone')){if(!twoTap(B,'Tap again to remove the jars'))return;db.doc('tents/'+id).delete().then(()=>{location.hash=''});return}
   const del=e.target.dataset.del;if(del&&db){if(e.target.dataset.armed!=='1'){e.target.dataset.armed='1';e.target.textContent='Tap again to delete';e.target.style.color='var(--warn)';return}db.doc('logs/'+del).delete().catch(()=>{e.target.textContent='Couldn’t delete'})}
 });
-document.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){lb.remove();return}const z=e.target.closest('[data-zoom]');if(z&&z.querySelector('img')){const d=document.createElement('div');d.className='lb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Latest photo');const i=new Image();i.src=z.dataset.zoom;i.alt='Latest tent photo';const c=document.createElement('span');c.textContent=(z.dataset.cap||'Photo')+' · tap to close';d.append(i,c);document.body.appendChild(d)}});
+let LB=null;
+function lbShow(i){if(!LB)return;const P=LB.P;LB.i=Math.max(0,Math.min(P.length-1,i));const p=P[LB.i],t=LB.tent?tById(LB.tent):null,n=t&&p.d&&t.startDate&&(isFlower(t)||stageKey(t)==='veg')&&!/seed/i.test(t.stage||'')?dd(t.startDate,p.d)+(Number(t.dayOffset)||0):null;
+  LB.img.src=p.src;LB.cap.textContent=[p.d?fd(p.d):'Photo',n!=null&&n>0?(isFlower(t)?'day '+n+' of flower':'day '+n):'',P.length>1?(LB.i+1)+' of '+P.length:''].filter(Boolean).join(' · ');
+  if(LB.older){LB.older.disabled=LB.i>=P.length-1;LB.newer.disabled=LB.i<=0}}
+function lbClose(){if(LB){LB.el.remove();LB=null}}
+function lbOpen(src,tent){lbClose();const all=tent?phs(tent):[],P=all.some(p=>p.src===src)?all:[{src,d:null}];
+  const d=document.createElement('div');d.className='lb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tent photos');
+  const img=new Image();img.alt='Tent photo';const cap=document.createElement('span');cap.className='lbc';d.append(img,cap);LB={el:d,P,tent,img,cap,i:0,sw:0};
+  if(P.length>1){const nav=document.createElement('div');nav.className='lbnav';const mk=(txt,lab,step)=>{const b=document.createElement('button');b.type='button';b.className='lbn';b.textContent=txt;b.setAttribute('aria-label',lab);b.addEventListener('click',e=>{e.stopPropagation();lbShow(LB.i+step)});return b};
+    LB.older=mk('‹ Older','Older photo',1);LB.newer=mk('Newer ›','Newer photo',-1);const hint=document.createElement('small');hint.textContent='swipe, or tap the photo to close';nav.append(LB.older,hint,LB.newer);d.append(nav);
+    let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+    d.addEventListener('touchend',e=>{if(x0==null||!LB)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){LB.sw=Date.now();lbShow(LB.i+(dx<0?1:-1))}},{passive:true})}
+  else{const hint=document.createElement('small');hint.className='lbh';hint.textContent='tap to close';d.append(hint)}
+  document.body.appendChild(d);lbShow(Math.max(0,P.findIndex(p=>p.src===src)))}
+document.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){if(e.target.closest('.lbn'))return;if(LB&&Date.now()-LB.sw<400)return;lbClose();return}const z=e.target.closest('[data-zoom]');if(z&&z.querySelector('img'))lbOpen(z.dataset.zoom,z.dataset.zt||'')});
+document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft')lbShow(LB.i+1);else if(e.key==='ArrowRight')lbShow(LB.i-1)});
 window.addEventListener('error',e=>{const i=e.target;if(!i||!i.getAttribute||!i.hasAttribute('data-ph'))return;const src=i.getAttribute('src');for(const k of Object.keys(PHOTOS)){PHOTOS[k]=phs(k).filter(p=>p.src!==src);if(!PHOTOS[k].length)delete PHOTOS[k]}const sb=i.closest('.phs button');if(sb){sb.remove();return}const f=i.closest('.tpp');if(f){f.remove();return}const w=i.closest('.tph,.tpw');if(w)w.classList.add('nop');i.remove()},true);
-$('hdl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}if(e.target.closest('[data-home]'))location.replace('#'+(resRoute()?'guides':lastTab==='plan'?'plan':'tents'))});
-['tabs','tabs2'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab;if(!route()&&!resRoute()&&tab()===k){const c=scroller();if(c)c.scrollTo({top:0,behavior:'smooth'});else{window.scrollTo({top:0,behavior:'smooth'});toTop()}return}location.replace('#'+k)}));
+$('hdl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}if(e.target.closest('[data-home]'))location.replace('#'+((resRoute()||strainRoute())?'guides':lastTab==='plan'?'plan':'tents'))});
+['tabs','tabs2'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab;if(!route()&&!resRoute()&&!strainRoute()&&tab()===k){const c=scroller();if(c)c.scrollTo({top:0,behavior:'smooth'});else{window.scrollTo({top:0,behavior:'smooth'});toTop()}return}location.replace('#'+k)}));
 const scroller=()=>document.body.classList.contains('shell')?$('scr'):null,getY=()=>{const c=scroller();return c?c.scrollTop:scrollY},setY=y=>{const c=scroller();if(c)c.scrollTop=y;else window.scrollTo(0,y)};
 function toTop(){if(scroller())return;try{document.querySelector('header.top').scrollIntoView({block:'start'})}catch(e){}}
 /* Freeze the tab bar: measure how much of this page is really on screen, make the app exactly that tall, and scroll inside it.
@@ -1303,7 +1361,8 @@ function render(force){
   const openK=keepRoute===rkey()?[...V.querySelectorAll('details[data-k]')].filter(d=>d.open).map(d=>d.dataset.k):[];
   keepRoute=rkey();const sy=getY();
   const rk=resRoute();
-  rk?resPage(rk):id?tentPage(id):home();drawTabs();
+  const sk=strainRoute();
+  rk?resPage(rk):sk?strainPage(sk):id?tentPage(id):home();drawTabs();
   FIELDS.concat(dateDirty?['ldate']:[]).forEach(k=>{if($(k)&&keep[k]!=null)$(k).value=keep[k]});
   openK.forEach(k=>{const d=V.querySelector('details[data-k="'+k+'"]');if(d)d.open=true});
   if($('rdet')&&keep.rdet)$('rdet').open=true;if($('cdet')&&keep.cdet)$('cdet').open=true;
@@ -1335,6 +1394,8 @@ addEventListener('hashchange',()=>{files=[];showDone=false;flash={};render(true)
   db.collection('changes').orderBy('t','desc').limit(80).onSnapshot(s=>{changes=s.docs.map(d=>({id:d.id,...d.data()}));ok()},()=>{});
   db.doc('meta/plan').onSnapshot(d=>{plan=d.exists?d.data():null;ok()},()=>{});
   db.collection('plants').onSnapshot(s=>{plants=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  db.collection('photos').onSnapshot(s=>{photosDB=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  db.collection('strains').onSnapshot(s=>{strains=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
   db.doc('meta/weekly').onSnapshot(d=>{weekly=d.exists?d.data():null;render()},()=>{});
 })();
 }
