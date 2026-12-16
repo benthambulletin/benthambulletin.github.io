@@ -1058,13 +1058,13 @@ function runsTable(){
   return L.length?`<p class="sbh">Every harvest on record, newest first. Grams per square foot is there so a small tent and a big one can be compared.</p>${L.map(row).join('')}`:'';
 }
 /* run report: one page per harvest, built from what the board already holds. While the run is still in its tent it shows the live night and trichome charts;
-   at jarring the run gets its cut date, weight, rating and a few lines of `story` in board.json. */
+   at jarring the run gets its cut date, weight and a few lines of `story` in board.json. */
 function runPage(k){const r=scored().find(x=>x.id===k),t=tById(r.tent),td=today(),cur=!r.harvest&&t&&isFlower(t)&&t.startDate===r.flip,mo=s=>fd(s,{month:'short',day:'numeric',year:'numeric'});
   const from=r.planted||r.flip||'0000-00-00',end=r.jarred||(r.harvest?addDays(r.harvest,16):td),days=r.flip&&(r.harvest||!r.dryG)?dd(r.flip,r.harvest||td):null;
   $('hdl').innerHTML=`<button class="back" data-home>‹ Plan</button><h1>${esc(r.strain)}</h1><div class="sub">${esc([r.tentName||tName(r.tent),r.flip?'flowered from '+mo(r.flip):''].filter(Boolean).join(' · '))}</div>`;
   const N=[['Result',r.g?`${r.g.toFixed(1)} g per sq ft. ${r.dryG} g dry from ${r.sq} sq ft of tent.`:r.harvest?'Cut and drying. Not weighed yet.':'Still growing. Not weighed yet.'],
     days!=null&&days>0?['Days of flower',r.harvest?String(days):days+' so far']:null,r.harvest?['Cut',mo(r.harvest)]:null,r.jarred?['Into jars',mo(r.jarred)]:null,
-    r.quality?['Rated',String(r.quality)]:null,r.hours?['Flowering day',r.hours+' hours of light']:null,r.experiment?['Tested',r.experiment]:null,r.note?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
+    r.hours?['Flowering day',r.hours+' hours of light']:null,r.experiment?['Tested',r.experiment]:null,r.note?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
   const PH=(cur||r.harvest?phs(r.tent).filter(p=>p.d>=from&&p.d<=end):[]).reverse(),nb=cur&&t.lightsOn!=null?nightBars(t):'',tc=cur?triChart(r.tent):'';
   const nights=r.n60!=null?`<p>${r.n60} of ${r.nRec} recorded nights went over 60% humidity.${r.nNote?' '+esc(String(r.nNote).replace(/\.?$/,'.')):''}</p>`:'';
   $('view').innerHTML=`<div class="res" style="margin-top:16px">
