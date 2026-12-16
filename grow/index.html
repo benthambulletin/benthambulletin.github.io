@@ -459,6 +459,15 @@ div.card+details.sec{margin-top:22px}
 .sbv{flex:0 0 auto;text-align:right}.sbv b{display:block;font:700 22px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em}.sbv small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .sbx{margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}.sbx+.sbr{border-top:0}.sbd>.sbx:first-child{border-top:0;padding-top:0}
 .res .srcn{margin:12px 0 0;font-size:12.5px;color:var(--mute)}.res div.reslink{min-height:0}.res h3+.reslink{border-top:0;padding-top:0}
+
+/* Dec 15, second pass: tap-to-explain, New pill, run pages, play button */
+[data-gl]{text-decoration:underline dotted;text-decoration-color:var(--ring);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+.gls{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:55;max-width:520px;margin:0 auto;padding:13px 15px;border-radius:14px;background:#141a15;color:#eef3ee;border:1px solid rgba(201,169,110,.4);box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:14.5px;line-height:1.45}.gls[hidden]{display:none}
+.gls b{display:block;margin-bottom:4px;font:700 12.5px/1.2 Archivo,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c9a96e}
+.tc2 .hd em.nw,.nw{display:inline-block;margin-left:9px;padding:2px 8px;border-radius:999px;background:var(--leaf);color:var(--card);font:700 11px/1.5 Inter,sans-serif;font-style:normal;letter-spacing:.02em;vertical-align:middle;white-space:nowrap;text-align:center}
+a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;margin-left:-4px;font-style:normal;font-size:22px;color:var(--mute)}
+.rph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rph button{padding:0;border:0;background:none;cursor:zoom-in;text-align:center;color:inherit}.rph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--line)}.rph small{display:block;margin-top:3px;font-size:11.5px;color:var(--mute)}
+.lbplay{min-width:96px}.res .ct{margin-top:10px}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
@@ -501,9 +510,10 @@ const phs=id=>{const D=photosDB.filter(p=>p&&p.tent===id&&typeof p.src==='string
 const TABS=[['tents','Tents'],['plan','Plan'],['guides','Guides']];let lastTab='tents';
 const tab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'tents'};
 const strainRoute=()=>{const m=/^#strain-([a-z0-9-]+)$/.exec(location.hash);return m&&strains.some(s=>s.id===m[1])?m[1]:null};
-const rkey=()=>route()||resRoute()||(strainRoute()?'strain-'+strainRoute():'')||'tab-'+tab();
+const runRoute=()=>{const m=/^#run-([A-Za-z0-9_-]+)$/.exec(location.hash);return m&&runs.some(r=>r.id===m[1])?m[1]:null};
+const rkey=()=>route()||resRoute()||(strainRoute()?'strain-'+strainRoute():'')||(runRoute()?'run-'+runRoute():'')||'tab-'+tab();
 const TICON={tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<path d="M4 6.5h9M8.5 12H20M4 17.5h7.5" stroke-width="2.6"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
-function drawTabs(){const cur=route()?'tents':(resRoute()||strainRoute())?'guides':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
+function drawTabs(){const cur=route()?'tents':(resRoute()||strainRoute())?'guides':runRoute()?'plan':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
   const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='tents'&&dot?`<i class="${dot}"></i>`:''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='tents'&&dot?'<span class="vh">, a tent needs you</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
 
 /* stage guide: one source for targets */
@@ -790,6 +800,29 @@ function rotationHTML(){const R=planRows();if(!R.length)return'';
 
 /* HOME */
 /* one sentence a visitor who does not grow can read: where this tent is and what happens next. A tent's own `plain` text wins. */
+/* words a visitor may not know: tap one and a plain line shows above the tabs */
+const GL={vpd:['VPD','How hard the air pulls water out of the leaves. It comes from temperature and humidity together. Too low and growth stalls; too high and the plant dries out.'],
+  veg:['Veg','The growing stage. Long days of light, leaves and branches only, no buds yet.'],
+  seedling:['Seedlings','Plants in their first weeks, kept warm and humid under a gentle light.'],
+  flower:['Flower','The bud-making stage, about 8 to 12 weeks. Late flower is the last stretch, when the buds fatten and ripen.'],
+  flip:['Flip','The day the light drops to 12 hours on and 12 off. That tells the plant to stop growing leaves and start making buds.'],
+  window:['Harvest window','The stretch of days when the plant should be ripe. A look at the resin under a scope picks the exact day.'],
+  tri:['Clear, cloudy, amber','The resin heads on the buds, seen under a scope. They turn from clear to cloudy to amber as the plant ripens. It gets cut once the clear ones are gone.'],
+  dry:['Drying','The cut plant hangs in the dark for about two weeks, until the small stems snap.'],
+  cure:['Curing','Dried buds rest in jars for a few weeks. It smooths them out and brings up the smell.'],
+  rest:['Soil resting','The bed sits empty and damp between plants while the soil life breaks down old roots and fresh amendments.']};
+const glKey=t=>/seed/i.test(t?.stage||'')?'seedling':({veg:'veg',early:'flower',late:'flower',drying:'dry',curing:'cure',resting:'rest'}[stageKey(t)]||'');
+const glWrap=(k,txt)=>k&&GL[k]?`<span data-gl="${k}">${esc(txt)}</span>`:esc(txt);
+function glShow(k){const g=GL[k];if(!g)return;let el=$('gls');if(!el){el=document.createElement('div');el.id='gls';el.className='gls';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML=`<b>${esc(g[0])}</b><span>${esc(g[1])}</span>`;el.hidden=false;clearTimeout(glShow.t);glShow.t=setTimeout(()=>{el.hidden=true},9000)}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-gl]'),el=$('gls');if(g){e.preventDefault();e.stopPropagation();glShow(g.dataset.gl);return}if(el&&!el.hidden)el.hidden=true},true);
+/* per visitor, kept in this browser only: which tents have a new photo or a new stage since the last visit. A flag stays 12 hours, so a refresh does not hide it. */
+let NEWS={},newsDone=false,newsT=null;
+function newsInit(){if(newsDone||!tents.length)return;newsDone=true;try{const K='bgSeen1',now=Date.now(),prev=JSON.parse(localStorage.getItem(K)||'null'),cur={};
+  tents.forEach(t=>{const ph=(phs(t.id)[0]||{}).src||'',o=prev&&prev[t.id],c={stage:t.stage||'',ph};
+    if(o){const a=!!ph&&o.ph!==ph,b=o.stage!==c.stage;if(a||b){c.nw=a&&b?'New photo, new stage':a?'New photo':'New stage';c.nwT=now}else if(o.nw&&now-o.nwT<12*36e5){c.nw=o.nw;c.nwT=o.nwT}}
+    if(c.nw)NEWS[t.id]=c.nw;cur[t.id]=c});
+  localStorage.setItem(K,JSON.stringify(cur))}catch(e){}}
 function plainLine(t){if(typeof t.plain==='string'&&t.plain.trim())return t.plain.trim();
   const k=stageKey(t),n=dayOf(t),td=today(),e=t.endDate,ws=t.windowStart,lab=(t.endLabel||'').toLowerCase();
   if(t.group==='jar'||k==='curing')return 'Dried buds, curing in jars.'+(e?(e>td?' At their best from about '+md(e)+'.':' The cure is done.'):'');
@@ -824,7 +857,7 @@ function home(){
     if(fresh&&r.f!=null)B.push(['Temp',Math.round(r.f)+'°',tg?'goal '+rng(tg):'',colF(Math.round(r.f),tg,5,FL.t),trend(tn.id,'f',1.5)]);
     if(fresh&&r.h!=null)B.push(['Humidity',Math.round(r.h)+'%',g&&g.rh?'goal '+rng(g.rh):'',g?colF(Math.round(r.h),g.rh,10,FL.h):'',trend(tn.id,'h',2)]);
     if(vp!=null&&!['drying','resting'].includes(stageKey(tn)))B.push(['VPD',vp.toFixed(2),vg?'goal '+vr(vg):'',colF(vp==null?null:Number(vp.toFixed(2)),vg,.3,false),'']);
-    const old=fresh&&age>3*36e5,nums=B.length?`<span class="nums${old?' old':''}">${B.map(f=>`<span class="n-${f[0].toLowerCase()}"><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i>${f[4]}</i>`:''}</b><small>${esc(f[0])}</small>${f[2]&&f[3]&&f[3]!=='var(--leaf)'?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'';
+    const old=fresh&&age>3*36e5,nums=B.length?`<span class="nums${old?' old':''}">${B.map(f=>`<span class="n-${f[0].toLowerCase()}"><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i>${f[4]}</i>`:''}</b><small${f[0]==='VPD'?' data-gl="vpd"':''}>${esc(f[0])}</small>${f[2]&&f[3]&&f[3]!=='var(--leaf)'?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'';
     const nt=fresh&&isFlower(tn)?nightRange(tn):null,ntc=nt&&g?colF(nt.hi,g.rh,10,FL.n):'';
     const dS=dryStats(tn);
     const cap=[dS&&dS.n?`In range <b>${dS.pct}%</b> of the dry`:'',nt?`${nt.now?'Tonight':'Last night'} <b${ntc?` style="color:${ntc}"`:''}>${nt.lo===nt.hi?nt.hi:nt.lo+'–'+nt.hi}%</b>`:'',fresh&&age>90*6e4?(old?'<b class="stale">Old reading: '+esc(ago(r.t))+'</b>':'read '+esc(ago(r.t))):''].filter(Boolean).join(' · ');
@@ -835,7 +868,8 @@ function home(){
       const TL=isFlower(tn)?triLogs(tn.id):[],z=TL.length?TL[TL.length-1]:null;
       let bar='';if(tn.startDate){const span=Math.max(1,dd(tn.startDate,tn.endDate)),pc=Math.min(100,Math.max(0,dd(tn.startDate,td)/span*100)),w=tn.windowStart?Math.min(100,Math.max(0,dd(tn.startDate,tn.windowStart)/span*100)):null;
         bar=`<span class="trk">${w!=null?`<b style="left:${w}%"></b>`:''}<i style="width:${pc}%"></i></span>`}
-      tl=`<span class="tl2">${bar}<span class="tll"><b${wc?` style="color:${wc}"`:''}>${esc(when)}</b><em>${esc((past&&!hard?'':endRange(tn))+(z?(past&&!hard?'':' · ')+triShort(z.tri):''))}</em></span></span>`}
+      const glw=past?'':/harvest/i.test(raw)?'window':/flip/i.test(raw)?'flip':'';
+      tl=`<span class="tl2">${bar}<span class="tll"><b${wc?` style="color:${wc}"`:''}${glw?` data-gl="${glw}"`:''}>${esc(when)}</b><em>${esc(past&&!hard?'':endRange(tn))}${z?(past&&!hard?'':' · ')+glWrap('tri',triShort(z.tri)):''}</em></span></span>`}
     const kd=kdStrip(tn.id,true);
     /* what needs you: the attention line when there is one, otherwise the next task */
     const nx=events.filter(e=>e.tent===tn.id&&!e.done&&e.date).sort(cmpDate)[0];
@@ -845,8 +879,8 @@ function home(){
     const chip=`<span class="chip c-${at.lvl}"><i></i>${at.lvl==='red'?'Needs you':at.lvl==='yellow'?'Worth a look':'On track'}</span>`;
     const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
     const nxt2='';
-    const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0];
-    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}</b>${ph?'':chip}</span><span class="sb">${esc(sub)}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}</button>`};
+    const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}</b>${ph?'':chip}</span><span class="sb">${subH}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}</button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1 class="pt"><b>${ti}</b></h1><div class="ps">${sub}</div>`);lastTab=tb;
   if(tb==='tents'){$('hdl').innerHTML=mast;
     const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
@@ -930,10 +964,26 @@ function runsTable(){
   const W=R.filter(r=>r.g).sort((a,b)=>b.g-a.g),G=R.filter(r=>!r.g).sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')),top=W.length?W[0].g:0,mo=s=>fd(s,{month:'short',year:'numeric'});
   const meta=r=>[r.tentName||tName(r.tent),r.flip?'flowered from '+mo(r.flip):'',r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':'',r.quality?'rated '+String(r.quality).toLowerCase():''].filter(Boolean).join(' · ');
   const sub=r=>[r.note?String(r.note).replace(/\.?$/,'.'):'',r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':'.'):'',r.n60!=null?`${r.n60} of ${r.nRec} recorded nights over 60% humidity${r.nNote?' · '+r.nNote:''}.`:''].filter(Boolean).join(' ');
-  const row=(r,i)=>`<div class="sbr${i===0&&W.length>1?' best':''}"><span class="rk">${i+1}</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small><span class="sbt"><i style="width:${Math.max(4,r.g/top*100).toFixed(1)}%"></i></span>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><b>${r.g.toFixed(1)}</b><small>${esc(String(r.dryG))} g dry</small></span></div>`;
-  const pend=r=>`<div class="sbr pend"><span class="rk">–</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><small>${r.harvest?'drying':'growing'}</small></span></div>`;
+  const row=(r,i)=>`<a href="#run-${esc(r.id)}" class="sbr${i===0&&W.length>1?' best':''}"><span class="rk">${i+1}</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small><span class="sbt"><i style="width:${Math.max(4,r.g/top*100).toFixed(1)}%"></i></span>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><b>${r.g.toFixed(1)}</b><small>${esc(String(r.dryG))} g dry</small></span><i class="sbc">›</i></a>`;
+  const pend=r=>`<a href="#run-${esc(r.id)}" class="sbr pend"><span class="rk">–</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><small>${r.harvest?'drying':'growing'}</small></span><i class="sbc">›</i></a>`;
   return (W.length?`<p class="sbh">Dry grams per square foot of tent floor, so a small tent and a big one compare fairly. Best first.</p>${W.map(row).join('')}`:'')+(G.length?`<div class="sbx">Not weighed yet</div>${G.map(pend).join('')}`:'');
 }
+/* run report: one page per harvest, built from what the board already holds. While the run is still in its tent it shows the live night and trichome charts;
+   at jarring the run gets its cut date, weight, rating and a few lines of `story` in board.json. */
+function runPage(k){const r=scored().find(x=>x.id===k),t=tById(r.tent),td=today(),cur=!r.harvest&&t&&isFlower(t)&&t.startDate===r.flip,mo=s=>fd(s,{month:'short',day:'numeric',year:'numeric'});
+  const from=r.planted||r.flip||'0000-00-00',end=r.jarred||(r.harvest?addDays(r.harvest,16):td),days=r.flip&&(r.harvest||!r.dryG)?dd(r.flip,r.harvest||td):null;
+  $('hdl').innerHTML=`<button class="back" data-home>‹ Plan</button><h1>${esc(r.strain)}</h1><div class="sub">${esc([r.tentName||tName(r.tent),r.flip?'flowered from '+mo(r.flip):''].filter(Boolean).join(' · '))}</div>`;
+  const N=[['Result',r.g?`${r.g.toFixed(1)} g per sq ft. ${r.dryG} g dry from ${r.sq} sq ft of tent.`:r.harvest?'Cut and drying. Not weighed yet.':'Still growing. Not weighed yet.'],
+    days!=null&&days>0?['Days of flower',r.harvest?String(days):days+' so far']:null,r.harvest?['Cut',mo(r.harvest)]:null,r.jarred?['Into jars',mo(r.jarred)]:null,
+    r.quality?['Rated',String(r.quality)]:null,r.hours?['Flowering day',r.hours+' hours of light']:null,r.experiment?['Tested',r.experiment]:null,r.note?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
+  const PH=phs(r.tent).filter(p=>p.d>=from&&p.d<=end).reverse(),nb=cur&&t.lightsOn!=null?nightBars(t):'',tc=cur?triChart(r.tent):'';
+  const nights=r.n60!=null?`<p>${r.n60} of ${r.nRec} recorded nights went over 60% humidity.${r.nNote?' '+esc(String(r.nNote).replace(/\.?$/,'.')):''}</p>`:'';
+  $('view').innerHTML=`<div class="res" style="margin-top:16px">
+<div class="card"><h3>The run</h3>${kv(N)}</div>
+${typeof r.story==='string'&&r.story.trim()?`<div class="card"><h3>How it went</h3>${r.story.trim().split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
+${nights||nb?`<div class="card"><h3>Nights</h3>${nights}${nb?`<div class="ct">Highest humidity each night, last week<small>%</small></div>${nb}`:''}</div>`:''}
+${tc?`<div class="card"><h3>Ripening</h3><p>The resin heads under the scope, reading by reading. <span data-gl="tri">What the colours mean</span></p>${tc}</div>`:''}
+${PH.length?`<div class="card"><h3>Photos</h3><div class="rph">${PH.map(p=>`<button data-zoom="${esc(p.src)}" data-zt="${esc(r.tent)}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph loading="lazy" src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}${r.flip&&dd(r.flip,p.d)>0?' · day '+dd(r.flip,p.d):''}</small></button>`).join('')}</div></div>`:''}</div>`}
 /* strain pages: what the strain is (from the seed bank's listing, kept in the board's data) and what it has done in this garden (runs and tents, read live) */
 function strainPage(k){const s=strains.find(x=>x.id===k),low=String(s.name||'').toLowerCase();
   $('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(s.name)}</h1><div class="sub">${esc(s.type||'')}</div>`;
@@ -1165,7 +1215,7 @@ function changesHTML(id){
 function tentPage(id){
   const t=tById(id),k=stageKey(t),g=guideOf(t),c=tColor(t);
   if(!act||(act==='spray'&&!sprayAllowed(t)))act=defaultAct(t);
-  $('hdl').innerHTML=`<button class="back" data-home>‹ ${lastTab==='plan'?'Plan':'Tents'}</button><h1>${esc(t.size||t.id)} · ${esc(t.strain||'Empty')}</h1><div class="sub">${esc([t.stage,dayOf(t)!=null?'day '+dayOf(t):''].filter(Boolean).join(' · '))}${lightIcon(t)}</div>`;
+  $('hdl').innerHTML=`<button class="back" data-home>‹ ${lastTab==='plan'?'Plan':'Tents'}</button><h1>${esc(t.size||t.id)} · ${esc(t.strain||'Empty')}</h1><div class="sub">${[t.stage?glWrap(glKey(t),t.stage):'',dayOf(t)!=null?'day '+dayOf(t):''].filter(Boolean).join(' · ')}${lightIcon(t)}</div>`;
   const tasks=events.filter(e=>e.tent===id&&(!e.done||showDone)).sort(cmpDate),doneN=events.filter(e=>e.tent===id&&e.done).length;
   const L=logs.filter(l=>l.tent===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
   const lr=latest(id),fresh=lr&&Date.now()-lr.t<864e5,D=diagnose(t),AT=attention(t),lvl=AT.lvl,sc=lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)';
@@ -1186,7 +1236,7 @@ function tentPage(id){
   if(hasClim){const dp=fresh?dewF(lr.f,lr.h):null,vp=fresh?vpd(lr.f,lr.h):null,vgA=vpdGoal(t),dark=fresh&&litAt(t,lr.t)===false,vg=dark?null:vgA,tg=fresh?tempGoal(t,lr.t):null,c0=ctrl(id);
     const FLp=flagged(AT),big=fresh?[['Temp',lr.f!=null?Math.round(lr.f)+'°':'—',tg?'goal '+rng(tg):'',colF(lr.f==null?null:Math.round(lr.f),tg,5,FLp.t),trend(id,'f',1.5)],['Humidity',lr.h!=null?Math.round(lr.h)+'%':'—',g&&g.rh?'goal '+rng(g.rh):'',g?colF(lr.h==null?null:Math.round(lr.h),g.rh,10,FLp.h):'',trend(id,'h',2)],['VPD',vp!=null?vp.toFixed(2):'—',vgA?(dark?'lights-on goal ':'goal ')+vr(vgA):'',colF(vp==null?null:Number(vp.toFixed(2)),vg,.3,false),'']].filter(f=>!['drying','resting'].includes(k)||f[0]!=='VPD'):[];
     const pl=progLine(t),cap=pl?[lightLine(t),pl].filter(Boolean).join(' · '):[lightLine(t),c0&&c0.fan!=null?'fan '+c0.fan+' of 10':'',c0&&c0.light!=null&&Number(c0.light)>0?'light '+c0.light+' of 10':''].filter(Boolean).join(' · '),nb=t.lightsOn!=null&&isFlower(t)?nightBars(t):'';
-    h+=`<h2>Climate</h2><div class="card"><span class="gh">Now<em>${lr?esc(clk(lr.t)+' · '+ago(lr.t)):''}</em></span>${big.length?`<span class="big">${big.map(f=>`<span><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i class="tr">${f[4]}</i>`:''}</b><small>${esc(f[0])}</small>${f[2]?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'<p class="mute sm" style="margin-top:8px">No reading in the last day.</p>'}
+    h+=`<h2>Climate</h2><div class="card"><span class="gh">Now<em>${lr?esc(clk(lr.t)+' · '+ago(lr.t)):''}</em></span>${big.length?`<span class="big">${big.map(f=>`<span><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i class="tr">${f[4]}</i>`:''}</b><small${f[0]==='VPD'?' data-gl="vpd"':''}>${esc(f[0])}</small>${f[2]?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'<p class="mute sm" style="margin-top:8px">No reading in the last day.</p>'}
       ${cap?`<p class="clc">${esc(cap)}</p>`:''}
       <div class="rg" role="group" aria-label="Chart range" style="margin-top:14px">${[['24h','24 hours'],['3d','3 days'],['7d','7 days']].map(([a,l])=>`<button type="button" data-range="${a}" aria-pressed="${crange===a}">${l}</button>`).join('')}</div>
       <div class="ct">Humidity<small>%, green band is the goal${t.lightsOn!=null?', shaded is lights off':''}</small></div>${chartSVG(t,'h')}
@@ -1197,7 +1247,7 @@ function tentPage(id){
   if(t.endDate&&!barHTML(t)){const ws=t.windowStart||t.endDate,d=dd(today(),ws),past=dd(today(),t.endDate)<0;PR.push([(t.endLabel||'Done').replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),(past?'Past due':d>1?'in '+d+' days':d===1?'Tomorrow':t.windowStart?'Open now':'Today')+' · '+endRange(t)])}
   {const wl=wateredLine(t);if(wl)PR.push(['Watered, read from humidity',wl])}
   if(zz)PR.push(['Trichomes',triText(zz.tri)+' · scoped '+md(zz.date)]);
-  const plantBits=barHTML(t)+(PR.length?`<span class="rows" style="margin-top:14px">${PR.map(r=>`<span class="rw"><small>${esc(r[0])}</small><span class="v"><b>${esc(r[1])}</b></span></span>`).join('')}</span>`:'')+triChart(id)+(curCycle(id).length?`<div class="sm mute" style="margin:14px 0 0;font-weight:600">Spray cycle</div>${kdStrip(id)}`:'');
+  const plantBits=barHTML(t)+(PR.length?`<span class="rows" style="margin-top:14px">${PR.map(r=>`<span class="rw"><small${r[0]==='Trichomes'?' data-gl="tri"':''}>${esc(r[0])}</small><span class="v"><b>${esc(r[1])}</b></span></span>`).join('')}</span>`:'')+triChart(id)+(curCycle(id).length?`<div class="sm mute" style="margin:14px 0 0;font-weight:600">Spray cycle</div>${kdStrip(id)}`:'');
   const acts='';/* harvest, jarring and cure-finished are set by Claude from the chat, not tapped here */
   const ph=null,phAge=0,phH=ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of the ${esc(t.size||id)}"><figcaption>Photo · ${esc(md(ph.d))}${phAge>9?' · '+phAge+' days old':''}</figcaption></figure>`:'';
   if(!dryH&&plantBits)h+=`<details class="sec" data-k="plant" style="--c:${c}"><summary>${t.group==='jar'?'Cure':k==='resting'?'Bed':'Plant'}<small>${dayOf(t)!=null?'day '+dayOf(t):''}</small></summary><div class="in">${plantBits}</div></details>`;
@@ -1275,12 +1325,18 @@ let LB=null;
 function lbShow(i){if(!LB)return;const P=LB.P;LB.i=Math.max(0,Math.min(P.length-1,i));const p=P[LB.i],t=LB.tent?tById(LB.tent):null,n=t&&p.d&&t.startDate&&(isFlower(t)||stageKey(t)==='veg')&&!/seed/i.test(t.stage||'')?dd(t.startDate,p.d)+(Number(t.dayOffset)||0):null;
   LB.img.src=p.src;LB.cap.textContent=[p.d?fd(p.d):'Photo',n!=null&&n>0?(isFlower(t)?'day '+n+' of flower':'day '+n):'',P.length>1?(LB.i+1)+' of '+P.length:''].filter(Boolean).join(' · ');
   if(LB.older){LB.older.disabled=LB.i>=P.length-1;LB.newer.disabled=LB.i<=0}}
-function lbClose(){if(LB){LB.el.remove();LB=null}}
+function lbClose(){if(LB){if(LB.tm)clearInterval(LB.tm);LB.el.remove();LB=null}}
 function lbOpen(src,tent){lbClose();const all=tent?phs(tent):[],P=all.some(p=>p.src===src)?all:[{src,d:null}];
   const d=document.createElement('div');d.className='lb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tent photos');
   const img=new Image();img.alt='Tent photo';const cap=document.createElement('span');cap.className='lbc';d.append(img,cap);LB={el:d,P,tent,img,cap,i:0,sw:0};
   if(P.length>1){const nav=document.createElement('div');nav.className='lbnav';const mk=(txt,lab,step)=>{const b=document.createElement('button');b.type='button';b.className='lbn';b.textContent=txt;b.setAttribute('aria-label',lab);b.addEventListener('click',e=>{e.stopPropagation();lbShow(LB.i+step)});return b};
-    LB.older=mk('‹ Older','Older photo',1);LB.newer=mk('Newer ›','Newer photo',-1);const hint=document.createElement('small');hint.textContent='swipe, or tap the photo to close';nav.append(LB.older,hint,LB.newer);d.append(nav);
+    LB.older=mk('‹ Older','Older photo',1);LB.newer=mk('Newer ›','Newer photo',-1);const hint=document.createElement('small');hint.textContent='swipe, or tap the photo to close';
+    if(P.length>=3){const pb=document.createElement('button');pb.type='button';pb.className='lbn lbplay';pb.textContent='▶ Play';pb.setAttribute('aria-label','Play the photos, oldest to newest');
+      pb.addEventListener('click',e=>{e.stopPropagation();if(LB.tm){clearInterval(LB.tm);LB.tm=null;pb.textContent='▶ Play';return}
+        P.forEach(p=>{const im=new Image();im.src=p.src});lbShow(P.length-1);pb.textContent='■ Stop';
+        LB.tm=setInterval(()=>{if(!LB)return;if(LB.i>0)lbShow(LB.i-1);if(LB.i<=0){clearInterval(LB.tm);LB.tm=null;pb.textContent='▶ Play'}},900)});
+      hint.className='lbh';nav.append(LB.older,pb,LB.newer);d.append(nav,hint)}
+    else{nav.append(LB.older,hint,LB.newer);d.append(nav)}
     let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
     d.addEventListener('touchend',e=>{if(x0==null||!LB)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){LB.sw=Date.now();lbShow(LB.i+(dx<0?1:-1))}},{passive:true})}
   else{const hint=document.createElement('small');hint.className='lbh';hint.textContent='tap to close';d.append(hint)}
@@ -1288,8 +1344,8 @@ function lbOpen(src,tent){lbClose();const all=tent?phs(tent):[],P=all.some(p=>p.
 document.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){if(e.target.closest('.lbn'))return;if(LB&&Date.now()-LB.sw<400)return;lbClose();return}const z=e.target.closest('[data-zoom]');if(z&&z.querySelector('img'))lbOpen(z.dataset.zoom,z.dataset.zt||'')});
 document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft')lbShow(LB.i+1);else if(e.key==='ArrowRight')lbShow(LB.i-1)});
 window.addEventListener('error',e=>{const i=e.target;if(!i||!i.getAttribute||!i.hasAttribute('data-ph'))return;const src=i.getAttribute('src');for(const k of Object.keys(PHOTOS)){PHOTOS[k]=phs(k).filter(p=>p.src!==src);if(!PHOTOS[k].length)delete PHOTOS[k]}const sb=i.closest('.phs button');if(sb){sb.remove();return}const f=i.closest('.tpp');if(f){f.remove();return}const w=i.closest('.tph,.tpw');if(w)w.classList.add('nop');i.remove()},true);
-$('hdl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}if(e.target.closest('[data-home]'))location.replace('#'+((resRoute()||strainRoute())?'guides':lastTab==='plan'?'plan':'tents'))});
-['tabs','tabs2'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab;if(!route()&&!resRoute()&&!strainRoute()&&tab()===k){const c=scroller();if(c)c.scrollTo({top:0,behavior:'smooth'});else{window.scrollTo({top:0,behavior:'smooth'});toTop()}return}location.replace('#'+k)}));
+$('hdl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}if(e.target.closest('[data-home]'))location.replace('#'+((resRoute()||strainRoute())?'guides':runRoute()?'plan':lastTab==='plan'?'plan':'tents'))});
+['tabs','tabs2'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab;if(!route()&&!resRoute()&&!strainRoute()&&!runRoute()&&tab()===k){const c=scroller();if(c)c.scrollTo({top:0,behavior:'smooth'});else{window.scrollTo({top:0,behavior:'smooth'});toTop()}return}location.replace('#'+k)}));
 const scroller=()=>document.body.classList.contains('shell')?$('scr'):null,getY=()=>{const c=scroller();return c?c.scrollTop:scrollY},setY=y=>{const c=scroller();if(c)c.scrollTop=y;else window.scrollTo(0,y)};
 function toTop(){if(scroller())return;try{document.querySelector('header.top').scrollIntoView({block:'start'})}catch(e){}}
 /* Freeze the tab bar: measure how much of this page is really on screen, make the app exactly that tall, and scroll inside it.
@@ -1353,6 +1409,7 @@ V.addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!V.contains(doc
 const FIELDS=['ltemp','lrh','lnote','lamt','lprod','jarg'];
 function render(force){
   if(!loaded)return;
+  if(!newsDone&&!newsT)newsT=setTimeout(()=>{newsInit();render()},1500);
   const ae=document.activeElement;
   if(!force&&ae&&V.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.type!=='checkbox'&&ae.type!=='file'){pending=true;return}
   pending=false;
@@ -1362,7 +1419,8 @@ function render(force){
   keepRoute=rkey();const sy=getY();
   const rk=resRoute();
   const sk=strainRoute();
-  rk?resPage(rk):sk?strainPage(sk):id?tentPage(id):home();drawTabs();
+  const nk=runRoute();
+  rk?resPage(rk):sk?strainPage(sk):nk?runPage(nk):id?tentPage(id):home();drawTabs();
   FIELDS.concat(dateDirty?['ldate']:[]).forEach(k=>{if($(k)&&keep[k]!=null)$(k).value=keep[k]});
   openK.forEach(k=>{const d=V.querySelector('details[data-k="'+k+'"]');if(d)d.open=true});
   if($('rdet')&&keep.rdet)$('rdet').open=true;if($('cdet')&&keep.cdet)$('cdet').open=true;
