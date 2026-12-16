@@ -1,10 +1,12 @@
 # Adds this hour's tent readings to grow/live.json and pushes it. It makes its own small clone of the repo.
 # usage: python3 publish.py ACI_OUT GV_OUT [CLONE_DIR]
 #   ACI_OUT, GV_OUT: files holding the JSON lines printed by the hourly check's two read-only scripts.
-# It only ever changes grow/live.json. It holds no logins. It never force-pushes.
+# It only ever changes grow/live.json and grow/status.json. It holds no logins. It never force-pushes.
+# status.json is the Home Screen widget's feed: each tent's card colour, worked out by tools/status.js from the page's own rules.
 import json, os, shutil, subprocess, sys, tempfile, time
 URL = 'https://github.com/benthambulletin/benthambulletin.github.io'
 FILE = 'grow/live.json'
+STATUS = 'grow/status.json'
 KEEP_MS = 8 * 86400 * 1000
 
 def git(*args, cwd=None):
@@ -68,6 +70,20 @@ def merge(L, aci, gv, now):
     L['updated'] = now
     return L
 
+def status(site):
+    # Best effort: a failure here must never stop the readings from publishing.
+    try:
+        r = subprocess.run(['node', os.path.join(site, 'grow', 'tools', 'status.js'), os.path.join(site, 'grow')],
+                           capture_output=True, text=True, timeout=60)
+        d = json.loads(r.stdout) if r.returncode == 0 else None
+        if d and d.get('tents'):
+            json.dump(d, open(os.path.join(site, STATUS), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            git('add', STATUS, cwd=site)
+        else:
+            print('status skipped:', (r.stderr or '')[-200:].strip())
+    except Exception as e:
+        print('status skipped:', str(e)[:200])
+
 def main():
     aci, gv = lines(sys.argv[1]), lines(sys.argv[2])
     if not aci and not gv:
@@ -87,6 +103,7 @@ def main():
             L = merge(json.load(open(path, encoding='utf-8')), aci, gv, now)
             json.dump(L, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             git('add', FILE, cwd=site)
+            status(site)
             if not git('status', '--porcelain', FILE, cwd=site).strip():
                 print('no change'); return
             git('commit', '-q', '-m', 'Garden: readings', cwd=site)
