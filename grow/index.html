@@ -467,7 +467,9 @@ div.card+details.sec{margin-top:22px}
 .tc2 .hd em.nw,.nw{display:inline-block;margin-left:9px;padding:2px 8px;border-radius:999px;background:var(--leaf);color:var(--card);font:700 11px/1.5 Inter,sans-serif;font-style:normal;letter-spacing:.02em;vertical-align:middle;white-space:nowrap;text-align:center}
 a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;margin-left:-4px;font-style:normal;font-size:22px;color:var(--mute)}
 .rph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rph button{padding:0;border:0;background:none;cursor:zoom-in;text-align:center;color:inherit}.rph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--line)}.rph small{display:block;margin-top:3px;font-size:11.5px;color:var(--mute)}
-.lbplay{min-width:96px}.res .ct{margin-top:10px}
+.lbplay{min-width:96px}
+/* the card says it opens: a labelled row along its bottom edge, and it gives a little when pressed */
+.tc2 .go{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:600 14.5px/1.2 Inter,sans-serif;color:var(--leaf)}.tc2 .go i{font-style:normal;font-size:21px;line-height:.8}.tc2{transition:transform .08s ease}.tc2:active{transform:scale(.985)}@media (prefers-reduced-motion:reduce){.tc2{transition:none}.tc2:active{transform:none}}.res .ct{margin-top:10px}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
@@ -880,7 +882,7 @@ function home(){
     const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
     const nxt2='';
     const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
-    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}</b>${ph?'':chip}</span><span class="sb">${subH}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}</button>`};
+    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}</b>${ph?'':chip}</span><span class="sb">${subH}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}<span class="go"><span>${tn.group==='jar'?'See the jars':'See inside'}</span><i aria-hidden="true">›</i></span></button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1 class="pt"><b>${ti}</b></h1><div class="ps">${sub}</div>`);lastTab=tb;
   if(tb==='tents'){$('hdl').innerHTML=mast;
     const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
