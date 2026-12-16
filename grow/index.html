@@ -492,7 +492,7 @@ a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;ma
 .hm-up a{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;font-weight:600;font-size:14.5px;color:var(--leaf);text-decoration:none}.hm-up a i{font-style:normal;font-size:20px;line-height:.8}
 .hm-bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.hm-bs:empty{display:none}.hm-btn{display:grid;place-items:center;min-height:48px;padding:0 8px;background:var(--card);border:1px solid var(--ring);border-radius:12px;font-weight:600;font-size:14.5px;color:var(--leaf);text-decoration:none;text-align:center}
 .hero,.hm-t,.hm-row{transition:transform .08s ease}.hero:active,.hm-t:active,.hm-row:active{transform:scale(.985)}
-.jr .jst{margin-left:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}.jr small{display:block;line-height:1.4}.jr small+small{margin-top:3px}h2.first{margin-top:20px}
+.jr .jst{margin-left:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}.jr small{display:block;line-height:1.4}.jr small.jn{color:var(--ink);font-size:14.5px;margin:2px 0 3px}.jr small+small{margin-top:3px}h2.first{margin-top:20px}
 
 /* Dec 15, fourth pass: the explained words and the back button are easier to hit */
 [data-gl]{position:relative}[data-gl]::after{content:'';position:absolute;inset:-11px -7px}.top .back{min-height:44px}
@@ -911,7 +911,7 @@ function homeHTML(){const T=sorted().filter(x=>x.group!=='jar'),J=sorted().filte
 /* the jars: what is curing (the jar cards), and every strain on hand with what its seed bank says about it. Names only, never amounts. */
 function jarsHTML(J,card){const S=shelf.slice().sort((a,b)=>(a.order??9)-(b.order??9));
   const row=s=>{const st=strains.find(x=>x.id===s.strain)||{},nm=s.name||st.name||s.strain||'',facts=[st.type,st.lineage].filter(Boolean).join(' · '),bank=[st.bank?st.bank+' seed':'',st.flower?'flowers in '+st.flower:'',st.taste?String(st.taste).toLowerCase():''].filter(Boolean).join(' · ');
-    const inner=`<span><b>${esc(nm)}${s.status?`<em class="jst">${esc(s.status)}</em>`:''}</b>${facts?`<small>${esc(facts)}</small>`:''}${bank?`<small>${esc(bank)}</small>`:''}</span>`;
+    const inner=`<span><b>${esc(nm)}${s.status?`<em class="jst">${esc(s.status)}</em>`:''}</b>${s.note?`<small class="jn">${esc(s.note)}</small>`:''}${facts?`<small>${esc(facts)}</small>`:''}${bank?`<small>${esc(bank)}</small>`:''}</span>`;
     return st.id?`<a class="reslink jr" href="#strain-${esc(st.id)}">${inner}<i>›</i></a>`:`<div class="reslink jr">${inner}</div>`};
   return `${J.length?`<div class="tents first">${J.map(card).join('')}</div>`:''}${S.length?`<h2${J.length?'':' class="first"'}>On hand</h2><div class="card">${S.map(row).join('')}</div><p class="sbh" style="margin:10px 4px 0">Details are as the seed bank lists them. Tap a strain for how it grew here.</p>`:''}${!J.length&&!S.length?'<div class="mute first">Nothing in jars right now.</div>':''}`}
 function home(){
