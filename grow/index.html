@@ -1053,9 +1053,9 @@ function runsTable(){
   const season=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};
   const meta=r=>[r.tentName||tName(r.tent),r.flip?season(r.flip):'',r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':''].filter(Boolean).join(' · ');
   const sub=r=>[r.note?String(r.note).replace(/\.?$/,'.'):'',r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':'.'):'',r.n60!=null?`${r.n60} of ${r.nRec} nights over 60% humidity.`:''].filter(Boolean).join(' ');
-  const cap=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)},rate=r=>r.quality?`<b>${esc(cap(r.quality))}</b>`:`<small>${r.jarred||r.dryG?'not rated':r.harvest?'drying':'growing'}</small>`;
+  const rate=r=>r.jarred||r.dryG?'':`<small>${r.harvest?'drying':'growing'}</small>`;
   const row=r=>`<a href="#run-${esc(r.id)}" class="sbr"><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${r.g?`<small>${esc(String(r.dryG))} g dry · ${r.g.toFixed(1)} g per sq ft</small>`:''}${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv">${rate(r)}</span><i class="sbc">›</i></a>`;
-  return L.length?`<p class="sbh">Newest first. A harvest is judged on quality, rated after its cure. Grams per square foot is there to compare tents, not to pick a winner.</p>${L.map(row).join('')}`:'';
+  return L.length?`<p class="sbh">Every harvest on record, newest first. Grams per square foot is there so a small tent and a big one can be compared.</p>${L.map(row).join('')}`:'';
 }
 /* run report: one page per harvest, built from what the board already holds. While the run is still in its tent it shows the live night and trichome charts;
    at jarring the run gets its cut date, weight, rating and a few lines of `story` in board.json. */
