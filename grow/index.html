@@ -489,7 +489,8 @@ a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;ma
 .hm-tn>i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--leaf)}.hm-tn>i.r{background:var(--warn)}.hm-tn>i.y{background:#e3a008}.hm-tb small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--mute)}
 .hm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;box-shadow:var(--sh)}
 .hm-row b{display:block;font:700 16.5px/1.2 Archivo,Inter,sans-serif}.hm-row small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--mute)}.hm-row>i{font-style:normal;font-size:22px;color:var(--mute)}
-.card.hm-up{padding:4px 16px 6px}.hm-up .hm-r{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}.hm-up .hm-r b{flex:0 0 94px}
+.card.hm-up{padding:4px 16px 6px}.hm-up .hm-r{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.hm-up .hm-r:last-child{border-bottom:0}.hm-up .hm-r b{flex:0 0 94px}
 .hm-up a{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;font-weight:600;font-size:14.5px;color:var(--leaf);text-decoration:none}.hm-up a i{font-style:normal;font-size:20px;line-height:.8}
 .hm-bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.hm-bs:empty{display:none}.hm-btn{display:grid;place-items:center;min-height:48px;padding:0 8px;background:var(--card);border:1px solid var(--ring);border-radius:12px;font-weight:600;font-size:14.5px;color:var(--leaf);text-decoration:none;text-align:center}
 .hero,.hm-t,.hm-row{transition:transform .08s ease}.hero:active,.hm-t:active,.hm-row:active{transform:scale(.985)}
@@ -910,8 +911,8 @@ function homeHTML(){const T=sorted().filter(x=>x.group!=='jar'),J=sorted().filte
   const jr=jl?`<a class="hm-t" href="#jars"><span class="hm-e">${hmI('jars')}<span>${J.length?'Curing':'On the shelf'}</span></span><span class="hm-tb"><span class="hm-tn"><b>Jars</b>${J.length?`<i class="${jc}"></i><span class="vh">${jc==='g'?', on track':', needs a look'}</span>`:''}</span><small>${esc(jl)}</small></span></a>`:'';
   const G=A.filter(o=>!H||o.x.id!==H.t.id);
   const up=events.filter(e=>!e.done&&e.date&&e.date>=td).sort(cmpDate).slice(0,3);
-  const upH=up.length?`<h2>Coming up</h2><div class="card hm-up">${up.map(e=>`<div class="hm-r"><b>${esc(fd(e.date))}</b><span>${esc(e.plain||e.title||'')}</span></div>`).join('')}<a href="#plan"><span>The full plan</span><i aria-hidden="true">›</i></a></div>`:'';
-  return `${hero}${st}${G.length||jr?`<div class="hm-h"><h2>${H?'The rest of the garden':'The garden'}</h2>${T.length?'<a href="#tents">All tents ›</a>':''}</div><div class="hm-g">${G.map(tile).join('')}${jr}</div>`:''}${upH}<div class="hm-bs">${runs.length?'<a class="hm-btn" href="#plan" data-jump="sbd">Harvests</a>':''}${strains.length?'<a class="hm-btn" href="#guides" data-jump="strains">The strains</a>':''}</div>`}
+  const upH=up.length?`<h2>Coming up</h2><div class="card hm-up">${up.map(e=>`<div class="hm-r"><b>${esc(fd(e.date))}</b><span>${esc(e.plain||e.title||'')}</span></div>`).join('')}</div>`:'';
+  return `${hero}${st}${G.length||jr?`<div class="hm-h"><h2>${H?'The rest of the garden':'The garden'}</h2></div><div class="hm-g">${G.map(tile).join('')}${jr}</div>`:''}${upH}`}
 /* the jars: what is curing (the jar cards), and every strain on hand with what its seed bank says about it. Names only, never amounts. */
 function jarsHTML(J,card){const S=shelf.slice().sort((a,b)=>(a.order??9)-(b.order??9));
   const row=s=>{const st=strains.find(x=>x.id===s.strain)||{},nm=s.name||st.name||s.strain||'',facts=[st.type,st.lineage].filter(Boolean).join(' · '),bank=[st.bank?st.bank+' seed':'',st.taste?String(st.taste).toLowerCase():''].filter(Boolean).join(' · ');
