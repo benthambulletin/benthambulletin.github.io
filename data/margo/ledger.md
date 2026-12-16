@@ -133,3 +133,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Garret's call-out (real tree or fake): no answer yet.
 - Margo call-out: Gregg — best Bills quarterback before Josh Allen, and not Kelly just because everybody says it.
 - New poll: when the Christmas lights come down.
+
+## No. 175 · Wed Dec 16
+- Lights poll: Leah New Year's Day; Kaylani Jan. 6 (Epiphany); Tommy whenever it's warm enough for the ladder; Ariel they don't come down. Margo: Ariel's are porch decor now.
+- Luka scratch follow-up: the elf took over care overnight with medicine, fruit snacks and Kisses; nobody else in the household brought snacks.
+- Margo call-out: Claire — Margo is covering her next wrestling match and will find out when it is herself (running bit; Garret: "She wont answer but thats the point").
+- Ask Margo: no questions; Margo said the elf is the only one showing initiative.
+- From Margo's Desk: balcony solar, "Sign the damn thing, Kathy."
+- New poll: what do you leave out for Santa.
