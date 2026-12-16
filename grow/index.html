@@ -456,7 +456,7 @@ div.card+details.sec{margin-top:22px}
 .sbr .rk{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--mute);font:700 13px/1 Archivo,Inter,sans-serif}.sbr.best .rk{background:var(--leaf);color:var(--card)}
 .sbm{flex:1 1 auto;min-width:0}.sbm b{display:block;font-weight:600}.sbm small{display:block;font-size:13px;color:var(--mute);margin-top:1px}.sbm em{display:block;font-style:normal;font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}
 .sbt{display:block;height:8px;border-radius:4px;background:var(--tint);margin-top:8px;overflow:hidden}.sbt i{display:block;height:100%;border-radius:4px;background:var(--leaf);opacity:.55}.sbr.best .sbt i{opacity:1}
-.sbv{flex:0 0 auto;text-align:right}.sbv b{display:block;font:700 22px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em}.sbv small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.sbv{flex:0 0 auto;text-align:right}.sbv b{display:block;font:700 16px/1.2 Archivo,Inter,sans-serif;color:var(--leaf)}.sbv small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .sbx{margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}.sbx+.sbr{border-top:0}.sbd>.sbx:first-child{border-top:0;padding-top:0}
 .res .srcn{margin:12px 0 0;font-size:12.5px;color:var(--mute)}.res div.reslink{min-height:0}.res h3+.reslink{border-top:0;padding-top:0}
 
@@ -911,7 +911,7 @@ function homeHTML(){const T=sorted().filter(x=>x.group!=='jar'),J=sorted().filte
   const G=A.filter(o=>!H||o.x.id!==H.t.id);
   const up=events.filter(e=>!e.done&&e.date&&e.date>=td).sort(cmpDate).slice(0,3);
   const upH=up.length?`<h2>Coming up</h2><div class="card hm-up">${up.map(e=>`<div class="hm-r"><b>${esc(fd(e.date))}</b><span>${esc(e.plain||e.title||'')}</span></div>`).join('')}<a href="#plan"><span>The full plan</span><i aria-hidden="true">›</i></a></div>`:'';
-  return `${hero}${st}${G.length||jr?`<div class="hm-h"><h2>${H?'The rest of the garden':'The garden'}</h2>${T.length?'<a href="#tents">All tents ›</a>':''}</div><div class="hm-g">${G.map(tile).join('')}${jr}</div>`:''}${upH}<div class="hm-bs">${runs.length?'<a class="hm-btn" href="#plan" data-jump="sbd">Harvest scoreboard</a>':''}${strains.length?'<a class="hm-btn" href="#guides" data-jump="strains">The strains</a>':''}</div>`}
+  return `${hero}${st}${G.length||jr?`<div class="hm-h"><h2>${H?'The rest of the garden':'The garden'}</h2>${T.length?'<a href="#tents">All tents ›</a>':''}</div><div class="hm-g">${G.map(tile).join('')}${jr}</div>`:''}${upH}<div class="hm-bs">${runs.length?'<a class="hm-btn" href="#plan" data-jump="sbd">Harvests</a>':''}${strains.length?'<a class="hm-btn" href="#guides" data-jump="strains">The strains</a>':''}</div>`}
 /* the jars: what is curing (the jar cards), and every strain on hand with what its seed bank says about it. Names only, never amounts. */
 function jarsHTML(J,card){const S=shelf.slice().sort((a,b)=>(a.order??9)-(b.order??9));
   const row=s=>{const st=strains.find(x=>x.id===s.strain)||{},nm=s.name||st.name||s.strain||'',facts=[st.type,st.lineage].filter(Boolean).join(' · '),bank=[st.bank?st.bank+' seed':'',st.taste?String(st.taste).toLowerCase():''].filter(Boolean).join(' · ');
@@ -978,7 +978,7 @@ function home(){
     const one=seeds&&/^\$[\d.,]+$/.test(String(seeds.price||'').trim());
     const sd=seeds&&seeds.price?(one&&!seeds.sale?`<h2>Seed prices</h2><div class="card seed1"><span><b>${esc(seeds.price)}</b> Stardawg and Kushberry Moonrocks</span><small>MSNL feminized, 5 seeds · no sale${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</small></div>`
       :`<h2>Seed prices</h2><div class="card seeds">${one?['Stardawg','Kushberry Moonrocks'].map(n=>`<div class="rw"><small>${n}</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`).join(''):`<div class="rw"><small>Prices</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`}<div class="seedfoot"><strong>On sale: ${esc(seeds.sale||'')}</strong><span>MSNL feminized, 5 seeds${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</span></div></div>`):'';
-    h=rotationHTML()+(runs.length?`<h2 id="sbd">Harvest scoreboard</h2><div class="card sbd">${runsTable()}</div>`:'')+todoHTML()+plantsHTML()+sd}
+    h=rotationHTML()+(runs.length?`<h2 id="sbd">Harvests</h2><div class="card sbd">${runsTable()}</div>`:'')+todoHTML()+plantsHTML()+sd}
   else{$('hdl').innerHTML=head('Guides',strains.length?'Procedures, research and strains':'Procedures and research');
     h=`<div class="card first">${Object.entries(RES).map(([k,r])=>`<a class="reslink" href="#res-${k}"><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><i>›</i></a>`).join('')}</div>${strains.length?`<h2 id="strains">Strains</h2><div class="card">${strains.slice().sort((a,b)=>(a.order??9)-(b.order??9)).map(s=>`<a class="reslink" href="#strain-${esc(s.id)}"><span><b>${esc(s.name)}</b><small>${esc([s.type,s.lineage].filter(Boolean).join(' · '))}</small></span><i>›</i></a>`).join('')}</div>`:''}`}
   $('view').innerHTML=h;
@@ -1049,13 +1049,13 @@ function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data
 function runsTable(){
   const R=scored(),P=R.filter(r=>r.g&&!r.experiment),bp=P.slice().sort((a,b)=>b.g-a.g)[0],pc=(a,b)=>{const v=Math.round((a/b-1)*100);return (v>=0?'+':'−')+Math.abs(v)+'%'};
   const vs=r=>{if(!r.experiment||!r.g||!bp)return'';const sm=P.filter(x=>x.tent===r.tent).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''))[0];const w=/13/.test(r.experiment)?'12-hour':'plain';return (sm&&sm!==bp?pc(r.g,sm.g)+' on this tent’s last '+w+' run ('+sm.g.toFixed(1)+'), ':'')+pc(r.g,bp.g)+' on the best '+w+' run ('+bp.g.toFixed(1)+')'};
-  const W=R.filter(r=>r.g).sort((a,b)=>b.g-a.g),G=R.filter(r=>!r.g).sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')),top=W.length?W[0].g:0,mo=s=>fd(s,{month:'short',year:'numeric'});
+  const L=R.slice().sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')||(a.ts||0)-(b.ts||0));
   const season=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};
-  const meta=r=>[r.tentName||tName(r.tent),r.flip?season(r.flip):'',r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':'',r.quality?'rated '+String(r.quality).toLowerCase():''].filter(Boolean).join(' · ');
+  const meta=r=>[r.tentName||tName(r.tent),r.flip?season(r.flip):'',r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':''].filter(Boolean).join(' · ');
   const sub=r=>[r.note?String(r.note).replace(/\.?$/,'.'):'',r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':'.'):'',r.n60!=null?`${r.n60} of ${r.nRec} nights over 60% humidity.`:''].filter(Boolean).join(' ');
-  const row=(r,i)=>`<a href="#run-${esc(r.id)}" class="sbr${i===0&&W.length>1?' best':''}"><span class="rk">${i+1}</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small><small>${esc(String(r.dryG))} g dry from ${esc(String(r.sq))} sq ft of floor</small><span class="sbt"><i style="width:${Math.max(4,r.g/top*100).toFixed(1)}%"></i></span>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><b>${r.g.toFixed(1)}</b><small>g per sq ft</small></span><i class="sbc">›</i></a>`;
-  const pend=r=>`<a href="#run-${esc(r.id)}" class="sbr pend"><span class="rk">–</span><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv"><small>${r.harvest?'drying':'growing'}</small></span><i class="sbc">›</i></a>`;
-  return (W.length?`<p class="sbh">Ranked by dry grams per square foot of floor, not total weight. A bigger tent should grow more, so this is the fair way to compare.</p>${W.map(row).join('')}`:'')+(G.length?`<div class="sbx">Not weighed yet</div>${G.map(pend).join('')}`:'');
+  const cap=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)},rate=r=>r.quality?`<b>${esc(cap(r.quality))}</b>`:`<small>${r.jarred||r.dryG?'not rated':r.harvest?'drying':'growing'}</small>`;
+  const row=r=>`<a href="#run-${esc(r.id)}" class="sbr"><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${r.g?`<small>${esc(String(r.dryG))} g dry · ${r.g.toFixed(1)} g per sq ft</small>`:''}${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv">${rate(r)}</span><i class="sbc">›</i></a>`;
+  return L.length?`<p class="sbh">Newest first. A harvest is judged on quality, rated after its cure. Grams per square foot is there to compare tents, not to pick a winner.</p>${L.map(row).join('')}`:'';
 }
 /* run report: one page per harvest, built from what the board already holds. While the run is still in its tent it shows the live night and trichome charts;
    at jarring the run gets its cut date, weight, rating and a few lines of `story` in board.json. */
