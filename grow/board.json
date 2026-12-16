@@ -228,13 +228,21 @@
    "tent": "2x3",
    "title": "Flip the Vivosun 2×3 to 13 hours",
    "plain": "The Vivosun plant switches to flowering, on a 13-hour day"
+  },
+  "e61": {
+   "date": "2026-12-20",
+   "detail": "Once it has perked up from the move. Cut just above a pair of side branches. It is tall and thin for a 63-inch tent, and ten days is enough to recover before the flip on Dec 30.",
+   "done": false,
+   "tent": "2x3",
+   "title": "Top the Girl Scout Cookies in the Vivosun",
+   "plain": "The new plant in the Vivosun gets topped, so it grows wide and not tall"
   }
  },
  "plants": {
   "gsc": {
-   "date": "2026-12-30",
+   "date": "2026-12-20",
    "name": "Girl Scout Cookies",
-   "next": "Flip to 13 hours Dec 30",
+   "next": "Top Dec 20, flip to 13 hours Dec 30",
    "note": "planted in the bed Dec 16",
    "order": 4,
    "tent": "2x3"
@@ -613,6 +621,11 @@
   "aci632-1216": {
    "tent": "aci632",
    "src": "photos/aci632-1216.jpg",
+   "d": "2026-12-16"
+  },
+  "2x3-1216": {
+   "tent": "2x3",
+   "src": "photos/2x3-1216.jpg",
    "d": "2026-12-16"
   }
  },
