@@ -26243,6 +26243,26 @@
           "state": "alive",
           "paid": false,
           "badges": []
+        },
+        {
+          "name": "Tom",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-17T13:39:26+00:00",
+          "firstAt": "2026-12-17T13:39:26+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
         }
       ],
       "trash": [
@@ -26259,12 +26279,20 @@
           "who": "Andy S",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2843b9116da3af",
+          "at": "2026-12-17T13:40:25Z",
+          "amt": "5.00",
+          "who": "Tom",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 10.0,
-      "paidN": 2,
+      "pot": 15.0,
+      "paidN": 3,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
@@ -26328,9 +26356,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "B-rad shows up before Leah does",
-      "column": "B-rad is in, which makes four humans on the Week 15 board: Andy S, Thom, the commissioner and B-rad. He trails Leah 6–4 head to head this season, and she hasn't filed yet, so if he's ever going to close that gap, a week where she's still on the couch is a decent place to start.\n\nRyan Holovics leads the season at 100–43 and hasn't filed either. Thursday's game locks at 8:15 tonight.",
-      "columnN": 4,
+      "columnHead": "Tom files; Ariel is still on the wall",
+      "column": "Tom is in, which makes five humans on the Week 15 board. He shows up third in the season at 110–49, one win behind Devin, and he owns Ariel 7–2 head to head with two even. Ariel hasn't filed, and her face is already hanging in the mugshot box, so the most lopsided rivalry in the pool is currently one guy and a photo.\n\nThursday's game locks at 8:15 tonight.",
+      "columnN": 5,
       "face": {
         "photo": "/pool/faces/w15.jpg",
         "who": "Ariel",
@@ -26340,7 +26368,7 @@
       }
     }
   },
-  "updated": "2026-12-17T13:11:46.543449+00:00",
+  "updated": "2026-12-17T14:11:38.167365+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -26446,12 +26474,6 @@
   "columnLog": [
     {
       "week": 14,
-      "at": "2026-12-15T04:12:58.638236+00:00",
-      "head": "Wendy wins Week 14 by six points",
-      "text": "Final: Jaguars 27, Steelers 9, and Wendy takes Week 14. She and Mike Sombloski both finished 13–2, so it went to the tiebreaker: 36 points on the board, Wendy guessed 42, Mike guessed 47. Six off beats eleven off. Her Chargers pick, one of only two sheets on Los Angeles, is what got her into the tie at all.\n\nMike led alone early Sunday and gets nothing for it. Ariel needed Pittsburgh to score; the Steelers managed nine all night. Arod finished third at 12–3. The house went 10–5, and its Lock, the Bears, held on 29–23 against a 1–11 Dolphins team. The commissioner went 9–6 and would like it noted that this is not a crime."
-    },
-    {
-      "week": 14,
       "at": "2026-12-15T05:22:47.504374+00:00",
       "head": "Wendy by six, Mike by nothing",
       "text": "Wendy wins Week 14 at 13–2 and takes the $80. Mike Sombloski also went 13–2, so it came down to Monday night: Jacksonville and Pittsburgh put up 36, Wendy guessed 42, Mike guessed 47. Both of them were among the six sheets that took the Colts in Philadelphia, and Indianapolis won 27–0, so this one really was settled by a number typed into a box on Wednesday.\n\nDumbest pick of the week: the Giants in Seattle. Five sheets — Garret, Dan, Walczyk, Mrs. Sombloski and Thom — rode New York into a 38–10 beating. Dan and B-rad share the cellar at 7–8. Ryan Holovics, who leads the season, went 9–6 and spent the week down there with the commissioner. The house finished 10–5, and its Lock, Chicago in Miami, came through, if only by six."
@@ -26491,6 +26513,12 @@
       "at": "2026-12-17T13:11:46.543449+00:00",
       "head": "B-rad shows up before Leah does",
       "text": "B-rad is in, which makes four humans on the Week 15 board: Andy S, Thom, the commissioner and B-rad. He trails Leah 6–4 head to head this season, and she hasn't filed yet, so if he's ever going to close that gap, a week where she's still on the couch is a decent place to start.\n\nRyan Holovics leads the season at 100–43 and hasn't filed either. Thursday's game locks at 8:15 tonight."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-17T14:11:38.167365+00:00",
+      "head": "Tom files; Ariel is still on the wall",
+      "text": "Tom is in, which makes five humans on the Week 15 board. He shows up third in the season at 110–49, one win behind Devin, and he owns Ariel 7–2 head to head with two even. Ariel hasn't filed, and her face is already hanging in the mugshot box, so the most lopsided rivalry in the pool is currently one guy and a photo.\n\nThursday's game locks at 8:15 tonight."
     }
   ],
   "rivals": [
