@@ -42,7 +42,7 @@
    "size": "4×4",
    "stage": "Drying",
    "startDate": "2026-12-17",
-   "status": "Cut on Dec 17, day 81 of flower, and hung in this tent to dry. It stays dark and closed, with the bed covered. The jar window is days 10 to 14: Dec 27 to 31. 250 European nightcrawlers went into the bed on Dec 17.",
+   "status": "Cut on Dec 17, day 81 of flower, and hung in this tent to dry. It stays dark and closed, with the bed covered. The jar window is days 10 to 14: Dec 27 to 31. 250 European nightcrawlers went into the bed on Dec 17. Next in this tent: two Stardawg seedlings around Jan 1, under the dowel grid.",
    "strain": "Kushberry Moonrocks",
    "updated": "2026-12-17",
    "watch": "Small stems that snap and do not bend mean it is ready to jar. This page tracks how much of the dry stays in range."
@@ -146,7 +146,7 @@
    "strain": "Kushberry Moonrocks",
    "tagline": "Moonrocks, Stardawg seedling",
    "updated": "2026-12-17",
-   "watch": "The tent has been open and the air is dry for a seedling, so the cover matters. The remaining Moonrocks is big for its pot and should not wait in it until January."
+   "watch": "The tent has been open and the air is dry for a seedling, so the cover matters. Both Stardawg go to the 4×4 around Jan 1. The Moonrocks in the small pot has no slot now."
   }
  },
  "events": {
@@ -173,14 +173,6 @@
    "tent": "aci632",
    "title": "Flip the AC Infinity 2×3 to 12 hours",
    "plain": "The AC Infinity tent switches to flowering"
-  },
-  "e48": {
-   "date": "2026-12-19",
-   "detail": "It is about two feet tall in a small pot. Move it to a bigger pot and top it so it stays short until the 4×4 opens.",
-   "done": false,
-   "tent": "seedlings",
-   "title": "Pot up the second Moonrocks and hold it for the 4×4",
-   "plain": "The second Moonrocks moves up to a bigger pot"
   },
   "e50": {
    "date": "2026-12-31",
@@ -249,10 +241,9 @@
    "tent": "aci632"
   },
   "moonrocks-b": {
-   "date": "2026-12-19",
    "name": "Moonrocks B",
-   "next": "Bigger pot, held for the 4×4",
-   "note": "about two feet tall, small pot",
+   "next": "No slot: the 4×4 goes to two Stardawg",
+   "note": "about two feet tall, small pot; spare since Dec 17",
    "open": false,
    "order": 3,
    "tent": "seedlings"
@@ -267,8 +258,8 @@
   },
   "stardawg-1": {
    "date": "2027-01-01",
-   "name": "Stardawg",
-   "next": "Into the 4×4 once it is up",
+   "name": "Stardawg, two seedlings",
+   "next": "Both into the 4×4 around Jan 1",
    "note": "one seedling up Dec 17; the second, planted Dec 16, broke the surface Dec 17 with its shell on",
    "order": 5,
    "tent": "seedlings"
@@ -404,16 +395,16 @@
       {
        "from": "2027-01-01",
        "k": "veg",
-       "short": "Seedlings",
+       "short": "Stardawg",
        "to": "2027-01-23",
-       "what": "Two seedlings"
+       "what": "Two Stardawg"
       },
       {
        "from": "2027-01-23",
        "k": "flower",
-       "short": "Seedlings",
+       "short": "Stardawg",
        "to": "2027-04-03",
-       "what": "Two seedlings"
+       "what": "Two Stardawg"
       }
      ],
      "tent": "4x4"
@@ -513,12 +504,12 @@
    "terps": "Myrcene, caryophyllene, pinene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "A regular here: it has run six times, most of them before these records begin in spring 2026. The current run is in the 4×4 and went to flower on Sep 27, 2026.",
+    "A regular here: it has run six times, most of them before these records begin in spring 2026. The latest went to flower in the 4×4 on Sep 27, 2026 and was cut on Dec 17, day 81.",
     "In late October the light was left on around the clock for about nine days. That set the plant back, so it is running past the seed bank's ten weeks and the trichomes decide the cut.",
     "Still green at day 77 of flower, greener this late than any earlier run here. The feather meal in the soil gets the credit.",
     "The top colas grew heavy enough to lean over onto each other. The next run in that tent gets a rigid dowel grid.",
     "Nights ran humid: 23 of 30 recorded late-flower nights went over 60%.",
-    "Two more are coming up behind it: one planted in the AC Infinity 2×3 on Dec 13, and one held for the 4×4.",
+    "One more is growing behind it, planted in the AC Infinity 2×3 on Dec 13.",
     "Each run gets a number. Jars from runs 3.0, 4.0 and 5.0 are on the shelf."
    ],
    "bank": "MSNL"
@@ -537,7 +528,7 @@
     "The house strain. It has been grown here longer than anything else. It has a slot in every rotation, and nothing gets tested on it.",
     "Spring 2026: one plant alone in the 4×4 gave 387 g dry. That was the most weight of the round and the least per square foot, because one plant could not fill the tent and the light is weak at its edges.",
     "Fall 2026: one plant in a fabric pot in the old 3×3. Dense, frosty colas, and the healthiest-looking of the three tents in late September. It was not weighed.",
-    "Next: a seedling for the 4×4 around the new year, grown under the dowel grid over the middle three feet."
+    "Next: two seedlings, up on Dec 17, go into the 4×4 around the new year, under the dowel grid over the middle three feet."
    ],
    "bank": "MSNL"
   },
