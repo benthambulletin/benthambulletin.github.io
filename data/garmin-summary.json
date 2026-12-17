@@ -1,39 +1,41 @@
 {
- "generated_utc": "2026-12-17T01:34Z",
- "night_ending": "2026-12-16",
+ "generated_utc": "2026-12-17T13:04Z",
+ "night_ending": "2026-12-17",
  "last_night": {
-  "sleep_h": "9.13",
-  "bedtime": "10:16 PM",
-  "wake": "7:24 AM",
+  "sleep_h": "6.05",
+  "bedtime": "10:27 PM",
+  "wake": "4:30 AM",
   "sleep_score": "",
-  "deep_h": "1.20",
-  "rem_h": "1.28",
+  "deep_h": "1.48",
+  "rem_h": "0.00",
   "awake_h": "0.00",
-  "bb_high": "89",
-  "bb_low": "22",
-  "stress": "31",
-  "rhr": "47",
+  "bb_high": "73",
+  "bb_low": "23",
+  "stress": "12",
+  "rhr": "48",
   "hrv": "",
   "resp": "12.0",
-  "steps": "4788",
+  "steps": "",
   "step_goal": "8000",
-  "active_kcal": "373",
-  "intensity_min": "15"
+  "active_kcal": "0",
+  "intensity_min": "0"
  },
- "score": 1,
+ "score": 5,
  "flags": [
-  "woke a bit early"
+  "woke early",
+  "Body Battery so-so",
+  "short night"
  ],
  "detail": {
-  "wake": "7:24 AM",
+  "wake": "4:30 AM",
   "usual_wake_h": 7.67,
-  "wake_dev_min": -16,
-  "sleep_h": 9.13,
+  "wake_dev_min": -190,
+  "sleep_h": 6.05,
   "usual_sleep_h": 9.13,
-  "bb_high": 89,
-  "rhr": 47.0,
+  "bb_high": 73,
+  "rhr": 48.0,
   "usual_rhr": 48.0,
-  "stress_yday": 27.0
+  "stress_yday": 31.0
  },
  "experimental": true,
  "rule": "Experimental 0-10 score: early waking, low Body Battery, yesterday's stress, resting HR, short night. Judged by the scoreboard, not assumed."
