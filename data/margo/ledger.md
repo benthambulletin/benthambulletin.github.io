@@ -141,3 +141,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Ask Margo: no questions; Margo said the elf is the only one showing initiative.
 - From Margo's Desk: balcony solar, "Sign the damn thing, Kathy."
 - New poll: what do you leave out for Santa.
+
+## No. 176 · Thu Dec 17
+- Santa poll: Kaylani and Gregg, cookies and milk. Margo: give the man a beer.
+- Kaylani · Ask Margo: "Do you have any Christmas traditions?" Margo's: a rye and a cigarette on the porch every Christmas Eve since 1985, calling the TV weather person an amateur. Threw back Kaylani's cookie flip-flop, Jan. 6 lights and turning off the Bills game down 17.
+- Margo call-out: Ariel — prove her lights never come down; send a picture.
+- Claire's call-out (wrestling): no answer, as expected.
+- New poll: when the presents get opened.
