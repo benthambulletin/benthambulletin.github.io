@@ -26263,6 +26263,26 @@
           "state": "alive",
           "paid": true,
           "badges": []
+        },
+        {
+          "name": "Wendy",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-17T20:22:07+00:00",
+          "firstAt": "2026-12-17T20:22:07+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
         }
       ],
       "trash": [
@@ -26287,12 +26307,20 @@
           "who": "Tom",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a285abb8ed1655e",
+          "at": "2026-12-17T20:22:33Z",
+          "amt": "5.00",
+          "who": "Wendy",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 15.0,
-      "paidN": 3,
+      "pot": 20.0,
+      "paidN": 4,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
@@ -26356,9 +26384,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Tom files; Ariel is still on the wall",
-      "column": "Tom is in, which makes five humans on the Week 15 board. He shows up third in the season at 110–49, one win behind Devin, and he owns Ariel 7–2 head to head with two even. Ariel hasn't filed, and her face is already hanging in the mugshot box, so the most lopsided rivalry in the pool is currently one guy and a photo.\n\nThursday's game locks at 8:15 tonight.",
-      "columnN": 5,
+      "columnHead": "The champ files for a second helping",
+      "column": "Wendy is in, so last week's champion is back to defend the $80 against five other humans and the house. Repeating is not unheard of in this pool: Josh won Weeks 10 and 11, and Ryan Holovics strung together three straight in Weeks 5 through 7. Nobody else has managed it, and the room would very much like Wendy to stay in that crowd.\n\nThursday's game locks at 8:15 tonight.",
+      "columnN": 6,
       "face": {
         "photo": "/pool/faces/w15.jpg",
         "who": "Ariel",
@@ -26368,7 +26396,7 @@
       }
     }
   },
-  "updated": "2026-12-17T20:11:20.511728+00:00",
+  "updated": "2026-12-17T21:11:46.091304+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -26473,12 +26501,6 @@
   ],
   "columnLog": [
     {
-      "week": 14,
-      "at": "2026-12-15T05:22:47.504374+00:00",
-      "head": "Wendy by six, Mike by nothing",
-      "text": "Wendy wins Week 14 at 13–2 and takes the $80. Mike Sombloski also went 13–2, so it came down to Monday night: Jacksonville and Pittsburgh put up 36, Wendy guessed 42, Mike guessed 47. Both of them were among the six sheets that took the Colts in Philadelphia, and Indianapolis won 27–0, so this one really was settled by a number typed into a box on Wednesday.\n\nDumbest pick of the week: the Giants in Seattle. Five sheets — Garret, Dan, Walczyk, Mrs. Sombloski and Thom — rode New York into a 38–10 beating. Dan and B-rad share the cellar at 7–8. Ryan Holovics, who leads the season, went 9–6 and spent the week down there with the commissioner. The house finished 10–5, and its Lock, Chicago in Miami, came through, if only by six."
-    },
-    {
       "week": 15,
       "at": "2026-12-15T18:10:42.187794+00:00",
       "head": "Empty room, two Saturday games",
@@ -26519,6 +26541,12 @@
       "at": "2026-12-17T14:11:38.167365+00:00",
       "head": "Tom files; Ariel is still on the wall",
       "text": "Tom is in, which makes five humans on the Week 15 board. He shows up third in the season at 110–49, one win behind Devin, and he owns Ariel 7–2 head to head with two even. Ariel hasn't filed, and her face is already hanging in the mugshot box, so the most lopsided rivalry in the pool is currently one guy and a photo.\n\nThursday's game locks at 8:15 tonight."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-17T21:11:46.091304+00:00",
+      "head": "The champ files for a second helping",
+      "text": "Wendy is in, so last week's champion is back to defend the $80 against five other humans and the house. Repeating is not unheard of in this pool: Josh won Weeks 10 and 11, and Ryan Holovics strung together three straight in Weeks 5 through 7. Nobody else has managed it, and the room would very much like Wendy to stay in that crowd.\n\nThursday's game locks at 8:15 tonight."
     }
   ],
   "rivals": [
