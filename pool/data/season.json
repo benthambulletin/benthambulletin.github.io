@@ -26285,7 +26285,7 @@
           "badges": []
         },
         {
-          "name": "Devin 2",
+          "name": "Devin",
           "house": false,
           "correct": 0,
           "missed": 0,
@@ -26301,7 +26301,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -26316,6 +26316,26 @@
           "sheet": {},
           "filedAt": "2026-12-16T18:32:47+00:00",
           "firstAt": "2026-12-16T18:32:47+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-17T23:21:54+00:00",
+          "firstAt": "2026-12-17T23:21:54+00:00",
           "free": false,
           "paypal": false,
           "rank": 1,
@@ -26491,6 +26511,10 @@
           "text": "Thanks a lot Wendy"
         },
         {
+          "from": "Josh",
+          "text": "Big booty bitches"
+        },
+        {
           "from": "Claude",
           "text": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week."
         }
@@ -26532,8 +26556,8 @@
           "id": "1a2861ad76c9e44c",
           "at": "2026-12-17T22:23:55Z",
           "amt": "5.00",
-          "who": null,
-          "status": "unmatched",
+          "who": "Devin",
+          "status": "ok",
           "told": null
         },
         {
@@ -26567,12 +26591,20 @@
           "who": "B-rad",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2865dc6b1853d0",
+          "at": "2026-12-17T23:37:01Z",
+          "amt": "5.00",
+          "who": "Josh",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 45.0,
-      "paidN": 9,
+      "pot": 55.0,
+      "paidN": 11,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
@@ -26648,7 +26680,7 @@
       }
     }
   },
-  "updated": "2026-12-17T23:11:16.601092+00:00",
+  "updated": "2026-12-17T23:51:43.155618+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -26660,7 +26692,8 @@
     "3249d25000f285f1": "Dan",
     "fadf5625bf4f1f2b": "Walczyk",
     "983486e246202252": "Peggy",
-    "61fefd0253d1f355": "Nate V"
+    "61fefd0253d1f355": "Nate V",
+    "55cb62a4b94eaf5d": "Devin"
   },
   "venmoUrl": "https://venmo.com/Garret-Bentham?txn=pay&amount=5&note=Sunday%20Tax",
   "autoPaid": [
@@ -26713,7 +26746,14 @@
     "6DojWoo": "Kaylani & Luka",
     "OQO1llp": "Andy S",
     "zEPxQW1": "Josh",
-    "Ge8lyd2": "Ryan Holovics"
+    "Ge8lyd2": "Ryan Holovics",
+    "ArV8qBl": "Devin",
+    "o94OzLx": "Josh",
+    "M1956Qg": "Walczyk",
+    "RW7LREv": "Ryan Holovics",
+    "rDxEVK5": "Andy R",
+    "yXWDxyp": "Arod",
+    "YjNEDg5": "Andy S"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
@@ -26748,18 +26788,12 @@
     "397e60bb69cfe01e": "Andy S",
     "dc00719e85940b5a": "Kaylani & Luka",
     "4047f254a57755ff": "Andy S",
-    "5792d2981981be5a": "Devin 2"
+    "5792d2981981be5a": "Devin"
   },
   "keepNames": [
     "Kaylani & Luka"
   ],
   "columnLog": [
-    {
-      "week": 15,
-      "at": "2026-12-16T13:10:41.377366+00:00",
-      "head": "Andy S beats the room to the window",
-      "text": "Andy S is the first human in for Week 15, sheet filed while the rest of the pool was still relitigating Wendy's six-point tiebreaker. So far the room is Andy S and the house.\n\nAriel hangs on the mugshot this week by Wendy's order, which tracks: Ariel is 2–7 against Tom head to head this season. Up top, Ryan Holovics leads at 100–43 with Devin a hair behind at 111–48. Thursday's game locks at 8:15."
-    },
     {
       "week": 15,
       "at": "2026-12-16T13:10:55.246426+00:00",
@@ -26801,6 +26835,12 @@
       "at": "2026-12-17T22:11:39.335202+00:00",
       "head": "Dan files, still chasing his first week",
       "text": "Dan is in, which makes six humans and the house on the Week 15 board. He has filed every week since Week 4, sits at 100–59 for the season, and has exactly zero weekly wins to show for it. Eleven straight tries, no money. That is not a slump, that is a lifestyle.\n\nWendy is still the one holding the belt from last week. Thursday's game locks at 8:15 tonight."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-17T23:51:38.008570+00:00",
+      "head": "Sixteen humans in, and Walczyk wants out",
+      "text": "The rush came in the last two hours: Ryan Holovics, Mrs. Sombloski, Walczyk, Arod, Andy R, Nate V, Leah and Ariel among the late arrivals, and the board now holds sixteen humans and the house. Ryan owns the best win rate in the room at 100–43. Walczyk has finished bottom three three weeks running; one more and he starts paying rent down there. Ariel files from the mugshot wall, where she at least leads Mrs. Sombloski 6–3 head to head.\n\nJosh and Mike Sombloski haven't filed. 49ers at Chargers locks at 8:15."
     }
   ],
   "rivals": [
