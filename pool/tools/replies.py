@@ -55,6 +55,10 @@ def main():
         if str(f.get("w") or "") != n or not to or not text or not who:
             skipped += 1; continue
         threads.setdefault(to, []).append({"id": sid, "from": who, "text": text, "at": s.get("submittedAt", "")})
+    for h in wk.get("houseReplies", []):   # a reply Garret asked Claude to post (Dec 17)
+        if h.get("to") in authors.values():
+            threads.setdefault(h["to"], []).append({"id": h["id"], "from": "Claude", "text": h["text"][:MAXLEN], "at": h["at"]})
+    for v in threads.values(): v.sort(key=lambda x: x.get("at", ""))
     wk["threads"] = threads
     json.dump(season, open(SEASON, "w"), indent=2, ensure_ascii=False)
     tot = sum(len(v) for v in threads.values())

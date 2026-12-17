@@ -104,7 +104,7 @@ Mike's collapse, the commissioner's bonnet), call back to last week's numbers, a
 Fair game: anyone's football, records, picks once they're public, trash talk, the mugshot, the commissioner. Never:
 real-life stuff (jobs, looks, family, money, health), payment status, sealed picks, anything mean toward Luka or
 any kid. Funny beats cruel; if a line would sting at a family dinner instead of getting a laugh, cut it.
-**Claude never replies under trash talk** (tried Oct 8, Garret: "too much") — `weeks.N.replies` stays empty.
+**Claude never replies under trash talk** (tried Oct 8, Garret: "too much") — `weeks.N.replies` stays empty. **Exception: when Garret asks for one** (Dec 17, a comeback to Josh), add `{id, to, text, at}` to `weeks.N.houseReplies`; replies.py folds it into that line's thread as Claude.
 **Talk Back (players, Oct 16 — Garret: "make it collapsible so it doesn't get too noisy"):** every trash line has a small
 Reply link to form ArP6rk (`?to=<author>&w=<N>`; answered Ask the Commissioner entries get one too, `to=ask:<id>`); replies sit under the line behind a collapsed "N replies ›". Printed as
 written, 280 characters max; never edited, answered or commented on by Claude.
