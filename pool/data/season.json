@@ -26205,6 +26205,26 @@
           "badges": []
         },
         {
+          "name": "Dan",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-17T21:46:40+00:00",
+          "firstAt": "2026-12-17T21:46:40+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
           "name": "Garret",
           "house": false,
           "correct": 0,
@@ -26315,12 +26335,20 @@
           "who": "Wendy",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a285f93ed74c084",
+          "at": "2026-12-17T21:47:13Z",
+          "amt": "5.00",
+          "who": "Dan",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 20.0,
-      "paidN": 4,
+      "pot": 25.0,
+      "paidN": 5,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
@@ -26384,9 +26412,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "The champ files for a second helping",
-      "column": "Wendy is in, so last week's champion is back to defend the $80 against five other humans and the house. Repeating is not unheard of in this pool: Josh won Weeks 10 and 11, and Ryan Holovics strung together three straight in Weeks 5 through 7. Nobody else has managed it, and the room would very much like Wendy to stay in that crowd.\n\nThursday's game locks at 8:15 tonight.",
-      "columnN": 6,
+      "columnHead": "Dan files, still chasing his first week",
+      "column": "Dan is in, which makes six humans and the house on the Week 15 board. He has filed every week since Week 4, sits at 100–59 for the season, and has exactly zero weekly wins to show for it. Eleven straight tries, no money. That is not a slump, that is a lifestyle.\n\nWendy is still the one holding the belt from last week. Thursday's game locks at 8:15 tonight.",
+      "columnN": 7,
       "face": {
         "photo": "/pool/faces/w15.jpg",
         "who": "Ariel",
@@ -26396,7 +26424,7 @@
       }
     }
   },
-  "updated": "2026-12-17T21:11:46.091304+00:00",
+  "updated": "2026-12-17T22:11:39.335202+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -26502,12 +26530,6 @@
   "columnLog": [
     {
       "week": 15,
-      "at": "2026-12-15T18:10:42.187794+00:00",
-      "head": "Empty room, two Saturday games",
-      "text": "Nobody has filed for Week 15, so the only sheet on the board belongs to the house, and its Lock is Green Bay at home against Miami. Wendy comes in as champ. Mike Sombloski has finished top three three weeks running and lost the last one on a Monday-night number. Walczyk has finished bottom three three weeks running, which is also a streak, just not one you frame.\n\nTwo games land on Saturday this week, Seattle at Philadelphia and Chicago at Buffalo, so a Sunday-morning sheet is already late for those. Thursday kicks off at 8:15."
-    },
-    {
-      "week": 15,
       "at": "2026-12-16T13:10:41.377366+00:00",
       "head": "Andy S beats the room to the window",
       "text": "Andy S is the first human in for Week 15, sheet filed while the rest of the pool was still relitigating Wendy's six-point tiebreaker. So far the room is Andy S and the house.\n\nAriel hangs on the mugshot this week by Wendy's order, which tracks: Ariel is 2–7 against Tom head to head this season. Up top, Ryan Holovics leads at 100–43 with Devin a hair behind at 111–48. Thursday's game locks at 8:15."
@@ -26547,6 +26569,12 @@
       "at": "2026-12-17T21:11:46.091304+00:00",
       "head": "The champ files for a second helping",
       "text": "Wendy is in, so last week's champion is back to defend the $80 against five other humans and the house. Repeating is not unheard of in this pool: Josh won Weeks 10 and 11, and Ryan Holovics strung together three straight in Weeks 5 through 7. Nobody else has managed it, and the room would very much like Wendy to stay in that crowd.\n\nThursday's game locks at 8:15 tonight."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-17T22:11:39.335202+00:00",
+      "head": "Dan files, still chasing his first week",
+      "text": "Dan is in, which makes six humans and the house on the Week 15 board. He has filed every week since Week 4, sits at 100–59 for the season, and has exactly zero weekly wins to show for it. Eleven straight tries, no money. That is not a slump, that is a lifestyle.\n\nWendy is still the one holding the belt from last week. Thursday's game locks at 8:15 tonight."
     }
   ],
   "rivals": [
