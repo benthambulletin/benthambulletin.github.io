@@ -15,3 +15,16 @@ Tue/Wed preps: verify the above at primary sources; Thu: draft; Fri night: previ
 - Axios Dec 11 (https://www.axios.com/2026/12/11/measels-cases-worst-since-1991): "worst year since 1991"; death toll raised from 13 to 17 on Dec 11.
 - PBS Dec 15: "Does your baby need an early measles shot? Consider these factors" (news.json) — read for the early-dose beat.
 Still to verify Wed: RFK Jr.'s own words (The Hill, elimination; Yahoo, "began before I came into office"), elimination status, Erie/Chautauqua local cases, MMR effectiveness and schedule from CDC.
+
+## Wed Dec 16 prep — RFK Jr. in his own words (for Margo's "My call"; state his position fairly first)
+- CBS News, Dr. Jon LaPook, Dec 6 (https://www.cbsnews.com/news/rfk-jr-s-rhetoric-and-the-expanding-measles-outbreak/): quotes, with dates as CBS gives them —
+  - 2019: "How in the world can we justify mandating a medical intervention when we have no idea what the downside risks are?"
+  - 2023, Fox News: "I do believe that autism does come from vaccines."
+  - ~2021: "When you compare vaccinated populations to unvaccinated populations, the vaccinated populations are by far the sickest."
+  - April 2025, CBS: "The federal government's position, my position, is that people should get the measles vaccine."
+  - ~5 months later, Senate committee: "Black boys who got the vaccine on time had a 260% greater chance of getting an autism diagnosis." CBS: not true; cherry-picked a retracted 2014 paper.
+  - Recent statement to CBS: leading an "aggressive response," recommends MMR, "studying the factors that may contribute to autism, including vaccines."
+  - CBS: the CDC under Kennedy added an asterisk to "Vaccines do not cause autism," calling it not "evidence-based." WHO review of 31 studies: "Childhood vaccines do not cause autism." 1998 Wakefield study retracted. Outbreak began about a month before he took office (Feb 2025). U.S. lost elimination status in November 2026 (virus spreading locally). Lancaster County, Pa., now the largest outbreak. CDC gave $100M to state and local health departments.
+- Washington Examiner, Dec 3 (https://www.washingtonexaminer.com/policy/healthcare/4821799/rfk-jr-blames-biden-administration-loss-measles-elimination-status/): on Fox's Special Report he blamed the Biden administration's pandemic-era vaccine handling; paraphrase only (no direct quote on the page). Also references a Trump order shrinking the childhood vaccination schedule — verify that separately before using.
+- Fair statement of his side (for the opening of "My call"): he says he recommends MMR, the federal position is people should get it, he's leading an aggressive response and blames the previous administration for falling trust; he frames his autism work as asking open questions.
+Thursday prep: draft the Spotlight (data/spotlight/measles.html): what happened (CDC count, deaths, elimination lost, Lancaster), what it means here (Erie and Chautauqua cases; MMR schedule 12–15 months and 4–6 years from a CDC page fetched that week; Luka is 3, so his second dose is ahead), what's next; then Margo's "My call." Say an AI wrote it.
