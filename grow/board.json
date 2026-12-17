@@ -3,7 +3,7 @@
   "4x4": {
    "clockNote": "of flower · ~9 fewer effective (24/7 light days)",
    "dayOffset": 0,
-   "doNow": "Water only. Scoped Dec 15: about 90% cloudy, 10% clear, no amber. Next scope Thursday Dec 17. Cut when no clear heads are left.",
+   "doNow": "Water only. Scoped Dec 17: almost all cloudy, a few clear heads left, the first hint of amber. Ready to cut.",
    "dryIn": "4x4",
    "endDate": "2026-12-28",
    "endLabel": "Harvest window",
@@ -52,7 +52,7 @@
    "startDate": "2026-09-27",
    "status": "Nights ran 56 to 61% over the past week, with one night over 60%, after the basement air dried out. The harvest will dry right here with the light off, since the AC Infinity 2×3 has a plant in it. Cover the bed while it dries.",
    "strain": "Kushberry Moonrocks",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "watch": "Trichomes decide the day, not the calendar. The colas stay as they lie until harvest. Fade at the back right is normal for late flower.",
    "windowStart": "2026-12-15"
   },
@@ -215,14 +215,6 @@
    "title": "Worms arrive: into the 4×4 bed",
    "plain": "Worms arrive and go into the 4×4’s soil"
   },
-  "e59": {
-   "date": "2026-12-17",
-   "detail": "A swollen calyx on a top cola and one mid-canopy, not a sugar leaf. On Dec 15 it read about 90% cloudy, 10% clear, no amber. Cut when no clear heads are left.",
-   "done": false,
-   "tent": "4x4",
-   "title": "Scope the 4×4 again",
-   "plain": "A look at the 4×4 under the scope, to pick the cut day"
-  },
   "e60": {
    "date": "2026-12-30",
    "detail": "Set the timer to 13 on and 11 off, not 12 and 12. This is the 13-hour flowering day test. Two weeks after planting: the tent is short, and the plant will about double in the stretch.",
@@ -375,6 +367,19 @@
     "cloudy": 90
    },
    "ts": 1797367200000,
+   "type": "scope"
+  },
+  "scope-2026-12-17": {
+   "date": "2026-12-17",
+   "note": "Almost all cloudy. Two or three heads near the top of the frame still look glassy, and one or two may be turning amber. The yellow ovals are glare on the screen. Read from a photo of the scope screen, so the split is rough.",
+   "photos": [],
+   "tent": "4x4",
+   "tri": {
+    "amber": 2,
+    "clear": 5,
+    "cloudy": 93
+   },
+   "ts": 1797546001016,
    "type": "scope"
   }
  },
