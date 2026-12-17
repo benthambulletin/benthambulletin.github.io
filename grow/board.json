@@ -1,18 +1,11 @@
 {
  "tents": {
   "4x4": {
-   "clockNote": "of flower · ~9 fewer effective (24/7 light days)",
    "dayOffset": 0,
-   "doNow": "Water only. Scoped Dec 17: almost all cloudy, a few clear heads left, the first hint of amber. Ready to cut.",
+   "doNow": "In the AC Infinity app: light port to Off, fan to Auto with the humidity trigger at 60% and the lowest speed at 2. Pole fans on low, aimed off the buds.",
    "dryIn": "4x4",
-   "endDate": "2026-12-28",
-   "endLabel": "Harvest window",
-   "goals": {
-    "rh": [
-     40,
-     60
-    ]
-   },
+   "endDate": "2026-12-27",
+   "endLabel": "Jar from",
    "grid": {
     "from": "2027-01-01"
    },
@@ -37,7 +30,6 @@
    },
    "lightsOff": 22,
    "lightsOn": 10,
-   "lostDays": 9,
    "msnl": [
     {
      "gsq": "46–56",
@@ -48,13 +40,12 @@
    ],
    "order": 1,
    "size": "4×4",
-   "stage": "Late flower",
-   "startDate": "2026-09-27",
-   "status": "Nights ran 56 to 61% over the past week, with one night over 60%, after the basement air dried out. The harvest will dry right here with the light off, since the AC Infinity 2×3 has a plant in it. Cover the bed while it dries.",
+   "stage": "Drying",
+   "startDate": "2026-12-17",
+   "status": "Cut on Dec 17, day 81 of flower, and hung in this tent to dry. It stays dark and closed, with the bed covered. The jar window is days 10 to 14: Dec 27 to 31.",
    "strain": "Kushberry Moonrocks",
    "updated": "2026-12-17",
-   "watch": "Trichomes decide the day, not the calendar. The colas stay as they lie until harvest. Fade at the back right is normal for late flower.",
-   "windowStart": "2026-12-15"
+   "watch": "Small stems that snap and do not bend mean it is ready to jar. This page tracks how much of the dry stays in range."
   },
   "2x3": {
    "wname": "Vivosun",
@@ -230,6 +221,22 @@
    "tent": "2x3",
    "title": "Top the Girl Scout Cookies in the Vivosun",
    "plain": "The new plant in the Vivosun gets topped, so it grows wide and not tall"
+  },
+  "e62": {
+   "date": "2026-12-24",
+   "detail": "Day 7 of the dry. Bend a small stem. If it bends, leave it. If it snaps, the jar day is close.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Snap test on the hanging harvest",
+   "plain": "The hanging harvest gets its first dryness check"
+  },
+  "e63": {
+   "date": "2026-12-27",
+   "detail": "Day 10. Jar when small stems snap, any day through Dec 31. Jars three quarters full. Weigh it as it goes in.",
+   "done": false,
+   "tent": "4x4",
+   "title": "Jar window opens for the Moonrocks",
+   "plain": "The dried harvest goes into jars to cure"
   }
  },
  "plants": {
@@ -260,10 +267,11 @@
   },
   "moonrocks-harvest": {
    "name": "Kushberry Moonrocks, the harvest",
-   "next": "Cut when the scope says so",
-   "note": "late flower, flipped Sep 27",
+   "next": "Jar when small stems snap, about Dec 27 to 31",
+   "note": "cut Dec 17 on day 81 of flower, drying in the 4×4",
    "order": 1,
-   "tent": "4x4"
+   "tent": "4x4",
+   "date": "2026-12-27"
   },
   "stardawg-1": {
    "date": "2027-01-01",
@@ -279,7 +287,7 @@
    "dryG": null,
    "experiment": null,
    "flip": "2026-09-27",
-   "harvest": null,
+   "harvest": "2026-12-17",
    "hours": 12,
    "n60": 23,
    "nNote": "Nov 14 to Dec 13, late flower. Target for the next run: 0",
@@ -493,7 +501,7 @@
      "tent": "seedlings"
     }
    ],
-   "updated": "2026-12-16"
+   "updated": "2026-12-17"
   },
   "seeds": {
    "checked": "2026-12-15",
