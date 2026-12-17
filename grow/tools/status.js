@@ -28,6 +28,6 @@ try{scripts.forEach(s=>vm.runInContext(s,ctx,{timeout:8000}))}catch(e){console.e
   const L=JSON.parse(fs.readFileSync(path.join(dir,'live.json'),'utf8'));
   if(!Array.isArray(rows)||!rows.length||rows.some(r=>!/^(green|yellow|red)$/.test(r.lvl))){console.error('status: no tents');process.exit(2)}
   const num=v=>typeof v==='number'&&isFinite(v)?v:null;
-  rows=rows.map(r=>({id:String(r.id),name:String(r.name).slice(0,24),lvl:r.lvl,line:String(r.line||'').slice(0,80),f:num(r.f),h:num(r.h)}));
+  rows=rows.map(r=>({id:String(r.id),name:String(r.name).slice(0,24),lvl:r.lvl,line:String(r.line||'').slice(0,80),f:num(r.f),h:num(r.h),lit:r.lit==='on'||r.lit==='off'?r.lit:null,st:String(r.st||'').slice(0,16),day:num(r.day)}));
   next=(Array.isArray(next)?next:[]).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>({d:e.d,t:String(e.t).slice(0,120)}));
   process.stdout.write(JSON.stringify({updated:L.updated||null,tents:rows,next}));clearTimeout(kill)})();
