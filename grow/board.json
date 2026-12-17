@@ -59,7 +59,7 @@
   "2x3": {
    "wname": "Vivosun",
    "dayOffset": 0,
-   "doNow": "Water it in: a slow ring around the stem. Check that the timer is on 18 hours.",
+   "doNow": "Water it in: a slow ring around the stem.",
    "endDate": "2026-12-30",
    "endLabel": "Flip",
    "experiment": "13-hour flowering day",
@@ -68,7 +68,7 @@
    "sqft": 5,
    "stage": "Veg",
    "startDate": "2026-12-16",
-   "status": "One Girl Scout Cookies planted in the bed on Dec 16, three days ahead of plan. It flips Wednesday Dec 30, two weeks after planting, onto a 13-hour flowering day: that is this tent's test. The tent is 63 inches tall, so a short veg keeps it under the light.",
+   "status": "One Girl Scout Cookies planted in the bed on Dec 16, three days ahead of plan. Light runs 6 am to midnight, 18 hours. It flips Wednesday Dec 30, two weeks after planting, onto a 13-hour flowering day: that is this tent's test. The tent is 63 inches tall, so a short veg keeps it under the light.",
    "strain": "Girl Scout Cookies",
    "tagline": "Girl Scout Cookies",
    "updated": "2026-12-16",
@@ -80,7 +80,9 @@
      "strain": "Girl Scout Cookies",
      "weeks": "8–10"
     }
-   ]
+   ],
+   "lightsOn": 6,
+   "lightsOff": 0
   },
   "aci632": {
    "wname": "AC 2×3",
