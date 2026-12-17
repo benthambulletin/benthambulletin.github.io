@@ -1552,7 +1552,7 @@ addEventListener('hashchange',()=>{lbClose();files=[];showDone=false;flash={};re
 window.__gardenStatus=()=>tents.filter(t=>t.group!=='jar').sort((a,b)=>(a.order??99)-(b.order??99)).map(t=>{const a=attention(t),k=stageKey(t),n=dayOf(t),r=latest(t.id),s=String(t.stage||'').split('·')[0].trim();
   return{id:t.id,name:t.wname||t.size||t.id,lvl:a.lvl,line:a.lvl==='green'?(s+(n!=null&&n>0&&(k==='early'||k==='late'||k==='veg')?', day '+n:'')):a.why[0],
     f:r&&r.f!=null&&Date.now()-r.t<864e5?Math.round(r.f):null,h:r&&r.h!=null&&Date.now()-r.t<864e5?Math.round(r.h):null,
-    lit:lightState(t),st:k==='early'||k==='late'?'Flower':k==='veg'?(/seed/i.test(s)?'Seedlings':'Veg'):k==='drying'?'Drying':k==='resting'?'Resting':s,day:n!=null&&n>0&&(k==='early'||k==='late'||k==='veg'||k==='drying')&&!/seed/i.test(s)?n:null}});
+    lit:lightState(t),ms:(()=>{const left=t.endDate?Math.max(0,dd(today(),t.endDate)):null;if(k==='early'||k==='late')return n!=null?'Day '+n:'Flower';if(k==='drying')return n!=null?'Dry d'+n:'Drying';if(/seed/i.test(s))return'Nursery';if(k==='veg')return left!=null&&/flip/i.test(t.endLabel||'')?'Flip '+left+'d':n!=null&&n>0?'Veg d'+n:'Veg';if(k==='resting')return left!=null?'Plant '+left+'d':'Resting';return s.slice(0,8)})(),st:k==='early'||k==='late'?'Flower':k==='veg'?(/seed/i.test(s)?'Seedlings':'Veg'):k==='drying'?'Drying':k==='resting'?'Resting':s,day:n!=null&&n>0&&(k==='early'||k==='late'||k==='veg'||k==='drying')&&!/seed/i.test(s)?n:null}});
 window.__gardenNext=()=>events.filter(e=>!e.done&&e.date&&e.date>=today()).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(0,3).map(e=>({d:e.date,t:String(e.title||e.plain||'')}));
 }
 </script>
