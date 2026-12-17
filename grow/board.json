@@ -130,7 +130,7 @@
   "seedlings": {
    "wname": "Tiny tent",
    "alwaysOn": true,
-   "doNow": "Plant the sprouted Stardawg seed a quarter inch deep, root down, and keep both seeds barely damp in the dome.",
+   "doNow": "Cover the white bit of stem at the soil line with a pinch of loose mix, and keep a clear cover over the seedling.",
    "msnl": [
     {
      "gsq": "46–56",
@@ -142,11 +142,11 @@
    "order": 4,
    "size": "2×2",
    "stage": "Seedlings · veg",
-   "status": "One Kushberry Moonrocks in veg. The Girl Scout Cookies moved to the Vivosun on Dec 16. The Stardawg seed planted Dec 7 was dug up on Dec 15 with a tail and replanted shallow. A second seed sprouted in the towel on Dec 16 with a quarter-inch root and is ready to plant. The light stays on around the clock on purpose, to keep the tent mild for germinating.",
+   "status": "One Kushberry Moonrocks in veg. A Stardawg seedling came up on Dec 17, seed leaves open and the shell off. A second Stardawg seed, sprouted in a towel, was planted on Dec 16 and is not up yet. The light stays on around the clock on purpose, to keep the tent mild for germinating.",
    "strain": "Kushberry Moonrocks",
-   "tagline": "Moonrocks, Stardawg seeds",
-   "updated": "2026-12-16",
-   "watch": "Humidity is high, which suits seeds and seedlings. The remaining Moonrocks is big for its pot and should not wait in it until January."
+   "tagline": "Moonrocks, Stardawg seedling",
+   "updated": "2026-12-17",
+   "watch": "The tent has been open and the air is dry for a seedling, so the cover matters. The remaining Moonrocks is big for its pot and should not wait in it until January."
   }
  },
  "events": {
@@ -269,7 +269,7 @@
    "date": "2027-01-01",
    "name": "Stardawg",
    "next": "Into the 4×4 once it is up",
-   "note": "the Dec 7 seed was dug up Dec 15 with a tail and replanted shallow; a second seed sprouted in the towel Dec 16",
+   "note": "one seedling up Dec 17; a second seed, sprouted in a towel, planted Dec 16",
    "order": 5,
    "tent": "seedlings"
   }
@@ -678,6 +678,11 @@
   "4x4-1217": {
    "tent": "4x4",
    "src": "photos/4x4-1217.jpg",
+   "d": "2026-12-17"
+  },
+  "seedlings-1217": {
+   "tent": "seedlings",
+   "src": "photos/seedlings-1217.jpg",
    "d": "2026-12-17"
   }
  },
