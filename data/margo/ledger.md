@@ -148,3 +148,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Margo call-out: Ariel — prove her lights never come down; send a picture.
 - Claire's call-out (wrestling): no answer, as expected.
 - New poll: when the presents get opened.
+
+## No. 177 · Fri Dec 18
+- Kaylani · Ask Margo: "chocolate chip was not one of your options so I had to pick the damn sugar cookie." Margo conceded the Dec 1 ballot had no chocolate chip; renewed the dare to bring a tin Christmas Day; threw back the Bills game turned off down 17 and the Jan. 6 lights.
+- Presents poll: Gregg A (one on the Eve, rest in the morning); Ariel, Kaylani, Leah B (all Christmas morning). Margo: Gregg gets socks a night early.
+- Margo call-out: Leah — Bills or Bears Saturday, and by how much.
+- New poll: real tree or fake.
