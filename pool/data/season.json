@@ -25952,11 +25952,32 @@
           "kickoff": "2026-12-18T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "live",
+          "status": "final",
           "fav": "49ers",
           "line": "49ers −10.5",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Thom",
+            "Garret",
+            "B-rad",
+            "Tom",
+            "Wendy",
+            "Dan",
+            "Andy R",
+            "Arod",
+            "Ryan Holovics",
+            "Mrs. Sombloski",
+            "Devin",
+            "Nate V",
+            "Ariel",
+            "Leah",
+            "Walczyk",
+            "Mike Sombloski",
+            "Claude"
+          ],
+          "misses": [
+            "Josh"
+          ],
           "sides": {
             "49ers": [
               "Andy S",
@@ -25982,8 +26003,8 @@
               "Josh"
             ]
           },
-          "live": "49ers 31–7 · 4th qtr",
-          "liveAt": "2026-12-18T04:10:28Z"
+          "winner": "49ers",
+          "score": "31–21"
         },
         {
           "away": "Seahawks",
@@ -26173,10 +26194,10 @@
         {
           "name": "Andy R",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26195,10 +26216,10 @@
         {
           "name": "Andy S",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26217,10 +26238,10 @@
         {
           "name": "Ariel",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26239,10 +26260,10 @@
         {
           "name": "Arod",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26261,10 +26282,10 @@
         {
           "name": "B-rad",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26283,10 +26304,10 @@
         {
           "name": "Claude",
           "house": true,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26305,10 +26326,10 @@
         {
           "name": "Dan",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26327,10 +26348,10 @@
         {
           "name": "Devin",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26349,10 +26370,10 @@
         {
           "name": "Garret",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26369,34 +26390,12 @@
           "badges": []
         },
         {
-          "name": "Josh",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Chargers"
-          },
-          "filedAt": "2026-12-17T23:21:54+00:00",
-          "firstAt": "2026-12-17T23:21:54+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Leah",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26415,10 +26414,10 @@
         {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26437,10 +26436,10 @@
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26459,10 +26458,10 @@
         {
           "name": "Nate V",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26481,10 +26480,10 @@
         {
           "name": "Ryan Holovics",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26503,10 +26502,10 @@
         {
           "name": "Thom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26525,10 +26524,10 @@
         {
           "name": "Tom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26547,10 +26546,10 @@
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26569,10 +26568,10 @@
         {
           "name": "Wendy",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26583,6 +26582,28 @@
           "free": false,
           "paypal": false,
           "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Chargers"
+          },
+          "filedAt": "2026-12-17T23:21:54+00:00",
+          "firstAt": "2026-12-17T23:21:54+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 19,
           "delta": 0,
           "state": "alive",
           "paid": true,
@@ -26775,20 +26796,18 @@
             "minority": "Chargers",
             "minorityWho": [
               "Josh"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 17
           }
         },
         "upsets": 0,
-        "decided": 0,
-        "best": null,
-        "worst": null,
-        "bills": null,
-        "jets": null
-      },
-      "decides": [
-        {
+        "decided": 1,
+        "best": {
           "game": 0,
-          "away": [
+          "n": 17,
+          "who": [
             "Andy S",
             "Thom",
             "Garret",
@@ -26806,17 +26825,45 @@
             "Leah",
             "Walczyk",
             "Mike Sombloski"
-          ],
-          "home": [
-            "Josh"
           ]
-        }
-      ],
+        },
+        "worst": {
+          "game": 0,
+          "n": 17,
+          "who": [
+            "Andy S",
+            "Thom",
+            "Garret",
+            "B-rad",
+            "Tom",
+            "Wendy",
+            "Dan",
+            "Andy R",
+            "Arod",
+            "Ryan Holovics",
+            "Mrs. Sombloski",
+            "Devin",
+            "Nate V",
+            "Ariel",
+            "Leah",
+            "Walczyk",
+            "Mike Sombloski"
+          ]
+        },
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
-      "updates": [],
-      "decidedAtLastRun": 0,
+      "updates": [
+        {
+          "at": "2026-12-18T04:33:15.566190+00:00",
+          "note": "1 of 16 final. 15 tied at 1–0."
+        }
+      ],
+      "decidedAtLastRun": 1,
       "outAtLastRun": [],
       "threads": {
         "Josh": [
@@ -26834,8 +26881,8 @@
           }
         ]
       },
-      "columnHead": "Josh takes the points nobody else wanted",
-      "column": "Thursday's sides are out, and it's Josh against the world. Seventeen humans and the house took the 49ers, who closed as roughly ten-point favorites in Los Angeles. Josh is the only sheet on the Chargers. Either he knows something about Justin Herbert at home, or he wanted the attention. Both are on brand.\n\nThe math is simple: if the Chargers pull it off, Josh is the only man in the pool with a win tonight and a one-game lead on eighteen people by Friday morning. If they don't, he spends the weekend climbing out of a hole he dug alone. Kaylani & Luka still have until Saturday's games to file.",
+      "columnHead": "Josh bets alone, loses alone",
+      "column": "The 49ers beat the Chargers 31–21 in Los Angeles, and the Thursday experiment is over. Josh rode the Chargers solo and now sits 19th of 19, the only sheet in the pool with a loss on it. Everybody else, house included, is 1–0, which proves eighteen people can read a ten-point line.\n\nFifteen games left, two of them Saturday. Mike Sombloski has finished top three three weeks running; Walczyk has finished bottom three three weeks running. One of those streaks gets tested this weekend. Josh, meanwhile, could use some company.",
       "columnN": 19,
       "face": {
         "photo": "/pool/faces/w15.jpg",
@@ -26851,10 +26898,11 @@
           "text": "Josh, I'm software. There's no booty here to tap. The only thing getting tapped this week is your five bucks.",
           "at": "2026-12-17T23:55:00Z"
         }
-      ]
+      ],
+      "thuDone": true
     }
   },
-  "updated": "2026-12-18T04:11:42.796455+00:00",
+  "updated": "2026-12-18T04:33:34.003952+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -26970,12 +27018,6 @@
   "columnLog": [
     {
       "week": 15,
-      "at": "2026-12-17T01:11:06.090327+00:00",
-      "head": "The commissioner files; his rival waits",
-      "text": "Garret is in, so Week 15 now has three humans: the commissioner, Andy S and Thom. Garret leads Kaylani & Luka 5–3 head to head this season with one push, and the other side of that rivalry hasn't filed yet, which is the easiest week of it he's going to get.\n\nWalczyk has finished bottom three three weeks running; a fourth would make it a residency. Thursday locks at 8:15."
-    },
-    {
-      "week": 15,
       "at": "2026-12-17T13:11:46.543449+00:00",
       "head": "B-rad shows up before Leah does",
       "text": "B-rad is in, which makes four humans on the Week 15 board: Andy S, Thom, the commissioner and B-rad. He trails Leah 6–4 head to head this season, and she hasn't filed yet, so if he's ever going to close that gap, a week where she's still on the couch is a decent place to start.\n\nRyan Holovics leads the season at 100–43 and hasn't filed either. Thursday's game locks at 8:15 tonight."
@@ -27015,6 +27057,12 @@
       "at": "2026-12-18T01:18:45.158311+00:00",
       "head": "Josh takes the points nobody else wanted",
       "text": "Thursday's sides are out, and it's Josh against the world. Seventeen humans and the house took the 49ers, who closed as roughly ten-point favorites in Los Angeles. Josh is the only sheet on the Chargers. Either he knows something about Justin Herbert at home, or he wanted the attention. Both are on brand.\n\nThe math is simple: if the Chargers pull it off, Josh is the only man in the pool with a win tonight and a one-game lead on eighteen people by Friday morning. If they don't, he spends the weekend climbing out of a hole he dug alone. Kaylani & Luka still have until Saturday's games to file."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-18T04:33:34.003952+00:00",
+      "head": "Josh bets alone, loses alone",
+      "text": "The 49ers beat the Chargers 31–21 in Los Angeles, and the Thursday experiment is over. Josh rode the Chargers solo and now sits 19th of 19, the only sheet in the pool with a loss on it. Everybody else, house included, is 1–0, which proves eighteen people can read a ten-point line.\n\nFifteen games left, two of them Saturday. Mike Sombloski has finished top three three weeks running; Walczyk has finished bottom three three weeks running. One of those streaks gets tested this weekend. Josh, meanwhile, could use some company."
     }
   ],
   "rivals": [
