@@ -26429,7 +26429,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -26451,7 +26451,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -26607,6 +26607,18 @@
       ],
       "payments": [
         {
+          "id": "manual-w15-andyr",
+          "amt": "5.00",
+          "who": "Andy R",
+          "status": "manual"
+        },
+        {
+          "id": "manual-w15-arod",
+          "amt": "5.00",
+          "who": "Arod",
+          "status": "manual"
+        },
+        {
           "id": "1a27c29dc9cf3c36",
           "at": "2026-12-16T00:04:07Z",
           "amt": "5.00",
@@ -26687,22 +26699,26 @@
           "told": null
         },
         {
-          "id": "manual-w15-andyr",
+          "id": "1a286dc06c641b08",
+          "at": "2026-12-18T01:54:55Z",
           "amt": "5.00",
-          "who": "Andy R",
-          "status": "manual"
+          "who": "Mrs. Sombloski",
+          "status": "ok",
+          "told": null
         },
         {
-          "id": "manual-w15-arod",
+          "id": "1a286dc06c641b08~1",
+          "at": "2026-12-18T01:54:55Z",
           "amt": "5.00",
-          "who": "Arod",
-          "status": "manual"
+          "who": "Mike Sombloski",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 65.0,
-      "paidN": 13,
+      "pot": 75.0,
+      "paidN": 15,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
@@ -26836,7 +26852,7 @@
       ]
     }
   },
-  "updated": "2026-12-18T01:18:45.158311+00:00",
+  "updated": "2026-12-18T01:57:07.760090+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -27038,6 +27054,7 @@
     ]
   },
   "acceptLate": [
-    "1a22802e68e0aecc"
+    "1a22802e68e0aecc",
+    "1a286dc06c641b08"
   ]
 }
