@@ -26187,7 +26187,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -26253,7 +26253,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -26685,12 +26685,24 @@
           "who": "Josh",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "manual-w15-andyr",
+          "amt": "5.00",
+          "who": "Andy R",
+          "status": "manual"
+        },
+        {
+          "id": "manual-w15-arod",
+          "amt": "5.00",
+          "who": "Arod",
+          "status": "manual"
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 55.0,
-      "paidN": 11,
+      "pot": 65.0,
+      "paidN": 13,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
