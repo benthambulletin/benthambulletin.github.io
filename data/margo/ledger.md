@@ -154,3 +154,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Presents poll: Gregg A (one on the Eve, rest in the morning); Ariel, Kaylani, Leah B (all Christmas morning). Margo: Gregg gets socks a night early.
 - Margo call-out: Leah — Bills or Bears Saturday, and by how much.
 - New poll: real tree or fake.
+
+## No. 178 · Sat Dec 19
+- Kaylani · Ask Margo: "Haha you're good Margo. I'm writing in my answer for the Christmas dinner I like chicken parm with pasta." Margo: second write-in in two days (chocolate chip, now chicken parm); "you don't vote, you file amendments"; one free pass, used.
+- Christmas dinner poll: Gregg A (ham), Tommy C (roast beef or prime rib); Kaylani write-in chicken parm.
+- Margo call-out: Joanne — making it to the end of the Bills–Bears game or not.
+- Leah's call-out (Bills or Bears, by how much): no answer by build.
+- New poll: where are you watching tonight's game.
