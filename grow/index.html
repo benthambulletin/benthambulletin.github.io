@@ -634,7 +634,7 @@ function attention(t){const R=[],Y=[],td=today(),g=guideOf(t),r=latest(t.id),age
   if(fresh&&r.f!=null){const tg=tempGoal(t,r.t);
     if(grow&&(r.f>85||r.f<60))R.push('Temp '+Math.round(r.f)+'°');
     else if(dry&&tg&&(r.f>tg[1]+5||r.f<tg[0]-5))R.push('Temp '+Math.round(r.f)+'°, goal '+rng(tg));
-    else if(dry&&tg&&(r.f>tg[1]+1||r.f<tg[0]-1))Y.push('Temp '+Math.round(r.f)+'°, goal '+rng(tg))}
+    else if(dry&&tg&&(r.f>tg[1]+3||r.f<tg[0]-3))Y.push('Temp '+Math.round(r.f)+'°, goal '+rng(tg))}
   if(fresh&&r.h!=null&&g&&g.rh){const o=r.h-g.rh[1],u=g.rh[0]-r.h,lab='Humidity '+Math.round(r.h)+'%, goal '+rng(g.rh);
     const seed=/seed/i.test(t.stage||'');
     if(seed){if(r.h>=95)Y.push(lab);else if(u>5)Y.push(lab)}
