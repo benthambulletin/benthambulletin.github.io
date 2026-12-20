@@ -73,11 +73,11 @@ def christmas(html, date):
     .wband .orn{{display:none}}
     .xscene{{display:block;width:calc(100% + 2.2rem);margin:.6rem -1.1rem 0;height:auto}}
     .wband{{overflow:visible!important}}
-    .xtag{{pointer-events:none;font-size:14px;position:absolute;right:.9rem;bottom:1.1rem;z-index:3;transform:rotate(6deg);transform-origin:50% 0}}
+    .xtag{{pointer-events:none;font-size:22px;position:absolute;right:.7rem;bottom:.6rem;z-index:3;transform:rotate(6deg);transform-origin:50% 0}}
     .xstring{{display:block;width:18px;height:30px;margin:0 auto -4px}}
     .xtagbody{{background:{PAPER};border:2px solid {RED};padding:.4rem .6rem .45rem;text-align:center;box-shadow:0 2px 0 rgba(20,33,61,.25);clip-path:polygon(14% 0,86% 0,100% 16%,100% 100%,0 100%,0 16%);position:relative}}
     .xtagbody:before{{content:"";position:absolute;left:50%;top:.3rem;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;border:1.5px solid {RED};background:{INK}}}
-    .xtagbody .n{{font-family:'PF';font-weight:800;font-size:1.7rem;line-height:1;color:{RED};margin-top:.55rem}}
+    .xtagbody .n{{font-family:'PF';font-weight:800;font-size:2rem;line-height:1;color:{RED};margin-top:.55rem}}
     .xtagbody .t{{font-family:'PFI';font-style:italic;font-size:.74rem;line-height:1.15;color:{INK};max-width:5.4rem}}
     @keyframes blink{{0%,100%{{opacity:1}}50%{{opacity:.2}}}}
     .blink{{animation:blink 3.2s ease-in-out infinite}}
