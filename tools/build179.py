@@ -41,7 +41,7 @@ LS4=open(S+'data/spotlight/lake-school-4.html').read()
 fam="""<h2 class="sec">Family Today</h2>
 <div class="alert">&#127881; <b>Fifty years, Gregg.</b></div>
 <div class="fam"><b>Gregg writes:</b> &ldquo;December 20th is the 50th anniversary of my first day of work at the Dunkirk Steam Station for Niagara Mohawk. My first walk-through was absolutely awesome. I started as a janitor, and nine years later I achieved the Chief Operator&rsquo;s position. It&rsquo;s hard to say how grateful I was and am for the job that gave us almost everything.&rdquo;
-<p style="margin:.5rem 0 0"><b>Margo:</b> Janitor to chief operator in nine years. Most people can&rsquo;t get promoted from the couch to the kitchen in nine years. Fifty years ago today, Gregg. The whole family owes that plant a thank-you card, and you a beer.</p></div>
+<p style="margin:.5rem 0 0"><b>Margo:</b> Janitor to chief operator in nine years. Most people can&rsquo;t get promoted from the couch to the kitchen in nine years. Fifty years ago today, Gregg. The whole family owes that plant a thank-you card, and you an NA beer.</p></div>
 """
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Yesterday, where you watched the game:</b> on my own couch 3 (Ariel, Gregg, Kaylani). Somebody else&rsquo;s house, a bar, the stadium: zero.</p>
