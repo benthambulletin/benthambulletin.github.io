@@ -400,9 +400,9 @@ def shell(title, body, og_image=None, desc="A daily almanac for the family", too
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">{og}
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/assets/style.css?v={CSSV}">
-<link rel="icon" href="/assets/favicon.svg">
+<link rel="icon" href="/assets/favicon.svg?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bulletin"><meta name="theme-color" content="#24170c"></head><body><div class="page">
 {place_tools(body, (TOOLS.replace('id="bb-read"', f'id="bb-read" data-audio="{audio}"') if audio else TOOLS)) if tools else body}
@@ -664,8 +664,9 @@ def build(edition):
 <div class="nav"><a href="/archive/">&larr; Archive</a><span></span><a href="/">Today's paper &rarr;</a></div>"""
     open(os.path.join(SITE,'album','index.html'),'w').write(shell('The Bentham Bulletin · The Family Album', albbody, covers[0]['plate']))
     open(os.path.join(SITE,'assets','favicon.svg'),'w').write(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f5e9bc"/>'
-      '<text x="32" y="46" font-family="Georgia,serif" font-weight="700" font-size="40" text-anchor="middle" fill="#c8302f">B</text></svg>')
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#14213d"/>'
+      '<rect x="9" y="8" width="46" height="2" fill="#f4efe2"/><rect x="9" y="54" width="46" height="2" fill="#f4efe2"/>'
+      '<text x="32" y="49" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="44" text-anchor="middle" fill="#f4efe2">B</text></svg>')
     return slug
 
 if __name__ == '__main__':
