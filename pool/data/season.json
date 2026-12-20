@@ -26069,11 +26069,32 @@
           "kickoff": "2026-12-20T01:20:00Z",
           "when": "Sat 8:20 PM",
           "tv": "CBS",
-          "status": "live",
+          "status": "final",
           "fav": "Bills",
           "line": "Bills −2.5",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Garret",
+            "B-rad",
+            "Tom",
+            "Wendy",
+            "Dan",
+            "Arod",
+            "Mrs. Sombloski",
+            "Devin",
+            "Nate V",
+            "Ariel",
+            "Leah",
+            "Walczyk",
+            "Mike Sombloski",
+            "Claude"
+          ],
+          "misses": [
+            "Thom",
+            "Andy R",
+            "Ryan Holovics",
+            "Josh"
+          ],
           "sides": {
             "Bears": [
               "Thom",
@@ -26098,7 +26119,9 @@
               "Mike Sombloski",
               "Claude"
             ]
-          }
+          },
+          "winner": "Bills",
+          "score": "34–28"
         },
         {
           "away": "Bengals",
@@ -26261,36 +26284,12 @@
       ],
       "players": [
         {
-          "name": "Andy R",
-          "house": false,
-          "correct": 2,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bears"
-          },
-          "filedAt": "2026-12-17T22:17:42+00:00",
-          "firstAt": "2026-12-17T22:17:42+00:00",
-          "free": false,
-          "paypal": true,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Andy S",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26306,15 +26305,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Ariel",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26330,15 +26334,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Arod",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26354,15 +26363,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "B-rad",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26378,15 +26392,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Claude",
           "house": true,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26402,15 +26421,20 @@
           "delta": 0,
           "state": "house",
           "paid": false,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Dan",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26426,15 +26450,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Devin",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26450,15 +26479,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Garret",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26474,15 +26508,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Leah",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26498,15 +26537,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26522,15 +26566,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26546,15 +26595,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Nate V",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26570,63 +26624,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
-        },
-        {
-          "name": "Ryan Holovics",
-          "house": false,
-          "correct": 2,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bears"
-          },
-          "filedAt": "2026-12-17T22:21:18+00:00",
-          "firstAt": "2026-12-17T22:21:18+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": false,
-          "badges": []
-        },
-        {
-          "name": "Thom",
-          "house": false,
-          "correct": 2,
-          "missed": 0,
-          "void": 0,
-          "remaining": 14,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bears"
-          },
-          "filedAt": "2026-12-16T15:17:58+00:00",
-          "firstAt": "2026-12-16T15:17:58+00:00",
-          "free": true,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": false,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Tom",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26642,15 +26653,20 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
         },
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26671,10 +26687,10 @@
         {
           "name": "Wendy",
           "house": false,
-          "correct": 2,
+          "correct": 3,
           "missed": 0,
           "void": 0,
-          "remaining": 14,
+          "remaining": 13,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -26690,16 +26706,108 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "crown",
+              "note": "leading the week"
+            }
+          ]
+        },
+        {
+          "name": "Andy R",
+          "house": false,
+          "correct": 2,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bears"
+          },
+          "filedAt": "2026-12-17T22:17:42+00:00",
+          "firstAt": "2026-12-17T22:17:42+00:00",
+          "free": false,
+          "paypal": true,
+          "rank": 16,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 2–3"
+            }
+          ]
+        },
+        {
+          "name": "Ryan Holovics",
+          "house": false,
+          "correct": 2,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bears"
+          },
+          "filedAt": "2026-12-17T22:21:18+00:00",
+          "firstAt": "2026-12-17T22:21:18+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 16,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 2–3"
+            }
+          ]
+        },
+        {
+          "name": "Thom",
+          "house": false,
+          "correct": 2,
+          "missed": 1,
+          "void": 0,
+          "remaining": 13,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bears"
+          },
+          "filedAt": "2026-12-16T15:17:58+00:00",
+          "firstAt": "2026-12-16T15:17:58+00:00",
+          "free": true,
+          "paypal": false,
+          "rank": 16,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 2–3"
+            }
+          ]
         },
         {
           "name": "Josh",
           "house": false,
           "correct": 1,
-          "missed": 1,
+          "missed": 2,
           "void": 0,
-          "remaining": 14,
-          "max": 15,
+          "remaining": 13,
+          "max": 14,
           "tb": null,
           "sheet": {
             "0": "Chargers",
@@ -26714,7 +26822,16 @@
           "delta": 0,
           "state": "alive",
           "paid": true,
-          "badges": []
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 1–3"
+            },
+            {
+              "id": "cellar",
+              "note": "last place this week"
+            }
+          ]
         }
       ],
       "trash": [
@@ -26926,25 +27043,25 @@
               "Andy R",
               "Ryan Holovics",
               "Josh"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 14
           }
         },
         "upsets": 0,
-        "decided": 2,
+        "decided": 3,
         "best": {
-          "game": 0,
-          "n": 17,
+          "game": 2,
+          "n": 14,
           "who": [
             "Andy S",
-            "Thom",
             "Garret",
             "B-rad",
             "Tom",
             "Wendy",
             "Dan",
-            "Andy R",
             "Arod",
-            "Ryan Holovics",
             "Mrs. Sombloski",
             "Devin",
             "Nate V",
@@ -26955,19 +27072,16 @@
           ]
         },
         "worst": {
-          "game": 0,
-          "n": 17,
+          "game": 2,
+          "n": 14,
           "who": [
             "Andy S",
-            "Thom",
             "Garret",
             "B-rad",
             "Tom",
             "Wendy",
             "Dan",
-            "Andy R",
             "Arod",
-            "Ryan Holovics",
             "Mrs. Sombloski",
             "Devin",
             "Nate V",
@@ -26977,36 +27091,15 @@
             "Mike Sombloski"
           ]
         },
-        "bills": null,
+        "bills": {
+          "game": 2,
+          "right": 14,
+          "wrong": 4,
+          "won": true
+        },
         "jets": null
       },
-      "decides": [
-        {
-          "game": 2,
-          "away": [
-            "Thom",
-            "Andy R",
-            "Ryan Holovics",
-            "Josh"
-          ],
-          "home": [
-            "Andy S",
-            "Garret",
-            "B-rad",
-            "Tom",
-            "Wendy",
-            "Dan",
-            "Arod",
-            "Mrs. Sombloski",
-            "Devin",
-            "Nate V",
-            "Ariel",
-            "Leah",
-            "Walczyk",
-            "Mike Sombloski"
-          ]
-        }
-      ],
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -27018,9 +27111,13 @@
         {
           "at": "2026-12-20T01:10:55.976053+00:00",
           "note": "2 of 16 final. 15 tied at 2–0."
+        },
+        {
+          "at": "2026-12-20T13:17:06.924869+00:00",
+          "note": "3 of 16 final. 14 tied at 3–0."
         }
       ],
-      "decidedAtLastRun": 2,
+      "decidedAtLastRun": 3,
       "outAtLastRun": [],
       "threads": {
         "Josh": [
@@ -27038,8 +27135,8 @@
           }
         ]
       },
-      "columnHead": "Saturday doubleheader, and Walczyk needs it",
-      "column": "Two games today: Seahawks at Eagles at 5, Bears at Bills at 8:20. Walczyk has finished bottom three three weeks running and sits 80–66 for the season, so a clean Saturday is the cheapest rescue on offer. Mike Sombloski is headed the other way, top three three weeks running, and nobody has shoved him out yet.\n\nElsewhere in the family feuds: Leah leads B-rad 6–4 head to head, and Andy R and Arod are dead level at 4–4 with three weeks split. Somebody blinks by Monday.",
+      "columnHead": "Four took the Bears. Four paid for it.",
+      "column": "Bills 34, Bears 28, and the Bears caucus of Thom, Andy R, Ryan Holovics and Josh spent Saturday night learning what a home favorite is. Fifteen sheets sit 3–0, the house among them. Ryan Holovics, owner of the season's best record at 100–43, now trails fourteen humans he usually laps.\n\nArod and Andy R entered the week tied 4–4 head to head. Arod took Buffalo, Andy R didn't, and he has to find that game somewhere in today's thirteen. Josh is 1–2 and alone in 19th again. Eight games kick at 1:00.",
       "columnN": 19,
       "face": {
         "photo": "/pool/faces/w15.jpg",
@@ -27059,7 +27156,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-20T01:22:49.546297+00:00",
+  "updated": "2026-12-20T13:17:37.265014+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -27175,12 +27272,6 @@
   "columnLog": [
     {
       "week": 15,
-      "at": "2026-12-17T21:11:46.091304+00:00",
-      "head": "The champ files for a second helping",
-      "text": "Wendy is in, so last week's champion is back to defend the $80 against five other humans and the house. Repeating is not unheard of in this pool: Josh won Weeks 10 and 11, and Ryan Holovics strung together three straight in Weeks 5 through 7. Nobody else has managed it, and the room would very much like Wendy to stay in that crowd.\n\nThursday's game locks at 8:15 tonight."
-    },
-    {
-      "week": 15,
       "at": "2026-12-17T22:11:39.335202+00:00",
       "head": "Dan files, still chasing his first week",
       "text": "Dan is in, which makes six humans and the house on the Week 15 board. He has filed every week since Week 4, sits at 100–59 for the season, and has exactly zero weekly wins to show for it. Eleven straight tries, no money. That is not a slump, that is a lifestyle.\n\nWendy is still the one holding the belt from last week. Thursday's game locks at 8:15 tonight."
@@ -27220,6 +27311,12 @@
       "at": "2026-12-19T18:11:00.353673+00:00",
       "head": "Saturday doubleheader, and Walczyk needs it",
       "text": "Two games today: Seahawks at Eagles at 5, Bears at Bills at 8:20. Walczyk has finished bottom three three weeks running and sits 80–66 for the season, so a clean Saturday is the cheapest rescue on offer. Mike Sombloski is headed the other way, top three three weeks running, and nobody has shoved him out yet.\n\nElsewhere in the family feuds: Leah leads B-rad 6–4 head to head, and Andy R and Arod are dead level at 4–4 with three weeks split. Somebody blinks by Monday."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-20T13:17:37.265014+00:00",
+      "head": "Four took the Bears. Four paid for it.",
+      "text": "Bills 34, Bears 28, and the Bears caucus of Thom, Andy R, Ryan Holovics and Josh spent Saturday night learning what a home favorite is. Fifteen sheets sit 3–0, the house among them. Ryan Holovics, owner of the season's best record at 100–43, now trails fourteen humans he usually laps.\n\nArod and Andy R entered the week tied 4–4 head to head. Arod took Buffalo, Andy R didn't, and he has to find that game somewhere in today's thirteen. Josh is 1–2 and alone in 19th again. Eight games kick at 1:00."
     }
   ],
   "rivals": [
