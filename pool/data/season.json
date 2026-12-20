@@ -26575,24 +26575,72 @@
           "home": "Raiders",
           "kickoff": "2026-12-20T21:25:00Z",
           "when": "Sun 4:25 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Broncos",
           "line": "Broncos −5.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Broncos": [
+              "Andy S",
+              "Thom",
+              "B-rad",
+              "Tom",
+              "Wendy",
+              "Dan",
+              "Andy R",
+              "Ryan Holovics",
+              "Mrs. Sombloski",
+              "Devin",
+              "Nate V",
+              "Ariel",
+              "Walczyk",
+              "Josh",
+              "Claude"
+            ],
+            "Raiders": [
+              "Garret",
+              "Arod",
+              "Leah",
+              "Mike Sombloski"
+            ]
+          }
         },
         {
           "away": "Cowboys",
           "home": "Rams",
           "kickoff": "2026-12-20T21:25:00Z",
           "when": "Sun 4:25 PM",
-          "status": "sealed",
+          "status": "live",
           "fav": "Rams",
           "line": "Rams −4.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Cowboys": [
+              "B-rad",
+              "Andy R",
+              "Ryan Holovics",
+              "Mike Sombloski"
+            ],
+            "Rams": [
+              "Andy S",
+              "Thom",
+              "Garret",
+              "Tom",
+              "Wendy",
+              "Dan",
+              "Arod",
+              "Mrs. Sombloski",
+              "Devin",
+              "Nate V",
+              "Ariel",
+              "Leah",
+              "Walczyk",
+              "Josh",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Lions",
@@ -26643,7 +26691,9 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Raiders",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T22:17:45+00:00",
           "firstAt": "2026-12-17T22:17:45+00:00",
@@ -26681,7 +26731,9 @@
             "8": "Ravens",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T21:46:40+00:00",
           "firstAt": "2026-12-17T21:46:40+00:00",
@@ -26719,7 +26771,9 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Raiders",
+            "13": "Cowboys"
           },
           "filedAt": "2026-12-18T00:09:46+00:00",
           "firstAt": "2026-12-18T00:09:46+00:00",
@@ -26757,7 +26811,9 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T22:27:45+00:00",
           "firstAt": "2026-12-17T22:27:45+00:00",
@@ -26795,7 +26851,9 @@
             "8": "Steelers",
             "9": "Saints",
             "10": "Falcons",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Broncos",
+            "13": "Cowboys"
           },
           "filedAt": "2026-12-17T04:45:19+00:00",
           "firstAt": "2026-12-17T04:45:19+00:00",
@@ -26828,7 +26886,9 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-15T09:00:56+00:00",
           "firstAt": "2026-12-15T09:00:56+00:00",
@@ -26861,7 +26921,9 @@
             "8": "Steelers",
             "9": "Saints",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Raiders",
+            "13": "Rams"
           },
           "filedAt": "2026-12-16T18:32:47+00:00",
           "firstAt": "2026-12-16T18:32:47+00:00",
@@ -26894,7 +26956,9 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T13:39:26+00:00",
           "firstAt": "2026-12-17T13:39:26+00:00",
@@ -26927,7 +26991,9 @@
             "8": "Ravens",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T23:01:26+00:00",
           "firstAt": "2026-12-17T23:01:26+00:00",
@@ -26936,7 +27002,7 @@
           "rank": 5,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -26960,14 +27026,16 @@
             "8": "Ravens",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Raiders",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T22:44:42+00:00",
           "firstAt": "2026-12-17T22:44:42+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": -5,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -26998,14 +27066,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T22:43:04+00:00",
           "firstAt": "2026-12-17T22:43:04+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": 2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27036,14 +27106,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Cowboys"
           },
           "filedAt": "2026-12-17T22:21:18+00:00",
           "firstAt": "2026-12-17T22:21:18+00:00",
           "free": false,
           "paypal": false,
           "rank": 10,
-          "delta": 2,
+          "delta": 0,
           "state": "alive",
           "paid": false,
           "badges": [
@@ -27074,14 +27146,16 @@
             "8": "Ravens",
             "9": "Buccaneers",
             "10": "Falcons",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-16T15:17:58+00:00",
           "firstAt": "2026-12-16T15:17:58+00:00",
           "free": true,
           "paypal": false,
           "rank": 10,
-          "delta": -5,
+          "delta": 0,
           "state": "alive",
           "paid": false,
           "badges": [
@@ -27112,14 +27186,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Cowboys"
           },
           "filedAt": "2026-12-17T22:17:42+00:00",
           "firstAt": "2026-12-17T22:17:42+00:00",
           "free": false,
           "paypal": true,
           "rank": 14,
-          "delta": 4,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27154,14 +27230,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-15T23:57:14+00:00",
           "firstAt": "2026-12-15T23:57:14+00:00",
           "free": false,
           "paypal": false,
           "rank": 14,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27196,14 +27274,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T22:44:35+00:00",
           "firstAt": "2026-12-17T22:44:35+00:00",
           "free": false,
           "paypal": false,
           "rank": 14,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27238,14 +27318,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets"
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T22:27:56+00:00",
           "firstAt": "2026-12-17T22:27:56+00:00",
           "free": false,
           "paypal": false,
           "rank": 14,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27280,14 +27362,16 @@
             "8": "Ravens",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T23:21:54+00:00",
           "firstAt": "2026-12-17T23:21:54+00:00",
           "free": false,
           "paypal": false,
           "rank": 14,
-          "delta": 4,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27322,14 +27406,16 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Cardinals"
+            "11": "Cardinals",
+            "12": "Broncos",
+            "13": "Rams"
           },
           "filedAt": "2026-12-17T20:22:07+00:00",
           "firstAt": "2026-12-17T20:22:07+00:00",
           "free": false,
           "paypal": false,
           "rank": 14,
-          "delta": -2,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -27470,12 +27556,20 @@
           "who": "Mike Sombloski",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2955446fe2bd4c",
+          "at": "2026-12-20T21:20:57Z",
+          "amt": "5.00",
+          "who": "Walczyk",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-18T01:15:00Z",
-      "pot": 75.0,
-      "paidN": 15,
+      "pot": 80.0,
+      "paidN": 16,
       "opensAt": "2026-12-15T09:00:56Z",
       "housePicks": {
         "trash": "Sixteen games, two of them on a Saturday, and the house still has to work Christmas week.",
@@ -27683,6 +27777,28 @@
               "Josh",
               "Mike Sombloski"
             ]
+          },
+          "12": {
+            "away": 14,
+            "home": 4,
+            "minority": "Raiders",
+            "minorityWho": [
+              "Garret",
+              "Arod",
+              "Leah",
+              "Mike Sombloski"
+            ]
+          },
+          "13": {
+            "away": 4,
+            "home": 14,
+            "minority": "Cowboys",
+            "minorityWho": [
+              "B-rad",
+              "Andy R",
+              "Ryan Holovics",
+              "Mike Sombloski"
+            ]
           }
         },
         "upsets": 3,
@@ -27788,27 +27904,27 @@
           ]
         },
         {
-          "game": 9,
+          "game": 12,
           "away": [
-            "Garret",
-            "B-rad"
-          ],
-          "home": [
             "Andy S",
             "Thom",
+            "B-rad",
             "Tom",
             "Wendy",
             "Dan",
             "Andy R",
-            "Arod",
             "Ryan Holovics",
             "Mrs. Sombloski",
             "Devin",
             "Nate V",
             "Ariel",
-            "Leah",
             "Walczyk",
-            "Josh",
+            "Josh"
+          ],
+          "home": [
+            "Garret",
+            "Arod",
+            "Leah",
             "Mike Sombloski"
           ]
         }
@@ -27877,7 +27993,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-20T21:11:38.189736+00:00",
+  "updated": "2026-12-20T21:26:00.857386+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -28080,6 +28196,7 @@
   },
   "acceptLate": [
     "1a22802e68e0aecc",
-    "1a286dc06c641b08"
+    "1a286dc06c641b08",
+    "1a2955446fe2bd4c"
   ]
 }
