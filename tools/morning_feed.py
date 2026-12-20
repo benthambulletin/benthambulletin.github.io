@@ -90,7 +90,7 @@ def forecasts():
             t = {"issued": fc.get("updateTime") or fc.get("generatedAt"),
                  "periods": [{"name": p["name"], "temp": p["temperature"], "wind": f'{p.get("windDirection","")} {p.get("windSpeed","")}'.strip(),
                               "pop": (p.get("probabilityOfPrecipitation") or {}).get("value"),
-                              "short": p["shortForecast"], "detail": p["detailedForecast"]} for p in fc["periods"][:10]]}
+                              "short": p["shortForecast"], "detail": p["detailedForecast"]} for p in fc["periods"][:14]]}
             try:
                 feats = json.loads(get(pt["observationStations"]))["features"]
                 st = feats[0]["properties"]["stationIdentifier"]
@@ -385,7 +385,7 @@ def travel_forecasts(out):
             fc = json.loads(get(pt["forecast"]))["properties"]
             out["travel"][t["place"]] = {"who": t["who"], "start": t["start"], "end": t.get("end"),
                 "periods": [{"name": p["name"], "temp": p["temperature"], "pop": (p.get("probabilityOfPrecipitation") or {}).get("value"),
-                             "short": p["shortForecast"], "detail": p["detailedForecast"]} for p in fc["periods"][:10]]}
+                             "short": p["shortForecast"], "detail": p["detailedForecast"]} for p in fc["periods"][:14]]}
         except Exception as e:
             out["errors"].append(f"travel {t.get('place')}: {e}")
 
