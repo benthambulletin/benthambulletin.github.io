@@ -11,6 +11,9 @@ Upcoming Sunday Spotlight topics, in order. Garret approves, strikes or reorders
 - [ ] **Sun Nov 22 — What Thanksgiving dinner costs this year, and why.** Named in No. 144's Week Ahead. The Farm Bureau's annual survey, grocery prices, turkey supply; what's cheaper and what isn't.
 - [x] **Sun Nov 15 — This winter's heating bill.** (No. 144) National Grid and NYSEG rates, what's changed, and the cheapest things that actually lower a bill.
 
+- [ ] **Sun Dec 20 — Measles in western New York, and what the MMR shot does.** (Garret: "Measles." / Margo on RFK Jr.) Draft data/spotlight/measles.html.
+- [ ] **Sun Dec 27 — What changes on Jan. 1.** New New York laws, minimum wage, rates and fees that start with the new year; what it means for this family.
+
 ## Done
 
 - Sep 13 — The week in AI. · Sep 20 — What a reassessment does to your tax bill. · Sep 27 — The seed deadline (No. 95).

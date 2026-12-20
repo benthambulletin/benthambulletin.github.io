@@ -34,3 +34,8 @@ Verified Thu night: CDC data page (7,828 as of Dec 10; 47 jurisdictions; 44 outb
 Not verified (left out): post-exposure MMR/immune globulin timing (CDC page failed), symptom list, NY State count, Chautauqua 2026 cases.
 Requests rule: nothing about any family member's health or vaccine status — no Luka line.
 Sat prep: recheck CDC count (weekly update Wed) and Erie page; swap numbers and dates; fix "adult".
+
+## Sat Dec 19 prep recheck
+- CDC page (verbatim via fetch): "As of December 17, 2026, 9,210 confirmed* measles cases were reported in the United States in 2026." Deaths table: 22. 47 jurisdictions reported 9,191; 19 among international visitors. 96% outbreak-associated (8,868); 44 new outbreaks. Updated draft from 7,828/17.
+- Erie County page (updated 12/14 8:39 a.m.): still four 2026 cases. Exposures: Williamsville urgent care and pediatric dentistry Dec 8 (watch to Dec 29); Golisano ED Dec 9 (to Dec 30) and Dec 10 (to Dec 31). Updated draft.
+- Recheck both at 5:35 Sunday (CDC updates Wednesdays, so no change expected).
