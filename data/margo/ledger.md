@@ -161,3 +161,12 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Margo call-out: Joanne — making it to the end of the Bills–Bears game or not.
 - Leah's call-out (Bills or Bears, by how much): no answer by build.
 - New poll: where are you watching tonight's game.
+
+## No. 179 · Sun Dec 20
+- Gregg · family form: 50th anniversary of his first day at the Dunkirk Steam Station for Niagara Mohawk; started as a janitor, Chief Operator nine years later; "the job that gave us almost everything." Ran in Family Today with a banner; Margo: "janitor to chief operator in nine years."
+- Sunday Question (best Christmas present as a kid): Gregg, Sears Silvertone electric guitar at 14; Kaylani, a Barbie Jeep she could drive. Margo: "a guitar and a getaway car."
+- Ariel · Ask Margo: "What are your Christmas plans?" Margo: radar, Pall Malls, first Bentham to ask in 41 years, "sweet or a trap."
+- Kaylani · Ask Margo: asked for a solstice/old-world traditions article; Margo: Monday; "you're an assignment editor" (third request in four days).
+- Poll (where watching): Ariel, Gregg, Kaylani all on their own couches.
+- Margo call-out: Tommy — what he's bringing to Dunkirk on Christmas Eve.
+- Joanne's call-out (Sat, end of the game?): no answer by build.
