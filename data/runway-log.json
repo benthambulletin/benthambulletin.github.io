@@ -5468,5 +5468,17 @@
   "wake_dev_min": 1,
   "bb_high": 83,
   "stress_yday": 32.0
+ },
+ {
+  "date": "2026-12-21",
+  "score": 5,
+  "flags": [
+   "Body Battery low",
+   "stress elevated yesterday",
+   "short night"
+  ],
+  "wake_dev_min": -2,
+  "bb_high": 67,
+  "stress_yday": 38.0
  }
 ]
