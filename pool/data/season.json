@@ -26579,11 +26579,32 @@
           "home": "Cardinals",
           "kickoff": "2026-12-20T21:05:00Z",
           "when": "Sun 4:05 PM",
-          "status": "live",
+          "status": "final",
           "fav": "Jets",
           "line": "Jets −3.5",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Garret",
+            "Tom",
+            "Dan",
+            "Andy R",
+            "Ryan Holovics",
+            "Devin",
+            "Nate V",
+            "Ariel",
+            "Walczyk",
+            "Claude"
+          ],
+          "misses": [
+            "Thom",
+            "B-rad",
+            "Wendy",
+            "Arod",
+            "Mrs. Sombloski",
+            "Leah",
+            "Josh",
+            "Mike Sombloski"
+          ],
           "sides": {
             "Jets": [
               "Andy S",
@@ -26609,19 +26630,40 @@
               "Mike Sombloski"
             ]
           },
-          "live": "Jets 35–14 · 4th qtr",
-          "liveAt": "2026-12-21T00:10:54Z"
+          "winner": "Jets",
+          "score": "35–14"
         },
         {
           "away": "Broncos",
           "home": "Raiders",
           "kickoff": "2026-12-20T21:25:00Z",
           "when": "Sun 4:25 PM",
-          "status": "live",
+          "status": "final",
           "fav": "Broncos",
           "line": "Broncos −5.5",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Thom",
+            "B-rad",
+            "Tom",
+            "Wendy",
+            "Dan",
+            "Andy R",
+            "Ryan Holovics",
+            "Mrs. Sombloski",
+            "Devin",
+            "Nate V",
+            "Ariel",
+            "Walczyk",
+            "Josh",
+            "Claude"
+          ],
+          "misses": [
+            "Garret",
+            "Arod",
+            "Leah",
+            "Mike Sombloski"
+          ],
           "sides": {
             "Broncos": [
               "Andy S",
@@ -26647,19 +26689,40 @@
               "Mike Sombloski"
             ]
           },
-          "live": "Raiders 30–24 · 4th qtr",
-          "liveAt": "2026-12-21T00:10:54Z"
+          "winner": "Broncos",
+          "score": "31–30"
         },
         {
           "away": "Cowboys",
           "home": "Rams",
           "kickoff": "2026-12-20T21:25:00Z",
           "when": "Sun 4:25 PM",
-          "status": "live",
+          "status": "final",
           "fav": "Rams",
           "line": "Rams −4.5",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Thom",
+            "Garret",
+            "Tom",
+            "Wendy",
+            "Dan",
+            "Arod",
+            "Mrs. Sombloski",
+            "Devin",
+            "Nate V",
+            "Ariel",
+            "Leah",
+            "Walczyk",
+            "Josh",
+            "Claude"
+          ],
+          "misses": [
+            "B-rad",
+            "Andy R",
+            "Ryan Holovics",
+            "Mike Sombloski"
+          ],
           "sides": {
             "Cowboys": [
               "B-rad",
@@ -26685,8 +26748,8 @@
               "Claude"
             ]
           },
-          "live": "Rams 30–23 · 4th qtr",
-          "liveAt": "2026-12-21T00:10:54Z"
+          "winner": "Rams",
+          "score": "30–23"
         },
         {
           "away": "Lions",
@@ -26719,10 +26782,10 @@
         {
           "name": "Dan",
           "house": false,
-          "correct": 8,
+          "correct": 11,
           "missed": 2,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 13,
           "tb": null,
           "sheet": {
@@ -26757,122 +26820,12 @@
           ]
         },
         {
-          "name": "Mike Sombloski",
-          "house": false,
-          "correct": 8,
-          "missed": 2,
-          "void": 0,
-          "remaining": 5,
-          "max": 13,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bills",
-            "3": "Panthers",
-            "4": "Packers",
-            "5": "Jaguars",
-            "6": "Giants",
-            "7": "Titans",
-            "8": "Steelers",
-            "9": "Buccaneers",
-            "10": "Commanders",
-            "11": "Cardinals",
-            "12": "Raiders",
-            "13": "Cowboys"
-          },
-          "filedAt": "2026-12-18T00:09:46+00:00",
-          "firstAt": "2026-12-18T00:09:46+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": [
-            {
-              "id": "crown",
-              "note": "leading the week"
-            }
-          ]
-        },
-        {
-          "name": "Arod",
-          "house": false,
-          "correct": 7,
-          "missed": 3,
-          "void": 0,
-          "remaining": 5,
-          "max": 12,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bills",
-            "3": "Panthers",
-            "4": "Packers",
-            "5": "Texans",
-            "6": "Giants",
-            "7": "Titans",
-            "8": "Steelers",
-            "9": "Buccaneers",
-            "10": "Commanders",
-            "11": "Cardinals",
-            "12": "Raiders",
-            "13": "Rams"
-          },
-          "filedAt": "2026-12-17T22:17:45+00:00",
-          "firstAt": "2026-12-17T22:17:45+00:00",
-          "free": false,
-          "paypal": true,
-          "rank": 3,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
-          "name": "B-rad",
-          "house": false,
-          "correct": 7,
-          "missed": 3,
-          "void": 0,
-          "remaining": 5,
-          "max": 12,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bills",
-            "3": "Bengals",
-            "4": "Packers",
-            "5": "Texans",
-            "6": "Browns",
-            "7": "Titans",
-            "8": "Steelers",
-            "9": "Saints",
-            "10": "Falcons",
-            "11": "Cardinals",
-            "12": "Broncos",
-            "13": "Cowboys"
-          },
-          "filedAt": "2026-12-17T04:45:19+00:00",
-          "firstAt": "2026-12-17T04:45:19+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 3,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Claude",
           "house": true,
-          "correct": 7,
+          "correct": 10,
           "missed": 3,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 12,
           "tb": null,
           "sheet": {
@@ -26895,89 +26848,19 @@
           "firstAt": "2026-12-15T09:00:56+00:00",
           "free": false,
           "paypal": false,
-          "rank": 3,
+          "rank": 2,
           "delta": 0,
           "state": "house",
           "paid": false,
           "badges": []
         },
         {
-          "name": "Garret",
-          "house": false,
-          "correct": 7,
-          "missed": 3,
-          "void": 0,
-          "remaining": 5,
-          "max": 12,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bills",
-            "3": "Panthers",
-            "4": "Dolphins",
-            "5": "Texans",
-            "6": "Giants",
-            "7": "Titans",
-            "8": "Steelers",
-            "9": "Saints",
-            "10": "Commanders",
-            "11": "Jets",
-            "12": "Raiders",
-            "13": "Rams"
-          },
-          "filedAt": "2026-12-16T18:32:47+00:00",
-          "firstAt": "2026-12-16T18:32:47+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 3,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
-          "name": "Mrs. Sombloski",
-          "house": false,
-          "correct": 7,
-          "missed": 3,
-          "void": 0,
-          "remaining": 5,
-          "max": 12,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bills",
-            "3": "Panthers",
-            "4": "Packers",
-            "5": "Texans",
-            "6": "Giants",
-            "7": "Titans",
-            "8": "Steelers",
-            "9": "Buccaneers",
-            "10": "Commanders",
-            "11": "Cardinals",
-            "12": "Broncos",
-            "13": "Rams"
-          },
-          "filedAt": "2026-12-17T22:27:45+00:00",
-          "firstAt": "2026-12-17T22:27:45+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 3,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Tom",
           "house": false,
-          "correct": 7,
+          "correct": 10,
           "missed": 3,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 12,
           "tb": null,
           "sheet": {
@@ -27000,7 +26883,7 @@
           "firstAt": "2026-12-17T13:39:26+00:00",
           "free": false,
           "paypal": false,
-          "rank": 3,
+          "rank": 2,
           "delta": 0,
           "state": "alive",
           "paid": true,
@@ -27009,10 +26892,10 @@
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 7,
+          "correct": 10,
           "missed": 3,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 12,
           "tb": null,
           "sheet": {
@@ -27035,19 +26918,59 @@
           "firstAt": "2026-12-17T23:01:26+00:00",
           "free": false,
           "paypal": false,
-          "rank": 3,
+          "rank": 2,
           "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": []
         },
         {
-          "name": "Leah",
+          "name": "Garret",
           "house": false,
-          "correct": 6,
+          "correct": 9,
           "missed": 4,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
+          "max": 11,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bills",
+            "3": "Panthers",
+            "4": "Dolphins",
+            "5": "Texans",
+            "6": "Giants",
+            "7": "Titans",
+            "8": "Steelers",
+            "9": "Saints",
+            "10": "Commanders",
+            "11": "Jets",
+            "12": "Raiders",
+            "13": "Rams"
+          },
+          "filedAt": "2026-12-16T18:32:47+00:00",
+          "firstAt": "2026-12-16T18:32:47+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 5,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 9–10"
+            }
+          ]
+        },
+        {
+          "name": "Mrs. Sombloski",
+          "house": false,
+          "correct": 9,
+          "missed": 4,
+          "void": 0,
+          "remaining": 2,
           "max": 11,
           "tb": null,
           "sheet": {
@@ -27056,38 +26979,38 @@
             "2": "Bills",
             "3": "Panthers",
             "4": "Packers",
-            "5": "Jaguars",
-            "6": "Browns",
-            "7": "Colts",
-            "8": "Ravens",
+            "5": "Texans",
+            "6": "Giants",
+            "7": "Titans",
+            "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
             "11": "Cardinals",
-            "12": "Raiders",
+            "12": "Broncos",
             "13": "Rams"
           },
-          "filedAt": "2026-12-17T22:44:42+00:00",
-          "firstAt": "2026-12-17T22:44:42+00:00",
+          "filedAt": "2026-12-17T22:27:45+00:00",
+          "firstAt": "2026-12-17T22:27:45+00:00",
           "free": false,
           "paypal": false,
-          "rank": 10,
+          "rank": 5,
           "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 6–7"
+              "note": "behind Claude, 9–10"
             }
           ]
         },
         {
           "name": "Nate V",
           "house": false,
-          "correct": 6,
+          "correct": 9,
           "missed": 4,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 11,
           "tb": null,
           "sheet": {
@@ -27110,64 +27033,24 @@
           "firstAt": "2026-12-17T22:43:04+00:00",
           "free": false,
           "paypal": false,
-          "rank": 10,
+          "rank": 5,
           "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 6–7"
-            }
-          ]
-        },
-        {
-          "name": "Thom",
-          "house": false,
-          "correct": 6,
-          "missed": 4,
-          "void": 0,
-          "remaining": 5,
-          "max": 11,
-          "tb": null,
-          "sheet": {
-            "0": "49ers",
-            "1": "Seahawks",
-            "2": "Bears",
-            "3": "Bengals",
-            "4": "Packers",
-            "5": "Jaguars",
-            "6": "Giants",
-            "7": "Colts",
-            "8": "Ravens",
-            "9": "Buccaneers",
-            "10": "Falcons",
-            "11": "Cardinals",
-            "12": "Broncos",
-            "13": "Rams"
-          },
-          "filedAt": "2026-12-16T15:17:58+00:00",
-          "firstAt": "2026-12-16T15:17:58+00:00",
-          "free": true,
-          "paypal": false,
-          "rank": 10,
-          "delta": 0,
-          "state": "alive",
-          "paid": false,
-          "badges": [
-            {
-              "id": "coin",
-              "note": "behind Claude, 6–7"
+              "note": "behind Claude, 9–10"
             }
           ]
         },
         {
           "name": "Andy S",
           "house": false,
-          "correct": 5,
+          "correct": 8,
           "missed": 5,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 10,
           "tb": null,
           "sheet": {
@@ -27190,24 +27073,28 @@
           "firstAt": "2026-12-15T23:57:14+00:00",
           "free": false,
           "paypal": false,
-          "rank": 13,
+          "rank": 8,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 5–7"
+              "note": "behind Claude, 8–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
           "name": "Ariel",
           "house": false,
-          "correct": 5,
+          "correct": 8,
           "missed": 5,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 10,
           "tb": null,
           "sheet": {
@@ -27230,31 +27117,35 @@
           "firstAt": "2026-12-17T22:44:35+00:00",
           "free": false,
           "paypal": false,
-          "rank": 13,
+          "rank": 8,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 5–7"
+              "note": "behind Claude, 8–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
-          "name": "Ryan Holovics",
+          "name": "Arod",
           "house": false,
-          "correct": 5,
+          "correct": 8,
           "missed": 5,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 10,
           "tb": null,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
-            "2": "Bears",
-            "3": "Bengals",
+            "2": "Bills",
+            "3": "Panthers",
             "4": "Packers",
             "5": "Texans",
             "6": "Giants",
@@ -27262,32 +27153,36 @@
             "8": "Steelers",
             "9": "Buccaneers",
             "10": "Commanders",
-            "11": "Jets",
-            "12": "Broncos",
-            "13": "Cowboys"
+            "11": "Cardinals",
+            "12": "Raiders",
+            "13": "Rams"
           },
-          "filedAt": "2026-12-17T22:21:18+00:00",
-          "firstAt": "2026-12-17T22:21:18+00:00",
+          "filedAt": "2026-12-17T22:17:45+00:00",
+          "firstAt": "2026-12-17T22:17:45+00:00",
           "free": false,
-          "paypal": false,
-          "rank": 13,
+          "paypal": true,
+          "rank": 8,
           "delta": 0,
-          "state": "alive",
-          "paid": false,
+          "state": "out",
+          "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 5–7"
+              "note": "behind Claude, 8–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
-          "name": "Wendy",
+          "name": "B-rad",
           "house": false,
-          "correct": 5,
+          "correct": 8,
           "missed": 5,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 10,
           "tb": null,
           "sheet": {
@@ -27296,39 +27191,87 @@
             "2": "Bills",
             "3": "Bengals",
             "4": "Packers",
-            "5": "Jaguars",
+            "5": "Texans",
             "6": "Browns",
-            "7": "Colts",
+            "7": "Titans",
             "8": "Steelers",
-            "9": "Buccaneers",
-            "10": "Commanders",
+            "9": "Saints",
+            "10": "Falcons",
             "11": "Cardinals",
             "12": "Broncos",
-            "13": "Rams"
+            "13": "Cowboys"
           },
-          "filedAt": "2026-12-17T20:22:07+00:00",
-          "firstAt": "2026-12-17T20:22:07+00:00",
+          "filedAt": "2026-12-17T04:45:19+00:00",
+          "firstAt": "2026-12-17T04:45:19+00:00",
           "free": false,
           "paypal": false,
-          "rank": 13,
+          "rank": 8,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 5–7"
+              "note": "behind Claude, 8–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             }
           ]
         },
         {
-          "name": "Andy R",
+          "name": "Mike Sombloski",
           "house": false,
-          "correct": 4,
-          "missed": 6,
+          "correct": 8,
+          "missed": 5,
           "void": 0,
-          "remaining": 5,
-          "max": 9,
+          "remaining": 2,
+          "max": 10,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bills",
+            "3": "Panthers",
+            "4": "Packers",
+            "5": "Jaguars",
+            "6": "Giants",
+            "7": "Titans",
+            "8": "Steelers",
+            "9": "Buccaneers",
+            "10": "Commanders",
+            "11": "Cardinals",
+            "12": "Raiders",
+            "13": "Cowboys"
+          },
+          "filedAt": "2026-12-18T00:09:46+00:00",
+          "firstAt": "2026-12-18T00:09:46+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 8,
+          "delta": 0,
+          "state": "out",
+          "paid": true,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 8–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
+            }
+          ]
+        },
+        {
+          "name": "Thom",
+          "house": false,
+          "correct": 8,
+          "missed": 5,
+          "void": 0,
+          "remaining": 2,
+          "max": 10,
           "tb": null,
           "sheet": {
             "0": "49ers",
@@ -27336,42 +27279,38 @@
             "2": "Bears",
             "3": "Bengals",
             "4": "Packers",
-            "5": "Texans",
-            "6": "Browns",
-            "7": "Titans",
-            "8": "Steelers",
+            "5": "Jaguars",
+            "6": "Giants",
+            "7": "Colts",
+            "8": "Ravens",
             "9": "Buccaneers",
-            "10": "Commanders",
-            "11": "Jets",
+            "10": "Falcons",
+            "11": "Cardinals",
             "12": "Broncos",
-            "13": "Cowboys"
+            "13": "Rams"
           },
-          "filedAt": "2026-12-17T22:17:42+00:00",
-          "firstAt": "2026-12-17T22:17:42+00:00",
-          "free": false,
-          "paypal": true,
-          "rank": 17,
+          "filedAt": "2026-12-16T15:17:58+00:00",
+          "firstAt": "2026-12-16T15:17:58+00:00",
+          "free": true,
+          "paypal": false,
+          "rank": 8,
           "delta": 0,
           "state": "alive",
-          "paid": true,
+          "paid": false,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 4–7"
-            },
-            {
-              "id": "cellar",
-              "note": "last place this week"
+              "note": "behind Claude, 8–10"
             }
           ]
         },
         {
           "name": "Devin",
           "house": false,
-          "correct": 4,
+          "correct": 7,
           "missed": 6,
           "void": 0,
-          "remaining": 5,
+          "remaining": 2,
           "max": 9,
           "tb": null,
           "sheet": {
@@ -27394,14 +27333,190 @@
           "firstAt": "2026-12-17T22:27:56+00:00",
           "free": false,
           "paypal": false,
-          "rank": 17,
+          "rank": 14,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 4–7"
+              "note": "behind Claude, 7–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
+            }
+          ]
+        },
+        {
+          "name": "Leah",
+          "house": false,
+          "correct": 7,
+          "missed": 6,
+          "void": 0,
+          "remaining": 2,
+          "max": 9,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bills",
+            "3": "Panthers",
+            "4": "Packers",
+            "5": "Jaguars",
+            "6": "Browns",
+            "7": "Colts",
+            "8": "Ravens",
+            "9": "Buccaneers",
+            "10": "Commanders",
+            "11": "Cardinals",
+            "12": "Raiders",
+            "13": "Rams"
+          },
+          "filedAt": "2026-12-17T22:44:42+00:00",
+          "firstAt": "2026-12-17T22:44:42+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": 0,
+          "state": "out",
+          "paid": true,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 7–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
+            }
+          ]
+        },
+        {
+          "name": "Ryan Holovics",
+          "house": false,
+          "correct": 7,
+          "missed": 6,
+          "void": 0,
+          "remaining": 2,
+          "max": 9,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bears",
+            "3": "Bengals",
+            "4": "Packers",
+            "5": "Texans",
+            "6": "Giants",
+            "7": "Titans",
+            "8": "Steelers",
+            "9": "Buccaneers",
+            "10": "Commanders",
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Cowboys"
+          },
+          "filedAt": "2026-12-17T22:21:18+00:00",
+          "firstAt": "2026-12-17T22:21:18+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 7–10"
+            }
+          ]
+        },
+        {
+          "name": "Wendy",
+          "house": false,
+          "correct": 7,
+          "missed": 6,
+          "void": 0,
+          "remaining": 2,
+          "max": 9,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bills",
+            "3": "Bengals",
+            "4": "Packers",
+            "5": "Jaguars",
+            "6": "Browns",
+            "7": "Colts",
+            "8": "Steelers",
+            "9": "Buccaneers",
+            "10": "Commanders",
+            "11": "Cardinals",
+            "12": "Broncos",
+            "13": "Rams"
+          },
+          "filedAt": "2026-12-17T20:22:07+00:00",
+          "firstAt": "2026-12-17T20:22:07+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 14,
+          "delta": 0,
+          "state": "out",
+          "paid": true,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 7–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
+            }
+          ]
+        },
+        {
+          "name": "Andy R",
+          "house": false,
+          "correct": 6,
+          "missed": 7,
+          "void": 0,
+          "remaining": 2,
+          "max": 8,
+          "tb": null,
+          "sheet": {
+            "0": "49ers",
+            "1": "Seahawks",
+            "2": "Bears",
+            "3": "Bengals",
+            "4": "Packers",
+            "5": "Texans",
+            "6": "Browns",
+            "7": "Titans",
+            "8": "Steelers",
+            "9": "Buccaneers",
+            "10": "Commanders",
+            "11": "Jets",
+            "12": "Broncos",
+            "13": "Cowboys"
+          },
+          "filedAt": "2026-12-17T22:17:42+00:00",
+          "firstAt": "2026-12-17T22:17:42+00:00",
+          "free": false,
+          "paypal": true,
+          "rank": 18,
+          "delta": 0,
+          "state": "out",
+          "paid": true,
+          "badges": [
+            {
+              "id": "coin",
+              "note": "behind Claude, 6–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             },
             {
               "id": "cellar",
@@ -27412,11 +27527,11 @@
         {
           "name": "Josh",
           "house": false,
-          "correct": 4,
-          "missed": 6,
+          "correct": 6,
+          "missed": 7,
           "void": 0,
-          "remaining": 5,
-          "max": 9,
+          "remaining": 2,
+          "max": 8,
           "tb": null,
           "sheet": {
             "0": "Chargers",
@@ -27438,14 +27553,18 @@
           "firstAt": "2026-12-17T23:21:54+00:00",
           "free": false,
           "paypal": false,
-          "rank": 17,
+          "rank": 18,
           "delta": 0,
-          "state": "alive",
+          "state": "out",
           "paid": true,
           "badges": [
             {
               "id": "coin",
-              "note": "behind Claude, 4–7"
+              "note": "behind Claude, 6–10"
+            },
+            {
+              "id": "dead",
+              "note": "mathematically out"
             },
             {
               "id": "cellar",
@@ -27806,7 +27925,10 @@
               "Leah",
               "Josh",
               "Mike Sombloski"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 10
           },
           "12": {
             "away": 14,
@@ -27817,7 +27939,10 @@
               "Arod",
               "Leah",
               "Mike Sombloski"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 14
           },
           "13": {
             "away": 4,
@@ -27828,11 +27953,14 @@
               "Andy R",
               "Ryan Holovics",
               "Mike Sombloski"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 14
           }
         },
         "upsets": 5,
-        "decided": 10,
+        "decided": 13,
         "best": {
           "game": 9,
           "n": 2,
@@ -27855,85 +27983,14 @@
           "wrong": 4,
           "won": true
         },
-        "jets": null
-      },
-      "decides": [
-        {
+        "jets": {
           "game": 11,
-          "away": [
-            "Andy S",
-            "Garret",
-            "Tom",
-            "Dan",
-            "Andy R",
-            "Ryan Holovics",
-            "Devin",
-            "Nate V",
-            "Ariel",
-            "Walczyk"
-          ],
-          "home": [
-            "Thom",
-            "B-rad",
-            "Wendy",
-            "Arod",
-            "Mrs. Sombloski",
-            "Leah",
-            "Josh",
-            "Mike Sombloski"
-          ]
-        },
-        {
-          "game": 12,
-          "away": [
-            "Andy S",
-            "Thom",
-            "B-rad",
-            "Tom",
-            "Wendy",
-            "Dan",
-            "Andy R",
-            "Ryan Holovics",
-            "Mrs. Sombloski",
-            "Devin",
-            "Nate V",
-            "Ariel",
-            "Walczyk",
-            "Josh"
-          ],
-          "home": [
-            "Garret",
-            "Arod",
-            "Leah",
-            "Mike Sombloski"
-          ]
-        },
-        {
-          "game": 13,
-          "away": [
-            "B-rad",
-            "Andy R",
-            "Ryan Holovics",
-            "Mike Sombloski"
-          ],
-          "home": [
-            "Andy S",
-            "Thom",
-            "Garret",
-            "Tom",
-            "Wendy",
-            "Dan",
-            "Arod",
-            "Mrs. Sombloski",
-            "Devin",
-            "Nate V",
-            "Ariel",
-            "Leah",
-            "Walczyk",
-            "Josh"
-          ]
+          "right": 10,
+          "wrong": 8,
+          "won": true
         }
-      ],
+      },
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -27965,10 +28022,25 @@
         {
           "at": "2026-12-20T21:49:45.997732+00:00",
           "note": "11 of 16 final. Dan and Mike Sombloski tied at 8–2."
+        },
+        {
+          "at": "2026-12-21T00:49:44.152834+00:00",
+          "note": "14 of 16 final. Dan leads at 11–2. Out of it: Andy S, Ariel, Arod, B-rad, Mike Sombloski, Devin, Leah, Wendy, Andy R, Josh."
         }
       ],
-      "decidedAtLastRun": 11,
-      "outAtLastRun": [],
+      "decidedAtLastRun": 14,
+      "outAtLastRun": [
+        "Andy S",
+        "Ariel",
+        "Arod",
+        "B-rad",
+        "Mike Sombloski",
+        "Devin",
+        "Leah",
+        "Wendy",
+        "Andy R",
+        "Josh"
+      ],
       "threads": {
         "Josh": [
           {
@@ -27985,8 +28057,8 @@
           }
         ]
       },
-      "columnHead": "Pittsburgh ties, Dan and Mike split",
-      "column": "Dan and Mike Sombloski lead at 8–2, and Mike is chasing a fourth straight week in the top three. Pittsburgh and Baltimore played 70 minutes to a 13–13 tie, which counts for nobody, so Dan's Ravens and the fourteen Steelers sheets all get a shrug. B-rad and Garret were the only two on the Saints, who won by 12 in Tampa; B-rad also had the Falcons and sits one back.\n\nThe week turns in Arizona. Dan has the Jets, Mike has the Cardinals, and the Jets lead 10–0 in the second. In Los Angeles, Mike is one of four on the Cowboys, with B-rad, Andy R and Ryan Holovics; the other fourteen have the Rams.",
+      "columnHead": "Mike's late window: oh for three",
+      "column": "Mike Sombloski went into the late games tied for the lead and came out 8–5. He had the Cardinals (Jets 35–14), the Raiders, who were up 30–24 in the fourth and lost 31–30 to Denver, and the Cowboys (Rams 30–23). Three games, three misses. Dan took the Jets and sits alone at 11–2.\n\nTom and Walczyk are one back at 10–3, with the house. Yes, Walczyk: three straight weeks in the bottom three, now the nearest thing Dan has to a problem. Two games left, Lions at Vikings tonight and Patriots at Chiefs Monday, and every side stays sealed until kickoff. A 10–3 sheet that sweeps both catches Dan if he drops one.",
       "columnN": 19,
       "face": {
         "photo": "/pool/faces/w15.jpg",
@@ -28006,7 +28078,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-21T00:11:31.849494+00:00",
+  "updated": "2026-12-21T00:50:08.911127+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -28122,12 +28194,6 @@
   "columnLog": [
     {
       "week": 15,
-      "at": "2026-12-17T23:51:38.008570+00:00",
-      "head": "Sixteen humans in, and Walczyk wants out",
-      "text": "The rush came in the last two hours: Ryan Holovics, Mrs. Sombloski, Walczyk, Arod, Andy R, Nate V, Leah and Ariel among the late arrivals, and the board now holds sixteen humans and the house. Ryan owns the best win rate in the room at 100–43. Walczyk has finished bottom three three weeks running; one more and he starts paying rent down there. Ariel files from the mugshot wall, where she at least leads Mrs. Sombloski 6–3 head to head.\n\nJosh and Mike Sombloski haven't filed. 49ers at Chargers locks at 8:15."
-    },
-    {
-      "week": 15,
       "at": "2026-12-18T01:11:31.773661+00:00",
       "head": "Mike and Josh beat the buzzer",
       "text": "Josh and Mike Sombloski got in under the wire, so eighteen humans and the house are on the Week 15 board. Mike arrives as the hottest hand in the pool, top three three weeks running, and he owns the Sombloski household 7–4 head to head this season. Ariel would like a word: he leads her 5–2 too.\n\nKaylani & Luka haven't filed. 49ers at Chargers locks at 8:15."
@@ -28167,6 +28233,12 @@
       "at": "2026-12-20T21:50:03.525937+00:00",
       "head": "Pittsburgh ties, Dan and Mike split",
       "text": "Dan and Mike Sombloski lead at 8–2, and Mike is chasing a fourth straight week in the top three. Pittsburgh and Baltimore played 70 minutes to a 13–13 tie, which counts for nobody, so Dan's Ravens and the fourteen Steelers sheets all get a shrug. B-rad and Garret were the only two on the Saints, who won by 12 in Tampa; B-rad also had the Falcons and sits one back.\n\nThe week turns in Arizona. Dan has the Jets, Mike has the Cardinals, and the Jets lead 10–0 in the second. In Los Angeles, Mike is one of four on the Cowboys, with B-rad, Andy R and Ryan Holovics; the other fourteen have the Rams."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-21T00:50:08.911127+00:00",
+      "head": "Mike's late window: oh for three",
+      "text": "Mike Sombloski went into the late games tied for the lead and came out 8–5. He had the Cardinals (Jets 35–14), the Raiders, who were up 30–24 in the fourth and lost 31–30 to Denver, and the Cowboys (Rams 30–23). Three games, three misses. Dan took the Jets and sits alone at 11–2.\n\nTom and Walczyk are one back at 10–3, with the house. Yes, Walczyk: three straight weeks in the bottom three, now the nearest thing Dan has to a problem. Two games left, Lions at Vikings tonight and Patriots at Chiefs Monday, and every side stays sealed until kickoff. A 10–3 sheet that sweeps both catches Dan if he drops one."
     }
   ],
   "rivals": [
