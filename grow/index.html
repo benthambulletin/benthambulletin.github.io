@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -544,6 +544,17 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .dx{display:flex;flex-direction:column;margin-top:0!important;border-radius:0 0 18px 18px;border-top:0}.dx:has(.phb){margin-left:-16px;margin-right:-16px;border-left:0;border-right:0}.dx>.phw{order:-1;margin:-16px -16px 18px}.dx .phb{margin:0;border-radius:0;aspect-ratio:1/1}.dx:not(:has(.phb)){margin-top:16px!important;border-radius:14px;border-top:1px solid var(--line)}
 .dx .pln2{margin-top:10px}.phd{left:16px;bottom:16px}.phw .tlp{right:16px;bottom:16px}
 .big b{font-size:32px}
+/* Dec 21, third pass: the Tents tab is a quick check, all four on about one screen. The thumbnail is a close-up, so it is not the Home photo again. */
+.tk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;width:100%;margin:0 0 10px;padding:12px;border:0;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-align:left;cursor:pointer;transition:transform .08s ease}.tk:active{transform:scale(.985)}
+.tkp{display:grid;place-items:center;width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--tint)}.tkp img{width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:50% 28%}.tkp svg{width:30px;height:30px;color:var(--gold2)}
+.tkb{display:block}.tkn{display:flex;align-items:center;gap:7px}.tkn b{font:700 20px/1.2 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.tkd{flex:none;width:11px;height:11px;margin-left:auto;border-radius:50%;background:var(--leaf)}.tkd.yellow{background:#e3a008}.tkd.red{background:var(--warn)}
+.tks{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--mute)}.tk .cap{display:block;margin-top:4px;font-size:12.5px}
+.tk .nums{display:flex;gap:16px;margin-top:8px}.tk .nums>span{display:flex;align-items:baseline;gap:5px;padding:0;background:none;border:0}.tk .nums b{font:700 24px/1 Archivo,Inter,sans-serif}.tk .nums b i{margin-left:3px;font:500 12px/1 Inter,sans-serif;color:var(--mute)}.tk .nums em,.tk .n-temp small,.tk .n-humidity small{display:none}.tk .n-vpd small{order:-1;margin:0;font:600 11px/1 Inter,sans-serif;color:var(--mute)}
+.tkf{grid-column:1/-1;display:block}.tkf .tl2{margin-top:11px}.tkf .trk{height:5px}.tkf .trk i{background:var(--gold2)}.tkf .tll{margin-top:6px;font-size:13px}.tkf .ctas{margin:10px 0 0}
+.tk+.tk{margin-top:-10px}.tk{grid-template-columns:78px minmax(0,1fr);padding:11px 12px}.tkp{width:78px;height:78px}.tkp img{transform:scale(1.55);transform-origin:50% 36%}
+.tk .n-vpd{display:none!important}.tks{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkf .ctas{margin:8px 0 0}.tkf .cta{padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:1.35}.tkf .cta>i{display:none}.tkf .cta.y{color:var(--amber)}.tkf .cta.r{color:var(--warn)}.tkf .tl2{margin-top:8px}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
@@ -1026,7 +1037,7 @@ function home(){
     const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
     const nxt2='';
     const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
-    return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}</b>${ph?'':chip}</span><span class="sb">${subH}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}<span class="go"><span>${tn.group==='jar'?'See the jars':'See inside'}</span><i aria-hidden="true">›</i></span></button>`};
+    return `<button class="tk" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||'')+', '+(at.lvl==='red'?'needs you':at.lvl==='yellow'?'worth a look':'on track'))}">${ph?`<span class="tkp"><img data-ph src="${esc(ph.src)}" alt=""></span>`:`<span class="tkp">${hmI('tents')}</span>`}<span class="tkb"><span class="tkn"><b>${esc(tn.size||tn.id)}</b>${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}<i class="tkd ${at.lvl}"></i></span><span class="tks">${subH}</span>${nums}${cap?`<span class="cap">${cap}</span>`:''}</span>${why||tl||kd?`<span class="tkf">${why}${tl}${kd}</span>`:''}</button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1 class="pt"><b>${ti}</b></h1><div class="ps">${sub}</div>`);lastTab=tb;
   if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()}
   else if(tb==='jars'){$('hdl').innerHTML=head('Jars','Curing, on the way, on the shelf, and every harvest');h=jarsHTML(jars)}
