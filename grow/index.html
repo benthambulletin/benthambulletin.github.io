@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-20c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21a';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -507,6 +507,20 @@ h1 a.sl{color:inherit;text-decoration:underline dotted;text-decoration-thickness
 
 /* Dec 15, fourth pass: the explained words and the back button are easier to hit */
 [data-gl]{position:relative}[data-gl]::after{content:'';position:absolute;inset:-11px -7px}.top .back{min-height:44px}
+/* Dec 21: the logo's black and gold through the whole site. Gold is decoration and navigation; green, amber and red stay for tent status only. */
+:root{--gold:#8a6420;--gold2:#c9a96e;--bg:#f6f3ec;--line:#e4decf;--tint:#f7f4ec;--cure:#8a6420}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gold:#d8b878;--gold2:#c9a96e;--bg:#0f110f;--card:#1a1d1a;--line:#2f322c;--tint:#22251f;--cure:#d8b878}}
+:root[data-theme=dark]{--gold:#d8b878;--gold2:#c9a96e;--bg:#0f110f;--card:#1a1d1a;--line:#2f322c;--tint:#22251f;--cure:#d8b878}
+#view h2{display:flex;align-items:center;gap:12px;color:var(--gold)}#view h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold2),transparent);opacity:.6}
+.tc2 .go,.tdm>summary{color:var(--gold)}.tdr>summary,.tds{grid-template-columns:92px minmax(0,1fr) 14px}.tdr b{white-space:nowrap}.tdr p{margin-left:102px}
+.tc2 .trk i{background:var(--gold2)}
+.hm-hb small{color:var(--gold)}.hm-hb em,.hm-up a,.hm-h a,.anm>summary{color:var(--gold)}
+.top h1 a.sl{text-decoration-color:var(--gold2)}
+body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);border-top:1px solid rgba(201,169,110,.34)}
+.tabs.tabs-b button{color:#a3aba3}.tabs.tabs-b button[aria-current]{color:#e0bf80}.tabs.tabs-b button[aria-current]::before{background:var(--gold2)}.tabs.tabs-b .ti i{border-color:#111411}
+.dx .st{margin:0 0 2px}.dx .phb{margin-top:14px}.dx .st span{font-weight:700}.st-green span{color:var(--leaf)}
+.phw{position:relative}.phw .tlp{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border:1px solid rgba(201,169,110,.65);border-radius:999px;background:rgba(10,12,10,.8);color:#f0dcb2;font:600 13.5px/1 Inter,sans-serif;cursor:pointer}
+.chd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:12px;border-top:1px solid var(--line);font:700 13px Inter,sans-serif;color:var(--gold)}.chd>summary::-webkit-details-marker{display:none}.chd>summary::after{content:'+';font-weight:400;font-size:20px;line-height:1;color:var(--mute)}.chd[open]>summary::after{content:'\2212'}.chd{margin-bottom:-12px}.chd[open]{margin-bottom:0}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
@@ -750,7 +764,7 @@ function endRange(t){const a=pd(t.windowStart||t.endDate),b=pd(t.endDate);return
 function barHTML(t){
   if(!t.startDate||!t.endDate)return'';
   const td=today(),span=Math.max(1,dd(t.startDate,t.endDate)),p=Math.min(100,Math.max(0,dd(t.startDate,td)/span*100)),ws=t.windowStart?Math.max(0,dd(t.startDate,t.windowStart)/span*100):null;
-  const raw=t.endLabel||'Done',until=/\suntil\s*$/i.test(raw),lab=raw.replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),d=dd(td,t.windowStart||t.endDate),past=dd(td,t.endDate)<0;
+  const raw=t.endLabel||'Done',until=/\suntil\s*$/i.test(raw),lab=raw.replace('Jar from','Into jars').replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),d=dd(td,t.windowStart||t.endDate),past=dd(td,t.endDate)<0;
   const win=/harvest window/i.test(raw)&&t.windowStart,when=past?lab+' was due':win?(d>1?'Window in '+d+' days':d===1?'Window tomorrow':'Window open'):lab+(until?' ends':'')+(d>1?' in '+d+' days':d===1?' tomorrow':t.windowStart?' now':' today');
   return `<span class="bar">${ws!=null?`<b style="left:${ws}%;right:0"></b>`:''}<i style="width:${p}%"></i></span><span class="barlab"><span>${esc(md(t.startDate))}</span><span>${esc(when+' · '+endRange(t))}</span></span>`;
 }
@@ -969,10 +983,10 @@ function home(){
     const old=fresh&&age>3*36e5,nums=B.length?`<span class="nums${old?' old':''}">${B.map(f=>`<span class="n-${f[0].toLowerCase()}"><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i>${f[4]}</i>`:''}</b><small${f[0]==='VPD'?' data-gl="vpd"':''}>${esc(f[0])}</small>${f[2]&&f[3]&&f[3]!=='var(--leaf)'?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'';
     const nt=fresh&&isFlower(tn)?nightRange(tn):null,ntc=nt&&g?colF(nt.hi,g.rh,10,FL.n):'';
     const dS=dryStats(tn);
-    const cap=[dS&&dS.n?`In range <b>${dS.pct}%</b> of the dry`:'',nt?`${nt.now?'Tonight':'Last night'} <b${ntc?` style="color:${ntc}"`:''}>${nt.lo===nt.hi?nt.hi:nt.lo+'–'+nt.hi}%</b>`:'',fresh&&age>90*6e4?(old?'<b class="stale">Old reading: '+esc(ago(r.t))+'</b>':'read '+esc(ago(r.t))):''].filter(Boolean).join(' · ');
+    const cap=[nt?`${nt.now?'Tonight':'Last night'} <b${ntc?` style="color:${ntc}"`:''}>${nt.lo===nt.hi?nt.hi:nt.lo+'–'+nt.hi}%</b>`:'',fresh&&age>90*6e4?(old?'<b class="stale">Old reading: '+esc(ago(r.t))+'</b>':'read '+esc(ago(r.t))):''].filter(Boolean).join(' · ');
     /* calendar: progress bar to the end date with the harvest window shaded */
     let tl='';
-    if(tn.endDate){const ws=tn.windowStart||tn.endDate,d=dd(td,ws),past=dd(td,tn.endDate)<0,raw=tn.endLabel||'Done',until=/\suntil\s*$/i.test(raw),lab=raw.replace('Harvest window','Harvest').replace(/\s*(until|by|~|around)\s*$/i,''),hard=isFlower(tn)||stageKey(tn)==='drying';
+    if(tn.endDate){const ws=tn.windowStart||tn.endDate,d=dd(td,ws),past=dd(td,tn.endDate)<0,raw=tn.endLabel||'Done',until=/\suntil\s*$/i.test(raw),lab=raw.replace('Jar from','Into jars').replace('Harvest window','Harvest').replace(/\s*(until|by|~|around)\s*$/i,''),hard=isFlower(tn)||stageKey(tn)==='drying';
       const win=/harvest window/i.test(raw)&&tn.windowStart,when=past?(hard?lab+' is past due':lab+' was due '+md(tn.endDate)):win?(d>1?'Window in '+d+' days':d===1?'Window tomorrow':'Window open'):lab+(until?' ends':'')+(d>1?' in '+d+' days':d===1?' tomorrow':tn.windowStart?' now':' today'),wc=past&&hard?'var(--warn)':!past&&d<=0?'var(--amber)':'';
       const TL=isFlower(tn)?triLogs(tn.id):[],z=TL.length?TL[TL.length-1]:null;
       let bar='';if(tn.startDate){const span=Math.max(1,dd(tn.startDate,tn.endDate)),pc=Math.min(100,Math.max(0,dd(tn.startDate,td)/span*100)),w=tn.windowStart?Math.min(100,Math.max(0,dd(tn.startDate,tn.windowStart)/span*100)):null;
@@ -1355,7 +1369,8 @@ function tentPage(id){
   const rest=AT.why.filter(w=>!DM.some(x=>x.title===w||subj(x.title)===subj(w)));
   const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=extra+(AN&&AN.more?AN.more:'')+changesHTML(id);
   const PH=phs(id),ph0=PH[0];
-  let h=`<div class="card dx" style="margin-top:16px;--c:${sc}">${ph0?`<button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of the ${esc(t.size||id)}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>1?`<div class="phs">${PH.slice(1).map(p=>`<button data-zoom="${esc(p.src)}" data-zt="${esc(id)}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph loading="lazy" src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}</small></button>`).join('')}</div>`:''}`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}<span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:lvl==='green'?'<small>Nothing to act on.</small>':''}</span></span>
+  let h=`<div class="card dx" style="margin-top:16px;--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
+    ${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of the ${esc(t.size||id)}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
     ${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
     ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
     </div>`;
@@ -1368,10 +1383,10 @@ function tentPage(id){
     const pl=progLine(t),cap=pl?[lightLine(t),pl].filter(Boolean).join(' · '):[lightLine(t),c0&&c0.fan!=null?'fan '+c0.fan+' of 10':'',c0&&c0.light!=null&&Number(c0.light)>0?'light '+c0.light+' of 10':''].filter(Boolean).join(' · '),nb=t.lightsOn!=null&&isFlower(t)?nightBars(t):'';
     h+=`<h2>Climate</h2><div class="card"><span class="gh">Now<em>${lr?esc(clk(lr.t)+' · '+ago(lr.t)):''}</em></span>${big.length?`<span class="big">${big.map(f=>`<span><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i class="tr">${f[4]}</i>`:''}</b><small${f[0]==='VPD'?' data-gl="vpd"':''}>${esc(f[0])}</small>${f[2]?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'<p class="mute sm" style="margin-top:8px">No reading in the last day.</p>'}
       ${cap?`<p class="clc">${esc(cap)}</p>`:''}
-      <div class="rg" role="group" aria-label="Chart range" style="margin-top:14px">${[['24h','24 hours'],['3d','3 days'],['7d','7 days']].map(([a,l])=>`<button type="button" data-range="${a}" aria-pressed="${crange===a}">${l}</button>`).join('')}</div>
+      <details class="chd" data-k="charts"><summary>Charts</summary><div class="rg" role="group" aria-label="Chart range" style="margin-top:4px">${[['24h','24 hours'],['3d','3 days'],['7d','7 days']].map(([a,l])=>`<button type="button" data-range="${a}" aria-pressed="${crange===a}">${l}</button>`).join('')}</div>
       <div class="ct">Humidity<small>%, green band is the goal${t.lightsOn!=null?', shaded is lights off':''}</small></div>${chartSVG(t,'h')}
       <div class="ct">Temperature<small>°F</small></div>${chartSVG(t,'f')}
-      ${nb?`<div class="ct">Highest humidity each night<small>%</small></div>${nb}`:''}</div>`}
+      ${nb?`<div class="ct">Highest humidity each night<small>%</small></div>${nb}`:''}</details></div>`}
   h+=lightMapHTML(t);
   const TLp=isFlower(t)?triLogs(id):[],zz=TLp[TLp.length-1],pj=triProject(id),PR=[];
   if(t.endDate&&!barHTML(t)){const ws=t.windowStart||t.endDate,d=dd(today(),ws),past=dd(today(),t.endDate)<0;PR.push([(t.endLabel||'Done').replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),(past?'Past due':d>1?'in '+d+' days':d===1?'Tomorrow':t.windowStart?'Open now':'Today')+' · '+endRange(t)])}
@@ -1471,7 +1486,9 @@ function lbOpen(src,tent){lbClose();const all=tent?phs(tent):[],P=all.some(p=>p.
     d.addEventListener('touchend',e=>{if(x0==null||!LB)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){LB.sw=Date.now();lbShow(LB.i+(dx<0?1:-1))}},{passive:true})}
   else{const hint=document.createElement('small');hint.className='lbh';hint.textContent='tap to close';d.append(hint)}
   document.body.appendChild(d);lbShow(Math.max(0,P.findIndex(p=>p.src===src)))}
-document.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){if(e.target.closest('.lbn'))return;if(LB&&Date.now()-LB.sw<400)return;lbClose();return}const z=e.target.closest('[data-zoom]');if(z&&z.querySelector('img'))lbOpen(z.dataset.zoom,z.dataset.zt||'')});
+document.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){if(e.target.closest('.lbn'))return;if(LB&&Date.now()-LB.sw<400)return;lbClose();return}
+  const pl=e.target.closest('[data-play]');if(pl){const P=phs(pl.dataset.play);if(P.length){lbOpen(P[0].src,pl.dataset.play);const b=document.querySelector('.lb .lbplay');if(b)b.click()}return}
+  const z=e.target.closest('[data-zoom]');if(z&&z.querySelector('img'))lbOpen(z.dataset.zoom,z.dataset.zt||'')});
 document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft')lbShow(LB.i+1);else if(e.key==='ArrowRight')lbShow(LB.i-1)});
 window.addEventListener('error',e=>{const i=e.target;if(!i||!i.getAttribute||!i.hasAttribute('data-ph'))return;const src=i.getAttribute('src');for(const k of Object.keys(PHOTOS)){PHOTOS[k]=phs(k).filter(p=>p.src!==src);if(!PHOTOS[k].length)delete PHOTOS[k]}const sb=i.closest('.phs button');if(sb){sb.remove();return}const f=i.closest('.tpp');if(f){f.remove();return}const w=i.closest('.tph,.tpw');if(w)w.classList.add('nop');i.remove()},true);
 $('hdl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='tent-'+o.dataset.open;return}if(e.target.closest('[data-home]'))location.replace('#'+(resRoute()?'guides':(strainRoute()||runRoute())?'jars':backTab()))});
