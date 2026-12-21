@@ -7,7 +7,7 @@ import json, os, shutil, subprocess, sys, tempfile, time
 URL = 'https://github.com/benthambulletin/benthambulletin.github.io'
 FILE = 'grow/live.json'
 STATUS = 'grow/status.json'
-KEEP_MS = 8 * 86400 * 1000
+KEEP_MS = 16 * 86400 * 1000   # long enough to hold a whole 14-day dry
 
 def git(*args, cwd=None):
     r = subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True)

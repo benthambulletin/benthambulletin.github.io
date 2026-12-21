@@ -494,6 +494,12 @@ a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;ma
 .hm-up a{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;font-weight:600;font-size:14.5px;color:var(--leaf);text-decoration:none}.hm-up a i{font-style:normal;font-size:20px;line-height:.8}
 .hm-bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.hm-bs:empty{display:none}.hm-btn{display:grid;place-items:center;min-height:48px;padding:0 8px;background:var(--card);border:1px solid var(--ring);border-radius:12px;font-weight:600;font-size:14.5px;color:var(--leaf);text-decoration:none;text-align:center}
 .hero,.hm-t,.hm-row{transition:transform .08s ease}.hero:active,.hm-t:active,.hm-row:active{transform:scale(.985)}
+.cu-t{position:relative;display:block;height:8px;border-radius:4px;background:var(--tint);margin-top:14px!important}.cu-t i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--cure)}.cu-t u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:.5}
+.cu-k{position:relative;display:block;height:17px;margin-top:6px!important;font-size:12.5px!important;line-height:1.3!important;color:var(--mute)}.cu-k span{position:absolute;top:0;white-space:nowrap}.cu-k span:first-child{left:0}.cu-k span:last-child{right:0}.cu-k span.m{transform:translateX(-50%)}
+.hm-hb .cu-l{font-weight:600;margin-top:12px}.hm-hb .cu-w{color:var(--amber);font-weight:600}
+.jw{flex:none;max-width:42%;font:600 14px/1.3 Inter,sans-serif;color:var(--cure);text-align:right}.jc .reslink small{line-height:1.4}
+.hm-e.je svg{width:34px;height:34px;color:var(--cure);opacity:.75}.hm-tb small+small{margin-top:2px}.hm-tb small.jn2{color:var(--ink)}
+.wf{padding:14px 0 2px;border-top:1px solid var(--line)}h3+.wf{border-top:0;padding-top:0}.wf>b{display:block;font:700 16px/1.25 Archivo,Inter,sans-serif}.wf>b em{margin-left:8px;font:600 12px/1 Inter,sans-serif;font-style:normal;color:var(--mute)}.wf>b+.kv{margin-top:8px}.wf .rph{margin-top:12px}.wf .reslink{margin-top:10px;border-top:1px solid var(--line);padding:12px 0 10px}
 .jr .jst{margin-left:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}.jr small{display:block;line-height:1.4}.jr small.jn{color:var(--ink);font-size:14.5px;margin:2px 0 3px}.jr small+small{margin-top:3px}h2.first{margin-top:20px}
 
 /* Dec 15, fourth pass: the explained words and the back button are easier to hit */
@@ -914,11 +920,29 @@ function homeHTML(){const T=sorted().filter(x=>x.group!=='jar'),J=sorted().filte
   const upH=up.length?`<h2>Coming up</h2><div class="card hm-up">${up.map(e=>`<div class="hm-r"><b>${esc(fd(e.date))}</b><span>${esc(e.plain||e.title||'')}</span></div>`).join('')}</div>`:'';
   return `${hero}${st}${G.length||jr?`<div class="hm-h"><h2>${H?'The rest of the garden':'The garden'}</h2></div><div class="hm-g">${G.map(tile).join('')}${jr}</div>`:''}${upH}`}
 /* the jars: what is curing (the jar cards), and every strain on hand with what its seed bank says about it. Names only, never amounts. */
-function jarsHTML(J,card){const S=shelf.slice().sort((a,b)=>(a.order??9)-(b.order??9));
-  const row=s=>{const st=strains.find(x=>x.id===s.strain)||{},nm=s.name||st.name||s.strain||'',facts=[st.type,st.lineage].filter(Boolean).join(' · '),bank=[st.bank?st.bank+' seed':'',st.taste?String(st.taste).toLowerCase():''].filter(Boolean).join(' · ');
-    const inner=`<span><b>${esc(nm)}${s.status?`<em class="jst">${esc(s.status)}</em>`:''}</b>${s.note?`<small class="jn">${esc(s.note)}</small>`:''}${facts?`<small>${esc(facts)}</small>`:''}${bank?`<small>${esc(bank)}</small>`:''}</span>`;
-    return st.id?`<a class="reslink jr" href="#strain-${esc(st.id)}">${inner}<i>›</i></a>`:`<div class="reslink jr">${inner}</div>`};
-  return `${J.length?`<div class="tents first">${J.map(card).join('')}</div>`:''}${S.length?`<h2${J.length?'':' class="first"'}>On hand</h2><div class="card">${S.map(row).join('')}</div><p class="sbh" style="margin:10px 4px 0">Details are as the seed bank lists them. Tap a strain for how it grew here.</p>`:''}${!J.length&&!S.length?'<div class="mute first">Nothing in jars right now.</div>':''}`}
+function cureCard(t){const td=today(),s=t.startDate,e=t.endDate,u=t.windowStart,n=s?dd(s,td):null,tot=s&&e?Math.max(1,dd(s,e)):28,done=n!=null&&n>=tot,p=phs(t.id)[0],at=attention(t);
+  const burp=done?'No more burping needed':n==null?'':n<7?'Burp once or twice a day':n<14?'Burp once a day':'Burp every few days';
+  const pct=n==null?0:Math.max(0,Math.min(100,n/tot*100)),up=s&&u?Math.max(0,Math.min(100,dd(s,u)/tot*100)):null;
+  const line=[done?'The cure is set':n!=null?'Day '+n+' of '+tot:'',!u||done?'':td<u?'usable from '+md(u):'usable now'].filter(Boolean).join(' · ');
+  return `<a class="hero cu" href="#tent-${esc(t.id)}">${p?`<img data-ph src="${esc(p.src)}" alt="${esc(t.strain||'Jars')}">`:''}<span class="hm-hb"><small>${done?'Cured':'In the cure'}</small><b>${esc(t.strain||'Jars')}</b><span>${esc(line)}</span>${s&&e?`<span class="cu-t"><i style="width:${pct.toFixed(1)}%"></i>${up!=null&&up>4&&up<96?`<u style="left:${up.toFixed(1)}%"></u>`:''}</span><span class="cu-k"><span>Jarred ${esc(md(s))}</span>${up!=null&&up>28&&up<72?`<span class="m" style="left:${up.toFixed(1)}%">Usable ${esc(md(u))}</span>`:''}<span>Set ${esc(md(e))}</span></span>`:''}${burp?`<span class="cu-l">${esc(burp)}</span>`:''}${at.lvl!=='green'&&at.text?`<span class="cu-w">${esc(at.text)}</span>`:''}<em>See the jars<i aria-hidden="true">›</i></em></span></a>`}
+/* what is on its way to the jars, read from the rotation: each planned dry ends in a jar date; a flowering stretch with no dry planned after it gets two weeks added */
+function jarsComing(){const td=today(),out=[];
+  planRows().forEach(r=>{const t=tById(r.tent),S=r.segs||[],tn=tName(r.tent);
+    S.forEach((q,i)=>{if(!q||!q.to)return;const isDry=q.k==='dry',tail=q.k==='flower'&&(!S[i+1]||S[i+1].k!=='dry');if(!isDry&&!tail)return;
+      const d=isDry?q.to:addDays(q.to,14);if(d<td)return;
+      let j=i;while(j>0&&S[j-1].k!=='rest'&&S[j-1].k!=='dry')j--;
+      const here=S[j].from<=td,hang=isDry&&q.from<=td&&t&&stageKey(t)==='drying',fl=S[isDry?i-1:i],nm=here&&t&&t.strain?t.strain:(fl&&fl.what&&fl.what!=='Dry'?fl.what:(t&&t.strain)||'Harvest'),n=t?dayOf(t):null;
+      const sub=hang?`Hanging in the ${tn}${n!=null&&n>=0?', day '+n:''}`:here?`Growing in the ${tn}`:`Goes into the ${tn} ${md(S[j].from)}`;
+      const when=hang&&t.endDate&&t.endDate<d?`${md(t.endDate)} to ${t.endDate.slice(0,7)===d.slice(0,7)?pd(d).getDate():md(d)}`:hang?md(d):'about '+md(d);
+      out.push({d,nm,sub,when,id:t?t.id:null})})});
+  return out.sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6)}
+/* the jars: what is curing with its clock, what is on the way, and a shelf of every strain on hand. Names only, never amounts. */
+function jarsHTML(J){const cn=J.map(t=>String(t.strain||'').toLowerCase()),S=shelf.slice().sort((a,b)=>(a.order??9)-(b.order??9)).filter(s=>{const st=strains.find(x=>x.id===s.strain)||{};return !(/curing/i.test(s.status||'')&&cn.includes(String(s.name||st.name||'').toLowerCase()))});
+  const C=jarsComing(),row=c=>{const inner=`<span><b>${esc(c.nm)}</b><small>${esc(c.sub)}</small></span><span class="jw">${esc(c.when)}</span>`;return c.id?`<a class="reslink" href="#tent-${esc(c.id)}">${inner}</a>`:`<div class="reslink">${inner}</div>`};
+  const tile=s=>{const st=strains.find(x=>x.id===s.strain)||{},nm=s.name||st.name||s.strain||'',body=`${s.photo?`<img data-ph loading="lazy" src="${esc(s.photo)}" alt="">`:`<span class="hm-e je">${hmI('jars')}</span>`}<span class="hm-tb"><span class="hm-tn"><b>${esc(nm)}</b></span>${s.note?`<small class="jn2">${esc(s.note)}</small>`:''}${st.type?`<small>${esc(st.type)}</small>`:''}${st.taste?`<small>${esc(st.taste)}</small>`:''}</span>`;
+    return st.id?`<a class="hm-t" href="#strain-${esc(st.id)}">${body}</a>`:`<div class="hm-t">${body}</div>`};
+  let first=!J.length;const h2=x=>{const c=first?' class="first"':'';first=false;return `<h2${c}>${x}</h2>`};
+  return `${J.map(cureCard).join('')}${C.length?`${h2('Coming to the jars')}<div class="card jc">${C.map(row).join('')}</div>`:''}${S.length?`${h2('On the shelf')}<div class="hm-g">${S.map(tile).join('')}</div><p class="sbh" style="margin:12px 4px 0">Type and taste are as the seed bank lists them. Tap a jar for the grow behind it.</p>`:''}${!J.length&&!S.length&&!C.length?'<div class="mute first">Nothing in jars right now.</div>':''}`}
 function home(){
   const live=tents.filter(x=>x.group!=='jar'),cnt=k=>live.filter(x=>k.includes(stageKey(x))).length,fl=cnt(['early','late']),vg=cnt(['veg']),dr=cnt(['drying']),jr=tents.filter(x=>x.group==='jar').length;
   const win=live.filter(x=>x.windowStart&&(x.endDate||x.windowStart)>=today()).sort((a,b)=>a.windowStart.localeCompare(b.windowStart))[0];
@@ -968,7 +992,7 @@ function home(){
     return `<button class="tc tc2 tc3" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||''))}">${ph?`<span class="tpw"><img data-ph class="tpb" src="${esc(ph.src)}" alt="">${chip}</span>`:''}<span class="hd"><b>${esc(tn.size||tn.id)}${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}</b>${ph?'':chip}</span><span class="sb">${subH}</span>${plainLine(tn)?`<span class="pln">${esc(plainLine(tn))}</span>`:''}${why}${nums}${cap?`<span class="cap">${cap}</span>`:''}${tl}${kd}${nxt2}<span class="go"><span>${tn.group==='jar'?'See the jars':'See inside'}</span><i aria-hidden="true">›</i></span></button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1 class="pt"><b>${ti}</b></h1><div class="ps">${sub}</div>`);lastTab=tb;
   if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()}
-  else if(tb==='jars'){$('hdl').innerHTML=head('Jars','Curing now, and what is on hand');h=jarsHTML(jars,card)}
+  else if(tb==='jars'){$('hdl').innerHTML=head('Jars','Curing, on the way, and on the shelf');h=jarsHTML(jars)}
   else if(tb==='tents'){$('hdl').innerHTML=mast;
     const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
     h=`<div class="tents first">${sorted().filter(x=>x.group!=='jar').map(card).join('')||'<div class="mute">No tents yet.</div>'}</div>`}
@@ -1047,14 +1071,15 @@ mites:{title:'Mite strategy',sub:'Sprays only. Neem, soap, spinosad. Veg only.',
 <div class="card"><h3>Where they hide</h3><ul><li><b>The wood bed frame is the prime suspect.</b> Short days and cool air send females dormant. They turn orange, stop feeding and tuck into joints and screw holes, where sprays never reach.</li><li><b>At every reset:</b> 70% isopropyl on the wood, into the joints and crevices. Then leave the tent lit, warm and empty, not dark.</li><li><b>Tents on one fan are one mite zone.</b> The 2×2 and the 2×3 Vivosun share a fan: don’t plant one until the other scopes clean.</li><li><b>Clones carry mites.</b> No cuttings from a plant on a spray cycle.</li><li><b>A tent in flower:</b> spray nothing inside it. Scope, and do the full wipe-down after harvest.</li></ul></div>
 `},bas:RES_BAS};
 function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(r.title)}</h1><div class="sub">${esc(r.sub)}</div>`;$('view').innerHTML=`<div class="res" style="margin-top:16px">${r.body()}</div>`}
+const seasonOf=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};
+const isD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x),inJars=r=>!!(r.jarred||r.done||r.dryG),runWhen=r=>r.when||(r.flip?seasonOf(r.flip):''),runKey=r=>(isD(r.jarred)&&r.jarred)||r.harvest||r.at||r.flip||'';
 function runsTable(){
   const R=scored(),P=R.filter(r=>r.g&&!r.experiment),bp=P.slice().sort((a,b)=>b.g-a.g)[0],pc=(a,b)=>{const v=Math.round((a/b-1)*100);return (v>=0?'+':'−')+Math.abs(v)+'%'};
   const vs=r=>{if(!r.experiment||!r.g||!bp)return'';const sm=P.filter(x=>x.tent===r.tent).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''))[0];const w=/13/.test(r.experiment)?'12-hour':'plain';return (sm&&sm!==bp?pc(r.g,sm.g)+' on this tent’s last '+w+' run ('+sm.g.toFixed(1)+'), ':'')+pc(r.g,bp.g)+' on the best '+w+' run ('+bp.g.toFixed(1)+')'};
-  const L=R.slice().sort((a,b)=>(b.flip||'').localeCompare(a.flip||'')||(a.ts||0)-(b.ts||0));
-  const season=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};
-  const meta=r=>[r.tentName||tName(r.tent),r.flip?season(r.flip):'',r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':''].filter(Boolean).join(' · ');
+  const L=R.slice().sort((a,b)=>runKey(b).localeCompare(runKey(a))||(a.ts||0)-(b.ts||0));
+  const meta=r=>[r.tentName||tName(r.tent),runWhen(r),r.flip&&r.harvest&&dd(r.flip,r.harvest)>0?dd(r.flip,r.harvest)+' days of flower':''].filter(Boolean).join(' · ');
   const sub=r=>[r.note?String(r.note).replace(/\.?$/,'.'):'',r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':'.'):'',r.n60!=null?`${r.n60} of ${r.nRec} nights over 60% humidity.`:''].filter(Boolean).join(' ');
-  const rate=r=>r.jarred||r.dryG?'':`<small>${r.harvest?'drying':'growing'}</small>`;
+  const rate=r=>inJars(r)?'':`<small>${r.harvest?'drying':'growing'}</small>`;
   const row=r=>`<a href="#run-${esc(r.id)}" class="sbr"><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${r.g?`<small>${esc(String(r.dryG))} g dry · ${r.g.toFixed(1)} g per sq ft</small>`:''}${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv">${rate(r)}</span><i class="sbc">›</i></a>`;
   return L.length?`<p class="sbh">Every harvest on record, newest first. Grams per square foot is there so a small tent and a big one can be compared.</p>${L.map(row).join('')}`:'';
 }
@@ -1062,9 +1087,9 @@ function runsTable(){
    at jarring the run gets its cut date, weight and a few lines of `story` in board.json. */
 function runPage(k){const r=scored().find(x=>x.id===k),t=tById(r.tent),td=today(),cur=!r.harvest&&t&&isFlower(t)&&t.startDate===r.flip,mo=s=>fd(s,{month:'short',day:'numeric',year:'numeric'});
   const from=r.planted||r.flip||'0000-00-00',end=r.jarred||(r.harvest?addDays(r.harvest,16):td),days=r.flip&&(r.harvest||!r.dryG)?dd(r.flip,r.harvest||td):null;
-  $('hdl').innerHTML=`<button class="back" data-home>‹ Plan</button><h1>${esc(r.strain)}</h1><div class="sub">${esc([r.tentName||tName(r.tent),r.flip?'flowered from '+mo(r.flip):''].filter(Boolean).join(' · '))}</div>`;
-  const N=[['Result',r.g?`${r.g.toFixed(1)} g per sq ft. ${r.dryG} g dry from ${r.sq} sq ft of tent.`:r.harvest?'Cut and drying. Not weighed yet.':'Still growing. Not weighed yet.'],
-    days!=null&&days>0?['Days of flower',r.harvest?String(days):days+' so far']:null,r.harvest?['Cut',mo(r.harvest)]:null,r.jarred?['Into jars',mo(r.jarred)]:null,
+  $('hdl').innerHTML=`<button class="back" data-home>‹ Plan</button><h1>${esc(r.strain)}</h1><div class="sub">${esc([r.tentName||tName(r.tent),r.flip?'flowered from '+mo(r.flip):runWhen(r)].filter(Boolean).join(' · '))}</div>`;
+  const N=[['Result',r.g?`${r.g.toFixed(1)} g per sq ft. ${r.dryG} g dry from ${r.sq} sq ft of tent.`:inJars(r)?'In jars. Not weighed.':r.harvest?'Cut and drying. Not weighed yet.':'Still growing. Not weighed yet.'],
+    days!=null&&days>0?['Days of flower',r.harvest?String(days):days+' so far']:null,r.harvest?['Cut',mo(r.harvest)]:null,isD(r.jarred)?['Into jars',mo(r.jarred)]:null,dryLine(r)?[inJars(r)?'The dry':'The dry so far',dryLine(r)]:null,
     r.hours?['Flowering day',r.hours+' hours of light']:null,r.experiment?['Tested',r.experiment]:null,r.note?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
   const PH=(cur||r.harvest?phs(r.tent).filter(p=>p.d>=from&&p.d<=end):[]).reverse(),nb=cur&&t.lightsOn!=null?nightBars(t):'',tc=cur?triChart(r.tent):'';
   const nights=r.n60!=null?`<p>${r.n60} of ${r.nRec} recorded nights went over 60% humidity.${r.nNote?' '+esc(String(r.nNote).replace(/\.?$/,'.')):''}</p>`:'';
@@ -1075,16 +1100,28 @@ ${nights||nb?`<div class="card"><h3>Nights</h3>${nights}${nb?`<div class="ct">Hi
 ${tc?`<div class="card"><h3>Ripening</h3><p>The resin heads under the scope, reading by reading. <span data-gl="tri">What the colors mean</span></p>${tc}</div>`:''}
 ${PH.length?`<div class="card"><h3>Photos</h3><div class="rph">${PH.map(p=>`<button data-zoom="${esc(p.src)}" data-zt="${esc(r.tent)}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph loading="lazy" src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}${r.flip&&dd(r.flip,p.d)>0?' · day '+dd(r.flip,p.d):''}</small></button>`).join('')}</div></div>`:''}</div>`}
 /* strain pages: what the strain is (from the seed bank's listing, kept in the board's data) and what it has done in this garden (runs and tents, read live) */
+/* how a run's dry went: the saved summary once it is jarred, or the readings so far while it hangs */
+function dryLine(r){const D=r.dry,rg=(a,u)=>Array.isArray(a)&&a.length===2?Math.round(a[0])+'–'+Math.round(a[1])+u:'';
+  if(D&&typeof D==='object')return [D.days?D.days+' days':'',[rg(D.f,'°F'),rg(D.h,'% humidity')].filter(Boolean).join(' and ')].filter(Boolean).join(' at ');
+  const t=tById(r.tent);if(!r.harvest||inJars(r)||!t||stageKey(t)!=='drying'||t.startDate!==r.harvest)return'';
+  const R=readings(r.tent,pd(r.harvest).getTime()+18*36e5).filter(x=>x.src!=='you'&&x.f!=null&&x.h!=null);if(R.length<6)return'';
+  const f=R.map(x=>x.f),h=R.map(x=>x.h);return `Day ${dd(r.harvest,today())}, at ${rg([Math.min(...f),Math.max(...f)],'°F')} and ${rg([Math.min(...h),Math.max(...h)],'% humidity')}`}
+function whereFrom(RU){const mo=s=>fd(s,{month:'short',day:'numeric',year:'numeric'});
+  return RU.map(r=>{const t=tById(r.tent),days=r.flip&&r.harvest?dd(r.flip,r.harvest):null,from=r.planted||r.flip,end=isD(r.jarred)?r.jarred:r.harvest?addDays(r.harvest,16):today();
+    const K=[r.flip?['Flowered from',mo(r.flip)]:null,r.harvest?['Cut',mo(r.harvest)+(days>0?', day '+days+' of flower':'')]:null,dryLine(r)?[inJars(r)?'The dry':'The dry so far',dryLine(r)]:null,isD(r.jarred)?['Into jars',mo(r.jarred)]:null,
+      ['Weight',r.g?`${r.dryG} g dry · ${r.g.toFixed(1)} g per sq ft`:inJars(r)?'Not weighed':r.harvest?'Not weighed yet':'Still growing'],r.note&&!/^not weighed\.?$/i.test(r.note)?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
+    const cur=t&&((!r.harvest&&isFlower(t)&&t.startDate===r.flip)||(r.harvest&&stageKey(t)==='drying'&&t.startDate===r.harvest)),PH=from&&(cur||r.harvest)?phs(r.tent).filter(p=>p.d>=from&&p.d<=end).slice(0,3):[];
+    return `<div class="wf"><b>${esc([r.tentName||tName(r.tent),runWhen(r)].filter(Boolean).join(' · '))}${inJars(r)?'':`<em>${r.harvest?'hanging to dry':'still growing'}</em>`}</b>${kv(K)}${PH.length?`<div class="rph">${PH.map(p=>`<button data-zoom="${esc(p.src)}" data-zt="${esc(r.tent)}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph loading="lazy" src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}</small></button>`).join('')}</div>`:''}<a class="reslink" href="#run-${esc(r.id)}"><span><b>The full run</b></span><i>›</i></a></div>`}).join('')}
 function strainPage(k){const s=strains.find(x=>x.id===k),low=String(s.name||'').toLowerCase();
   $('hdl').innerHTML=`<button class="back" data-home>‹ ${lastTab==='jars'?'Jars':'Guides'}</button><h1>${esc(s.name)}</h1><div class="sub">${esc(s.type||'')}</div>`;
   const facts=[['Seed bank',s.bank],['Parents',s.lineage],['Flowering time, by the seed bank',s.flower],['Smell and taste',s.taste],['Main terpenes',s.terps]].filter(r=>r[1]).map(r=>[esc(r[0]),esc(r[1])]);
-  const RU=scored().filter(r=>String(r.strain||'').toLowerCase()===low).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''));
+  const RU=scored().filter(r=>String(r.strain||'').toLowerCase()===low).sort((a,b)=>runKey(b).localeCompare(runKey(a)));
   const T=sorted().filter(t=>String(t.strain||'').toLowerCase().includes(low)),PL=plants.filter(p=>p&&!p.gone&&typeof p.name==='string'&&p.name.toLowerCase().includes(low)&&!T.some(t=>t.id===p.tent));
   const now=T.map(t=>`<a class="reslink" href="#tent-${esc(t.id)}"><span><b>${esc(t.size||t.id)}</b><small>${esc([t.stage,dayOf(t)!=null&&(isFlower(t)||stageKey(t)==='veg')?'day '+dayOf(t):''].filter(Boolean).join(' · '))}</small></span><i>›</i></a>`).join('')+PL.map(p=>`<div class="reslink"><span><b>${esc(p.tent?tName(p.tent):p.name)}</b><small>${esc(p.next||'')}</small></span></div>`).join('');
-  $('view').innerHTML=`<div class="res" style="margin-top:16px">
-<div class="card"><h3>What it is</h3>${s.what?`<p>${esc(s.what)}</p>`:''}${kv(facts)}${s.src?`<p class="srcn">${esc(s.src)}</p>`:''}</div>
-${Array.isArray(s.here)&&s.here.length?`<div class="card"><h3>How it has grown here</h3><ul>${s.here.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-${RU.length?`<div class="card"><h3>Harvests here</h3>${kv(RU.map(r=>[esc((r.tentName||tName(r.tent))+(r.flip?' · flowered from '+fd(r.flip,{month:'short',year:'numeric'}):'')),r.g?esc(r.g.toFixed(1)+' g per sq ft · '+r.dryG+' g dry'+(r.note?' · '+r.note:'')):esc(r.harvest?'Drying, not weighed yet':'Still growing')]))}</div>`:''}
+  const what=`<div class="card"><h3>What it is</h3>${s.what?`<p>${esc(s.what)}</p>`:''}${kv(facts)}${s.src?`<p class="srcn">${esc(s.src)}</p>`:''}</div>`;
+  const grew=Array.isArray(s.here)&&s.here.length?`<div class="card"><h3>How it has grown here</h3><ul>${s.here.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const from=RU.length?`<div class="card"><h3>Where it came from</h3>${whereFrom(RU)}</div>`:'';
+  $('view').innerHTML=`<div class="res" style="margin-top:16px">${lastTab==='jars'?from+grew+what:what+grew+from}
 ${now?`<div class="card"><h3>In the garden now</h3>${now}</div>`:''}</div>`}
 function msnlHTML(t){const M=Array.isArray(t.msnl)?t.msnl:[];if(!M.length)return'';
   const wk=isFlower(t)&&dayOf(t)!=null?Math.floor((dayOf(t)-(Number(t.lostDays)||0))/7)+1:null;
