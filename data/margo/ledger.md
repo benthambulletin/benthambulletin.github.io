@@ -170,3 +170,12 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Poll (where watching): Ariel, Gregg, Kaylani all on their own couches.
 - Margo call-out: Tommy — what he's bringing to Dunkirk on Christmas Eve.
 - Joanne's call-out (Sat, end of the game?): no answer by build.
+
+## No. 180 · Mon Dec 21
+- Tommy · family form (answering Sunday's call-out): "I'm frying the fish on Christmas Eve in my own 'special oils' since Brad isn't coming." Margo: his own quotes on "special oils"; wants a fish report by Saturday; poll puts him "in front of a jury."
+- Gregg · Sunday Question answer (runs Dec 27): "The tradition I keep every year… stuffing walnuts with money then watching the kids smash them open." (Stars line nodded to walnuts.)
+- Christmas-morning poll: Gregg and Tommy before 6; Kaylani 7–8; Ariel after 8.
+- Margo follow-ups: Leah (Dec 18 call-out, no answer) and Joanne (Dec 19, no answer), both named.
+- Call-out: Claire — Christmas Eve, A on time / B fashionably late / C asleep in the car (tap answer, poll=callout-2026-12-21).
+- Solstice feature ran for Kaylani ("Kaylani asked").
+- New poll: the Christmas Eve fish (fried, baked, shrimp only, skip).
