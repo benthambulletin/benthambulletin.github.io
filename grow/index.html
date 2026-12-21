@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21a';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -43,7 +43,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)load
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,800;125,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,800;125,800&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain and obvious — a board you can use with one thumb in the basement.
    IDEA: a tent tag on each zipper: tap a tent, see what's happening, log right there.
@@ -521,6 +521,29 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .dx .st{margin:0 0 2px}.dx .phb{margin-top:14px}.dx .st span{font-weight:700}.st-green span{color:var(--leaf)}
 .phw{position:relative}.phw .tlp{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border:1px solid rgba(201,169,110,.65);border-radius:999px;background:rgba(10,12,10,.8);color:#f0dcb2;font:600 13.5px/1 Inter,sans-serif;cursor:pointer}
 .chd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:12px;border-top:1px solid var(--line);font:700 13px Inter,sans-serif;color:var(--gold)}.chd>summary::-webkit-details-marker{display:none}.chd>summary::after{content:'+';font-weight:400;font-size:20px;line-height:1;color:var(--mute)}.chd[open]>summary::after{content:'\2212'}.chd{margin-bottom:-12px}.chd[open]{margin-bottom:0}
+
+/* Dec 21, second pass: always dark, like the logo. Photos run edge to edge with the words on them; titles in Playfair Display. */
+:root[data-theme=dark]{--bg:#0a0b0a;--card:#151715;--line:#282b26;--tint:#1e211d}
+.top h1,.top h1 *,.top .bw,.top .bw *,#view h2,.hm-hb b,.hm-tn b,.tc3 .hd>b,.res h3{font-family:'Playfair Display',Georgia,serif!important;font-stretch:normal;font-variant-numeric:lining-nums;letter-spacing:0}
+.top h1.mast{font-size:29px}
+#view h2{font-size:23px;font-weight:600;line-height:1.2;text-transform:none;margin:34px 2px 14px}
+.hero:has(>img){position:relative;margin:0 -16px;border:0;border-radius:0;box-shadow:none}
+.hero>img{aspect-ratio:4/5}
+.hero:has(>img)::after,.hm-t:has(>img)::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,6,0) 32%,rgba(6,7,6,.72) 66%,rgba(6,7,6,.94) 100%);pointer-events:none}
+.hero:has(>img)>.hm-hb{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 20px 22px;color:#f6f3ea}
+.hero:has(>img) .cu-k{color:#cfc9ba}.hm-hb b{font-size:36px;line-height:1.08}.hm-hb>span{font-size:16px}.hero .cu-t{background:rgba(255,255,255,.2)}
+.hst{margin-top:16px}
+.hm-t:has(>img){position:relative;border:0;border-radius:16px}.hm-t>img{aspect-ratio:4/5}
+.hm-t:has(>img)>.hm-tb{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 13px 13px;color:#f6f3ea}.hm-t:has(>img) small{color:#d3cdbf}.hm-tn b{font-size:20px}.hm-tn>i{width:11px;height:11px;box-shadow:0 0 0 3px rgba(6,7,6,.5)}
+.tc3{border:0;border-radius:18px;padding:0 18px 16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.tc3 .tpw{margin:0 -18px}.tc3 .tpb{aspect-ratio:1/1;border-radius:0;margin:0}
+.tc3 .tpw:not(.nop)::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,6,0) 45%,rgba(21,23,21,.8) 82%,var(--card) 100%)}
+.tc3 .tpw .chip{left:16px;top:16px;z-index:1}.tc3 .tpw:not(.nop)+.hd{position:relative;z-index:1;margin-top:-62px}.tc3 .tpw.nop{padding-top:16px}.tc3>.hd:first-child{padding-top:16px}
+.tc3 .hd>b{font-size:28px;font-weight:700;line-height:1.15}.tc3 .sb{position:relative;z-index:1}
+.tc3 .nums{gap:6px 24px;margin-top:16px}.tc3 .nums b{font-size:32px;font-weight:700}
+.dx{display:flex;flex-direction:column;margin-top:0!important;border-radius:0 0 18px 18px;border-top:0}.dx:has(.phb){margin-left:-16px;margin-right:-16px;border-left:0;border-right:0}.dx>.phw{order:-1;margin:-16px -16px 18px}.dx .phb{margin:0;border-radius:0;aspect-ratio:1/1}.dx:not(:has(.phb)){margin-top:16px!important;border-radius:14px;border-top:1px solid var(--line)}
+.dx .pln2{margin-top:10px}.phd{left:16px;bottom:16px}.phw .tlp{right:16px;bottom:16px}
+.big b{font-size:32px}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
