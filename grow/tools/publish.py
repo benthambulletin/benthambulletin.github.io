@@ -1,12 +1,13 @@
 # Adds this hour's tent readings to grow/live.json and pushes it. It makes its own small clone of the repo.
 # usage: python3 publish.py ACI_OUT GV_OUT [CLONE_DIR]
 #   ACI_OUT, GV_OUT: files holding the JSON lines printed by the hourly check's two read-only scripts.
-# It only ever changes grow/live.json and grow/status.json. It holds no logins. It never force-pushes.
+# It only ever changes grow/live.json and grow/status.json, plus grow/board.json when tools/flips.py sees that a tent has flipped to flower. It holds no logins. It never force-pushes.
 # status.json is the Home Screen widget's feed: each tent's card colour, worked out by tools/status.js from the page's own rules.
 import json, os, shutil, subprocess, sys, tempfile, time
 URL = 'https://github.com/benthambulletin/benthambulletin.github.io'
 FILE = 'grow/live.json'
 STATUS = 'grow/status.json'
+BOARD = 'grow/board.json'
 KEEP_MS = 16 * 86400 * 1000   # long enough to hold a whole 14-day dry
 
 def git(*args, cwd=None):
@@ -70,6 +71,22 @@ def merge(L, aci, gv, now):
     L['updated'] = now
     return L
 
+def flips(site, L, now):
+    # Best effort too: never stops the readings.
+    try:
+        sys.path.insert(0, os.path.join(site, 'grow', 'tools'))
+        import flips as F
+        p = os.path.join(site, BOARD)
+        b = json.load(open(p, encoding='utf-8'))
+        done = F.apply(b, L, now)
+        if done:
+            text = json.dumps(b, ensure_ascii=False, indent=1)
+            open(p, 'w', encoding='utf-8').write(text)
+            git('add', BOARD, cwd=site)
+            print('flip seen:', '; '.join(done))
+    except Exception as e:
+        print('flip check skipped:', str(e)[:200])
+
 def status(site):
     # Best effort: a failure here must never stop the readings from publishing.
     try:
@@ -103,6 +120,7 @@ def main():
             L = merge(json.load(open(path, encoding='utf-8')), aci, gv, now)
             json.dump(L, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             git('add', FILE, cwd=site)
+            flips(site, L, now)
             status(site)
             if not git('status', '--porcelain', FILE, cwd=site).strip():
                 print('no change'); return
