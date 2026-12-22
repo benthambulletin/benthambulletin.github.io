@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21d';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21e';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -555,6 +555,12 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .tk+.tk{margin-top:-10px}.tk{grid-template-columns:78px minmax(0,1fr);padding:11px 12px}.tkp{width:78px;height:78px}.tkp img{transform:scale(1.55);transform-origin:50% 36%}
 .tk .n-vpd{display:none!important}.tks{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tkf .ctas{margin:8px 0 0}.tkf .cta{padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:1.35}.tkf .cta>i{display:none}.tkf .cta.y{color:var(--amber)}.tkf .cta.r{color:var(--warn)}.tkf .tl2{margin-top:8px}
+/* the story of a run */
+.stp{position:relative;margin:0 -16px}.stp img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.stp::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,10,0) 45%,rgba(10,11,10,.75) 78%,var(--bg) 100%)}.stp>div{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}.stp small{display:block;font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}.stp b{display:block;margin-top:8px;font:700 36px/1.08 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;color:#f6f3ea}
+.stl{list-style:none;margin:18px 0 0;padding:0 0 0 24px;position:relative}.stl::before{content:'';position:absolute;left:5px;top:6px;bottom:20px;width:1px;background:linear-gradient(180deg,var(--gold2),rgba(201,169,110,.25))}
+.stl li{position:relative;padding-bottom:26px}.stl li::before{content:'';position:absolute;left:-24px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px var(--bg)}.stl li.now::before{background:var(--leaf)}.stl li.nx::before{background:var(--bg);box-shadow:inset 0 0 0 2px var(--gold2),0 0 0 4px var(--bg)}
+.stl small{display:block;font-size:13px;font-weight:600;color:var(--gold)}.stl b{display:block;margin-top:3px;font:600 20px/1.25 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums}.stl p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:#cfd3cb}.stl img{display:block;width:100%;margin-top:12px;border-radius:12px;aspect-ratio:3/2;object-fit:cover}
+.stn>div{padding:14px 0;border-top:1px solid var(--line)}.stn>div:first-child{border-top:0;padding-top:2px}.stn>div:last-child{padding-bottom:2px}.stn b{font-size:16px}.stn p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <main class="wrap" id="view"><p class="mute" style="margin-top:20px">Loading…</p></main>
@@ -1143,6 +1149,7 @@ function runPage(k){const r=scored().find(x=>x.id===k),t=tById(r.tent),td=today(
     r.hours?['Flowering day',r.hours+' hours of light']:null,r.experiment?['Tested',r.experiment]:null,r.note?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
   const PH=(cur||r.harvest?phs(r.tent).filter(p=>p.d>=from&&p.d<=end):[]).reverse(),nb=cur&&t.lightsOn!=null?nightBars(t):'',tc=cur?triChart(r.tent):'';
   const nights=r.n60!=null?`<p>${r.n60} of ${r.nRec} recorded nights went over 60% humidity.${r.nNote?' '+esc(String(r.nNote).replace(/\.?$/,'.')):''}</p>`:'';
+  if(Array.isArray(r.story)&&r.story.length){$('view').innerHTML=storyHTML(r,t,PH,kv(N),days);return}
   $('view').innerHTML=`<div class="res" style="margin-top:16px">
 <div class="card"><h3>The run</h3>${kv(N)}</div>
 ${typeof r.story==='string'&&r.story.trim()?`<div class="card"><h3>How it went</h3>${r.story.trim().split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
@@ -1150,6 +1157,18 @@ ${nights||nb?`<div class="card"><h3>Nights</h3>${nights}${nb?`<div class="ct">Hi
 ${tc?`<div class="card"><h3>Ripening</h3><p>The resin heads under the scope, reading by reading. <span data-gl="tri">What the colors mean</span></p>${tc}</div>`:''}
 ${PH.length?`<div class="card"><h3>Photos</h3><div class="rph">${PH.map(p=>`<button data-zoom="${esc(p.src)}" data-zt="${esc(r.tent)}" aria-label="Photo from ${esc(md(p.d))}"><img data-ph loading="lazy" src="${esc(p.src)}" alt=""><small>${esc(md(p.d))}${r.flip&&dd(r.flip,p.d)>0?' · day '+dd(r.flip,p.d):''}</small></button>`).join('')}</div></div>`:''}</div>`}
 /* strain pages: what the strain is (from the seed bank's listing, kept in the board's data) and what it has done in this garden (runs and tents, read live) */
+/* the story of a run: chapters kept by hand in the run's `story` list ({d, t, x}); the dry and the jars write themselves from the readings and dates; `next` is what changes */
+function storyHTML(r,t,PH,nums,days){const D=r.dry,p=PH[PH.length-1],fl=x=>r.flip&&x>=r.flip&&(!r.harvest||x<=r.harvest)?dd(r.flip,x):null,C=r.story.filter(c=>c&&c.t).map(c=>({d:c.d,when:c.when||(isD(c.d)?md(c.d)+(fl(c.d)>0?' · day '+fl(c.d):''):''),t:c.t,x:c.x||'',p:PH.find(q=>q!==p&&q.d===c.d)}));
+  const dl=dryLine(r),hung=r.harvest&&!inJars(r);
+  if(r.harvest)C.push(hung?{when:'Now',now:1,t:'Drying',x:dl?dl.replace(/^Day (\d+), at /,'Day $1 of about 14, hanging in the dark at ')+'.':'Hanging in the dark.'}:dl?{when:'The dry',t:D&&D.days?D.days+' days in the dark':'The dry',x:dl+'.'}:null);
+  C.push(isD(r.jarred)?{when:md(r.jarred),t:'Into jars',x:(r.dryG?r.dryG+' g dry, '+r.g.toFixed(1)+' g per square foot. ':'')+'Four weeks to a full cure, on '+md(addDays(r.jarred,28))+'.'}:hung&&t&&t.startDate===r.harvest&&t.endDate?{when:'Next',next:1,t:'Into jars',x:'From about '+md(t.endDate)+', when the small stems snap.'}:null);
+  const sec=(h,b)=>`<h2>${h}</h2>${b}`;
+  return `${p?`<div class="stp"><img data-ph src="${esc(p.src)}" alt="${esc(r.strain)}"><div><small>${esc(inJars(r)?'The whole story':'The story so far')}</small><b>${days>0?days+' days of flower':esc(r.strain)}</b></div></div>`:''}
+${sec('How it went',`<ol class="stl">${C.filter(Boolean).map(c=>`<li class="${c.now?'now':c.next?'nx':''}"><small>${esc(c.when)}</small><b>${esc(c.t)}</b>${c.x?`<p>${esc(c.x)}</p>`:''}${c.p?`<img data-ph loading="lazy" src="${esc(c.p.src)}" alt="">`:''}</li>`).join('')}</ol>`)}
+${Array.isArray(r.next)&&r.next.length?sec('What changes next time',`<div class="card stn">${r.next.map(n=>`<div><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div>`).join('')}</div>`):''}
+${sec('The numbers',`<div class="res"><div class="card">${nums}</div></div>`)}`}
+/* a run with a story gets one link from its tent, while its harvest is still in it */
+const storyLink=t=>{const r=runs.find(x=>x.tent===t.id&&Array.isArray(x.story)&&x.story.length&&((x.harvest&&x.harvest===t.startDate)||(!x.harvest&&x.flip===t.startDate)));return r?`<a class="hm-row" href="#run-${esc(r.id)}"><span><b>The story of this run</b><small>From the flip to the jars</small></span><i>›</i></a>`:''};
 /* how a run's dry went: the saved summary once it is jarred, or the readings so far while it hangs */
 function dryLine(r){const D=r.dry,rg=(a,u)=>Array.isArray(a)&&a.length===2?Math.round(a[0])+'–'+Math.round(a[1])+u:'';
   if(D&&typeof D==='object')return [D.days?D.days+' days':'',[rg(D.f,'°F'),rg(D.h,'% humidity')].filter(Boolean).join(' and ')].filter(Boolean).join(' at ');
@@ -1410,7 +1429,7 @@ function tentPage(id){
     ${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
     ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
     </div>`;
-  h+=plantsHere(id);
+  h+=storyLink(t)+plantsHere(id);
   const hasClim=readings(id,Date.now()-7*864e5).length>0,dryH=k==='drying'?dryHTML(t):'';
   const jarForm=`<form class="f" id="jarf" style="margin-top:12px"><label>Dry weight (g)<input id="jarg" type="number" inputmode="decimal" step="0.1" required></label><span></span><button class="save full" type="submit">Into jars</button><div class="msg full" id="jarmsg"></div></form>`;
   if(dryH){const ph=null;h+=`<h2>Dry</h2><div class="card" style="--c:${c}">${ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of ${esc(inS(t.size||id))}"><figcaption>Photo · ${esc(md(ph.d))}</figcaption></figure>`:''}${dryH}</div>`}
