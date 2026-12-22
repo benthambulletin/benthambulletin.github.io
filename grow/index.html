@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-22e';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-22f';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -566,6 +566,7 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .updf{padding:20px 0 2px;text-align:center;font:500 12.5px/1.35 Inter,sans-serif;color:#8b928a}.updf.old{color:#f2c14e;font-weight:600}.scene+.updf{padding-top:34px}
 /* the shelf: the photo on top, the words under it, so nothing covers the buds */
 .shg .hm-t:has(>img){border:1px solid var(--line)}.shg .hm-t:has(>img)::after{display:none}.shg .hm-t>img,.shg .hm-e{aspect-ratio:1/1}.shg .hm-t:has(>img)>.hm-tb{position:static;padding:10px 12px 12px}.shg .hm-t:has(>img) small{color:var(--mute)}.shg .hm-t:has(>img) small.jn2{color:var(--ink)}
+.jph{display:block;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/3;object-fit:cover}
 /* Home, drawn */
 .scene{margin:0 -16px -22px}.scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}.sct{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.sct:active{opacity:.75}.sct:focus-visible>rect:first-child{stroke:var(--gold2);stroke-width:2}
 .sn{font:700 20px 'Playfair Display',Georgia,serif;fill:#f6f3ea}.tsz{font:600 13px Archivo,Inter,sans-serif;color:var(--gold2);align-self:center}.sz{font:600 13px Archivo,Inter,sans-serif;fill:var(--gold2)}.sv{font:700 15.5px Archivo,Inter,sans-serif;fill:#f3f4ee}.sk{font:500 13px Inter,sans-serif;fill:#aab1a9}.sq{font:600 13px Inter,sans-serif;fill:#f0ede2}.ss{font:500 12.5px Inter,sans-serif;fill:#a3aba3}
@@ -1095,7 +1096,7 @@ function home(){
     const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
     const nxt2='';
     const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
-    return `<button class="tk" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||'')+', '+(at.lvl==='red'?'needs you':at.lvl==='yellow'?'worth a look':'on track'))}">${ph?`<span class="tkp"><img data-ph src="${esc(ph.src)}" alt=""></span>`:`<span class="tkp">${hmI('tents')}</span>`}<span class="tkb"><span class="tkn"><b>${esc(tn.size||tn.id)}</b><small class="tsz">${esc((String(tn.dims||'').match(/\d+\s*[×x]\s*\d+/)||[''])[0])}</small>${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}<i class="tkd ${at.lvl}"></i></span><span class="tks">${subH}</span>${nums}${cap?`<span class="cap">${cap}</span>`:''}</span>${why||tl||kd?`<span class="tkf">${why}${tl}${kd}</span>`:''}</button>`};
+    return `<button class="tk" data-open="${esc(tn.id)}" style="--c:${at.color}${at.lvl==='yellow'?';--warn:var(--amber)':''}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||'')+', '+(at.lvl==='red'?'needs you':at.lvl==='yellow'?'worth a look':'on track'))}">${ph?`<span class="tkp"><img data-ph src="${esc(ph.src)}" alt=""></span>`:`<span class="tkp">${hmI('tents')}</span>`}<span class="tkb"><span class="tkn"><b>${esc(tn.size||tn.id)}</b><small class="tsz">${esc((String(tn.dims||'').match(/\d+\s*[×x]\s*\d+/)||[''])[0])}</small>${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}<i class="tkd ${at.lvl}"></i></span><span class="tks">${subH}</span>${nums}${cap?`<span class="cap">${cap}</span>`:''}</span>${why||tl||kd?`<span class="tkf">${why}${tl}${kd}</span>`:''}</button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1>${ti}</h1> · ${sub}`);lastTab=tb;
   if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()+upd}
   else if(tb==='jars'){$('hdl').innerHTML=head('Jars','Curing, on the way, on the shelf');h=jarsHTML(jars)}
@@ -1240,7 +1241,8 @@ function strainPage(k){const s=strains.find(x=>x.id===k),low=String(s.name||'').
   const what=`<div class="card"><h3>What it is</h3>${s.what?`<p>${esc(s.what)}</p>`:''}${kv(facts)}${s.src?`<p class="srcn">${esc(s.src)}</p>`:''}</div>`;
   const grew=Array.isArray(s.here)&&s.here.length?`<div class="card"><h3>How it has grown here</h3><ul>${s.here.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
   const from=RU.length?`<div class="card"><h3>Where it came from</h3>${whereFrom(RU)}</div>`:'';
-  $('view').innerHTML=`<div class="res" style="margin-top:16px">${from+grew+what}
+  const jp=(shelf.find(x=>x.strain===k&&x.photo)||{}).photo;
+  $('view').innerHTML=`${jp?`<img class="jph" data-ph src="${esc(jp)}" alt="${esc(s.name)}, from the jar">`:''}<div class="res" style="margin-top:16px">${from+grew+what}
 ${now?`<div class="card"><h3>In the garden now</h3>${now}</div>`:''}</div>`}
 function msnlHTML(t){const M=Array.isArray(t.msnl)?t.msnl:[];if(!M.length)return'';
   const wk=isFlower(t)&&dayOf(t)!=null?Math.floor((dayOf(t)-(Number(t.lostDays)||0))/7)+1:null;
