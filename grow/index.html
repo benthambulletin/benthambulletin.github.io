@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21n';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21o';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -1000,7 +1000,7 @@ function sceneHTML(T,J){const td=today(),G=['#2f6b3c','#3b8049','#4f9a58','#6db5
     if(t.draw&&t.draw.cups!=null){const o=[],P=Number(t.draw.pots)||0,C=Number(t.draw.cups)||0,S=P+C,x=i=>ix+iw*(i+.5)/S;for(let i=0;i<S;i++)o.push(i<P?`<g class="sw">${plant(x(i),iy+ih-18,ih*.55,Math.min(38,iw/S*1.35),3,R,0)}</g><path d="M${f1(x(i)-11)},${iy+ih-19}h22l-3,17h-16z" fill="#23251f" stroke="#3a3f38" stroke-width=".7"/>`:cup(Math.round(x(i)),iy+ih-17,Math.min(44,(i%2?20:32)+Math.max(0,dd(t.draw.at||td,td))*1.6)));return o.join('')}
     if(k==='resting'||!k||/^empty/i.test(t.strain||''))return'';
     const fl=isFlower(t)?n:0,room=by-iy-24;let h=room*(isFlower(t)?.56+.32*Math.min(1,n/24):.5+.14*Math.min(1,n/14));let o='';
-    for(let i=0;i<N;i++){if(SC[t.id][4]<22)h=Math.min(room*.94,h*1.3);const w=Math.min(iw/N*.86,h*(N>1?.8:SC[t.id][4]<22?1.5:1.05)),x=ix+iw*(i+.5)/N;o+=`<g class="sw" style="animation-delay:-${i*2.3}s">${plant(Math.round(x),by-2,h,w,N>1?4:iw>140?4:5,R,fl)}</g>`}return o};
+    for(let i=0;i<N;i++){const w=Math.min(iw/N*.86,h*(N>1?.8:SC[t.id][4]<22?1.25:1.05)),x=ix+iw*(i+.5)/N;o+=`<g class="sw" style="animation-delay:-${i*2.3}s">${plant(Math.round(x),by-2,h,w,N>1?4:iw>140?4:5,R,fl)}</g>`}return o};
   const when=t=>{const k=stageKey(t),d=t.endDate?dd(td,t.windowStart||t.endDate):null,n=dayOf(t);if(t.draw&&t.draw.cups!=null)return t.draw.say||'Seedlings';if(k==='drying')return d>1?'Jars in '+d+' days':d===1?'Jars tomorrow':'Ready for jars';if(k==='resting')return'Resting';if(isFlower(t))return'Day '+n+' of flower';if(/flip/i.test(t.endLabel||'')&&d!=null)return d>1?'Flips in '+d+' days':d===1?'Flips tomorrow':d===0?'Flips today':'Flip is due';return[t.stage,n!=null?'day '+n:''].filter(Boolean).join(', ')};
   const tent=t=>{const[x,y,w,h,bed]=SC[t.id],R=rng0(t.id),at=attention(t),r=latest(t.id),age=r?Date.now()-r.t:null,ok=r&&age<3*36e5,FL=flagged(at),ls=lightState(t),lit=ls==='on',c={green:'var(--leaf)',yellow:'#f0a83a',red:'#ff8a80'}[at.lvl],ix=x+9,iy=y+12,iw=w-18,ih=h-20,by=iy+ih-bed,s=String(t.strain||'Empty');
     let o=`<ellipse cx="${x+w/2}" cy="${y+h+3}" rx="${w*.56}" ry="7" fill="#000" opacity=".55"/>`;if(lit)o+=`<ellipse cx="${x+w/2}" cy="${y+h*.5}" rx="${w*.8}" ry="${h*.64}" fill="url(#sHalo)"/>`;
