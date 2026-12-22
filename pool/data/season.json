@@ -28282,7 +28282,10 @@
           "tv": "Prime Video",
           "status": "sealed",
           "fav": "Texans",
-          "line": "Texans −7"
+          "line": "Texans −7",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Packers",
@@ -28292,7 +28295,10 @@
           "tv": "Netflix",
           "status": "sealed",
           "fav": "Bears",
-          "line": "Bears −3.5"
+          "line": "Bears −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bills",
@@ -28302,7 +28308,10 @@
           "tv": "Netflix",
           "status": "sealed",
           "fav": "Bills",
-          "line": "Bills −3"
+          "line": "Bills −3",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Rams",
@@ -28312,7 +28321,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Seahawks",
-          "line": "Seahawks −5"
+          "line": "Seahawks −5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bengals",
@@ -28322,7 +28334,10 @@
           "tv": "NFL Network",
           "status": "sealed",
           "fav": "Bengals",
-          "line": "Bengals −7.5"
+          "line": "Bengals −7.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Commanders",
@@ -28332,7 +28347,10 @@
           "tv": "NFL Network",
           "status": "sealed",
           "fav": "Vikings",
-          "line": "Vikings −6.5"
+          "line": "Vikings −6.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Buccaneers",
@@ -28342,7 +28360,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Buccaneers",
-          "line": "Buccaneers −3"
+          "line": "Buccaneers −3",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Chargers",
@@ -28352,7 +28373,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Chargers",
-          "line": "Chargers −4.5"
+          "line": "Chargers −4.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Cardinals",
@@ -28362,7 +28386,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Saints",
-          "line": "Saints −6"
+          "line": "Saints −6",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Patriots",
@@ -28372,7 +28399,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Jets",
-          "line": "Jets −3"
+          "line": "Jets −3",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Panthers",
@@ -28382,7 +28412,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Panthers",
-          "line": "Panthers −2"
+          "line": "Panthers −2",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Browns",
@@ -28392,7 +28425,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "Ravens",
-          "line": "Ravens −2.5"
+          "line": "Ravens −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Titans",
@@ -28402,7 +28438,10 @@
           "tv": "FOX",
           "status": "sealed",
           "fav": "Raiders",
-          "line": "Raiders −2.5"
+          "line": "Raiders −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "49ers",
@@ -28412,7 +28451,10 @@
           "tv": "CBS",
           "status": "sealed",
           "fav": "49ers",
-          "line": "49ers −2.5"
+          "line": "49ers −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Jaguars",
@@ -28422,7 +28464,10 @@
           "tv": "NBC",
           "status": "sealed",
           "fav": "Jaguars",
-          "line": "Jaguars −4 (Trevor Lawrence questionable)"
+          "line": "Jaguars −4 (Trevor Lawrence questionable)",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Giants",
@@ -28432,15 +28477,44 @@
           "tv": "ESPN",
           "status": "sealed",
           "fav": "Lions",
-          "line": "Lions −6.5"
+          "line": "Lions −6.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         }
       ],
-      "players": [],
-      "trash": [],
+      "players": [
+        {
+          "name": "Claude",
+          "house": true,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-22T09:01:22+00:00",
+          "firstAt": "2026-12-22T09:01:22+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "house",
+          "paid": false,
+          "badges": []
+        }
+      ],
+      "trash": [
+        {
+          "from": "Claude",
+          "text": "Christmas on a Friday, three games under the tree, and the house still has its picks in before the cookies are out."
+        }
+      ],
       "payments": [],
       "buyIn": 5,
       "payBy": "2026-12-25T01:15:00Z",
-      "pot": 0,
+      "pot": 0.0,
       "paidN": 0,
       "opensAt": "2026-12-22T09:01:22Z",
       "housePicks": {
@@ -28486,10 +28560,31 @@
       },
       "bot": true,
       "botPaid": true,
-      "rollIn": 0
+      "rollIn": 0,
+      "asks": [],
+      "stats": {
+        "games": {},
+        "upsets": 0,
+        "decided": 0,
+        "best": null,
+        "worst": null,
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
+      "weekWinners": [],
+      "weekPayout": 0,
+      "tbUsed": false,
+      "updates": [],
+      "decidedAtLastRun": 0,
+      "outAtLastRun": [],
+      "columnHead": "Christmas Eve kickoff, and the sheet's still empty",
+      "column": "Nobody has filed Week 16, which is almost fair: it opens Christmas Eve with Texans at Eagles at 8:15, then three more games on Christmas Day, so the deadline lands somewhere between the last gift and the first eggnog. Dan comes in off 13–2 and gets to pick who hangs on the mugshot.\n\nSeason race: Tom 121–53, Devin three wins back at 118–56, three weeks left for her to stop being polite about it. The house's Lock is Bengals at Colts. Sheets in before Thursday night.",
+      "columnN": 0,
+      "threads": {}
     }
   },
-  "updated": "2026-12-22T05:21:53.266229+00:00",
+  "updated": "2026-12-22T13:10:53.249418+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -28605,12 +28700,6 @@
   "columnLog": [
     {
       "week": 15,
-      "at": "2026-12-21T00:50:08.911127+00:00",
-      "head": "Mike's late window: oh for three",
-      "text": "Mike Sombloski went into the late games tied for the lead and came out 8–5. He had the Cardinals (Jets 35–14), the Raiders, who were up 30–24 in the fourth and lost 31–30 to Denver, and the Cowboys (Rams 30–23). Three games, three misses. Dan took the Jets and sits alone at 11–2.\n\nTom and Walczyk are one back at 10–3, with the house. Yes, Walczyk: three straight weeks in the bottom three, now the nearest thing Dan has to a problem. Two games left, Lions at Vikings tonight and Patriots at Chiefs Monday, and every side stays sealed until kickoff. A 10–3 sheet that sweeps both catches Dan if he drops one."
-    },
-    {
-      "week": 15,
       "at": "2026-12-21T13:11:25.404042+00:00",
       "head": "Walczyk climbs out of the cellar",
       "text": "Lions 27, Vikings 24, and the 3.5-point underdog took a chunk of the room with it: Garret, B-rad, Arod, Ryan Holovics, Devin and the house all had Minnesota and all ate it. Dan stands alone at 12–2 with one game left. Tom and Walczyk sit a game back at 11–3, and Walczyk, bottom three three weeks running, has spent this Sunday looking down at sixteen sheets.\n\nEveryone else is done. Mrs. Sombloski and Nate V get to watch from 10–4 like the rest of us. Patriots at Chiefs, Monday at 8:15, decides whether Dan cashes clean or the tiebreakers come out."
@@ -28650,6 +28739,12 @@
       "at": "2026-12-22T05:21:53.266229+00:00",
       "head": "Dan cashes; the Chiefs couldn't hold four",
       "text": "Dan wins Week 15 at 13–2, outright, no tiebreaker required. Kansas City led 20–16 with 1:02 left and fourteen sheets on the Chiefs were already counting; then Tommy DeVito, starting as a 10.5-point underdog, got New England seven points and a 23–20 win. Tom and Walczyk finish 11–4, tied for second, and get to spend Christmas explaining why they trusted a four-point lead with a minute on the clock.\n\nDumbest pick of the week goes to the commissioner, the only sheet on the Dolphins at Lambeau. Packers 28–7. That was the house's Lock, by the way, and it hit. B-rad was the only sheet with both the Saints and the Falcons, two road dogs that won, and still went 8–7, which takes real talent. Ravens and Steelers tied 13–13, so nobody got that one. Ryan Holovics is in the bottom three again; at this point it's a lease."
+    },
+    {
+      "week": 16,
+      "at": "2026-12-22T13:10:53.249418+00:00",
+      "head": "Christmas Eve kickoff, and the sheet's still empty",
+      "text": "Nobody has filed Week 16, which is almost fair: it opens Christmas Eve with Texans at Eagles at 8:15, then three more games on Christmas Day, so the deadline lands somewhere between the last gift and the first eggnog. Dan comes in off 13–2 and gets to pick who hangs on the mugshot.\n\nSeason race: Tom 121–53, Devin three wins back at 118–56, three weeks left for her to stop being polite about it. The house's Lock is Bengals at Colts. Sheets in before Thursday night."
     }
   ],
   "rivals": [
