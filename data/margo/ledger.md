@@ -186,3 +186,4 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Follow-ups: Joanne last call (Dec 19, then dropped); Claire (Dec 21 tap, no answer).
 - Call-out: Leah — Bills at Denver, A by a TD+ / B close / C Broncos (poll=callout-2026-12-22). She still owes Dec 18.
 - New poll: who's asleep on the couch first Christmas Eve (Gregg, Tommy, Garret, Luka).
+- Group chat, Tue Dec 22 (Margo read it): Ariel, "He's so cuuuuute" (Luka cover) and "Margo got a little fresh with you" (to Kaylani); Kaylani, "She asks for questions then gets mad when I do too much haha"; Tommy, "She's a haggered old gal that needs to be put out to pasture." Answer Wed Dec 23.

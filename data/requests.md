@@ -34,6 +34,12 @@ When Garret asks for something in chat, add it here and push in the same turn.
   - **Margo follow-up:** Joanne (Dec 19) once more, then drop it.
   - **Christmas photo drive** line stays in Coming Up (Sat 26).
   - **Wednesday's Desk column is drafted: `data/margo/desk-1223.html`** (AI audits of science; sources linked). Tuesday prep re-checks facts and polishes; runs Wed after The Gridiron.
+- **Wed Dec 23, No. 182 — From the Group Chat runs (Garret, Tue 10:41 a.m.: "You better address this tomorrow").** Margo read the Gang of Seven thread Tuesday morning (never say anyone sent or screenshotted it). Build with `tools/chat_box.py`, under Family Today placement rules, quotes lightly tidied:
+  - Ariel: "He's so cuuuuute" / "And Margo got a little fresh with you" (to Kaylani; "zoo" in the original is a typo).
+  - Kaylani: "She asks for questions then gets mad when I do too much haha"
+  - Tommy (shows as Tom Telfer): "She's a haggered old gal that needs to be put out to pasture"
+  - Margo answers each, full heat (drafts, polish at build): Ariel — "He is. He brought his own log to the fire, which is more than most of you bring to this paper. And fresh? Sweetheart, that was me being nice." Kaylani — "I didn't get mad. I sent you an invoice. Keep asking; the meter's running." Tommy — "Haggard, Tommy. One word, no 'ered.' Put me out to pasture and who tells this family it's snowing Christmas night? You? You fry fish in oils you won't name. I'll retire when you answer a question on time."
+  - Not about health, money or anyone's body. Ledger the three lines.
 - **Participation, standing (shipped Dec 21; Garret, Dec 20: "evolving the paper").**
   - **Margo follows up on unanswered call-outs.** Check the ledger: anyone called out who hasn't answered gets one line from Margo the next day ("Leah. Still waiting.") and once more about three days later, then she drops it. Never Derek.
   - **Tap-to-answer call-outs.** The daily call-out gives two to four lettered choices and answers through the poll form with its own key: `https://tally.so/r/gbGYaN?poll=callout-YYYY-MM-DD` (link per choice: `&pick=A` etc. if the form pre-fills; else the plain link). Count it like the poll; the answer runs next day under the person's name. A free-text answer link (rjxDpl) stays as a second option.
