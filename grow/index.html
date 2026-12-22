@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21i';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21j';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -555,6 +555,10 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .tk+.tk{margin-top:-10px}.tk{grid-template-columns:78px minmax(0,1fr);padding:11px 12px}.tkp{width:78px;height:78px}.tkp img{transform:scale(1.55);transform-origin:50% 36%}
 .tk .n-vpd{display:none!important}.tks{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tkf .ctas{margin:8px 0 0}.tkf .cta{padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:1.35}.tkf .cta>i{display:none}.tkf .cta.y{color:var(--amber)}.tkf .cta.r{color:var(--warn)}.tkf .tl2{margin-top:8px}
+/* the bee in the logo beats its wings now and then; the B stays still */
+.hb{grid-template-columns:94px minmax(0,1fr)}.hb .lg{position:relative;width:94px;height:94px;margin:-7px 0 -7px -6px}.hb .lg img{position:absolute;inset:0;width:94px;height:94px}
+.wl{transform-origin:44.5% 43%;animation:wbl 8s linear infinite}.wr{transform-origin:55.5% 43%;animation:wbr 8s linear infinite}
+@keyframes wbl{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(9deg) scaleX(.86)}}@keyframes wbr{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(-9deg) scaleX(.86)}}
 /* Home, drawn */
 .scene{margin:0 -16px -22px}.scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}.sct{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.sct:active{opacity:.75}.sct:focus-visible>rect:first-child{stroke:var(--gold2);stroke-width:2}
 .sn{font:700 20px 'Playfair Display',Georgia,serif;fill:#f6f3ea}.tsz{font:600 13px Archivo,Inter,sans-serif;color:var(--gold2);align-self:center}.sz{font:600 13px Archivo,Inter,sans-serif;fill:var(--gold2)}.sv{font:700 15.5px Archivo,Inter,sans-serif;fill:#f3f4ee}.sk{font:500 13px Inter,sans-serif;fill:#aab1a9}.sq{font:600 13px Inter,sans-serif;fill:#f0ede2}.ss{font:500 12.5px Inter,sans-serif;fill:#a3aba3}
@@ -620,7 +624,7 @@ const dayOf=t=>t.startDate?dd(t.startDate,today())+(Number(t.dayOffset)||0):null
 const route=()=>{const m=/^#tent-([A-Za-z0-9-]+)$/.exec(location.hash);return m&&tById(m[1])?m[1]:null};
 const resRoute=()=>{const m=/^#res-([a-z-]+)$/.exec(location.hash);return m&&RES[m[1]]?m[1]:null};
 /* four tabs along the bottom; tent pages and guide pages open on top of them */
-const hb=inner=>`<div class="hb"><span class="lg"><img src="logo.png" alt="" width="78" height="78"></span><div>${inner}</div></div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
+const hb=inner=>`<div class="hb"><span class="lg"><img src="logo-b.webp" alt="" width="94" height="94"><img class="wl" src="logo-l.webp" alt="" width="94" height="94"><img class="wr" src="logo-r.webp" alt="" width="94" height="94"></span><div>${inner}</div></div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
 /* Tent photos. On the website the list lives in board.json under "photos" ({tent,src,d} each, any number, kept as history); this list is only the fallback.
    Older note: crop to 1200x900 JPEG, save as photos/<tent id>-MMDD.jpg,
    put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
