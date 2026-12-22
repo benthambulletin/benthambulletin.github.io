@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21l';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21m';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -557,10 +557,11 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .tkf .ctas{margin:8px 0 0}.tkf .cta{padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:1.35}.tkf .cta>i{display:none}.tkf .cta.y{color:var(--amber)}.tkf .cta.r{color:var(--warn)}.tkf .tl2{margin-top:8px}
 /* the bee in the logo beats its wings now and then; the B stays still */
 .top .row{gap:0}.top #hdl{flex:1 1 100%;min-width:0}
-.crest{display:flex;flex-direction:column;align-items:center;text-align:center;margin:-7px 0 -6px}.crest .lg{position:relative;display:block;width:86px;height:86px;margin:0}.crest .lg img{position:absolute;inset:0;width:86px;height:86px}
+.crest{display:flex;flex-direction:column;align-items:center;text-align:center;margin:-7px 0 0}.crest .lg{position:relative;display:block;width:86px;height:86px;margin:0}.crest .lg img{position:absolute;inset:0;width:86px;height:86px}
 .crest b{margin-top:5px;font:800 27px/1.1 'Playfair Display',Georgia,serif;color:#f6f3ea;letter-spacing:.005em}.crest b span{color:var(--gold)}.crest .cs{margin-top:3px;font:500 12.5px/1.35 Inter,sans-serif;color:#aab1a9}.crest .cs h1{display:inline;margin:0;font:700 12.5px/1.35 Inter,sans-serif;color:var(--gold2)}.crest .old{color:#f2c14e;font-weight:600}
 .wl{transform-origin:44.5% 43%;animation:wbl 8s linear infinite}.wr{transform-origin:55.5% 43%;animation:wbr 8s linear infinite}
 @keyframes wbl{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(9deg) scaleX(.86)}}@keyframes wbr{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(-9deg) scaleX(.86)}}
+.updf{padding:20px 0 2px;text-align:center;font:500 12.5px/1.35 Inter,sans-serif;color:#8b928a}.updf.old{color:#f2c14e;font-weight:600}.scene+.updf{padding-top:34px}
 /* Home, drawn */
 .scene{margin:0 -16px -22px}.scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}.sct{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.sct:active{opacity:.75}.sct:focus-visible>rect:first-child{stroke:var(--gold2);stroke-width:2}
 .sn{font:700 20px 'Playfair Display',Georgia,serif;fill:#f6f3ea}.tsz{font:600 13px Archivo,Inter,sans-serif;color:var(--gold2);align-self:center}.sz{font:600 13px Archivo,Inter,sans-serif;fill:var(--gold2)}.sv{font:700 15.5px Archivo,Inter,sans-serif;fill:#f3f4ee}.sk{font:500 13px Inter,sans-serif;fill:#aab1a9}.sq{font:600 13px Inter,sans-serif;fill:#f0ede2}.ss{font:500 12.5px Inter,sans-serif;fill:#a3aba3}
@@ -626,7 +627,7 @@ const dayOf=t=>t.startDate?dd(t.startDate,today())+(Number(t.dayOffset)||0):null
 const route=()=>{const m=/^#tent-([A-Za-z0-9-]+)$/.exec(location.hash);return m&&tById(m[1])?m[1]:null};
 const resRoute=()=>{const m=/^#res-([a-z-]+)$/.exec(location.hash);return m&&RES[m[1]]?m[1]:null};
 /* four tabs along the bottom; tent pages and guide pages open on top of them */
-const hb=line=>`<div class="crest"><span class="lg"><img src="logo-b.webp" alt="" width="94" height="94"><img class="wl" src="logo-l.webp" alt="" width="94" height="94"><img class="wr" src="logo-r.webp" alt="" width="94" height="94"></span><b>Bentham <span>Garden</span></b><div class="cs">${line}</div></div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
+const hb=line=>`<div class="crest"><span class="lg"><img src="logo-b.webp" alt="" width="94" height="94"><img class="wl" src="logo-l.webp" alt="" width="94" height="94"><img class="wr" src="logo-r.webp" alt="" width="94" height="94"></span><b>Bentham <span>Garden</span></b>${line?`<div class="cs">${line}</div>`:''}</div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
 /* Tent photos. On the website the list lives in board.json under "photos" ({tent,src,d} each, any number, kept as history); this list is only the fallback.
    Older note: crop to 1200x900 JPEG, save as photos/<tent id>-MMDD.jpg,
    put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
@@ -1051,7 +1052,7 @@ function home(){
   const chips=[fl?`${fl} flowering`:'',vg?`${vg} in veg`:'',dr?`${dr} drying`:'',jr?`${jr} curing`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('')+(win?`<span>Harvest window <b>${esc(dd(today(),win.windowStart)<=0?'open now':'in '+dd(today(),win.windowStart)+' days')}</b></span>`:'');
   const need=sorted().map(x=>({x,a:attention(x)})).filter(o=>o.a.lvl!=='green').sort((p,q)=>(p.a.lvl==='red'?0:1)-(q.a.lvl==='red'?0:1));
   const lastRead=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0})),stale=lastRead&&Date.now()-lastRead>100*6e4;
-  const mast=hb('<span class="'+(stale?'old':'')+'">'+(lastRead?'Updated '+esc(clk(lastRead))+' · '+esc(ago(lastRead)):'No readings yet')+'</span>');
+  const mast=hb(''),upd='<div class="updf'+(stale?' old':'')+'">'+(lastRead?'Updated '+esc(clk(lastRead))+' · '+esc(ago(lastRead)):'No readings yet')+'</div>';
   const t=today(),open=events.filter(e=>!e.done&&e.date);
   const due=open.filter(e=>e.date<=t).sort(cmpDate);
   let h='';
@@ -1091,11 +1092,11 @@ function home(){
     const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
     return `<button class="tk" data-open="${esc(tn.id)}" style="--c:${at.color}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||'')+', '+(at.lvl==='red'?'needs you':at.lvl==='yellow'?'worth a look':'on track'))}">${ph?`<span class="tkp"><img data-ph src="${esc(ph.src)}" alt=""></span>`:`<span class="tkp">${hmI('tents')}</span>`}<span class="tkb"><span class="tkn"><b>${esc(tn.size||tn.id)}</b><small class="tsz">${esc((String(tn.dims||'').match(/\d+\s*[×x]\s*\d+/)||[''])[0])}</small>${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}<i class="tkd ${at.lvl}"></i></span><span class="tks">${subH}</span>${nums}${cap?`<span class="cap">${cap}</span>`:''}</span>${why||tl||kd?`<span class="tkf">${why}${tl}${kd}</span>`:''}</button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1>${ti}</h1> · ${sub}`);lastTab=tb;
-  if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()}
+  if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()+upd}
   else if(tb==='jars'){$('hdl').innerHTML=head('Jars','Curing, on the way, on the shelf');h=jarsHTML(jars)}
   else if(tb==='tents'){$('hdl').innerHTML=mast;
     const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
-    h=`<div class="tents first">${sorted().filter(x=>x.group!=='jar').map(card).join('')||'<div class="mute">No tents yet.</div>'}</div>`}
+    h=`<div class="tents first">${sorted().filter(x=>x.group!=='jar').map(card).join('')||'<div class="mute">No tents yet.</div>'}</div>`;h+=upd}
   else if(tb==='today'){const later=open.filter(e=>e.date>t).sort(cmpDate).slice(0,8),ov=due.filter(e=>e.date<t).length;
     $('hdl').innerHTML=head('Today',esc(fd(t,{weekday:'long',month:'short',day:'numeric'}))+' · '+(due.length?due.length+' to do'+(ov?', '+ov+' overdue':''):'nothing due'));
     h=`<div class="card compact first">${due.length?due.map(e=>taskRow(e,true,true)).join(''):'<div class="mute">Nothing due today.</div>'}</div><div class="msg gap" id="tmsg"></div>${weeklyHTML()}${later.length?`<h2>Coming up</h2><div class="card compact">${later.map(e=>taskRow(e,true)).join('')}</div>`:''}`}
