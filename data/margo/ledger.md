@@ -179,3 +179,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Call-out: Claire — Christmas Eve, A on time / B fashionably late / C asleep in the car (tap answer, poll=callout-2026-12-21).
 - Solstice feature ran for Kaylani ("Kaylani asked").
 - New poll: the Christmas Eve fish (fried, baked, shrimp only, skip).
+
+## No. 181 · Tue Dec 22
+- Kaylani · Ask Margo: "Dearest Margo, Can you give us details on the cold supermoon please." Margo: "Dearest" means she wants something; full Wed 8:28 p.m., rain Wednesday, tonight's the shot; "fourth assignment in a week… starting to bill you."
+- Fish poll: fried 3 (Kaylani, Garret, Tommy), shrimp only (Gregg), skip (Ariel). Margo: Tommy's "special oils" have a mandate.
+- Follow-ups: Joanne last call (Dec 19, then dropped); Claire (Dec 21 tap, no answer).
+- Call-out: Leah — Bills at Denver, A by a TD+ / B close / C Broncos (poll=callout-2026-12-22). She still owes Dec 18.
+- New poll: who's asleep on the couch first Christmas Eve (Gregg, Tommy, Garret, Luka).
