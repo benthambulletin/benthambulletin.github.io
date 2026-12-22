@@ -581,7 +581,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-21q"
+  "build": "2026-12-22a"
  },
  "strains": {
   "kushberry-moonrocks": {
@@ -772,18 +772,25 @@
    "tent": "aci632",
    "src": "photos/aci632-1220.jpg",
    "d": "2026-12-20"
+  },
+  "curing-1222": {
+   "tent": "curing",
+   "src": "photos/curing-1222.jpg",
+   "d": "2026-12-22"
   }
  },
  "shelf": {
   "gorilla-glue": {
    "strain": "gorilla-glue",
    "status": "Curing",
-   "order": 1
+   "order": 1,
+   "photo": "photos/curing-1222.jpg"
   },
   "stardawg": {
    "strain": "stardawg",
    "status": "Cured",
-   "order": 2
+   "order": 2,
+   "photo": "photos/jar-stardawg.jpg"
   },
   "kushberry-moonrocks": {
    "strain": "kushberry-moonrocks",
@@ -794,7 +801,8 @@
   "skywalker-og": {
    "strain": "skywalker-og",
    "status": "Cured",
-   "order": 4
+   "order": 4,
+   "photo": "photos/jar-skywalker-og.jpg"
   },
   "pineapple-express": {
    "strain": "pineapple-express",
