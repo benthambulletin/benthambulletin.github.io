@@ -3,9 +3,30 @@
   "title": "Bills watch · The bye",
   "intro": "Only the AFC's No. 1 seed gets the first week of the playoffs off, plus home field all the way. Buffalo is 12–2, Denver 11–3, Jacksonville 10–4.",
   "rows": [
-    ["Bills win Friday at Denver, and the Jaguars lose or tie Sunday night at Dallas", "Clinched. Bye and home field, with two games to spare."],
-    ["Bills win, Jaguars win", "Not yet. Win one of the last two (at Miami, Jets at home) and it's theirs."],
-    ["Bills lose Friday", "Denver owns the head-to-head, so Buffalo has to finish with a better record than the Broncos."]
+    {
+      "if": "Bills win Friday at Denver, and the Jaguars lose or tie Sunday night at Dallas",
+      "then": "Clinched. Bye and home field, with two games to spare.",
+      "need": {
+        "Bills": "W",
+        "Jaguars": "LT"
+      }
+    },
+    {
+      "if": "Bills win, Jaguars win",
+      "then": "Not yet. Win one of the last two (at Miami, Jets at home) and it's theirs.",
+      "need": {
+        "Bills": "W",
+        "Jaguars": "W"
+      }
+    },
+    {
+      "if": "Bills lose Friday",
+      "then": "Denver owns the head-to-head, so Buffalo has to finish with a better record than the Broncos.",
+      "need": {
+        "Bills": "L"
+      }
+    }
   ],
-  "foot": "Per Bills.com and Bleacher Report, Dec 22."
+  "foot": "Per Bills.com and Bleacher Report, Dec 22. Updates live during the games.",
+  "updatedAt": "2026-12-22T18:30:00Z"
 }
