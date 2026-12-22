@@ -291,6 +291,7 @@ crown/coin/porta potty wait for three finals. Full explanations live on `about/`
 Phones: the page refetches `data/page.json` on load, on return and every 10 minutes; every build stamps a new time;
 when `template.html` changes the page reloads itself once (`tpl` hash). The receipt (`sheet/`) fits one screenshot.
 
+**Playoff-watch box (Garret, Dec 22: "a little box that runs the reader through the scenarios where the bills clinch a first round bye"):** `pool/data/playoff.json` = {week, title, intro, rows: [[if, then]], foot}; build.py shows it under the ruling box for that week only. Runs never write or clear it; refresh it only when Garret asks, from scenarios published that week (two sources).
 **Holiday look (Garret, Dec 3):** from Dec 1 through Jan 6 the board and Season pages switch themselves to a night-navy "Holiday Edition": twinkling C9 bulbs all around the page border, red-and-green striped rules, and a lit Christmas tree above the sign-off ("Merry Christmas from the Commissioner"). It is all in `template.html` (`html.hol` CSS and the holiday script at the bottom), keyed off the reader's date, so it turns off on its own; add `?holiday` to a URL to preview it off-season. Motion stops for readers who set reduced motion.
 
 ## The Mugshot

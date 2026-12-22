@@ -68,6 +68,16 @@ def _notice(k, w):
         return w.get("notice", "")
     return n.get("text", "") if str(n.get("week")) == str(k) else ""
 
+def _playoff(k):
+    # Playoff-watch box (Garret, Dec 22): data/playoff.json = {week, title, intro, rows: [[if, then]], foot}; shows that week only
+    import json, os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "playoff.json")
+    try:
+        n = json.load(open(f))
+    except Exception:
+        return None
+    return n if str(n.get("week")) == str(k) else None
+
 def _iso(u):
     """whole seconds + Z, which every browser's Date.parse accepts (Safari balks at microseconds)"""
     from datetime import datetime, timezone
@@ -91,7 +101,7 @@ def make_page(k, w, archive=False):
         "tiebreakTotal": w.get("tiebreakTotal"), "tbUsed": w.get("tbUsed", False),
         "players": w.get("players", []), "weekWinners": w.get("weekWinners", []),
         "weekPayout": w.get("weekPayout", 0), "season_table": list(tot.values()),
-        "trash": w.get("trash", []), "replies": w.get("replies", {}), "threads": w.get("threads", {}), "replyUrl": season["form"].get("replyUrl", ""), "bot": _bot(w), "botTally": bot_tally, "qa": [x for x in w.get("asks", []) if x.get("a")], "column": w.get("column", ""), "columnHead": w.get("columnHead", ""), "notice": _notice(k, w), "displayNames": _dn(season),
+        "trash": w.get("trash", []), "replies": w.get("replies", {}), "threads": w.get("threads", {}), "replyUrl": season["form"].get("replyUrl", ""), "bot": _bot(w), "botTally": bot_tally, "qa": [x for x in w.get("asks", []) if x.get("a")], "column": w.get("column", ""), "columnHead": w.get("columnHead", ""), "notice": _notice(k, w), "playoff": _playoff(k), "displayNames": _dn(season),
         "seasonFrom": min([int(x) for x, ww in season["weeks"].items() if ww.get("status") == "final"] or [0]),
         "updates": w.get("updates", []), "decides": w.get("decides", []),
         "stats": w.get("stats"), "face": w.get("face"), "homer": homer, "house": season.get("house"),

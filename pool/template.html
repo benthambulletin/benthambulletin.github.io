@@ -50,7 +50,7 @@ html{scroll-padding-top:3.4rem}
 .tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-bottom:2px solid var(--ink);margin:0 -1.1rem;padding:0 1.1rem}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:3rem;text-align:center;text-decoration:none;font-family:'AR';font-weight:800;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border-bottom:4px solid transparent;margin-bottom:-2px}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--red)}
-body.mseason .now,body.mseason #lastW,body.mseason #mug,body.mseason #ack,body.mseason #rNote{display:none!important}
+body.mseason .now,body.mseason #lastW,body.mseason #mug,body.mseason #ack,body.mseason #rNote,body.mseason #pNote{display:none!important}
 .tabs a.go{color:var(--red)}
 /* right now */
 .now{margin:1rem 0 0;text-align:center}
@@ -320,6 +320,7 @@ details.gmore[open]>summary{display:none}
 .whoin.two li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .colhd{font-family:'PF';font-weight:800;font-size:1.35rem;line-height:1.2;text-align:center;margin:0 0 .8rem}
 .rnote{margin:.9rem 0 0;padding:.7rem .85rem;border:1px solid var(--ink);border-left-width:4px;background:var(--wash);font-size:.92rem;line-height:1.5}
+.pbox .pi{margin:0 0 .5rem}.pbox table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.4}.pbox td{padding:.45rem .3rem;text-align:left;border-top:1px solid var(--rule);vertical-align:top}.pbox td.th{font-weight:700;width:52%}.pbox .pf{margin:.5rem 0 0;font-size:.74rem;color:var(--soft)}
 .rnote b{font-family:'AR';font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.2rem}
 /* Holiday theme (Garret, Dec 3): on from Dec 1 to Jan 6, class set by script */
 html.hol{background:#08111d}
@@ -373,6 +374,7 @@ html.hol #poolName::after{padding-left:.3em}
     <div class="nn" id="nowN" hidden></div>
   </div>
   <div class="rnote" id="rNote" hidden></div>
+  <div class="rnote pbox" id="pNote" hidden></div>
   <div id="mug"></div>
 
   <div id="root"></div>
@@ -594,6 +596,7 @@ if(D.archive){$("cta").textContent="Back to this week’s board";$("cta").href="
     nn.hidden=false;
   } else nn.hidden=true;
   var rn=$("rNote"); if(D.notice&&!D.archive){rn.innerHTML='<b>Commissioner\u2019s ruling</b>'+esc(D.notice);rn.hidden=false;} else rn.hidden=true;
+  var px=$("pNote"),P=D.playoff; if(P&&!D.archive){px.innerHTML='<b>'+esc(P.title||'Playoff watch')+'</b>'+(P.intro?'<p class="pi">'+esc(P.intro)+'</p>':'')+'<table>'+(P.rows||[]).map(function(r){return '<tr><td class="th">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>'+(P.foot?'<p class="pf">'+esc(P.foot)+'</p>':'');px.hidden=false;} else px.hidden=true;
   var pn=$("potN");
   if(D.buyIn>0&&!D.archive){
     var payOpen=D.payBy&&Date.parse(D.payBy)>now;
