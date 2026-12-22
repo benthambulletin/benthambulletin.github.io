@@ -27,6 +27,7 @@ When Garret asks for something in chat, add it here and push in the same turn.
   - **Call-out: Claire** (last Dec 16; wrestling bit) — tap choices, e.g. "Claire, Christmas Eve: A) Dunkirk on time B) fashionably late C) asleep in the car".
   - **Desk (Wed):** topic and research saved in data/margo/desk.md; tell Garret the topic in the note as info.
 - **Tue Dec 22, No. 181 — build sheet (prep Mon 8:30 p.m.).** No alerts at prep (recheck).
+  - **Cover: family photo in `spool/next/`** (Garret, Mon 8:39 p.m., "For tomorrow": Luka with a log at the backyard fire, solstice night). Plate I · The Family Album. `git rm -r spool/next`.
   - **Gridiron:** Patriots at Chiefs (MNF) result from Sportradar; Bills' Christmas game at Denver 4:30 preview line; Jets host New England Sunday 1:00. **Sunday Tax box** (Tuesday): check pool/data/season.json `currentWeek` and `weeks[15].status` at 5:35 (it read 15 / live at prep); name Week 15's winner only if final, else leave it out; first game of the new week and its kickoff from season.json.
   - **Christmas Travel box** again (top of This week): Christmas Eve to Dunkirk and back; Christmas Day to Orchard Park and back; plain words, no "below freezing" unless a period says it; only amounts NWS gives.
   - **Call-out: Leah** gets a tap call-out (she owes the Dec 18 answer): poll=callout-2026-12-22 with A/B/C; Claire's tap answers from poll=callout-2026-12-21 run if any.
