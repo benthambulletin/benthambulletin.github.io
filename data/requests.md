@@ -26,6 +26,13 @@ When Garret asks for something in chat, add it here and push in the same turn.
   - **Participation package starts today** (standing item): tap-to-answer call-out via `poll=callout-2026-12-21`; Margo follow-ups for unanswered call-outs (Leah Dec 18, Joanne Dec 19; Tommy Dec 20 if no answer); Christmas photo drive line; bigger gift tag is automatic.
   - **Call-out: Claire** (last Dec 16; wrestling bit) — tap choices, e.g. "Claire, Christmas Eve: A) Dunkirk on time B) fashionably late C) asleep in the car".
   - **Desk (Wed):** topic and research saved in data/margo/desk.md; tell Garret the topic in the note as info.
+- **Tue Dec 22, No. 181 — build sheet (prep Mon 8:30 p.m.).** No alerts at prep (recheck).
+  - **Gridiron:** Patriots at Chiefs (MNF) result from Sportradar; Bills' Christmas game at Denver 4:30 preview line; Jets host New England Sunday 1:00. **Sunday Tax box** (Tuesday): check pool/data/season.json `currentWeek` and `weeks[15].status` at 5:35 (it read 15 / live at prep); name Week 15's winner only if final, else leave it out; first game of the new week and its kickoff from season.json.
+  - **Christmas Travel box** again (top of This week): Christmas Eve to Dunkirk and back; Christmas Day to Orchard Park and back; plain words, no "below freezing" unless a period says it; only amounts NWS gives.
+  - **Call-out: Leah** gets a tap call-out (she owes the Dec 18 answer): poll=callout-2026-12-22 with A/B/C; Claire's tap answers from poll=callout-2026-12-21 run if any.
+  - **Margo follow-up:** Joanne (Dec 19) once more, then drop it.
+  - **Christmas photo drive** line stays in Coming Up (Sat 26).
+  - **Wednesday's Desk column is drafted: `data/margo/desk-1223.html`** (AI audits of science; sources linked). Tuesday prep re-checks facts and polishes; runs Wed after The Gridiron.
 - **Participation, standing (shipped Dec 21; Garret, Dec 20: "evolving the paper").**
   - **Margo follows up on unanswered call-outs.** Check the ledger: anyone called out who hasn't answered gets one line from Margo the next day ("Leah. Still waiting.") and once more about three days later, then she drops it. Never Derek.
   - **Tap-to-answer call-outs.** The daily call-out gives two to four lettered choices and answers through the poll form with its own key: `https://tally.so/r/gbGYaN?poll=callout-YYYY-MM-DD` (link per choice: `&pick=A` etc. if the form pre-fills; else the plain link). Count it like the poll; the answer runs next day under the person's name. A free-text answer link (rjxDpl) stays as a second option.
