@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-22b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-22c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -564,6 +564,8 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .wl{transform-origin:44.5% 43%;animation:wbl 8s linear infinite}.wr{transform-origin:55.5% 43%;animation:wbr 8s linear infinite}
 @keyframes wbl{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(9deg) scaleX(.86)}}@keyframes wbr{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(-9deg) scaleX(.86)}}
 .updf{padding:20px 0 2px;text-align:center;font:500 12.5px/1.35 Inter,sans-serif;color:#8b928a}.updf.old{color:#f2c14e;font-weight:600}.scene+.updf{padding-top:34px}
+/* the shelf: the photo on top, the words under it, so nothing covers the buds */
+.shg .hm-t:has(>img){border:1px solid var(--line)}.shg .hm-t:has(>img)::after{display:none}.shg .hm-t>img,.shg .hm-e{aspect-ratio:1/1}.shg .hm-t:has(>img)>.hm-tb{position:static;padding:10px 12px 12px}.shg .hm-t:has(>img) small{color:var(--mute)}.shg .hm-t:has(>img) small.jn2{color:var(--ink)}
 /* Home, drawn */
 .scene{margin:0 -16px -22px}.scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}.sct{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.sct:active{opacity:.75}.sct:focus-visible>rect:first-child{stroke:var(--gold2);stroke-width:2}
 .sn{font:700 20px 'Playfair Display',Georgia,serif;fill:#f6f3ea}.tsz{font:600 13px Archivo,Inter,sans-serif;color:var(--gold2);align-self:center}.sz{font:600 13px Archivo,Inter,sans-serif;fill:var(--gold2)}.sv{font:700 15.5px Archivo,Inter,sans-serif;fill:#f3f4ee}.sk{font:500 13px Inter,sans-serif;fill:#aab1a9}.sq{font:600 13px Inter,sans-serif;fill:#f0ede2}.ss{font:500 12.5px Inter,sans-serif;fill:#a3aba3}
@@ -1048,7 +1050,7 @@ function jarsHTML(J){const cn=J.map(t=>String(t.strain||'').toLowerCase()),S=she
   const tile=s=>{const st=strains.find(x=>x.id===s.strain)||{},nm=s.name||st.name||s.strain||'',body=`${s.photo?`<img data-ph loading="lazy" src="${esc(s.photo)}" alt="">`:`<span class="hm-e je">${hmI('jars')}</span>`}<span class="hm-tb"><span class="hm-tn"><b>${esc(nm)}</b></span>${s.note?`<small class="jn2">${esc(s.note)}</small>`:''}${st.type?`<small>${esc(st.type)}</small>`:''}${st.taste?`<small>${esc(st.taste)}</small>`:''}</span>`;
     return st.id?`<a class="hm-t" href="#strain-${esc(st.id)}">${body}</a>`:`<div class="hm-t">${body}</div>`};
   let first=!J.length;const h2=x=>{const c=first?' class="first"':'';first=false;return `<h2${c}>${x}</h2>`};
-  return `${J.map(cureCard).join('')}${C.length?`${h2('Coming to the jars')}<div class="card jc">${C.map(row).join('')}</div>`:''}${S.length?`${h2('On the shelf')}<div class="hm-g">${S.map(tile).join('')}</div><p class="sbh" style="margin:12px 4px 0">Type and taste are as the seed bank lists them. Tap a jar for the grow behind it.</p>`:''}${runs.length?`${h2('Harvests')}<div class="card sbd" id="sbd">${runsTable()}</div>`:''}${!J.length&&!S.length&&!C.length?'<div class="mute first">Nothing in jars right now.</div>':''}`}
+  return `${J.map(cureCard).join('')}${C.length?`${h2('Coming to the jars')}<div class="card jc">${C.map(row).join('')}</div>`:''}${S.length?`${h2('On the shelf')}<div class="hm-g shg">${S.map(tile).join('')}</div><p class="sbh" style="margin:12px 4px 0">Type and taste are as the seed bank lists them. Tap a jar for the grow behind it.</p>`:''}${runs.length?`${h2('Harvests')}<div class="card sbd" id="sbd">${runsTable()}</div>`:''}${!J.length&&!S.length&&!C.length?'<div class="mute first">Nothing in jars right now.</div>':''}`}
 function home(){
   const live=tents.filter(x=>x.group!=='jar'),cnt=k=>live.filter(x=>k.includes(stageKey(x))).length,fl=cnt(['early','late']),vg=cnt(['veg']),dr=cnt(['drying']),jr=tents.filter(x=>x.group==='jar').length;
   const win=live.filter(x=>x.windowStart&&(x.endDate||x.windowStart)>=today()).sort((a,b)=>a.windowStart.localeCompare(b.windowStart))[0];
