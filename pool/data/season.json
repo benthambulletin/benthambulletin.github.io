@@ -28511,7 +28511,14 @@
           "text": "Christmas on a Friday, three games under the tree, and the house still has its picks in before the cookies are out."
         }
       ],
-      "payments": [],
+      "payments": [
+        {
+          "id": "manual-w16-dan",
+          "amt": "5.00",
+          "who": "Dan",
+          "status": "manual"
+        }
+      ],
       "buyIn": 5,
       "payBy": "2026-12-25T01:15:00Z",
       "pot": 0.0,
@@ -28591,7 +28598,7 @@
       }
     }
   },
-  "updated": "2026-12-22T13:10:53.249418+00:00",
+  "updated": "2026-12-22T18:10:38.719643+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
