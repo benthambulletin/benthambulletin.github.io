@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21e';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21f';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -606,7 +606,7 @@ let files=[],act=null,armed=false,saving=false,showDone=false,dateDirty=false,fl
 
 const sorted=()=>tents.slice().sort((a,b)=>(a.order??9)-(b.order??9));
 const tById=id=>tents.find(t=>t.id===id);
-/* a tent's name inside a sentence: 'the Hive', 'Honeycomb' */
+/* a tent's name inside a sentence: 'the Hive' */
 const inS=n=>String(n||'').replace(/^The /,'the ');
 const tName=id=>{const t=tById(id);return t?(t.size||id):String(id||'').replace('x','×')};
 const sqOf=k=>{const t=tById(k);if(t&&Number(t.sqft))return Number(t.sqft);const z=String(t?(t.size||t.id):(k||'')).replace('×','x').split(' ')[0];return SQ[z]||SQ[k]||0};
@@ -1124,7 +1124,7 @@ mites:{title:'Mite strategy',sub:'Sprays only. Neem, soap, spinosad. Veg only.',
 <div class="card"><h3>Knockdown cycle</h3>${kv([['Day 0: Neem','Undersides of every leaf, full coverage. Light pass on the tops.'],['Day 3: Insecticidal soap','Undersides first, then tops.'],['Day 6: Neem','Same again, plus a light pass on stems and leaf nodes.'],['Day 8–10: Scope check','Clean means go to prevention. Any activity at all means go straight to the follow-up. Do not repeat neem and soap.']])}</div>
 <div class="card"><h3>Follow-up if the scope finds activity</h3><p>Spinosad alternating with soap, every 5 days. Every 4 if the tent runs near 80°F.</p>${kv([['Day 0: Spinosad',''],['Day 5: Insecticidal soap',''],['Day 10: Spinosad',''],['Day 15: Insecticidal soap',''],['Day 17: Scope check','Still active means run the follow-up again.']])}</div>
 <div class="card"><h3>Prevention once clear</h3><ul><li>Alternate neem and soap weekly during veg.</li><li>Scope the undersides of any plant that has been in veg 3 weeks or more.</li><li>Silica in every watering in veg.</li><li>Flip sooner. Mites build with long veg: at 80°F a generation takes about a week.</li></ul></div>
-<div class="card"><h3>Where they hide</h3><ul><li><b>The wood bed frame is the prime suspect.</b> Short days and cool air send females dormant. They turn orange, stop feeding and tuck into joints and screw holes, where sprays never reach.</li><li><b>At every reset:</b> 70% isopropyl on the wood, into the joints and crevices. Then leave the tent lit, warm and empty, not dark.</li><li><b>Tents on one fan are one mite zone.</b> The Nursery (2×2) and Clover (2×3) share a fan: don’t plant one until the other scopes clean.</li><li><b>Clones carry mites.</b> No cuttings from a plant on a spray cycle.</li><li><b>A tent in flower:</b> spray nothing inside it. Scope, and do the full wipe-down after harvest.</li></ul></div>
+<div class="card"><h3>Where they hide</h3><ul><li><b>The wood bed frame is the prime suspect.</b> Short days and cool air send females dormant. They turn orange, stop feeding and tuck into joints and screw holes, where sprays never reach.</li><li><b>At every reset:</b> 70% isopropyl on the wood, into the joints and crevices. Then leave the tent lit, warm and empty, not dark.</li><li><b>Tents on one fan are one mite zone.</b> The Nursery (2×2) and the Den (2×3) share a fan: don’t plant one until the other scopes clean.</li><li><b>Clones carry mites.</b> No cuttings from a plant on a spray cycle.</li><li><b>A tent in flower:</b> spray nothing inside it. Scope, and do the full wipe-down after harvest.</li></ul></div>
 `},bas:RES_BAS};
 function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(r.title)}</h1><div class="sub">${esc(r.sub)}</div>`;$('view').innerHTML=`<div class="res" style="margin-top:16px">${r.body()}</div>`}
 const seasonOf=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};

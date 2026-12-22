@@ -51,14 +51,14 @@
    "sqft": 16
   },
   "2x3": {
-   "wname": "Clover",
+   "wname": "Den",
    "dayOffset": 0,
    "doNow": "Leave it alone to recover from the topping. Water when the top inch is dry.",
    "endDate": "2026-12-30",
    "endLabel": "Flip",
    "experiment": "13-hour flowering day",
    "order": 3,
-   "size": "Clover",
+   "size": "The Den",
    "sqft": 5,
    "stage": "Veg",
    "startDate": "2026-12-16",
@@ -80,7 +80,7 @@
    "dims": "2×3 Vivosun"
   },
   "aci632": {
-   "wname": "Comb",
+   "wname": "Loft",
    "doNow": "Water when the top inch is dry. Cuts come off Dec 26, the day before the flip.",
    "endDate": "2026-12-27",
    "endLabel": "Flip",
@@ -95,7 +95,7 @@
     }
    ],
    "order": 3.5,
-   "size": "Honeycomb",
+   "size": "The Loft",
    "sqft": 5.8,
    "stage": "Veg",
    "startDate": "2026-12-13",
@@ -178,8 +178,8 @@
    "detail": "Set the timer to 12 on and 12 off. Two weeks after planting, not four: this plant went in tall, and it will about double in the stretch. Strip the weak shoots off the lower stem the same day.",
    "done": false,
    "tent": "aci632",
-   "title": "Flip Honeycomb to 12 hours",
-   "plain": "Honeycomb switches to flowering"
+   "title": "Flip the Loft to 12 hours",
+   "plain": "The Loft switches to flowering"
   },
   "e50": {
    "date": "2026-12-31",
@@ -202,8 +202,8 @@
    "detail": "Set the timer to 13 on and 11 off, not 12 and 12. This is the 13-hour flowering day test. Two weeks after planting: the tent is short, and the plant will about double in the stretch.",
    "done": false,
    "tent": "2x3",
-   "title": "Flip Clover to 13 hours",
-   "plain": "The Clover plant switches to flowering, on a 13-hour day"
+   "title": "Flip the Den to 13 hours",
+   "plain": "The Den plant switches to flowering, on a 13-hour day"
   },
   "e62": {
    "date": "2026-12-24",
@@ -220,7 +220,7 @@
    "tent": "aci632",
    "title": "Take cuts from the Moonrocks before the flip",
    "short": "Cuts",
-   "plain": "Cuttings come off the Honeycomb plant before it flowers"
+   "plain": "Cuttings come off the Loft plant before it flowers"
   },
   "e65": {
    "date": "2026-12-29",
@@ -229,7 +229,7 @@
    "tent": "2x3",
    "title": "Take cuts from the Girl Scout Cookies before the flip",
    "short": "Cuts",
-   "plain": "Cuttings come off the Clover plant before it flowers"
+   "plain": "Cuttings come off the Den plant before it flowers"
   },
   "e66": {
    "date": "2027-01-22",
@@ -348,7 +348,7 @@
    "sqft": 5,
    "strain": "Pineapple Express",
    "tent": "2x3",
-   "tentName": "Clover",
+   "tentName": "The Den",
    "ts": 1
   },
   "may26-skywalker": {
@@ -384,7 +384,7 @@
    "sqft": 5,
    "strain": "Gorilla Glue",
    "tent": "2x3",
-   "tentName": "Clover",
+   "tentName": "The Den",
    "ts": 5,
    "when": "Fall 2026"
   },
@@ -493,7 +493,7 @@
      "tent": "4x4"
     },
     {
-     "label": "Honeycomb",
+     "label": "Loft",
      "segs": [
       {
        "from": "2026-12-08",
@@ -524,7 +524,7 @@
      "tent": "aci632"
     },
     {
-     "label": "Clover",
+     "label": "Den",
      "segs": [
       {
        "from": "2026-12-05",
@@ -574,7 +574,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-21e"
+  "build": "2026-12-21f"
  },
  "strains": {
   "kushberry-moonrocks": {
@@ -589,7 +589,7 @@
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
     "A regular here: it has run six times, most of them before these records begin in spring 2026. The latest went to flower in the Hive, the 4×4 tent, on Sep 27, 2026 and was cut on Dec 17, day 81. The full run has the story.",
-    "One more is growing behind it, planted in Honeycomb on Dec 13.",
+    "One more is growing behind it, planted in the Loft on Dec 13.",
     "Each run gets a number. Jars from runs 3.0, 4.0 and 5.0 are on the shelf."
    ],
    "bank": "MSNL"
@@ -624,7 +624,7 @@
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
     "It has not flowered here yet.",
-    "One plant went into Clover, a 2×3 tent, on Dec 16. It flowers from Dec 30, on a 13-hour day.",
+    "One plant went into the Den, a 2×3 tent, on Dec 16. It flowers from Dec 30, on a 13-hour day.",
     "It runs the garden's one experiment: a 13-hour flowering day against the usual 12. The number to beat is 40.0 g per square foot, set in that tent in spring 2026."
    ],
    "bank": "MSNL"
@@ -640,7 +640,7 @@
    "terps": "Caryophyllene, myrcene, limonene",
    "src": "From MSNL's listing for GG4, read Dec 15, 2026.",
    "here": [
-    "Fall 2026: one plant in Clover.",
+    "Fall 2026: one plant in the Den.",
     "It stretched tall for a 63-inch tent. The tops were tied down and spread during the stretch, which kept them off the light and left a wide, even canopy.",
     "Jarred on Dec 5, 2026. At its best from about Jan 2.",
     "It was not weighed."
@@ -675,7 +675,7 @@
    "terps": "Myrcene, caryophyllene, pinene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "Spring 2026: one plant in Clover gave 200 g dry, 40.0 g per square foot. That is still the most per square foot of any run here.",
+    "Spring 2026: one plant in the Den gave 200 g dry, 40.0 g per square foot. That is still the most per square foot of any run here.",
     "It was cut early, so it never had a full finish."
    ]
   },
