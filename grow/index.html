@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-21c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-21d';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -600,6 +600,8 @@ let files=[],act=null,armed=false,saving=false,showDone=false,dateDirty=false,fl
 
 const sorted=()=>tents.slice().sort((a,b)=>(a.order??9)-(b.order??9));
 const tById=id=>tents.find(t=>t.id===id);
+/* a tent's name inside a sentence: 'the Hive', 'Honeycomb' */
+const inS=n=>String(n||'').replace(/^The /,'the ');
 const tName=id=>{const t=tById(id);return t?(t.size||id):String(id||'').replace('x','×')};
 const sqOf=k=>{const t=tById(k);if(t&&Number(t.sqft))return Number(t.sqft);const z=String(t?(t.size||t.id):(k||'')).replace('×','x').split(' ')[0];return SQ[z]||SQ[k]||0};
 const dayOf=t=>t.startDate?dd(t.startDate,today())+(Number(t.dayOffset)||0):null;
@@ -936,7 +938,7 @@ function plainLine(t){if(typeof t.plain==='string'&&t.plain.trim())return t.plai
   if(t.group==='jar'||k==='curing')return 'Dried buds, curing in jars.'+(e?(e>td?' At their best from about '+md(e)+'.':' The cure is done.'):'');
   if(k==='drying')return 'Cut and hanging in the dark to dry'+(n!=null&&n>=0?', day '+n+' of about 14':'')+'. Jars come next.';
   if(k==='resting')return 'No plant in here right now. The soil is resting.'+(e&&/plant/.test(lab)&&e>=td?' The next one goes in around '+md(e)+'.':'');
-  if(/seed/i.test(t.stage||''))return 'The nursery. Seedlings and young plants wait here until a bigger tent opens up.';
+  if(/seed/i.test(t.stage||''))return 'Seedlings and young plants wait here until a bigger tent opens up.';
   if(k==='veg')return 'Growing leaves and branches. No buds yet.'+(e&&/flip/.test(lab)&&e>=td?' It switches to flowering '+md(e)+'.':'');
   if(k==='early'||k==='late'){const w=n!=null&&n>=0?'Week '+(Math.floor(n/7)+1)+' of flowering. ':'Flowering. ';
     if(ws&&ws<=td)return w+'The buds are nearly ripe. It gets cut any day now'+(e&&e>=td?', by about '+md(e):'')+'.';
@@ -947,7 +949,7 @@ function shortLine(t){if(typeof t.short==='string'&&t.short.trim())return t.shor
   if(t.group==='jar'||k==='curing')return (t.strain||'Buds')+', curing.'+(e&&e>td?' At its best from '+md(e)+'.':'');
   if(k==='drying')return 'Cut and drying'+(n!=null&&n>=0?', day '+n:'')+'.';
   if(k==='resting')return 'Empty.'+(e&&/plant/.test(lab)&&e>=td?' Next plant '+md(e)+'.':'');
-  if(/seed/i.test(t.stage||''))return 'The nursery: seedlings.';
+  if(/seed/i.test(t.stage||''))return 'Seedlings, waiting for a tent.';
   if(k==='veg')return 'Growing.'+(e&&/flip/.test(lab)&&e>=td?' Flowers from '+md(e)+'.':'');
   if(k==='early'||k==='late'){if(ws&&ws<=td)return 'Nearly ripe.'+(e&&e>=td?' Cut by '+md(e)+'.':'');return 'Flowering'+(n!=null&&n>=0?', week '+(Math.floor(n/7)+1):'')+'.'}
   return t.stage||''}
@@ -958,11 +960,11 @@ function heroOf(T){const td=today(),seed=t=>/seed/i.test(t.stage||''),rank=t=>{c
   return {t,hl}}
 const hmI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>`;
 function homeHTML(){const T=sorted().filter(x=>x.group!=='jar'),J=sorted().filter(x=>x.group==='jar'),td=today(),H=heroOf(T),A=T.map(x=>({x,a:attention(x)})),bad=A.filter(o=>o.a.lvl!=='green'),red=bad.some(o=>o.a.lvl==='red');
-  const word=['no','one','two','three','four','five','six','seven','eight'],nm=bad.map(o=>'the '+(o.x.size||o.x.id)),list=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1]:(nm[0]||'');
+  const word=['no','one','two','three','four','five','six','seven','eight'],nm=bad.map(o=>inS(o.x.size||o.x.id)),list=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1]:(nm[0]||'');
   const st=!T.length?'':bad.length?`<a class="hst ${red?'r':'y'}" href="#tent-${esc(bad[0].x.id)}"><i></i><span>${esc(list.charAt(0).toUpperCase()+list.slice(1))} ${bad.length>1?'need':'needs'} a look</span><b aria-hidden="true">›</b></a>`
     :`<div class="hst"><i></i><span>${T.length===1?'The tent is':T.length===2?'Both tents are':'All '+(word[T.length]||T.length)+' tents are'} on track</span></div>`;
   const hp=H?phs(H.t.id)[0]:null,hn=H?esc(H.t.size||H.t.id):'';
-  const hero=H?`<a class="hero" href="#tent-${esc(H.t.id)}">${hp?`<img data-ph src="${esc(hp.src)}" alt="The ${hn} tent">`:''}<span class="hm-hb"><small>Happening now</small><b>${esc(H.hl)}</b><span>${esc(plainLine(H.t))}</span><em>See inside the ${hn}<i aria-hidden="true">›</i></em></span></a>`:'';
+  const hero=H?`<a class="hero" href="#tent-${esc(H.t.id)}">${hp?`<img data-ph src="${esc(hp.src)}" alt="${hn}">`:''}<span class="hm-hb"><small>Happening now</small><b>${esc(H.hl)}</b><span>${esc(plainLine(H.t))}</span><em>See inside ${inS(hn)}<i aria-hidden="true">›</i></em></span></a>`:'';
   const tile=o=>{const t=o.x,p=phs(t.id)[0],c=o.a.lvl==='red'?'r':o.a.lvl==='yellow'?'y':'g';
     return `<a class="hm-t" href="#tent-${esc(t.id)}">${p?`<img data-ph loading="lazy" src="${esc(p.src)}" alt="">`:`<span class="hm-e">${hmI('tents')}<span>${stageKey(t)==='resting'?'No plant right now':'No photo yet'}</span></span>`}<span class="hm-tb"><span class="hm-tn"><b>${esc(t.size||t.id)}</b><i class="${c}"></i><span class="vh">${o.a.lvl==='green'?', on track':', needs a look'}</span></span><small>${esc(shortLine(t))}</small></span></a>`};
   const jl=J.length?J.map(shortLine).join(' '):shelf.length?'What is cured and on hand.':'',ja=J.map(attention),jc=ja.some(a=>a.lvl==='red')?'r':ja.some(a=>a.lvl==='yellow')?'y':'g';
@@ -982,7 +984,7 @@ function jarsComing(){const td=today(),out=[];
       const d=isDry?q.to:addDays(q.to,14);if(d<td)return;
       let j=i;while(j>0&&S[j-1].k!=='rest'&&S[j-1].k!=='dry')j--;
       const here=S[j].from<=td,hang=isDry&&q.from<=td&&t&&stageKey(t)==='drying',fl=S[isDry?i-1:i],nm=here&&t&&t.strain?t.strain:(fl&&fl.what&&fl.what!=='Dry'?fl.what:(t&&t.strain)||'Harvest'),n=t?dayOf(t):null;
-      const sub=hang?`Hanging in the ${tn}${n!=null&&n>=0?', day '+n:''}`:here?`Growing in the ${tn}`:`Goes into the ${tn} ${md(S[j].from)}`;
+      const sub=hang?`Hanging in ${inS(tn)}${n!=null&&n>=0?', day '+n:''}`:here?`Growing in ${inS(tn)}`:`Goes into ${inS(tn)} ${md(S[j].from)}`;
       const when=hang&&t.endDate&&t.endDate<d?`${md(t.endDate)} to ${t.endDate.slice(0,7)===d.slice(0,7)?pd(d).getDate():md(d)}`:hang?md(d):'about '+md(d);
       out.push({d,nm,sub,when,id:t?t.id:null})})});
   return out.sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6)}
@@ -1099,7 +1101,7 @@ ${BAS.map(b=>`<div class="card"><h3>${b.name}<small>${b.wk}</small></h3>${[['Day
 const RES_SEEDS={title:'Starting seeds',sub:'Soak, paper towel, then soil. A dud shows in days, not a week.',body:()=>`
 <div class="card"><h3>Why this way</h3><p>You see the tail before the seed goes into the mix. A dead seed shows itself in about three days, not eight, and the rotation does not wait on it.</p></div>
 <div class="card"><h3>What you need</h3><ul><li>A glass of plain water</li><li>A paper towel</li><li>A zip bag, or two plates</li><li>A small cup of barely damp seedling mix</li><li>The dome</li></ul></div>
-<div class="card"><h3>Step by step</h3><ol><li><b>Soak.</b> Seed in a glass of plain room-temperature water for 12 to 18 hours. Never past 24, or it drowns.</li><li><b>Towel.</b> Wet a paper towel and wring it out. Damp, not dripping. Fold the seed inside and slide it into the zip bag. Seal the bag with a little air left in it, not pressed flat. It gets fresh air when you open it each day.</li><li><b>Warm and out of the light.</b> Put the bag on the floor of the tiny tent with a plate or a cup turned over it. That tent runs about 83°F, which is fine, and the cover keeps the light off. Anywhere from the high 60s to the mid 80s works. Cooler only means slower, by a day or two. Never straight on a heat mat.</li><li><b>Look once a day.</b> Dampen the towel again if it is drying. A live seed cracks and shows a white tail in one to three days.</li><li><b>Plant when the tail is a quarter to half an inch.</b> Hold the seed by its shell and never touch the tail. Hole a quarter inch deep, tail down, covered loosely.</li><li><b>Into the dome.</b> Barely damp mix, 75 to 80°F. It should be up two to four days after planting.</li></ol></div>
+<div class="card"><h3>Step by step</h3><ol><li><b>Soak.</b> Seed in a glass of plain room-temperature water for 12 to 18 hours. Never past 24, or it drowns.</li><li><b>Towel.</b> Wet a paper towel and wring it out. Damp, not dripping. Fold the seed inside and slide it into the zip bag. Seal the bag with a little air left in it, not pressed flat. It gets fresh air when you open it each day.</li><li><b>Warm and out of the light.</b> Put the bag on the floor of the Nursery (the 2×2) with a plate or a cup turned over it. That tent runs about 83°F, which is fine, and the cover keeps the light off. Anywhere from the high 60s to the mid 80s works. Cooler only means slower, by a day or two. Never straight on a heat mat.</li><li><b>Look once a day.</b> Dampen the towel again if it is drying. A live seed cracks and shows a white tail in one to three days.</li><li><b>Plant when the tail is a quarter to half an inch.</b> Hold the seed by its shell and never touch the tail. Hole a quarter inch deep, tail down, covered loosely.</li><li><b>Into the dome.</b> Barely damp mix, 75 to 80°F. It should be up two to four days after planting.</li></ol></div>
 <div class="card"><h3>When to call it</h3>${kv([['No tail after three days','Start a second seed. Keep the first one going.'],['No tail after five days','It is a dud. Toss it.'],['Planted and nothing up after a week','Dig gently. Mushy or unchanged means start over.']])}</div>
 <div class="card"><h3>How seeds get lost</h3>${kv([['Too wet','A soaked towel or a soggy cup rots the seed. Damp only.'],['Left in the glass','Past 24 hours under water it drowns.'],['The tail gets touched','That is the root. Handle the shell.'],['Planted too deep','A quarter inch is enough.']])}</div>
 <div class="card"><h3>Why it is here</h3><p>The Stardawg seed planted on December 7, 2026 went straight into the mix and showed nothing for eight days. Dug up, it had a tail but sat too deep to break the surface. With this method the tail shows first, in days. It started with the next seed on December 15.</p></div>`};
@@ -1116,7 +1118,7 @@ mites:{title:'Mite strategy',sub:'Sprays only. Neem, soap, spinosad. Veg only.',
 <div class="card"><h3>Knockdown cycle</h3>${kv([['Day 0: Neem','Undersides of every leaf, full coverage. Light pass on the tops.'],['Day 3: Insecticidal soap','Undersides first, then tops.'],['Day 6: Neem','Same again, plus a light pass on stems and leaf nodes.'],['Day 8–10: Scope check','Clean means go to prevention. Any activity at all means go straight to the follow-up. Do not repeat neem and soap.']])}</div>
 <div class="card"><h3>Follow-up if the scope finds activity</h3><p>Spinosad alternating with soap, every 5 days. Every 4 if the tent runs near 80°F.</p>${kv([['Day 0: Spinosad',''],['Day 5: Insecticidal soap',''],['Day 10: Spinosad',''],['Day 15: Insecticidal soap',''],['Day 17: Scope check','Still active means run the follow-up again.']])}</div>
 <div class="card"><h3>Prevention once clear</h3><ul><li>Alternate neem and soap weekly during veg.</li><li>Scope the undersides of any plant that has been in veg 3 weeks or more.</li><li>Silica in every watering in veg.</li><li>Flip sooner. Mites build with long veg: at 80°F a generation takes about a week.</li></ul></div>
-<div class="card"><h3>Where they hide</h3><ul><li><b>The wood bed frame is the prime suspect.</b> Short days and cool air send females dormant. They turn orange, stop feeding and tuck into joints and screw holes, where sprays never reach.</li><li><b>At every reset:</b> 70% isopropyl on the wood, into the joints and crevices. Then leave the tent lit, warm and empty, not dark.</li><li><b>Tents on one fan are one mite zone.</b> The 2×2 and the 2×3 Vivosun share a fan: don’t plant one until the other scopes clean.</li><li><b>Clones carry mites.</b> No cuttings from a plant on a spray cycle.</li><li><b>A tent in flower:</b> spray nothing inside it. Scope, and do the full wipe-down after harvest.</li></ul></div>
+<div class="card"><h3>Where they hide</h3><ul><li><b>The wood bed frame is the prime suspect.</b> Short days and cool air send females dormant. They turn orange, stop feeding and tuck into joints and screw holes, where sprays never reach.</li><li><b>At every reset:</b> 70% isopropyl on the wood, into the joints and crevices. Then leave the tent lit, warm and empty, not dark.</li><li><b>Tents on one fan are one mite zone.</b> The Nursery (2×2) and Clover (2×3) share a fan: don’t plant one until the other scopes clean.</li><li><b>Clones carry mites.</b> No cuttings from a plant on a spray cycle.</li><li><b>A tent in flower:</b> spray nothing inside it. Scope, and do the full wipe-down after harvest.</li></ul></div>
 `},bas:RES_BAS};
 function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(r.title)}</h1><div class="sub">${esc(r.sub)}</div>`;$('view').innerHTML=`<div class="res" style="margin-top:16px">${r.body()}</div>`}
 const seasonOf=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};
@@ -1392,7 +1394,7 @@ function plantsHere(id){const P=plants.filter(p=>p&&p.tent===id&&typeof p.name==
 function tentPage(id){
   const t=tById(id),k=stageKey(t),g=guideOf(t),c=tColor(t);
   if(!act||(act==='spray'&&!sprayAllowed(t)))act=defaultAct(t);
-  $('hdl').innerHTML=`<button class="back" data-home>‹ ${BACK[backTab()]}</button><h1>${esc(t.size||t.id)} · ${(sx=>sx?`<a class="sl" href="#strain-${esc(sx.id)}">${esc(t.strain)}</a>`:esc(t.strain||'Empty'))(t.strain&&strains.find(x=>x.name&&String(t.strain).toLowerCase()===String(x.name).toLowerCase()))}</h1><div class="sub">${[t.stage?glWrap(glKey(t),t.stage):'',dayOf(t)!=null?'day '+dayOf(t):''].filter(Boolean).join(' · ')}${lightIcon(t)}</div>`;
+  $('hdl').innerHTML=`<button class="back" data-home>‹ ${BACK[backTab()]}</button><h1>${esc(t.size||t.id)} · ${(sx=>sx?`<a class="sl" href="#strain-${esc(sx.id)}">${esc(t.strain)}</a>`:esc(t.strain||'Empty'))(t.strain&&strains.find(x=>x.name&&String(t.strain).toLowerCase()===String(x.name).toLowerCase()))}</h1><div class="sub">${[t.dims?esc(t.dims):'',t.stage?glWrap(glKey(t),t.stage):'',dayOf(t)!=null?'day '+dayOf(t):''].filter(Boolean).join(' · ')}${lightIcon(t)}</div>`;
   const tasks=events.filter(e=>e.tent===id&&(!e.done||showDone)).sort(cmpDate),doneN=events.filter(e=>e.tent===id&&e.done).length;
   const L=logs.filter(l=>l.tent===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
   const lr=latest(id),fresh=lr&&Date.now()-lr.t<864e5,D=diagnose(t),AT=attention(t),lvl=AT.lvl,sc=lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)';
@@ -1404,14 +1406,14 @@ function tentPage(id){
   const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=extra+(AN&&AN.more?AN.more:'')+changesHTML(id);
   const PH=phs(id),ph0=PH[0];
   let h=`<div class="card dx" style="margin-top:16px;--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
-    ${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of the ${esc(t.size||id)}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
+    ${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of ${esc(inS(t.size||id))}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
     ${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
     ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
     </div>`;
   h+=plantsHere(id);
   const hasClim=readings(id,Date.now()-7*864e5).length>0,dryH=k==='drying'?dryHTML(t):'';
   const jarForm=`<form class="f" id="jarf" style="margin-top:12px"><label>Dry weight (g)<input id="jarg" type="number" inputmode="decimal" step="0.1" required></label><span></span><button class="save full" type="submit">Into jars</button><div class="msg full" id="jarmsg"></div></form>`;
-  if(dryH){const ph=null;h+=`<h2>Dry</h2><div class="card" style="--c:${c}">${ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of the ${esc(t.size||id)}"><figcaption>Photo · ${esc(md(ph.d))}</figcaption></figure>`:''}${dryH}</div>`}
+  if(dryH){const ph=null;h+=`<h2>Dry</h2><div class="card" style="--c:${c}">${ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of ${esc(inS(t.size||id))}"><figcaption>Photo · ${esc(md(ph.d))}</figcaption></figure>`:''}${dryH}</div>`}
   if(hasClim){const dp=fresh?dewF(lr.f,lr.h):null,vp=fresh?vpd(lr.f,lr.h):null,vgA=vpdGoal(t),dark=fresh&&litAt(t,lr.t)===false,vg=dark?null:vgA,tg=fresh?tempGoal(t,lr.t):null,c0=ctrl(id);
     const FLp=flagged(AT),big=fresh?[['Temp',lr.f!=null?Math.round(lr.f)+'°':'—',tg?'goal '+rng(tg):'',colF(lr.f==null?null:Math.round(lr.f),tg,5,FLp.t),trend(id,'f',1.5)],['Humidity',lr.h!=null?Math.round(lr.h)+'%':'—',g&&g.rh?'goal '+rng(g.rh):'',g?colF(lr.h==null?null:Math.round(lr.h),g.rh,10,FLp.h):'',trend(id,'h',2)],['VPD',vp!=null?vp.toFixed(2):'—',vgA?(dark?'lights-on goal ':'goal ')+vr(vgA):'',colF(vp==null?null:Number(vp.toFixed(2)),vg,.3,false),'']].filter(f=>!['drying','resting'].includes(k)||f[0]!=='VPD'):[];
     const pl=progLine(t),cap=pl?[lightLine(t),pl].filter(Boolean).join(' · '):[lightLine(t),c0&&c0.fan!=null?'fan '+c0.fan+' of 10':'',c0&&c0.light!=null&&Number(c0.light)>0?'light '+c0.light+' of 10':''].filter(Boolean).join(' · '),nb=t.lightsOn!=null&&isFlower(t)?nightBars(t):'';
@@ -1428,7 +1430,7 @@ function tentPage(id){
   if(zz)PR.push(['Trichomes',triText(zz.tri)+' · scoped '+md(zz.date)]);
   const plantBits=barHTML(t)+(PR.length?`<span class="rows" style="margin-top:14px">${PR.map(r=>`<span class="rw"><small${r[0]==='Trichomes'?' data-gl="tri"':''}>${esc(r[0])}</small><span class="v"><b>${esc(r[1])}</b></span></span>`).join('')}</span>`:'')+triChart(id)+(curCycle(id).length?`<div class="sm mute" style="margin:14px 0 0;font-weight:600">Spray cycle</div>${kdStrip(id)}`:'');
   const acts='';/* harvest, jarring and cure-finished are set by Claude from the chat, not tapped here */
-  const ph=null,phAge=0,phH=ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of the ${esc(t.size||id)}"><figcaption>Photo · ${esc(md(ph.d))}${phAge>9?' · '+phAge+' days old':''}</figcaption></figure>`:'';
+  const ph=null,phAge=0,phH=ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of ${esc(inS(t.size||id))}"><figcaption>Photo · ${esc(md(ph.d))}${phAge>9?' · '+phAge+' days old':''}</figcaption></figure>`:'';
   if(!dryH&&plantBits)h+=`<details class="sec" data-k="plant" style="--c:${c}"><summary>${t.group==='jar'?'Cure':k==='resting'?'Bed':'Plant'}<small>${dayOf(t)!=null?'day '+dayOf(t):''}</small></summary><div class="in">${plantBits}</div></details>`;
   const cyc=curCycle(id),needResult=cyc.find(e=>e.scope&&e.done&&!e.result),openCyc=cyc.some(e=>!e.done);
   h+=testHTML(t);

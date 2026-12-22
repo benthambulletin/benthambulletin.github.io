@@ -39,23 +39,26 @@
     }
    ],
    "order": 1,
-   "size": "4×4",
+   "size": "The Hive",
    "stage": "Drying",
    "startDate": "2026-12-17",
    "status": "Cut on Dec 17, day 81 of flower, and hung in this tent to dry. It stays dark and closed, with the bed covered. The jar window is days 10 to 14: Dec 27 to 31. 250 European nightcrawlers went into the bed on Dec 17. Next in this tent: two Stardawg seedlings around Jan 1, under the dowel grid.",
    "strain": "Kushberry Moonrocks",
    "updated": "2026-12-17",
-   "watch": "Small stems that snap and do not bend mean it is ready to jar. This page tracks how much of the dry stays in range."
+   "watch": "Small stems that snap and do not bend mean it is ready to jar. This page tracks how much of the dry stays in range.",
+   "dims": "4×4",
+   "wname": "Hive",
+   "sqft": 16
   },
   "2x3": {
-   "wname": "Vivosun",
+   "wname": "Clover",
    "dayOffset": 0,
    "doNow": "Leave it alone to recover from the topping. Water when the top inch is dry.",
    "endDate": "2026-12-30",
    "endLabel": "Flip",
    "experiment": "13-hour flowering day",
    "order": 3,
-   "size": "2×3 Vivosun",
+   "size": "Clover",
    "sqft": 5,
    "stage": "Veg",
    "startDate": "2026-12-16",
@@ -63,7 +66,7 @@
    "strain": "Girl Scout Cookies",
    "tagline": "Girl Scout Cookies",
    "updated": "2026-12-21",
-   "watch": "New tops were already forming on Dec 20. This tent shares an exhaust fan with the 2×2.",
+   "watch": "New tops were already forming on Dec 20. This tent shares an exhaust fan with the Nursery.",
    "msnl": [
     {
      "gsq": "37–46",
@@ -73,10 +76,11 @@
     }
    ],
    "lightsOn": 6,
-   "lightsOff": 0
+   "lightsOff": 0,
+   "dims": "2×3 Vivosun"
   },
   "aci632": {
-   "wname": "AC 2×3",
+   "wname": "Comb",
    "doNow": "Water when the top inch is dry. Cuts come off Dec 26, the day before the flip.",
    "endDate": "2026-12-27",
    "endLabel": "Flip",
@@ -91,7 +95,7 @@
     }
    ],
    "order": 3.5,
-   "size": "2×3 AC Infinity",
+   "size": "Honeycomb",
    "sqft": 5.8,
    "stage": "Veg",
    "startDate": "2026-12-13",
@@ -99,7 +103,8 @@
    "strain": "Kushberry Moonrocks",
    "tagline": "Kushberry Moonrocks",
    "updated": "2026-12-21",
-   "watch": "Filled in well since the topping, with five or six tops on Dec 20. Humidity runs about 40% with the light on, which is dry for veg: the duct port or a tray of water brings it up."
+   "watch": "Filled in well since the topping, with five or six tops on Dec 20. Humidity runs about 40% with the light on, which is dry for veg: the duct port or a tray of water brings it up.",
+   "dims": "2×3 AC Infinity"
   },
   "curing": {
    "clockNote": "in jars",
@@ -128,7 +133,7 @@
    "windowStart": "2026-12-19"
   },
   "seedlings": {
-   "wname": "Tiny tent",
+   "wname": "Nursery",
    "alwaysOn": true,
    "doNow": "Keep the Stardawg cups close to the light so the tall one stops stretching. Let the surface dry between waterings.",
    "msnl": [
@@ -140,13 +145,15 @@
     }
    ],
    "order": 4,
-   "size": "2×2",
+   "size": "The Nursery",
    "stage": "Seedlings · veg",
    "status": "One Kushberry Moonrocks in veg, and two Stardawg seedlings, both up and open by Dec 20. One is short and sturdy, the other tall and thin from reaching for light. The light stays on around the clock on purpose, to keep the tent mild.",
    "strain": "Kushberry Moonrocks",
    "tagline": "Moonrocks, two Stardawg seedlings",
    "updated": "2026-12-21",
-   "watch": "If the tall seedling leans, prop it with a toothpick. Both Stardawg go to the 4×4 around Jan 1, the tall one planted deep. The Moonrocks in the small pot has no slot now."
+   "watch": "If the tall seedling leans, prop it with a toothpick. Both Stardawg go to the Hive around Jan 1, the tall one planted deep. The Moonrocks in the small pot has no slot now.",
+   "dims": "2×2",
+   "sqft": 4
   }
  },
  "events": {
@@ -156,7 +163,7 @@
    "done": false,
    "tent": "4x4",
    "title": "Center and level the light, then re-measure the empty tent",
-   "plain": "The 4×4’s light gets re-aimed and measured"
+   "plain": "The Hive’s light gets re-aimed and measured"
   },
   "e46": {
    "date": "2027-01-01",
@@ -164,27 +171,27 @@
    "done": false,
    "tent": "4x4",
    "title": "Hang the dowel grid over the middle 3×3 feet",
-   "plain": "A support grid goes up in the 4×4 for the next run"
+   "plain": "A support grid goes up in the Hive for the next run"
   },
   "e47": {
    "date": "2026-12-27",
    "detail": "Set the timer to 12 on and 12 off. Two weeks after planting, not four: this plant went in tall, and it will about double in the stretch. Strip the weak shoots off the lower stem the same day.",
    "done": false,
    "tent": "aci632",
-   "title": "Flip the AC Infinity 2×3 to 12 hours",
-   "plain": "The AC Infinity tent switches to flowering"
+   "title": "Flip Honeycomb to 12 hours",
+   "plain": "Honeycomb switches to flowering"
   },
   "e50": {
    "date": "2026-12-31",
    "detail": "The day the dried harvest comes down. Cut the old stalks flush. Wipe the bed frame with alcohol, into the joints and screw holes, then the poles and corners. Then the soil: break the dry crust up with your fingers, do not till. Wet the whole surface slowly until the top two inches are damp, top-dress, and cover it with an inch or two of mulch so it stays damp. The worms are already in the bed.",
    "done": false,
    "tent": "4x4",
-   "title": "Reset the 4×4 before the seedlings go in",
-   "plain": "The 4×4 gets cleaned and reset for its next plants"
+   "title": "Reset the Hive before the seedlings go in",
+   "plain": "The Hive gets cleaned and reset for its next plants"
   },
   "e56": {
    "date": "2026-12-31",
-   "detail": "Once the dried harvest is down, not before: the dry wants about 60%. At night the 4×4 runs within about 2 points of the basement air, so a drier basement is what gets the next run's nights under 60%. Leave it at the new setting for the run.",
+   "detail": "Once the dried harvest is down, not before: the dry wants about 60%. At night the Hive runs within about 2 points of the basement air, so a drier basement is what gets the next run's nights under 60%. Leave it at the new setting for the run.",
    "done": false,
    "tent": "4x4",
    "title": "Turn the dehumidifier down about 5 points",
@@ -195,8 +202,8 @@
    "detail": "Set the timer to 13 on and 11 off, not 12 and 12. This is the 13-hour flowering day test. Two weeks after planting: the tent is short, and the plant will about double in the stretch.",
    "done": false,
    "tent": "2x3",
-   "title": "Flip the Vivosun 2×3 to 13 hours",
-   "plain": "The Vivosun plant switches to flowering, on a 13-hour day"
+   "title": "Flip Clover to 13 hours",
+   "plain": "The Clover plant switches to flowering, on a 13-hour day"
   },
   "e62": {
    "date": "2026-12-24",
@@ -213,7 +220,7 @@
    "tent": "aci632",
    "title": "Take cuts from the Moonrocks before the flip",
    "short": "Cuts",
-   "plain": "Cuttings come off the AC Infinity plant before it flowers"
+   "plain": "Cuttings come off the Honeycomb plant before it flowers"
   },
   "e65": {
    "date": "2026-12-29",
@@ -222,7 +229,7 @@
    "tent": "2x3",
    "title": "Take cuts from the Girl Scout Cookies before the flip",
    "short": "Cuts",
-   "plain": "Cuttings come off the Vivosun plant before it flowers"
+   "plain": "Cuttings come off the Clover plant before it flowers"
   },
   "e66": {
    "date": "2027-01-22",
@@ -231,7 +238,7 @@
    "tent": "4x4",
    "title": "Take cuts from the Stardawg before the flip",
    "short": "Cuts",
-   "plain": "Cuttings come off the 4×4 plants before they flower"
+   "plain": "Cuttings come off the Hive plants before they flower"
   }
  },
  "plants": {
@@ -253,7 +260,7 @@
   },
   "moonrocks-b": {
    "name": "Moonrocks B",
-   "next": "No slot: the 4×4 goes to two Stardawg",
+   "next": "No slot: the Hive goes to two Stardawg",
    "note": "about two feet tall, small pot; spare since Dec 17",
    "open": false,
    "order": 3,
@@ -262,7 +269,7 @@
   "stardawg-1": {
    "date": "2027-01-01",
    "name": "Stardawg, two seedlings",
-   "next": "Both into the 4×4 around Jan 1",
+   "next": "Both into the Hive around Jan 1",
    "note": "both up and open by Dec 20; one sturdy, one tall and thin",
    "order": 5,
    "tent": "seedlings"
@@ -281,7 +288,7 @@
    "sqft": 16,
    "strain": "Kushberry Moonrocks",
    "tent": "4x4",
-   "tentName": "4×4",
+   "tentName": "The Hive",
    "ts": 4
   },
   "may26-pineapple": {
@@ -294,7 +301,7 @@
    "sqft": 5,
    "strain": "Pineapple Express",
    "tent": "2x3",
-   "tentName": "2×3 Vivosun",
+   "tentName": "Clover",
    "ts": 1
   },
   "may26-skywalker": {
@@ -315,11 +322,11 @@
    "flip": "2026-05-07",
    "harvest": null,
    "hours": 12,
-   "note": "One plant in the 4×4",
+   "note": "One plant in the tent",
    "sqft": 16,
    "strain": "Stardawg",
    "tent": "4x4",
-   "tentName": "4×4",
+   "tentName": "The Hive",
    "ts": 3
   },
   "fall26-gorilla": {
@@ -330,7 +337,7 @@
    "sqft": 5,
    "strain": "Gorilla Glue",
    "tent": "2x3",
-   "tentName": "2×3 Vivosun",
+   "tentName": "Clover",
    "ts": 5,
    "when": "Fall 2026"
   },
@@ -407,7 +414,7 @@
   "plan": {
    "rows": [
     {
-     "label": "4×4",
+     "label": "Hive",
      "segs": [
       {
        "from": "2026-09-27",
@@ -439,7 +446,7 @@
      "tent": "4x4"
     },
     {
-     "label": "AC Infinity",
+     "label": "Honeycomb",
      "segs": [
       {
        "from": "2026-12-08",
@@ -470,7 +477,7 @@
      "tent": "aci632"
     },
     {
-     "label": "Vivosun",
+     "label": "Clover",
      "segs": [
       {
        "from": "2026-12-05",
@@ -501,7 +508,7 @@
      "tent": "2x3"
     },
     {
-     "label": "2×2",
+     "label": "Nursery",
      "segs": [
       {
        "from": "2026-11-15",
@@ -520,7 +527,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-21c"
+  "build": "2026-12-21d"
  },
  "strains": {
   "kushberry-moonrocks": {
@@ -534,12 +541,12 @@
    "terps": "Myrcene, caryophyllene, pinene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "A regular here: it has run six times, most of them before these records begin in spring 2026. The latest went to flower in the 4×4 on Sep 27, 2026 and was cut on Dec 17, day 81.",
+    "A regular here: it has run six times, most of them before these records begin in spring 2026. The latest went to flower in the Hive, the 4×4 tent, on Sep 27, 2026 and was cut on Dec 17, day 81.",
     "In late October the light was left on around the clock for about nine days. That set the plant back, so it is running past the seed bank's ten weeks and the trichomes decide the cut.",
     "Still green at day 77 of flower, greener this late than any earlier run here. The feather meal in the soil gets the credit.",
     "The top colas grew heavy enough to lean over onto each other. The next run in that tent gets a rigid dowel grid.",
     "Nights ran humid: 23 of 30 recorded late-flower nights went over 60%.",
-    "One more is growing behind it, planted in the AC Infinity 2×3 on Dec 13.",
+    "One more is growing behind it, planted in Honeycomb on Dec 13.",
     "Each run gets a number. Jars from runs 3.0, 4.0 and 5.0 are on the shelf."
    ],
    "bank": "MSNL"
@@ -556,9 +563,9 @@
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
     "The house strain. It has been grown here longer than anything else. It has a slot in every rotation, and nothing gets tested on it.",
-    "Spring 2026: one plant alone in the 4×4 gave 387 g dry. That was the most weight of the round and the least per square foot, because one plant could not fill the tent and the light is weak at its edges.",
+    "Spring 2026: one plant alone in the Hive (4×4) gave 387 g dry. That was the most weight of the round and the least per square foot, because one plant could not fill the tent and the light is weak at its edges.",
     "Fall 2026: one plant in a fabric pot in the old 3×3. Dense, frosty colas, and the healthiest-looking of the three tents in late September. It was not weighed.",
-    "Next: two seedlings, up on Dec 17, go into the 4×4 around the new year, under the dowel grid over the middle three feet."
+    "Next: two seedlings, up on Dec 17, go into the Hive around the new year, under the dowel grid over the middle three feet."
    ],
    "bank": "MSNL"
   },
@@ -574,7 +581,7 @@
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
     "It has not flowered here yet.",
-    "One plant went into the Vivosun 2×3 on Dec 16. It flowers from Dec 30, on a 13-hour day.",
+    "One plant went into Clover, a 2×3 tent, on Dec 16. It flowers from Dec 30, on a 13-hour day.",
     "It runs the garden's one experiment: a 13-hour flowering day against the usual 12. The number to beat is 40.0 g per square foot, set in that tent in spring 2026."
    ],
    "bank": "MSNL"
@@ -590,7 +597,7 @@
    "terps": "Caryophyllene, myrcene, limonene",
    "src": "From MSNL's listing for GG4, read Dec 15, 2026.",
    "here": [
-    "Fall 2026: one plant in the Vivosun 2×3.",
+    "Fall 2026: one plant in Clover.",
     "It stretched tall for a 63-inch tent. The tops were tied down and spread during the stretch, which kept them off the light and left a wide, even canopy.",
     "Jarred on Dec 5, 2026. At its best from about Jan 2.",
     "It was not weighed."
@@ -610,7 +617,7 @@
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
     "Spring 2026: one plant in the old 3×3 gave 350 g dry, 38.9 g per square foot.",
-    "It nearly matched the 4×4's weight that round in a tent a little over half the size."
+    "It nearly matched the Hive's weight that round in a tent a little over half the size."
    ]
   },
   "pineapple-express": {
@@ -625,7 +632,7 @@
    "terps": "Myrcene, caryophyllene, pinene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "Spring 2026: one plant in the Vivosun 2×3 gave 200 g dry, 40.0 g per square foot. That is still the most per square foot of any run here.",
+    "Spring 2026: one plant in Clover gave 200 g dry, 40.0 g per square foot. That is still the most per square foot of any run here.",
     "It was cut early, so it never had a full finish."
    ]
   },
