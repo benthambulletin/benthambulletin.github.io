@@ -21,7 +21,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-22f';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-22g';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -817,7 +817,7 @@ function progLine(t){const P=prog(t);if(!P)return'';const L=P.light,F=P.fan,o=[]
 function lightFault(t){if(['drying','curing','resting'].includes(stageKey(t)))return'';const c=ctrl(t.id);if(!c||c.light==null||Date.now()-c.t>4*36e5)return'';const g=40*6e4,a=litAt(t,c.t-g),b=litAt(t,c.t+g);if(a==null||a!==b)return'';
   return a&&Number(c.light)===0?'Light was off during light hours':!a&&Number(c.light)>0?'Light was on during dark hours':''}
 /* goal colours: green inside the goal, amber outside it, red when far outside */
-/* a number is coloured amber or red only when it is what coloured the card; a small miss the card ignores stays plain */
+/* a number is colored amber or red only when it is what colored the card; a small miss the card ignores stays plain */
 const flagged=at=>({t:at.why.some(w=>/^Temp/.test(w)),h:at.why.some(w=>/^Humidity/.test(w)),n:at.why.some(w=>/night/i.test(w))}),colF=(v,r,far,flag)=>{const c=colG(v,r,far);return c==='var(--leaf)'||flag?c:''};
 const colG=(v,r,far)=>v==null||!r?'':(v>=r[0]&&v<=r[1])?'var(--leaf)':(v>r[1]+far||v<r[0]-far)?'var(--warn)':'var(--amber)';
 function endRange(t){const a=pd(t.windowStart||t.endDate),b=pd(t.endDate);return t.windowStart?(a.getMonth()===b.getMonth()?`${md(t.windowStart)}–${b.getDate()}`:`${md(t.windowStart)}–${md(t.endDate)}`):md(t.endDate)}
@@ -1020,7 +1020,7 @@ function sceneHTML(T,J){const td=today(),G=['#2f6b3c','#3b8049','#4f9a58','#6db5
     return `<a href="#tent-${esc(t.id)}" class="sct" aria-label="${esc(t.size+(t.dims?', '+t.dims:'')+', '+s+', '+when(t)+(ok?', '+Math.round(r.f)+' degrees, '+Math.round(r.h)+' percent humidity':'')+(at.lvl==='green'?', on track':', needs a look: '+(at.text||'')))}"><rect x="${x-6}" y="${y-4}" width="${w+12}" height="${h+82}" fill="transparent"/>${o}${pill}<text x="${cx}" y="${y+h+39}" text-anchor="middle" class="sn">${esc(t.size||t.id)}<tspan class="sz" dx="6">${esc((String(t.dims||'').match(/\d+\s*[×x]\s*\d+/)||[''])[0])}</tspan></text><text x="${cx}" y="${y+h+58}" text-anchor="middle" class="sk">${esc((t.draw||{}).strain||s)}</text><text x="${cx}" y="${y+h+75}" text-anchor="middle" class="sq">${esc(when(t))}</text></a>`};
   const duct=d=>`<path d="${d}" stroke="#4b504a" stroke-width="15" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#747b72" stroke-width="13" fill="none" stroke-dasharray="2 3"/>`,floor=y=>`<path d="M0,${y}H393v14H0Z" fill="#1d1e19"/><path d="M0,${y}H393" stroke="#2f312a"/>`;
   let bk='';for(let r=0;r<11;r++)for(let k=0;k<7;k++)bk+=`<rect x="${k*72-(r%2)*36}" y="${r*29-6}" width="70" height="27"/>`;
-  /* the shelf: one jar per strain on hand, the curing one in front with its lid off-colour; never an amount */
+  /* the shelf: one jar per strain on hand, the curing one in front with its lid a different color; never an amount */
   const cj=J[0],JS=shelf.filter(s=>!cj||!(/curing/i.test(s.status||''))).slice(0,7),Q=(cj?[1]:[]).concat(JS.map(()=>0)),jw=Math.min(44,345/Math.max(1,Q.length)),jR=rng0('jars');
   const jar=(i,cur)=>{const x=(393-Q.length*jw+10)/2+i*jw,w=jw-10,y=706;let b='';for(let k=0;k<30;k++)b+=`<circle cx="${f1(x+4.5+(k%5+jR()*.7)*(w-9)/5.2)}" cy="${f1(y+38.5-(k/5|0)*4.7-jR()*2)}" r="${f1(3+jR()*1.3)}" fill="${['#6f8a4c','#86a05c','#5d7743','#a08a55'][jR()*4|0]}"/>`;return `<rect x="${x+2}" y="${y-5}" width="${w-4}" height="7" rx="2" fill="${cur?'#c9a96e':'#8d938a'}"/>${b}<rect x="${x}" y="${y+2}" width="${w}" height="41" rx="5" fill="#dfeae6" opacity=".16" stroke="#dfeae6" stroke-opacity=".5"/><path d="M${x+4},${y+8}v26" stroke="#fff" opacity=".35" stroke-width="1.6" stroke-linecap="round"/>`};
   const jn=cj?dayOf(cj):null,jt=cj?`${cj.strain} · ${jn<28?'day '+jn+' of the cure':'cured'}`:'On the shelf';
@@ -1470,7 +1470,7 @@ function tentPage(id){
   const L=logs.filter(l=>l.tent===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
   const lr=latest(id),fresh=lr&&Date.now()-lr.t<864e5,D=diagnose(t),AT=attention(t),lvl=AT.lvl,sc=lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)';
   const dotc={red:'var(--warn)',yellow:'#e3a008',info:'var(--ring)'};
-  /* one verdict: the issues listed are the ones that coloured the card; everything else is detail, shown without alarm colours */
+  /* one verdict: the issues listed are the ones that colored the card; everything else is detail, shown without alarm colours */
   const subj=x=>/^(Temp|Warm|Cool)/.test(x)?'T':/humid|night/i.test(x)?'H':/cut|amber|trichome/i.test(x)?'A':x;
   const DM=lvl==='green'?[]:D.filter(x=>x.lvl!=='info').map(x=>lvl==='yellow'&&x.lvl==='red'?{...x,lvl:'yellow'}:x),DI=D.filter(x=>lvl==='green'||x.lvl==='info');
   const rest=AT.why.filter(w=>!DM.some(x=>x.title===w||subj(x.title)===subj(w)));
