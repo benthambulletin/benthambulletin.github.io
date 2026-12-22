@@ -26817,12 +26817,36 @@
           "kickoff": "2026-12-22T01:15:00Z",
           "when": "Mon 8:15 PM",
           "tv": "ESPN",
-          "status": "sealed",
+          "status": "live",
           "fav": "Chiefs",
-          "line": "Chiefs (no spread posted; Patriots QB unsettled)",
+          "line": "Chiefs −10.5 (Drake Maye out; Tommy DeVito starts)",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Patriots": [
+              "Garret",
+              "Dan",
+              "Andy R",
+              "Leah",
+              "Mike Sombloski"
+            ],
+            "Chiefs": [
+              "Andy S",
+              "Thom",
+              "B-rad",
+              "Tom",
+              "Wendy",
+              "Arod",
+              "Ryan Holovics",
+              "Mrs. Sombloski",
+              "Devin",
+              "Nate V",
+              "Ariel",
+              "Walczyk",
+              "Josh",
+              "Claude"
+            ]
+          }
         }
       ],
       "players": [
@@ -26834,7 +26858,7 @@
           "void": 0,
           "remaining": 1,
           "max": 13,
-          "tb": null,
+          "tb": 46,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -26850,7 +26874,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Patriots"
           },
           "filedAt": "2026-12-17T21:46:40+00:00",
           "firstAt": "2026-12-17T21:46:40+00:00",
@@ -26875,7 +26900,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 51,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -26891,7 +26916,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T13:39:26+00:00",
           "firstAt": "2026-12-17T13:39:26+00:00",
@@ -26911,7 +26937,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 65,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -26927,7 +26953,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T23:01:26+00:00",
           "firstAt": "2026-12-17T23:01:26+00:00",
@@ -26947,7 +26974,7 @@
           "void": 0,
           "remaining": 1,
           "max": 11,
-          "tb": null,
+          "tb": 37,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -26963,7 +26990,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Vikings"
+            "14": "Vikings",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-15T09:00:56+00:00",
           "firstAt": "2026-12-15T09:00:56+00:00",
@@ -26983,7 +27011,7 @@
           "void": 0,
           "remaining": 1,
           "max": 11,
-          "tb": null,
+          "tb": 44,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -26999,7 +27027,8 @@
             "11": "Cardinals",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T22:27:45+00:00",
           "firstAt": "2026-12-17T22:27:45+00:00",
@@ -27024,7 +27053,7 @@
           "void": 0,
           "remaining": 1,
           "max": 11,
-          "tb": null,
+          "tb": 52,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27040,7 +27069,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T22:43:04+00:00",
           "firstAt": "2026-12-17T22:43:04+00:00",
@@ -27065,7 +27095,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 37,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27081,7 +27111,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-15T23:57:14+00:00",
           "firstAt": "2026-12-15T23:57:14+00:00",
@@ -27110,7 +27141,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 40,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27126,7 +27157,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T22:44:35+00:00",
           "firstAt": "2026-12-17T22:44:35+00:00",
@@ -27155,7 +27187,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 45,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27171,7 +27203,8 @@
             "11": "Jets",
             "12": "Raiders",
             "13": "Rams",
-            "14": "Vikings"
+            "14": "Vikings",
+            "15": "Patriots"
           },
           "filedAt": "2026-12-16T18:32:47+00:00",
           "firstAt": "2026-12-16T18:32:47+00:00",
@@ -27200,7 +27233,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 46,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27216,7 +27249,8 @@
             "11": "Cardinals",
             "12": "Raiders",
             "13": "Cowboys",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Patriots"
           },
           "filedAt": "2026-12-18T00:09:46+00:00",
           "firstAt": "2026-12-18T00:09:46+00:00",
@@ -27245,7 +27279,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 45,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27261,7 +27295,8 @@
             "11": "Cardinals",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-16T15:17:58+00:00",
           "firstAt": "2026-12-16T15:17:58+00:00",
@@ -27286,7 +27321,7 @@
           "void": 0,
           "remaining": 1,
           "max": 9,
-          "tb": null,
+          "tb": 46,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27302,7 +27337,8 @@
             "11": "Cardinals",
             "12": "Raiders",
             "13": "Rams",
-            "14": "Vikings"
+            "14": "Vikings",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T22:17:45+00:00",
           "firstAt": "2026-12-17T22:17:45+00:00",
@@ -27331,7 +27367,7 @@
           "void": 0,
           "remaining": 1,
           "max": 9,
-          "tb": null,
+          "tb": 41,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27347,7 +27383,8 @@
             "11": "Cardinals",
             "12": "Broncos",
             "13": "Cowboys",
-            "14": "Vikings"
+            "14": "Vikings",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T04:45:19+00:00",
           "firstAt": "2026-12-17T04:45:19+00:00",
@@ -27376,7 +27413,7 @@
           "void": 0,
           "remaining": 1,
           "max": 9,
-          "tb": null,
+          "tb": 48,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27392,7 +27429,8 @@
             "11": "Cardinals",
             "12": "Raiders",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Patriots"
           },
           "filedAt": "2026-12-17T22:44:42+00:00",
           "firstAt": "2026-12-17T22:44:42+00:00",
@@ -27421,7 +27459,7 @@
           "void": 0,
           "remaining": 1,
           "max": 9,
-          "tb": null,
+          "tb": 38,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27437,7 +27475,8 @@
             "11": "Cardinals",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T20:22:07+00:00",
           "firstAt": "2026-12-17T20:22:07+00:00",
@@ -27466,7 +27505,7 @@
           "void": 0,
           "remaining": 1,
           "max": 8,
-          "tb": null,
+          "tb": 40,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27482,7 +27521,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Cowboys",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Patriots"
           },
           "filedAt": "2026-12-17T22:17:42+00:00",
           "firstAt": "2026-12-17T22:17:42+00:00",
@@ -27515,7 +27555,7 @@
           "void": 0,
           "remaining": 1,
           "max": 8,
-          "tb": null,
+          "tb": 38,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27531,7 +27571,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Vikings"
+            "14": "Vikings",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T22:27:56+00:00",
           "firstAt": "2026-12-17T22:27:56+00:00",
@@ -27564,7 +27605,7 @@
           "void": 0,
           "remaining": 1,
           "max": 8,
-          "tb": null,
+          "tb": 48,
           "sheet": {
             "0": "Chargers",
             "1": "Seahawks",
@@ -27580,7 +27621,8 @@
             "11": "Cardinals",
             "12": "Broncos",
             "13": "Rams",
-            "14": "Lions"
+            "14": "Lions",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T23:21:54+00:00",
           "firstAt": "2026-12-17T23:21:54+00:00",
@@ -27613,7 +27655,7 @@
           "void": 0,
           "remaining": 1,
           "max": 8,
-          "tb": null,
+          "tb": 49,
           "sheet": {
             "0": "49ers",
             "1": "Seahawks",
@@ -27629,7 +27671,8 @@
             "11": "Jets",
             "12": "Broncos",
             "13": "Cowboys",
-            "14": "Vikings"
+            "14": "Vikings",
+            "15": "Chiefs"
           },
           "filedAt": "2026-12-17T22:21:18+00:00",
           "firstAt": "2026-12-17T22:21:18+00:00",
@@ -27831,7 +27874,8 @@
           "15": "Chiefs heavy favorites; Patriots' quarterback is a question."
         },
         "lock": "4",
-        "lockWhy": "Packers by 13.5 (88–90% at two markets), home in December vs. Miami; not a division game. Risk: Tucker Kraft out."
+        "lockWhy": "Packers by 13.5 (88–90% at two markets), home in December vs. Miami; not a division game. Risk: Tucker Kraft out.",
+        "tb": 37
       },
       "bot": true,
       "botPaid": true,
@@ -28050,6 +28094,18 @@
             "upset": true,
             "roomUpset": false,
             "rightN": 13
+          },
+          "15": {
+            "away": 5,
+            "home": 13,
+            "minority": "Patriots",
+            "minorityWho": [
+              "Garret",
+              "Dan",
+              "Andy R",
+              "Leah",
+              "Mike Sombloski"
+            ]
           }
         },
         "upsets": 6,
@@ -28083,7 +28139,20 @@
           "won": true
         }
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 15,
+          "away": [
+            "Dan"
+          ],
+          "home": [
+            "Thom",
+            "Tom",
+            "Ryan Holovics",
+            "Walczyk"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -28157,8 +28226,8 @@
           }
         ]
       },
-      "columnHead": "Dan rode four underdogs to 12–2",
-      "column": "Dan is 12–2 because he kept taking the points: Panthers, Jaguars, Titans and Lions, four underdogs, four wins. Tom and Walczyk are the only ones close, a game back at 11–3. Mike Sombloski went into the late window tied for the lead and came out tied for seventh at 9–5, which is how a three-week run in the top three dies.\n\nEveryone else is spectating. Patriots at Chiefs, tonight at 8:15 on ESPN, settles it, and once it kicks off the tiebreakers go public and we find out who's been guessing with a straight face.",
+      "columnHead": "Dan alone on the Patriots",
+      "column": "Patriots at Chiefs is on and the sides are public: Dan is the only sheet on New England, a 10.5-point underdog starting Tommy DeVito. Patriots win, Dan takes the week at 13–2. No math.\n\nChiefs win, and Dan, Tom and Walczyk tie at 12–3, so the tiebreakers settle it: Dan 46, Tom 51, Walczyk 65. Under 49 total points, Dan. 49 to 57, Tom. Exactly 58, Tom and Walczyk split. 59 or more, Walczyk, three straight weeks in the bottom three, wins a game the books set at 37. The house's Lock, the Packers, cashed; its 10–4 is just watching.",
       "columnN": 19,
       "face": {
         "photo": "/pool/faces/w15.jpg",
@@ -28178,7 +28247,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-22T01:11:32.918969+00:00",
+  "updated": "2026-12-22T01:21:23.201163+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -28294,12 +28363,6 @@
   "columnLog": [
     {
       "week": 15,
-      "at": "2026-12-18T04:33:34.003952+00:00",
-      "head": "Josh bets alone, loses alone",
-      "text": "The 49ers beat the Chargers 31–21 in Los Angeles, and the Thursday experiment is over. Josh rode the Chargers solo and now sits 19th of 19, the only sheet in the pool with a loss on it. Everybody else, house included, is 1–0, which proves eighteen people can read a ten-point line.\n\nFifteen games left, two of them Saturday. Mike Sombloski has finished top three three weeks running; Walczyk has finished bottom three three weeks running. One of those streaks gets tested this weekend. Josh, meanwhile, could use some company."
-    },
-    {
-      "week": 15,
       "at": "2026-12-18T18:10:50.144679+00:00",
       "head": "Devin and Ryan, separated by a decimal",
       "text": "Eighteen sheets sit at 1–0, which tells us nothing. So look at the season: Ryan Holovics is 100–43 and Devin is 111–48, which works out to .699 against .698. Devin has eight more wins; Ryan has made sixteen fewer picks and wasted fewer of them. Tom sits at 110–49, close enough to ruin both.\n\nAriel, meanwhile, is 2–7 against Tom head to head and keeps showing up anyway. Saturday brings Seahawks at Eagles and Bears at Bills: two more chances for everyone to look as smart as they did Thursday."
@@ -28339,6 +28402,12 @@
       "at": "2026-12-21T13:11:55.778251+00:00",
       "head": "Dan rode four underdogs to 12–2",
       "text": "Dan is 12–2 because he kept taking the points: Panthers, Jaguars, Titans and Lions, four underdogs, four wins. Tom and Walczyk are the only ones close, a game back at 11–3. Mike Sombloski went into the late window tied for the lead and came out tied for seventh at 9–5, which is how a three-week run in the top three dies.\n\nEveryone else is spectating. Patriots at Chiefs, tonight at 8:15 on ESPN, settles it, and once it kicks off the tiebreakers go public and we find out who's been guessing with a straight face."
+    },
+    {
+      "week": 15,
+      "at": "2026-12-22T01:21:23.201163+00:00",
+      "head": "Dan alone on the Patriots",
+      "text": "Patriots at Chiefs is on and the sides are public: Dan is the only sheet on New England, a 10.5-point underdog starting Tommy DeVito. Patriots win, Dan takes the week at 13–2. No math.\n\nChiefs win, and Dan, Tom and Walczyk tie at 12–3, so the tiebreakers settle it: Dan 46, Tom 51, Walczyk 65. Under 49 total points, Dan. 49 to 57, Tom. Exactly 58, Tom and Walczyk split. 59 or more, Walczyk, three straight weeks in the bottom three, wins a game the books set at 37. The house's Lock, the Packers, cashed; its 10–4 is just watching."
     }
   ],
   "rivals": [
