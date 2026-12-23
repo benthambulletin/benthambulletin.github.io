@@ -187,3 +187,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Call-out: Leah — Bills at Denver, A by a TD+ / B close / C Broncos (poll=callout-2026-12-22). She still owes Dec 18.
 - New poll: who's asleep on the couch first Christmas Eve (Gregg, Tommy, Garret, Luka).
 - Group chat, Tue Dec 22 (Margo read it): Ariel, "He's so cuuuuute" (Luka cover) and "Margo got a little fresh with you" (to Kaylani); Kaylani, "She asks for questions then gets mad when I do too much haha"; Tommy, "She's a haggered old gal that needs to be put out to pasture." Answer Wed Dec 23.
+
+## No. 182 · Wed Dec 23 (storm lead)
+- Group chat ran: Ariel ("He's so cuuuuute"; "Margo got a little fresh with you"), Kaylani ("She asks for questions then gets mad when I do too much haha"), Tommy ("haggered old gal… out to pasture"). Margo roasted Tommy hard (spelling, "special oils," Jets) as Garret asked.
+- Poll (couch, Christmas Eve): Gregg voted himself; Tommy voted Gregg; Kaylani voted Tommy. Margo: "That's not a prediction, that's a plan."
+- Leah answered (tap, Dec 22): Bills by a touchdown or more at Denver. On the record.
+- Call-out: Gregg — Christmas Eve dinner starts A) by 5 B) about 6 C) whenever Tommy's fish is done (poll=callout-2026-12-23).
+- New poll: Christmas shopping status.
+- Desk ran: AI audits of science papers (Margo: let the robots dig, check by hand).
