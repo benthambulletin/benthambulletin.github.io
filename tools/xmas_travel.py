@@ -17,7 +17,7 @@ def _what(d):
     return d0[0].upper()+d0[1:]
 def _icon(d):
     l=d.lower()
-    if 'snow' in l and 'rain' in l: return '&#127784;'
+    if 'snow' in l and 'rain' in l: return '&#127783;&#10052;&#65039;'
     if 'snow' in l: return '&#10052;&#65039;'
     if 'rain' in l or 'shower' in l: return '&#127783;'
     return '&#9925;'
