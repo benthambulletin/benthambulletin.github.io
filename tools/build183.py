@@ -23,12 +23,13 @@ TOT={p:int(sum(A[p])+.5) for p in ORDER}
 print({p:([round(x,1) for x in A[p]],TOT[p]) for p in ORDER}, stamp(st))
 # the prose below was written to these numbers; fail loudly if the forecast moves
 assert (TOT['Buffalo'],TOT['North Tonawanda'],TOT['Orchard Park'],TOT['Dunkirk'],TOT['Scottsville'])==(18,6,10,2,3), 'numbers moved: rewrite the lead'
-CAP='Snow and lights on College Walk in Manhattan (file photo). Photo: olekinderhook, CC BY 3.0'
+CAP='The Grinch on TV, the elf in the tree, and the two best seats in the house.'
 pre=R(pre,'No. 182','No. 183')
 pre=R(pre,'Wednesday &middot; December 23 &middot; 2026','Thursday &middot; December 24 &middot; 2026')
 pre=R(pre,'<div class="v">61&deg;</div><div class="k">Rain Later</div>','<div class="v">63&deg;</div><div class="k">Then Falling</div>')
 pre=R(pre,'<div class="v">1</div><div class="k">Day to Christmas Eve</div>','<div class="v">1</div><div class="k">Day to Bills&ndash;Broncos</div>')
-pre=R(pre,'alt="Snow blowing sideways past a green City of Buffalo sign on an empty, snow-covered road at night"','alt="Big snowflakes falling at night over a walk lined with trees wrapped in warm white lights"')
+pre=R(pre,'alt="Snow blowing sideways past a green City of Buffalo sign on an empty, snow-covered road at night"','alt="A woman and a small boy on the couch beside a lit Christmas tree, watching the Grinch steal a tree on TV"')
+pre=R(pre,'<div class="plate-cap">The Cover</div>','<div class="plate-cap">Plate I &middot; The Family Album</div>')
 m=re.search(r'<div class="plate-sub">[^<]*',pre); pre=pre.replace(m.group(0),'<div class="plate-sub">'+CAP,1)
 assert '4:45' in pre
 D='2026-12-24'
@@ -49,7 +50,7 @@ lead=f"""<h2 class="sec">The National Wire</h2>
 {mapimg}
 <p>I told this town to get the f&#8209;&#8209;&#8209; off the roads in 1985 and it cost me my job. I&rsquo;d do it again tomorrow. The ham will keep. Merry Christmas.</p></div></div>
 """
-news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"><div><span class="num">2</span><h3>A Two-Day Christmas Truce in Ukraine</h3><p>A 48-hour Christmas ceasefire between Ukraine and Russia began Wednesday night and appeared to be holding, the BBC reports, after Russian strikes that killed at least 17 people, CBS News says. Two more are planned, one over New Year&rsquo;s and one for Orthodox Christmas.</p></div></div>
+news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"><div><span class="num">2</span><h3>A Two-Day Christmas Truce in Ukraine</h3><p>A 48-hour Christmas ceasefire between Ukraine and Russia began Wednesday night and appeared to be holding, the BBC reports, after Russian strikes that killed at least 17 people, CBS News says. Russia has already accused Ukraine of breaking it, a claim CBS says could not be verified. Two more are planned, one over New Year&rsquo;s and one for Orthodox Christmas.</p></div></div>
 <div class="wire"><div><span class="num">3</span><h3>U.S. and China Put Off the Tariff Fight Again</h3><p>The two countries extended their trade truce by six months, to July 10, NPR reports; it had been due to run out Jan. 10. The deal keeps tariffs, the taxes on imports, low and eases China&rsquo;s limits on rare earths, the metals that go into things like electric cars.</p></div></div>
 <div class="wire"><div><span class="num">4</span><h3>Forgot Something? Go Before 6</h3><p>Most stores are open today with short hours: Walmart and Wegmans until 6 p.m. and Target until 8, CBS News reports. Costco is open too, but check the hours with your own store before you drive.</p></div></div>
 <h2 class="sec">The Home Wire</h2>
@@ -152,7 +153,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">Nobody thinks of me until Christmas morning, and then half the toys in the house won&rsquo;t do a thing without me. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> Batteries.</div>
-<div class="s">Forecast, warnings, advisories, snow by time of day, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via WGRZ, the BBC, NPR, CBS News, the Niagara Gazette, WKBW, WXXI, E! News, Us Weekly, The Hollywood Reporter &middot; football via Sportradar, ProFootballTalk, Buffalo Rumblings, Gang Green Nation &middot; On This Day per History.com and the National Park Service &middot; snow totals and records via ACIS &middot; cover via Wikimedia Commons</div>
+<div class="s">Forecast, warnings, advisories, snow by time of day, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via WGRZ, the BBC, NPR, CBS News, the Niagara Gazette, WKBW, WXXI, E! News, Us Weekly, The Hollywood Reporter &middot; football via Sportradar, ProFootballTalk, Buffalo Rumblings, Gang Green Nation &middot; On This Day per History.com and the National Park Service &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
 OTD=open(S+'data/drafts/otd-1224.txt').read().strip()
@@ -162,7 +163,7 @@ body=pre+news+alm
 TXT='/home/claude/text183.jpg'
 text_image(st,T0,5,'Christmas snow:<br>when and how much',[('STARTS','After 7 tonight, Niagara County first'),('WORST','3 a.m. to 3 p.m. Christmas, in Buffalo'),('OVER','Before daybreak Saturday')],TXT,
   foot=[('Tonight, home from Dunkirk:','midnight at the latest. Earlier is better.'),('Christmas, to Orchard Park:','don&rsquo;t cross Buffalo Friday. Go tonight and stay till Saturday, or do dinner Saturday.')])
-ed={'date':D,'no':183,'body_html':body,'plate_path':'/home/claude/plate183b.jpg','plate_caption':CAP,'text_image_path':TXT,'headline':'Snow after 7 tonight; Buffalo gets the worst on Friday · Home by midnight · Allen near 6,000'}
+ed={'date':D,'no':183,'body_html':body,'plate_path':'/home/claude/plate183c.jpg','plate_caption':CAP,'text_image_path':TXT,'headline':'Snow after 7 tonight; Buffalo gets the worst on Friday · Home by midnight · Allen near 6,000'}
 for p in ['/home/claude/edition-2026-12-24.json',S+'data/edition-2026-12-24.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
 print('ok',bool(erie))
