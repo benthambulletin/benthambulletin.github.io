@@ -572,7 +572,140 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-24a"
+  "build": "2026-12-24b",
+  "tech": {
+   "first": "2026-12-24",
+   "checked": "2026-12-24",
+   "gear": [
+    {
+     "brand": "AC Infinity",
+     "name": "CLOUDCOM 6",
+     "what": "Controller with built-in wireless",
+     "price": "$119",
+     "more": "Their newest controller. Six wired ports, two climate zones, and a wireless network that can reach other tents without running cables. The wireless receivers are sold separately, two for $29.99.",
+     "fit": "The one to watch. One controller could cover several tents without wires. The Hive already has a controller that works, so there is no reason to switch today.",
+     "url": "https://acinfinity.com/cloudcom-6-environmental-grow-controller-intelligent-climate-automation-with-built-in-wireless-mesh/",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "AC Infinity",
+     "name": "SPECTRON 7",
+     "what": "Camera that sees heat and under the canopy",
+     "price": "$159",
+     "more": "Two cameras. One takes 4K stills and reads heat, the other looks up from below. It has its own temperature and humidity sensors, and software that looks for plant trouble.",
+     "fit": "Watch. Heat pictures could show a stressed plant early. The software’s plant diagnosis still needs a scope to back it up.",
+     "url": "https://acinfinity.com/spectron-7-ai-powered-grow-camera-4k-with-thermal-imaging-and-under-canopy-vision/",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "AC Infinity",
+     "name": "SPECTRON 3",
+     "what": "The simpler camera",
+     "price": "$89.99",
+     "more": "4K stills, time-lapse, live view, and night vision that does not wake the plants. No heat camera and no sensors.",
+     "fit": "Nice for time-lapse. It would not change a decision.",
+     "url": "https://acinfinity.com/ai-grow-cameras/",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "AC Infinity",
+     "name": "TERRAFORM 8",
+     "what": "Heat, cooling and drying in one box",
+     "price": "$599",
+     "more": "A 12,000 BTU air conditioner that also heats and dehumidifies through one duct. There is a bigger one, the TERRAFORM 12, at $799.",
+     "fit": "Far too big. It is made for tents up to 10×10.",
+     "url": "https://acinfinity.com/climate/",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "AC Infinity",
+     "name": "THERMOFORGE T7 and S7",
+     "what": "Tent heaters, 1,000 watts",
+     "price": "$99–129",
+     "more": "The T7 runs by itself. The S7 needs one of their controllers.",
+     "fit": "Not needed. The tents hold their heat, even in December.",
+     "url": "https://acinfinity.com/climate/",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "AC Infinity",
+     "name": "CLOUDFORGE T5",
+     "what": "Humidifier with warm mist",
+     "price": "$149",
+     "more": "A 9-liter tank, with cool or warm mist. It can run to a humidity goal by itself.",
+     "fit": "Winter air is dry here, but only seedlings mind, and a dome covers them.",
+     "url": "https://acinfinity.com/cloudforge-t5-plant-humidifier-9l-cool-and-warm-mist-vpd-humidity-controls/",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "Vivosun",
+     "name": "GrowHub X42",
+     "what": "Their new smart controller",
+     "price": "$179",
+     "more": "A 7-inch touchscreen that runs six wired and ten wireless devices, and keeps working if the internet drops.",
+     "fit": "Only pays off with Vivosun lights and fans, and there are none here. The Den is a Vivosun tent with other gear in it.",
+     "url": "https://vivosun.com/vivosun-growhub-x42-ai-controller-p169014979523194389-v169014979523194387",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "Vivosun",
+     "name": "AI GrowCam",
+     "what": "Their answer to the AC Infinity camera",
+     "price": "Early 2027",
+     "more": "4K, time-lapse and health alerts. The Pro version adds heat pictures. It was paid for by crowdfunding, and that has ended.",
+     "fit": "Wait for real reviews. AC Infinity’s is already for sale.",
+     "url": "https://vivosun.com/en-US/crowdfunding/growcam-ai",
+     "added": "2026-12-24"
+    },
+    {
+     "brand": "Vivosun",
+     "name": "VSeed",
+     "what": "A smart box for seedlings and cuttings",
+     "price": "No US price",
+     "more": "It holds warmth and humidity for starts. It was shown in Berlin in June, with European orders first.",
+     "fit": "A dome does this job for a few dollars.",
+     "url": "",
+     "added": "2026-12-24"
+    }
+   ],
+   "science": [
+    {
+     "name": "Lights under the canopy",
+     "short": "The strongest case of anything new",
+     "more": "A 2025 study added lights below the plants and got about 25% more dried flower, for about 13% more lighting power. An older study found 20 to 24% more. Strength per gram did not go up, but smell compounds did. The study used one strain, packed much tighter than here.",
+     "fit": "If one upgrade ever earns its place, this is the likely one. The new 3×3 canopy in the Hive comes first, because it is free.",
+     "src": "Garrido and others, Plants, 2025. Hawley and others, HortScience, 2018."
+    },
+    {
+     "name": "Far-red light at the end of the day",
+     "short": "Real, but it depends on the strain",
+     "more": "Two hours of far-red after a 10-hour day raised one strain’s total cannabinoids by nearly 70%. Other strains and schedules did less, one longer treatment cut the yield, and every plant grew taller.",
+     "fit": "Taller is the last thing these tents need. Not now.",
+     "src": "Peterswald and others, Scientific Reports, 2025."
+    },
+    {
+     "name": "UV light for strength",
+     "short": "Mostly a myth",
+     "more": "Two separate research groups added UV and found no more THC and no more flower. Smell results went both ways.",
+     "fit": "Skip it, whatever the box says.",
+     "src": "Rodriguez-Morrison and others, 2021. Frontiers in Plant Science, 2024."
+    },
+    {
+     "name": "Humidity in flower",
+     "short": "Very wet air does real harm",
+     "more": "Plants kept at 78 to 98% humidity flowered about three weeks late and made less than a third of the flower of plants kept at 37 to 58%. It was one strain, a CBD type, in a small test.",
+     "fit": "This is why the Hive has a humidity alarm. Staying out of the wet zone matters more than hitting an exact number.",
+     "src": "PubMed 41334195, 2025."
+    },
+    {
+     "name": "“AI” controllers",
+     "short": "Good thermostats, not growers",
+     "more": "They learn how fast a tent warms and dries, then ease the fans up and down sooner. One reviewer saw smaller swings after two weeks, and also a bug in how it ran a heater. No independent test found so far shows more or better flower.",
+     "fit": "Steadier air is worth having. Nobody should pay extra for the letters.",
+     "src": "GrowLabReviews, May 2026."
+    }
+   ]
+  }
  },
  "strains": {
   "kushberry-moonrocks": {

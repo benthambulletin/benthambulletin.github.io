@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-24a';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-24b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -472,7 +472,7 @@ a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;ma
 .tc2 .go{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:600 14.5px/1.2 Inter,sans-serif;color:var(--leaf)}.tc2 .go i{font-style:normal;font-size:21px;line-height:.8}.tc2{transition:transform .08s ease}.tc2:active{transform:scale(.985)}@media (prefers-reduced-motion:reduce){.tc2{transition:none}.tc2:active{transform:none}}.res .ct{margin-top:10px}
 
 /* Dec 15, third pass: home page, five tabs, jars */
-.tabs .in{grid-template-columns:repeat(4,1fr)}.tabs button{flex-direction:column;gap:4px;font-size:12.5px}.tabs.tabs-b button{min-height:60px}.tabs .ti,.tabs svg{width:24px;height:24px}.tabs .ti i{width:10px;height:10px}
+.tabs .in{grid-template-columns:repeat(5,1fr)}.tabs button{flex-direction:column;gap:4px;font-size:12.5px}.tabs.tabs-b button{min-height:60px}.tabs .ti,.tabs svg{width:24px;height:24px}.tabs .ti i{width:10px;height:10px}
 .hero{display:block;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--sh)}
 .hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
 .hm-hb{display:block;padding:14px 16px 16px}.hm-hb small{display:block;font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
@@ -526,6 +526,7 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .top h1.mast{font-size:29px}
 #view h2{font-size:23px;font-weight:600;line-height:1.2;text-transform:none;margin:34px 2px 14px}
 .hero:has(>img){position:relative;margin:0 -16px;border:0;border-radius:0;box-shadow:none}
+.tq{border-top:1px solid var(--line)}.tq:first-child{border-top:0}.tq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:44px;cursor:pointer;list-style:none}.tq summary::-webkit-details-marker{display:none}.tq summary>span:first-child{flex:1;min-width:0}.tq summary b{display:block;font:600 16px/1.3 Inter,sans-serif}.tq summary small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px;line-height:1.4}.tq summary::after{content:'›';color:var(--mute);font-size:20px;line-height:1;transition:transform .15s}.tq[open] summary::after{transform:rotate(90deg)}.tq .nw{margin-left:8px}.tqp{flex:none;font:600 14px/1.3 Inter,sans-serif;color:var(--gold)}.tqb{padding:0 0 14px}.tqb p{margin:0 0 8px;font-size:15px;line-height:1.5}.tqb a{display:inline-block;padding:8px 0;color:var(--gold);font-size:14px}.tqs{color:var(--mute);font-size:12.5px}
 .hero>img{aspect-ratio:1.25/1}.deal{border-color:var(--gold2)}.deal small{display:block;font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}.deal b{display:block;margin:8px 0 2px;font:700 26px/1.15 Archivo,Inter,sans-serif}.deal p{margin:0 0 6px}.deal span{font-size:13px;color:var(--mute)}.ti i.g{background:var(--gold)}.sbd>.sbr:first-child{border-top:0;padding-top:2px}.tdr p{white-space:pre-line}
 .hero:has(>img)::after,.hm-t:has(>img)::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,6,.05) 8%,rgba(6,7,6,.72) 38%,rgba(6,7,6,.94) 100%);pointer-events:none}
 .hero:has(>img)>.hm-hb{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 20px 22px;color:#f6f3ea}
@@ -637,13 +638,13 @@ const hb=line=>`<div class="crest"><span class="lg"><img src="logo-b.webp?3" alt
    put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
 const PHOTOS={'4x4':[{src:'photos/4x4-1213.jpg',d:'2026-12-13'}],'seedlings':[{src:'photos/seedlings-1213.jpg',d:'2026-12-13'}],'aci632':[{src:'photos/aci632-1213.jpg',d:'2026-12-13'}]};
 const phs=id=>{const D=photosDB.filter(p=>p&&p.tent===id&&typeof p.src==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.d||'')).sort((a,b)=>b.d.localeCompare(a.d));if(D.length)return D;const p=PHOTOS[id];return !p?[]:Array.isArray(p)?p:[p]};
-const TABS=[['home','Home'],['plan','Plan'],['jars','Jars'],['guides','Guides']];let lastTab='home';let shelf=[];let jumpTo=null;
+const TABS=[['home','Home'],['plan','Plan'],['jars','Jars'],['tech','Tech'],['guides','Guides']];let tech=null;let lastTab='home';let shelf=[];let jumpTo=null;
 const BACK={home:'Home',jars:'Jars',plan:'Plan'},backTab=()=>BACK[lastTab]?lastTab:'home';
 const tab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'home'};
 const strainRoute=()=>{const m=/^#strain-([a-z0-9-]+)$/.exec(location.hash);return m&&strains.some(s=>s.id===m[1])?m[1]:null};
 const runRoute=()=>{const m=/^#run-([A-Za-z0-9_-]+)$/.exec(location.hash);return m&&runs.some(r=>r.id===m[1])?m[1]:null};
 const rkey=()=>route()||resRoute()||(strainRoute()?'strain-'+strainRoute():'')||(runRoute()?'run-'+runRoute():'')||'tab-'+tab();
-const TICON={home:'<path d="M4 11 12 4l8 7"/><path d="M6.5 10v9.5h11V10"/>',jars:'<path d="M8.5 3.5h7v3h-7z"/><path d="M7.5 6.5h9A1.5 1.5 0 0 1 18 8v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M6 12h12"/>',tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15 2.2 2.1 4-4.1"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
+const TICON={home:'<path d="M4 11 12 4l8 7"/><path d="M6.5 10v9.5h11V10"/>',jars:'<path d="M8.5 3.5h7v3h-7z"/><path d="M7.5 6.5h9A1.5 1.5 0 0 1 18 8v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M6 12h12"/>',tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15 2.2 2.1 4-4.1"/>',tech:'<rect x="7" y="7" width="10" height="10" rx="1.8"/><path d="M10 7V3.8M14 7V3.8M10 20.2V17M14 20.2V17M7 10H3.8M7 14H3.8M20.2 10H17M20.2 14H17"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
 /* seed prices: the usual price is one fact on the two strain pages. A lower price or a sale puts a card at the top of Plan and a gold dot on its tab, until the price goes back or the check is three days old. */
 const SEED_USUAL=70.85,SEED_FOR=['stardawg','kushberry-moonrocks'];
 function seedDeal(){if(!seeds||!seeds.price||!seeds.checked||dd(seeds.checked,today())>3)return null;const n=(String(seeds.price).match(/\$\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>+x.slice(1).replace(/,/g,'')),lo=n.length?Math.min(...n):null,sale=String(seeds.sale||'').trim(),low=lo!=null&&lo<SEED_USUAL-.01;
@@ -1117,12 +1118,21 @@ function home(){
     h=`<div class="card compact first">${due.length?due.map(e=>taskRow(e,true,true)).join(''):'<div class="mute">Nothing due today.</div>'}</div><div class="msg gap" id="tmsg"></div>${weeklyHTML()}${later.length?`<h2>Coming up</h2><div class="card compact">${later.map(e=>taskRow(e,true)).join('')}</div>`:''}`}
   else if(tb==='plan'){$('hdl').innerHTML=head('Plan','The rotation and what is next');
     h=dealHTML()+rotationHTML()+todoHTML()}
+  else if(tb==='tech'){$('hdl').innerHTML=head('Tech','New gear, and what the science says');h=techHTML()}
   else{$('hdl').innerHTML=head('Guides','Procedures and research');
     h=`<div class="card first">${Object.entries(RES).map(([k,r])=>`<a class="reslink" href="#res-${k}"><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><i>›</i></a>`).join('')}</div>`}
   $('view').innerHTML=h;fitScene();
   if(jumpTo){const k=jumpTo;jumpTo=null;setTimeout(()=>{const el=document.getElementById(k);if(el)el.scrollIntoView({block:'start'})},80)}
 }
 document.addEventListener('click',e=>{const j=e.target.closest&&e.target.closest('[data-jump]');if(j)jumpTo=j.dataset.jump});
+/* TECH: new gear from the makers he follows, and what studies say. All of it is data in board.json meta.tech; an item added after the first list wears New for two weeks. */
+function techHTML(){if(!tech)return '<div class="card first"><p class="mute" style="margin:0">Nothing here yet.</p></div>';
+  const td=today(),isNew=x=>x.added&&x.added!==tech.first&&dd(x.added,td)<14,
+    fold=(k,top,right,body)=>`<details class="tq" data-k="${esc(k)}"><summary><span>${top}</span>${right}</summary><div class="tqb">${body}</div></details>`,
+    gear=x=>fold('g-'+x.name,`<b>${esc(x.name)}${isNew(x)?'<em class="nw">New</em>':''}</b><small>${esc(x.what)}</small>`,`<span class="tqp">${esc(x.price)}</span>`,`<p>${esc(x.more)}</p><p class="tqu"><b>For this garden:</b> ${esc(x.fit)}</p>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">See it at ${esc(x.brand)}</a>`:''}`),
+    sci=x=>fold('s-'+x.name,`<b>${esc(x.name)}</b><small>${esc(x.short)}</small>`,'',`<p>${esc(x.more)}</p><p class="tqu"><b>For this garden:</b> ${esc(x.fit)}</p><small class="tqs">${esc(x.src)}</small>`),
+    B=[...new Set((tech.gear||[]).map(x=>x.brand))];
+  return B.map((b,i)=>`<h2${i?'':' class="first"'}>${esc(b)}</h2><div class="card compact">${tech.gear.filter(x=>x.brand===b).map(gear).join('')}</div>`).join('')+`<h2>What the science says</h2><div class="card compact">${(tech.science||[]).map(sci).join('')}</div><p class="mute sm" style="margin:12px 2px 0">Checked ${esc(md(tech.checked))}. Prices are the makers’ own.</p>`}
 /* RESOURCES */
 const kv=rows=>rows.map(r=>`<div class="kv"><b>${r[0]}</b>${r[1]?`<span>${r[1]}</span>`:''}</div>`).join('');
 const RES_MAX={title:'Maximizing the garden',sub:'What the research says pays off, tent by tent.',body:()=>`
@@ -1744,6 +1754,7 @@ addEventListener('hashchange',()=>{lbClose();files=[];showDone=false;flash={};re
   db.collection('photos').onSnapshot(s=>{photosDB=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
   db.collection('strains').onSnapshot(s=>{strains=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
   db.collection('shelf').onSnapshot(s=>{shelf=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  db.doc('meta/tech').onSnapshot(d=>{tech=d.exists?d.data():null;render()},()=>{});
   db.doc('meta/weekly').onSnapshot(d=>{weekly=d.exists?d.data():null;render()},()=>{});
 })();
 /* Feed for the Home Screen widget: the same attention() the cards use, so the dots can never disagree with the cards.
