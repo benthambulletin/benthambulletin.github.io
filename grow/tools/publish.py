@@ -3,7 +3,7 @@
 #   ACI_OUT, GV_OUT: files holding the JSON lines printed by the hourly check's two read-only scripts.
 # It only ever changes grow/live.json and grow/status.json, plus grow/board.json when tools/flips.py sees that a tent has flipped to flower. It holds no logins. It never force-pushes.
 # status.json is the Home Screen widget's feed: each tent's card colour, worked out by tools/status.js from the page's own rules.
-import json, os, shutil, subprocess, sys, tempfile, time
+import datetime, json, os, shutil, subprocess, sys, tempfile, time
 URL = 'https://github.com/benthambulletin/benthambulletin.github.io'
 FILE = 'grow/live.json'
 STATUS = 'grow/status.json'
@@ -71,6 +71,22 @@ def merge(L, aci, gv, now):
     L['updated'] = now
     return L
 
+def outside(site, L, now):
+    # The outdoor temperature for this hour and the next day, from the weather file the paper already keeps in this repo. Best effort: it never stops the readings.
+    try:
+        w = json.loads(git('show', 'HEAD:data/forecast.json', cwd=site))
+        hrs = []
+        for p in w['towns']['North Tonawanda'].get('hourly') or []:
+            t = int(datetime.datetime.fromisoformat(p['start']).timestamp() * 1000)
+            if isinstance(p.get('temp'), (int, float)): hrs.append([t, p['temp']])
+        cur = [h for h in hrs if h[0] <= now < h[0] + 3600000]
+        if cur:
+            out = [o for o in L.get('out') or [] if now - 16 * 86400000 < o[0] < now - 20 * 60 * 1000]
+            L['out'] = out + [[now, cur[0][1]]]
+        L['outNext'] = [h for h in hrs if h[0] > now]
+    except Exception as e:
+        print('outside skipped:', str(e)[:200])
+
 def flips(site, L, now):
     # Best effort too: never stops the readings.
     try:
@@ -118,6 +134,7 @@ def main():
         now = int(time.time() * 1000)
         for attempt in (1, 2, 3):
             L = merge(json.load(open(path, encoding='utf-8')), aci, gv, now)
+            outside(site, L, now)
             json.dump(L, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             git('add', FILE, cwd=site)
             flips(site, L, now)
