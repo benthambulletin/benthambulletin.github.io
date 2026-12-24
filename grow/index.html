@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23i';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23j';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -472,7 +472,7 @@ a.sbr{color:inherit;text-decoration:none}.sbc{flex:0 0 auto;align-self:center;ma
 .tc2 .go{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:600 14.5px/1.2 Inter,sans-serif;color:var(--leaf)}.tc2 .go i{font-style:normal;font-size:21px;line-height:.8}.tc2{transition:transform .08s ease}.tc2:active{transform:scale(.985)}@media (prefers-reduced-motion:reduce){.tc2{transition:none}.tc2:active{transform:none}}.res .ct{margin-top:10px}
 
 /* Dec 15, third pass: home page, five tabs, jars */
-.tabs .in{grid-template-columns:repeat(5,1fr)}.tabs button{flex-direction:column;gap:3px;font-size:11.5px}.tabs.tabs-b button{min-height:56px}
+.tabs .in{grid-template-columns:repeat(4,1fr)}.tabs button{flex-direction:column;gap:4px;font-size:12.5px}.tabs.tabs-b button{min-height:60px}.tabs .ti,.tabs svg{width:24px;height:24px}.tabs .ti i{width:10px;height:10px}
 .hero{display:block;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--sh)}
 .hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
 .hm-hb{display:block;padding:14px 16px 16px}.hm-hb small{display:block;font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
@@ -637,20 +637,20 @@ const hb=line=>`<div class="crest"><span class="lg"><img src="logo-b.webp?2" alt
    put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
 const PHOTOS={'4x4':[{src:'photos/4x4-1213.jpg',d:'2026-12-13'}],'seedlings':[{src:'photos/seedlings-1213.jpg',d:'2026-12-13'}],'aci632':[{src:'photos/aci632-1213.jpg',d:'2026-12-13'}]};
 const phs=id=>{const D=photosDB.filter(p=>p&&p.tent===id&&typeof p.src==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.d||'')).sort((a,b)=>b.d.localeCompare(a.d));if(D.length)return D;const p=PHOTOS[id];return !p?[]:Array.isArray(p)?p:[p]};
-const TABS=[['home','Home'],['tents','Tents'],['jars','Jars'],['plan','Plan'],['guides','Guides']];let lastTab='home';let shelf=[];let jumpTo=null;
-const BACK={home:'Home',tents:'Tents',jars:'Jars',plan:'Plan'},backTab=()=>BACK[lastTab]?lastTab:'tents';
+const TABS=[['home','Home'],['plan','Plan'],['jars','Jars'],['guides','Guides']];let lastTab='home';let shelf=[];let jumpTo=null;
+const BACK={home:'Home',jars:'Jars',plan:'Plan'},backTab=()=>BACK[lastTab]?lastTab:'home';
 const tab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'home'};
 const strainRoute=()=>{const m=/^#strain-([a-z0-9-]+)$/.exec(location.hash);return m&&strains.some(s=>s.id===m[1])?m[1]:null};
 const runRoute=()=>{const m=/^#run-([A-Za-z0-9_-]+)$/.exec(location.hash);return m&&runs.some(r=>r.id===m[1])?m[1]:null};
 const rkey=()=>route()||resRoute()||(strainRoute()?'strain-'+strainRoute():'')||(runRoute()?'run-'+runRoute():'')||'tab-'+tab();
-const TICON={home:'<path d="M4 11 12 4l8 7"/><path d="M6.5 10v9.5h11V10"/>',jars:'<path d="M8.5 3.5h7v3h-7z"/><path d="M7.5 6.5h9A1.5 1.5 0 0 1 18 8v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M6 12h12"/>',tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<path d="M4 6.5h9M8.5 12H20M4 17.5h7.5" stroke-width="2.6"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
+const TICON={home:'<path d="M4 11 12 4l8 7"/><path d="M6.5 10v9.5h11V10"/>',jars:'<path d="M8.5 3.5h7v3h-7z"/><path d="M7.5 6.5h9A1.5 1.5 0 0 1 18 8v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M6 12h12"/>',tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15 2.2 2.1 4-4.1"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
 /* seed prices: the usual price is one fact on the two strain pages. A lower price or a sale puts a card at the top of Plan and a gold dot on its tab, until the price goes back or the check is three days old. */
 const SEED_USUAL=70.85,SEED_FOR=['stardawg','kushberry-moonrocks'];
 function seedDeal(){if(!seeds||!seeds.price||!seeds.checked||dd(seeds.checked,today())>3)return null;const n=(String(seeds.price).match(/\$\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>+x.slice(1).replace(/,/g,'')),lo=n.length?Math.min(...n):null,sale=String(seeds.sale||'').trim(),low=lo!=null&&lo<SEED_USUAL-.01;
   return sale||low?{price:seeds.price,sale,save:low&&n.length===1?SEED_USUAL-lo:0}:null}
 function dealHTML(){const d=seedDeal();return d?`<div class="card deal first"><small>Seed deal</small><b>${esc(d.price)}</b><p>${esc([d.sale,d.save?`$${d.save.toFixed(2)} off the usual $${SEED_USUAL}`:''].filter(Boolean).join('. ').replace(/([^.])$/,'$1.'))}</p><span>Stardawg and Kushberry Moonrocks, 5 seeds · MSNL · checked ${esc(md(seeds.checked))}</span></div>`:''}
-function drawTabs(){const cur=route()?(tById(route()).group==='jar'?'jars':'tents'):resRoute()?'guides':(strainRoute()||runRoute())?'jars':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
-  const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='tents'&&dot?`<i class="${dot}"></i>`:k==='plan'&&seedDeal()?'<i class="g"></i>':''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='tents'&&dot?'<span class="vh">, a tent needs you</span>':k==='plan'&&seedDeal()?'<span class="vh">, a seed deal</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
+function drawTabs(){const cur=route()?(tById(route()).group==='jar'?'jars':'home'):resRoute()?'guides':(strainRoute()||runRoute())?'jars':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
+  const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='home'&&dot?`<i class="${dot}"></i>`:k==='plan'&&seedDeal()?'<i class="g"></i>':''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='home'&&dot?'<span class="vh">, a tent needs you</span>':k==='plan'&&seedDeal()?'<span class="vh">, a seed deal</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
 
 /* stage guide: one source for targets */
 const GUIDE={
@@ -1114,9 +1114,6 @@ function home(){
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1>${ti}</h1> · ${sub}`);lastTab=tb;
   if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()+upd}
   else if(tb==='jars'){$('hdl').innerHTML=head('Jars','Curing, on the way, on the shelf');h=jarsHTML(jars)}
-  else if(tb==='tents'){$('hdl').innerHTML=mast;
-    const lastT=Math.max(0,...sorted().map(x=>{const R=readings(x.id,Date.now()-7*864e5).filter(r=>r.src!=='you');return R.length?R[R.length-1].t:0}));
-    h=`<div class="tents first">${sorted().filter(x=>x.group!=='jar').map(card).join('')||'<div class="mute">No tents yet.</div>'}</div>`;h+=upd}
   else if(tb==='today'){const later=open.filter(e=>e.date>t).sort(cmpDate).slice(0,8),ov=due.filter(e=>e.date<t).length;
     $('hdl').innerHTML=head('Today',esc(fd(t,{weekday:'long',month:'short',day:'numeric'}))+' · '+(due.length?due.length+' to do'+(ov?', '+ov+' overdue':''):'nothing due'));
     h=`<div class="card compact first">${due.length?due.map(e=>taskRow(e,true,true)).join(''):'<div class="mute">Nothing due today.</div>'}</div><div class="msg gap" id="tmsg"></div>${weeklyHTML()}${later.length?`<h2>Coming up</h2><div class="card compact">${later.map(e=>taskRow(e,true)).join('')}</div>`:''}`}
