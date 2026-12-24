@@ -28583,6 +28583,26 @@
           "state": "alive",
           "paid": false,
           "badges": []
+        },
+        {
+          "name": "Wendy",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-24T15:50:21+00:00",
+          "firstAt": "2026-12-24T15:50:21+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
         }
       ],
       "trash": [
@@ -28629,12 +28649,20 @@
           "who": "Nate V",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2a8bf8e1bddd80",
+          "at": "2026-12-24T15:50:55Z",
+          "amt": "5.00",
+          "who": "Wendy",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-25T01:15:00Z",
-      "pot": 15.0,
-      "paidN": 3,
+      "pot": 20.0,
+      "paidN": 4,
       "opensAt": "2026-12-22T09:01:22Z",
       "housePicks": {
         "trash": "Christmas on a Friday, three games under the tree, and the house still has its picks in before the cookies are out.",
@@ -28697,9 +28725,9 @@
       "updates": [],
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
-      "columnHead": "Nate V files with the turkey still frozen",
-      "column": "Nate V got his sheet in at 8:27 Christmas Eve morning, which makes four humans on the board and the first one this week who clearly filed between stocking stuffers. He joins Andy S, Dan and Thom, a lineup that looks less like a pool and more like the people who showed up early to help set the table.\n\nTom and Devin, first and second on the season, are still out, and Ryan Holovics, bottom three two weeks running, has a free night to rethink everything. Texans at Eagles kicks off at 8:15 tonight. Santa is not extending the deadline.",
-      "columnN": 4,
+      "columnHead": "Wendy files, and the last two champs collide",
+      "column": "Wendy got her sheet in at 10:50 Christmas Eve morning, which means the board now holds the last two weekly winners: Wendy, 13–2 in Week 14, and Dan, 13–2 in Week 15. Wendy followed her title with an 8–7 thud, so she knows exactly how fast a crown melts. Dan is about to find out.\n\nThat's five humans plus the house. Everyone else has until 8:15 tonight, Texans at Eagles, to stop pretending they're too busy wrapping. Got a gripe? Ask the Commissioner on the pick sheet.",
+      "columnN": 5,
       "threads": {},
       "face": {
         "photo": "/pool/faces/w16.jpg",
@@ -28710,7 +28738,7 @@
       }
     }
   },
-  "updated": "2026-12-24T15:11:28.782050+00:00",
+  "updated": "2026-12-24T16:11:51.111639+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -28825,12 +28853,6 @@
   ],
   "columnLog": [
     {
-      "week": 15,
-      "at": "2026-12-22T05:21:53.266229+00:00",
-      "head": "Dan cashes; the Chiefs couldn't hold four",
-      "text": "Dan wins Week 15 at 13–2, outright, no tiebreaker required. Kansas City led 20–16 with 1:02 left and fourteen sheets on the Chiefs were already counting; then Tommy DeVito, starting as a 10.5-point underdog, got New England seven points and a 23–20 win. Tom and Walczyk finish 11–4, tied for second, and get to spend Christmas explaining why they trusted a four-point lead with a minute on the clock.\n\nDumbest pick of the week goes to the commissioner, the only sheet on the Dolphins at Lambeau. Packers 28–7. That was the house's Lock, by the way, and it hit. B-rad was the only sheet with both the Saints and the Falcons, two road dogs that won, and still went 8–7, which takes real talent. Ravens and Steelers tied 13–13, so nobody got that one. Ryan Holovics is in the bottom three again; at this point it's a lease."
-    },
-    {
       "week": 16,
       "at": "2026-12-22T13:10:53.249418+00:00",
       "head": "Christmas Eve kickoff, and the sheet's still empty",
@@ -28871,6 +28893,12 @@
       "at": "2026-12-24T14:11:34.683264+00:00",
       "head": "Nate V files with the turkey still frozen",
       "text": "Nate V got his sheet in at 8:27 Christmas Eve morning, which makes four humans on the board and the first one this week who clearly filed between stocking stuffers. He joins Andy S, Dan and Thom, a lineup that looks less like a pool and more like the people who showed up early to help set the table.\n\nTom and Devin, first and second on the season, are still out, and Ryan Holovics, bottom three two weeks running, has a free night to rethink everything. Texans at Eagles kicks off at 8:15 tonight. Santa is not extending the deadline."
+    },
+    {
+      "week": 16,
+      "at": "2026-12-24T16:11:51.111639+00:00",
+      "head": "Wendy files, and the last two champs collide",
+      "text": "Wendy got her sheet in at 10:50 Christmas Eve morning, which means the board now holds the last two weekly winners: Wendy, 13–2 in Week 14, and Dan, 13–2 in Week 15. Wendy followed her title with an 8–7 thud, so she knows exactly how fast a crown melts. Dan is about to find out.\n\nThat's five humans plus the house. Everyone else has until 8:15 tonight, Texans at Eagles, to stop pretending they're too busy wrapping. Got a gripe? Ask the Commissioner on the pick sheet."
     }
   ],
   "rivals": [
