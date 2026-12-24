@@ -181,7 +181,7 @@
   },
   "e47": {
    "date": "2026-12-27",
-   "detail": "Timer to 12 on, 12 off. Strip the weak shoots off the lower stem the same day, the same on the left and right halves. The light test compares them.",
+   "detail": "Timer to 12 on, 12 off. Strip the weak shoots off the lower stem the same day.",
    "done": false,
    "tent": "aci632",
    "title": "Flip the Loft to 12 hours",
@@ -240,12 +240,12 @@
   },
   "e67": {
    "date": "2027-01-17",
-   "detail": "Two PPFD readings first: one at the tops, one at the lowest buds. Send both.\nThen two IONBEAM bars under the right half, facing up, below the lowest buds. Brightness 5 of 10.\nPlug them into the same timer as the main light. They must be dark when it is.",
+   "detail": "All four IONBEAM bars under the plant, facing up, below the lowest buds. Brightness 5 of 10.\nPlug them into the same timer as the main light. They must be dark when it is.",
    "done": false,
    "tent": "aci632",
    "title": "Light bars under the Moonrocks",
    "short": "Bars",
-   "plain": "Light bars go under half of the Loft plant, to see if the shaded buds bulk up"
+   "plain": "Light bars go under the Loft plant, for the shaded lower buds"
   },
   "e68": {
    "date": "2027-02-21",
@@ -596,26 +596,22 @@
    "checked": "2026-12-24",
    "parts": [
     {
-     "title": "On trial here",
-     "intro": "Each big tent answers one question this winter. By April, what wins becomes how every run is done.",
+     "title": "What we are trying",
+     "intro": "One new thing in each big tent this winter. What works stays.",
      "items": [
       {
        "name": "Lights under the canopy",
-       "short": "The Loft. Do the shaded buds bulk up?",
+       "short": "The Loft. Light for the shaded lower buds.",
        "big": "Jan 17",
        "added": "2026-12-24",
        "more": [
-        "The lab test used about 35 watts of light for every square meter of plants. Two short AC Infinity IONBEAM S16 bars at half brightness match that under half of the Loft. They were already here, waterproof and unused, so this costs nothing.",
-        "They go under one half of the plant. The other half gets nothing. Same plant, same soil, same day, so the two halves can be compared fairly."
+        "Two studies got roughly 20 to 25% more dried flower by lighting plants from below. Four short AC Infinity IONBEAM S16 bars were already here, waterproof and unused, so it costs nothing to do.",
+        "All four go under the plant at half brightness. That is about what the 2025 study used for the space."
        ],
        "steps": [
         [
-         "2026-12-27",
-         "Flip. Clean up the lower stem the same on both sides."
-        ],
-        [
          "2027-01-17",
-         "Stretch is over. Meter the light at the tops and at the lowest buds, then two bars go under the right half, facing up, on the same timer as the main light."
+         "Stretch is over. Four bars go under the plant, facing up, on the same timer as the main light."
         ],
         [
          "2027-02-21",
@@ -623,11 +619,11 @@
         ],
         [
          "2027-03-07",
-         "Harvest window opens. Weigh the lower buds in two piles, left and right."
+         "Harvest window opens."
         ]
        ],
-       "fit": "If the lit side’s lower buds weigh at least 20% more, all four bars move to the Hive, where they are enough for the middle three feet. If not, the idea is done here. One plant is a strong hint, not proof.",
-       "src": "Garrido and others, Plants, 2025."
+       "fit": "No side-by-side, so this will not prove anything on its own. If the lower buds come in fuller than usual, the bars go under the Hive next.",
+       "src": "Garrido and others, Plants, 2025. Hawley and others, HortScience, 2018."
       },
       {
        "name": "A 13-hour day",
@@ -770,7 +766,7 @@
         "A 2025 study added lights below the plants and got about 25% more dried flower for about 13% more lighting power. An older one found 20 to 24%. It was not stronger, but it smelled stronger: more terpenes.",
         "The catch: one strain, packed much tighter than here."
        ],
-       "fit": "Worth a real test, so it is getting one. See On trial here.",
+       "fit": "Worth doing, since the bars were already here. See What we are trying.",
        "src": "Garrido and others, Plants, 2025. Hawley and others, HortScience, 2018.",
        "added": "2026-12-24"
       },
