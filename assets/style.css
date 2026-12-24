@@ -146,8 +146,11 @@ a{color:inherit}
 .memorial .msub{font-family:'LOI';font-style:italic;color:var(--soft);font-size:1rem;margin-top:.25rem}
 .board{margin:.9rem 0 1.1rem;text-align:center}
 .board svg{width:100%;display:block;border:1px solid var(--ink)}
-.alert{background:var(--red);color:#fff;font-family:'AR';font-weight:700;font-size:.8rem;letter-spacing:.04em;padding:.55rem .75rem;margin:0 0 1rem;line-height:1.4}
-.alert b{color:#fff}
+/* quiet by order (Garret, Dec 24: "The red warnings are over bearing"): one pale box, never a stack of red bars */
+.alert{background:#e8eff5;color:#1c2128;border-left:4px solid var(--red);font-family:'AR';font-weight:500;font-size:.8rem;letter-spacing:.01em;padding:.5rem .75rem;margin:0 0 1rem;line-height:1.5}
+.alert b{color:#1c2128}
+.alert summary{cursor:pointer}
+.livealert{margin-top:1rem}
 /* album */
 .alb{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
 .alb a{display:block;position:relative;line-height:0}

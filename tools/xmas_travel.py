@@ -2,8 +2,10 @@
 Usage: from xmas_travel import xmas_grid; xmas_grid(json.load(open('data/forecast.json')))"""
 import re
 def _p(periods,name):
+    # once the day has begun the NWS calls it Today / This Afternoon / Tonight
+    alias={'Thursday':('Today','This Morning','This Afternoon'),'Thursday Night':('Tonight','This Evening')} if __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('America/New_York')).day==24 else {'Christmas Day':('Today','This Morning','This Afternoon'),'Friday Night':('Tonight','This Evening')}
     for p in periods:
-        if p['name']==name: return p
+        if p['name']==name or p['name'] in alias.get(name,()): return p
 def _gust(d):
     m=re.search(r'gusts as high as (\d+)',d); return int(m.group(1)) if m else None
 def _snow(d):

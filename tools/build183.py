@@ -23,33 +23,33 @@ TOT={p:int(sum(A[p])+.5) for p in ORDER}
 print({p:([round(x,1) for x in A[p]],TOT[p]) for p in ORDER}, stamp(st))
 # the prose below was written to these numbers; fail loudly if the forecast moves
 assert (TOT['Buffalo'],TOT['North Tonawanda'],TOT['Orchard Park'],TOT['Dunkirk'],TOT['Scottsville'])==(18,6,10,2,3), 'numbers moved: rewrite the lead'
-CAP='A plow clears Main Street at Buffalo&rsquo;s Utica Station in the November 2022 storm (file photo). Photo: Andre Carrotflower, CC BY-SA 4.0'
+CAP='Snow and lights on College Walk in Manhattan (file photo). Photo: olekinderhook, CC BY 3.0'
 pre=R(pre,'No. 182','No. 183')
 pre=R(pre,'Wednesday &middot; December 23 &middot; 2026','Thursday &middot; December 24 &middot; 2026')
 pre=R(pre,'<div class="v">61&deg;</div><div class="k">Rain Later</div>','<div class="v">63&deg;</div><div class="k">Then Falling</div>')
 pre=R(pre,'<div class="v">1</div><div class="k">Day to Christmas Eve</div>','<div class="v">1</div><div class="k">Day to Bills&ndash;Broncos</div>')
-pre=R(pre,'alt="Snow blowing sideways past a green City of Buffalo sign on an empty, snow-covered road at night"','alt="A snowplow clearing deep snow beside a transit station on Main Street in Buffalo"')
+pre=R(pre,'alt="Snow blowing sideways past a green City of Buffalo sign on an empty, snow-covered road at night"','alt="Big snowflakes falling at night over a walk lined with trees wrapped in warm white lights"')
 m=re.search(r'<div class="plate-sub">[^<]*',pre); pre=pre.replace(m.group(0),'<div class="plate-sub">'+CAP,1)
 assert '4:45' in pre
 D='2026-12-24'
 CO='https://tally.so/r/gbGYaN?poll=callout-2026-12-24'
 def row(k,v): return f'<div style="display:flex;gap:.7rem;padding:.4rem 0;border-top:1px solid var(--rule,#c5ccd3)"><div style="flex:0 0 5.2rem;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8f1d2c;padding-top:.15rem">{k}</div><div style="flex:1">{v}</div></div>'
 facts='<div style="margin:.6rem 0 .5rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Starts','After 7 tonight, in North Tonawanda and Niagara County first. Some of it melts at first, while it&rsquo;s still above freezing, then the band slides south into Buffalo overnight. Don&rsquo;t count on bare roads.')+row('Worst','3 a.m. to 3 p.m. Christmas Day, in Buffalo. Up to 2 inches an hour, briefly 3.')+row('Over','It weakens Christmas evening and ends before daybreak Saturday. Saturday gets to 42.')+row('How much','Buffalo about 18 inches. Orchard Park about 10, up to 18 if the band sits on it. North Tonawanda about 6, up to a foot. Scottsville 3. Dunkirk 2.')+'</div>'
-mapimg='<a href="https://www.weather.gov/buf/"><img src="https://www.weather.gov/wwamap/png/buf.png" onerror="this.onerror=null;this.src=\'/data/storm/nws-alerts.png\'" alt="National Weather Service map of western New York warnings and advisories" style="width:100%;display:block;margin:.8rem 0 .25rem;border:1px solid var(--rule,#c5ccd3)"></a><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">As of this morning, around here: teal is the Lake Effect Snow Warning (Erie, Genesee and Wyoming counties) and purple is the Winter Weather Advisory (Niagara, Orleans and Monroe). Image: National Weather Service.</div>'
+mapimg='<a href="https://www.weather.gov/buf/"><img src="https://www.weather.gov/wwamap/png/buf.png" onerror="this.onerror=null;this.src=\'/data/storm/nws-alerts.png\'" alt="National Weather Service map of western New York warnings and advisories" style="width:100%;display:block;margin:.8rem 0 .25rem;border:1px solid var(--rule,#c5ccd3)"></a><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">This map updates itself. Orange, if you see it, is this morning&rsquo;s thunderstorm warning covering up the snow colors. Teal is the Lake Effect Snow Warning (Erie, Genesee and Wyoming counties) and purple is the Winter Weather Advisory (Niagara, Orleans and Monroe). Image: National Weather Service.</div>'
 lead=f"""<h2 class="sec">The National Wire</h2>
 <div class="wire lead"><div><span class="kick">The Lead &middot; Margo</span><h3>Update: Buffalo Gets the Worst of It</h3>
 <p>The snow is coming tonight, and the bull&rsquo;s-eye is Buffalo on Christmas Day, right between most of you and Orchard Park.</p>
 {facts}
 {storm_table(st,T0)}
 <p style="margin-top:.8rem"><b>What changed since yesterday.</b> Orchard Park and North Tonawanda both came down a little. Yesterday&rsquo;s forecast for Orchard Park added up to 14 to 22 inches; today&rsquo;s adds up to 10 to 18. North Tonawanda was 8 to 14; it&rsquo;s now 6 to about a foot. The table uses the Weather Service&rsquo;s single number for each town, which sits at the low end of those ranges. Buffalo is the big one, and we should have shown you that yesterday. Amounts drop off fast on both sides of the band.</p>
-<p><b>Today, to Dunkirk.</b> Thunderstorms come through between about 7 and 11 this morning, with a small chance of damaging wind. The afternoon is dry, windy and dropping to 38. Go after 1; from Scottsville the storms last until about 2, so wait for them to pass. Take the Thruway: the Weather Service says spray and water are possible on Route 5 at Athol Springs this morning.</p>
+<p><b>Today, to Dunkirk.</b> Thunderstorms come through between about 7 and 11 this morning, some with gusts to 60 mph; the Weather Service had Erie and Niagara counties under a severe thunderstorm warning until 8. Stay in until they pass. The afternoon is dry, windy and dropping to 38. Go after 1; from Scottsville the storms last until about 2, so wait for them to pass. Take the Thruway: the Weather Service says spray and water are possible on Route 5 at Athol Springs this morning.</p>
 <p><b>Tonight, home from Dunkirk.</b> Dunkirk is nearly clear of it. The snow is at the other end. It starts over the Northtowns and Niagara County after 7, so if you&rsquo;re headed to North Tonawanda you may hit it in the last few miles: about an inch there by 1 a.m., less in Buffalo, then it gets ugly fast. Midnight is the latest you want to be pulling in. Earlier is better.</p>
 <p><b>Christmas Day, to Orchard Park.</b> Orchard Park gets about 7 inches between 7 a.m. and 7 p.m., with gusts to 46. Buffalo is worse: about 11 inches in the same hours, gusts to 52, and the Weather Service says very poor visibility and deep snow on the roads inside the band. Buffalo and Erie County officials are asking people to skip unnecessary travel, WGRZ reports. Stay off Route 5 at Athol Springs, too; the water comes up again tomorrow.</p>
 <p><b>My call: don&rsquo;t cross Buffalo tomorrow, in either direction.</b> Either go to Orchard Park tonight and stay until Saturday, or move dinner to Saturday. The warning runs to 7 a.m. Saturday; give the plows the morning. It&rsquo;s partly sunny and 42 after that.</p>
 {mapimg}
 <p>I told this town to get the f&#8209;&#8209;&#8209; off the roads in 1985 and it cost me my job. I&rsquo;d do it again tomorrow. The ham will keep. Merry Christmas.</p></div></div>
 """
-news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"><div><span class="num">2</span><h3>A Two-Day Christmas Truce in Ukraine</h3><p>A 48-hour Christmas ceasefire between Ukraine and Russia began Wednesday night and appears to be holding, the BBC reports, after a day of Russian strikes that killed at least 16 people. Two more are planned, one over New Year&rsquo;s and one for Orthodox Christmas.</p></div></div>
+news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"><div><span class="num">2</span><h3>A Two-Day Christmas Truce in Ukraine</h3><p>A 48-hour Christmas ceasefire between Ukraine and Russia began Wednesday night and appeared to be holding, the BBC reports, after Russian strikes that killed at least 17 people, CBS News says. Two more are planned, one over New Year&rsquo;s and one for Orthodox Christmas.</p></div></div>
 <div class="wire"><div><span class="num">3</span><h3>U.S. and China Put Off the Tariff Fight Again</h3><p>The two countries extended their trade truce by six months, to July 10, NPR reports; it had been due to run out Jan. 10. The deal keeps tariffs, the taxes on imports, low and eases China&rsquo;s limits on rare earths, the metals that go into things like electric cars.</p></div></div>
 <div class="wire"><div><span class="num">4</span><h3>Forgot Something? Go Before 6</h3><p>Most stores are open today with short hours: Walmart and Wegmans until 6 p.m. and Target until 8, CBS News reports. Costco is open too, but check the hours with your own store before you drive.</p></div></div>
 <h2 class="sec">The Home Wire</h2>
@@ -84,10 +84,7 @@ news=news+poll+ask+grid
 hourly=f['towns']['North Tonawanda']['hourly']
 crv=curve(hourly,7*60+44,16*60+45)
 erie=erie_block(json.load(open(S+'data/climate.json')),45,'Wednesday')
-alerts="""<div class="alert"><b>Lake Effect Snow Warning</b> for Erie County, Buffalo and Orchard Park included, 7 tonight to 7 a.m. Saturday: 8 to 14 inches where the band sits longest, 15 to 20 in a few spots, gusts to 50 mph.</div>
-<div class="alert"><b>Winter Weather Advisory</b>, same hours: 5 to 10 inches in the steadiest snow in Niagara County, North Tonawanda included; 3 to 6 in Monroe County, Scottsville included.</div>
-<div class="alert"><b>Wind Advisory</b> for Dunkirk and Orchard Park until 10 this morning: gusts 40 to 50 mph.</div>
-<div class="alert"><b>Lakeshore Flood Advisory</b> for the Erie County shore, 7 this morning to 7 a.m. Saturday: minor flooding on low roads near the lake.</div>
+alerts="""<div class="alert"><b>In effect, 7 tonight to 7 a.m. Saturday:</b> Lake Effect Snow Warning for Erie County, Orchard Park included (8 to 14 inches where the band sits longest, 15 to 20 in a few spots). Winter Weather Advisory for Niagara County (5 to 10) and Monroe County (3 to 6). Minor flooding on the Erie County lakeshore from this morning on. <b>Until 10 this morning:</b> Wind Advisory for Dunkirk and Orchard Park, gusts 40 to 50.</div>
 """
 notes=('Dry after about 11 a.m.; go after 1','At home: about 1" by 1 a.m., the rest after','On the way, Buffalo: about 11" from 7 to 7','On the way, Buffalo: easing, about 16" already down')
 alm="""<div class="part"><span>The Almanac</span></div>
@@ -164,8 +161,8 @@ alm=alm.replace('__OTD__',OTD).replace('__MH__',str(mon['temp'])).replace('__MI_
 body=pre+news+alm
 TXT='/home/claude/text183.jpg'
 text_image(st,T0,5,'Christmas snow:<br>when and how much',[('STARTS','After 7 tonight, Niagara County first'),('WORST','3 a.m. to 3 p.m. Christmas, in Buffalo'),('OVER','Before daybreak Saturday')],TXT,
-  foot=[('Tonight, home from Dunkirk:','midnight at the latest. Earlier is better.'),('Christmas, to Orchard Park:','don&rsquo;t cross Buffalo Friday. Go tonight and stay, or do dinner Saturday.')])
-ed={'date':D,'no':183,'body_html':body,'plate_path':'/home/claude/plate183.jpg','plate_caption':CAP,'text_image_path':TXT,'headline':'Snow after 7 tonight; Buffalo gets the worst on Friday · Home by midnight · Allen near 6,000'}
+  foot=[('Tonight, home from Dunkirk:','midnight at the latest. Earlier is better.'),('Christmas, to Orchard Park:','don&rsquo;t cross Buffalo Friday. Go tonight and stay till Saturday, or do dinner Saturday.')])
+ed={'date':D,'no':183,'body_html':body,'plate_path':'/home/claude/plate183b.jpg','plate_caption':CAP,'text_image_path':TXT,'headline':'Snow after 7 tonight; Buffalo gets the worst on Friday · Home by midnight · Allen near 6,000'}
 for p in ['/home/claude/edition-2026-12-24.json',S+'data/edition-2026-12-24.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
 print('ok',bool(erie))

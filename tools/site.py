@@ -154,8 +154,11 @@ a{color:inherit}
 .memorial .msub{font-family:'LOI';font-style:italic;color:var(--soft);font-size:1rem;margin-top:.25rem}
 .board{margin:.9rem 0 1.1rem;text-align:center}
 .board svg{width:100%;display:block;border:1px solid var(--ink)}
-.alert{background:var(--red);color:#fff;font-family:'AR';font-weight:700;font-size:.8rem;letter-spacing:.04em;padding:.55rem .75rem;margin:0 0 1rem;line-height:1.4}
-.alert b{color:#fff}
+/* quiet by order (Garret, Dec 24: "The red warnings are over bearing"): one pale box, never a stack of red bars */
+.alert{background:#e8eff5;color:#1c2128;border-left:4px solid var(--red);font-family:'AR';font-weight:500;font-size:.8rem;letter-spacing:.01em;padding:.5rem .75rem;margin:0 0 1rem;line-height:1.5}
+.alert b{color:#1c2128}
+.alert summary{cursor:pointer}
+.livealert{margin-top:1rem}
 /* album */
 .alb{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
 .alb a{display:block;position:relative;line-height:0}
@@ -473,11 +476,13 @@ function obs(){var n=document.querySelector('.nowline');if(!n||!window.fetch)ret
 function alerts(){var box=document.querySelector('.livealert');if(!box||!window.fetch||!window.Promise)return;
  var P=[['North Tonawanda','43.0387,-78.8642'],['Orchard Park','42.7676,-78.7439'],['Dunkirk','42.4795,-79.3339'],['Scottsville','43.0259,-77.7453']];
  Promise.all(P.map(function(q){return fetch('https://api.weather.gov/alerts/active?point='+q[1],{headers:{Accept:'application/geo+json'}}).then(function(r){return r.ok?r.json():null}).then(function(j){return [q[0],j]}).catch(function(){return [q[0],null]})})).then(function(res){
-  var by={},order=[];res.forEach(function(x){var j=x[1];if(!j||!j.features)return;j.features.forEach(function(f){var p=f.properties||{};if(!/Warning|Watch|Advisory/.test(p.event||''))return;
+  var by={},order=[];res.forEach(function(x){var j=x[1];if(!j||!j.features)return;j.features.forEach(function(f){var p=f.properties||{};if(!/Warning|Watch|Advisory/.test(p.event||'')||/Marine|Craft|Gale/.test(p.event))return;
    var k=p.event+'|'+(p.ends||p.expires||'');if(!by[k]){by[k]={ev:p.event,end:p.ends||p.expires,towns:[]};order.push(k)}if(by[k].towns.indexOf(x[0])<0)by[k].towns.push(x[0])})});
   if(!order.length){box.hidden=true;return}
   function when(t){if(!t)return'';var d=new Date(t);return' until '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(d).replace(':00','').replace(' AM',' a.m.').replace(' PM',' p.m.')}
-  box.innerHTML=order.map(function(k){var a=by[k];var w=when(a.end).replace(' 12 a.m.',' midnight').replace(' 12 p.m.',' noon');return '<b>'+a.ev+'</b> for '+a.towns.join(', ')+w+(/\.$/.test(w)?'':'.')}).join('<br>')+' <span style="opacity:.85">From the National Weather Service, live.</span>';box.hidden=false}).catch(function(){})}
+  order.sort(function(a,b){function r(k){var e=by[k].ev;return(/Snow|Winter|Blizzard|Ice|Squall|Tornado|Severe/.test(e)?0:3)+(/Warning/.test(e)?0:/Watch/.test(e)?1:2)}return r(a)-r(b)});
+  var L=order.map(function(k){var a=by[k];var w=when(a.end).replace(' 12 a.m.',' midnight').replace(' 12 p.m.',' noon');return '<b>'+a.ev+'</b> for '+a.towns.join(', ')+w+(/\.$/.test(w)?'':'.')});
+  box.innerHTML=L.length<2?L[0]:'<details><summary>'+L[0]+' <span style="text-decoration:underline">'+(L.length-1)+' more</span></summary>'+L.slice(1).join('<br>')+'</details>';box.hidden=false}).catch(function(){})}
 function storm(){var T=document.querySelector('.stormtab');if(!T||!window.fetch||!window.Promise)return;
  var now=Date.now(),rows=[].slice.call(T.querySelectorAll('tr[data-grid]')),newest=0;
  function show(x){return x<.05?'0':x<.75?'<1':String(Math.floor(x+.5))}
