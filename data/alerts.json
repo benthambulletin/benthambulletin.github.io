@@ -1,68 +1,68 @@
 {
- "generated_utc": "2026-12-24T03:12Z",
+ "generated_utc": "2026-12-24T10:21Z",
  "source": "National Weather Service",
  "alerts": {
-  "urn:oid:2.49.0.1.840.0.b6031e2b80ac3d4bfccfbc01a986e9226ad4d9ac.003.1": {
+  "urn:oid:2.49.0.1.840.0.83753ec5556a81e0c497e2e548f079f45ad00fd9.003.1": {
    "event": "Winter Weather Advisory",
-   "headline": "Winter Weather Advisory issued December 23 at 1:40PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+   "headline": "Winter Weather Advisory issued December 24 at 2:16AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
    "severity": "Moderate",
    "onset": "2026-12-24T19:00:00-05:00",
    "ends": "2026-12-26T07:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Lake effect snow expected. Total snow accumulations 4 to 8\ninches in the most persistent lake snows. Winds gusting as high as\n50 mph will produce blowing and drifting snow, especially in open\nareas.\n\n* WHERE...Niagara and Orleans Counties. The greatest accumulations\nwill be across far southern Niagara County and the southern half of\nOrleans County.\n\n* WHEN...From 7 PM Thursday to 7 AM EST Saturday.\n\n* IMPACTS...Travel will be difficult with snow covered roads and poor\nvisibility in lake effect bands. Gusty winds will down tree\nbranches and cause isolated power outages.",
+   "description": "* WHAT...Lake effect snow expected. Total snow accumulations 5 to 10\ninches in the most persistent lake snows. Winds gusting as high as\n50 mph will produce blowing and drifting snow, especially in open\nareas.\n\n* WHERE...Niagara and Orleans Counties.\n\n* WHEN...From 7 PM this evening to 7 AM EST Saturday.\n\n* IMPACTS...Travel will be difficult with snow covered roads and poor\nvisibility in lake effect snow bands. Gusty winds will down tree\nbranches and cause isolated power outages.\n\n* ADDITIONAL DETAILS...Greatest snow accumulations are expected in\nfar-southern portions of both counties.",
    "instruction": "Lake effect snow will fall in relatively narrow bands. If traveling,\nbe prepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
    "places": [
     "North Tonawanda"
    ]
   },
-  "urn:oid:2.49.0.1.840.0.b6031e2b80ac3d4bfccfbc01a986e9226ad4d9ac.001.1": {
-   "event": "Lake Effect Snow Warning",
-   "headline": "Lake Effect Snow Warning issued December 23 at 1:40PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-   "severity": "Extreme",
-   "onset": "2026-12-24T19:00:00-05:00",
+  "urn:oid:2.49.0.1.840.0.e5e81fa214a18496af900a5e37dbb11ef26b4a88.001.1": {
+   "event": "Lakeshore Flood Advisory",
+   "headline": "Lakeshore Flood Advisory issued December 24 at 2:51AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+   "severity": "Minor",
+   "onset": "2026-12-24T07:00:00-05:00",
    "ends": "2026-12-26T07:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Heavy lake effect snow expected. Total snow accumulations 8\nto 14 inches in the most persistent lake snows, with very localized\namounts of 15 to 20 inches possible. Winds gusting as high as 50\nmph will produce blowing and drifting snow and very poor\nvisibility, especially in open areas.\n\n* WHERE...Erie, Genesee, and Wyoming Counties. The greatest\naccumulations will be across northern Erie County including the\nBuffalo Metro area, and northwest Genesee County. Moderate\naccumulations are possible from the more distant southern suburbs\nof Buffalo to the northwest corner of Wyoming County.\n\n* WHEN...From 7 PM Thursday to 7 AM EST Saturday.\n\n* IMPACTS...Travel will be very difficult within the band of lake\neffect snow with very poor visibility and deep snow cover on roads.\nGusty winds will down tree branches and cause isolated power\noutages.",
-   "instruction": "Heavy snow will fall in relatively narrow bands. If traveling, be\nprepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
+   "description": "* WHAT...Minor lakeshore flooding expected.\n\n* WHERE...Lake Erie shore of Erie county.\n\n* WHEN...From 7 AM Thursday to 7 AM EST Saturday. Two periods of\nelevated water levels are expected. A brief rise in water levels\nwill occur this morning, just behind a strong cold front. Then,\nthe water levels will fall by Thursday afternoon. Another\nperiod of elevated water levels will occur on Christmas Day as\nsouthwesterly winds increase.\n\n* IMPACTS...Some water on low lying roads and properties along\nthe lakeshore, especially where wave action impacts the\nshoreline. Spray and overwash possible on Route 5 in Athol\nSprings.",
+   "instruction": "Residents on or near the shore should take appropriate action to\nprotect property from rising water levels.",
    "places": [
     "Orchard Park"
    ]
   },
-  "urn:oid:2.49.0.1.840.0.94c9b9a8a87bf23488b4e6b34238fb8918196086.002.1": {
+  "urn:oid:2.49.0.1.840.0.22cedf116b8c2749a3fe35d92f993f4688a07f77.002.1": {
    "event": "Wind Advisory",
-   "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 24 at 10:00AM EST by NWS Buffalo NY",
+   "headline": "Wind Advisory issued December 24 at 2:21AM EST until December 24 at 10:00AM EST by NWS Buffalo NY",
    "severity": "Moderate",
-   "onset": "2026-12-23T13:27:00-05:00",
+   "onset": "2026-12-24T02:21:00-05:00",
    "ends": "2026-12-24T10:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...South to southeast winds 25 to 35 mph with gusts of 40 to 50\nmph expected.\n\n* WHERE...Wyoming, Livingston, Ontario, Chautauqua, Cattaraugus,\nAllegany, and Southern Erie Counties. The highest wind gusts will\nbe near the Lake Erie shore and across the higher terrain of the\nSouthern Tier western Finger Lakes.\n\n* WHEN...Until 10 AM EST Thursday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+   "description": "* WHAT...South to southeast winds 25 to 35 mph with gusts of 40 to 50\nmph expected.\n\n* WHERE...Wyoming, Livingston, Ontario, Chautauqua, Cattaraugus,\nAllegany, and Southern Erie Counties.\n\n* WHEN...Until 10 AM EST this morning.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
    "instruction": "Use extra caution when driving, especially if operating a high\nprofile vehicle. Secure outdoor objects.",
    "places": [
     "Orchard Park",
     "Dunkirk"
    ]
   },
-  "urn:oid:2.49.0.1.840.0.c44c54241cf881a91d169ab1e1f0e5be64bf9788.001.1": {
-   "event": "Lakeshore Flood Advisory",
-   "headline": "Lakeshore Flood Advisory issued December 23 at 1:24PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-   "severity": "Minor",
-   "onset": "2026-12-24T07:00:00-05:00",
+  "urn:oid:2.49.0.1.840.0.83753ec5556a81e0c497e2e548f079f45ad00fd9.001.1": {
+   "event": "Lake Effect Snow Warning",
+   "headline": "Lake Effect Snow Warning issued December 24 at 2:16AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+   "severity": "Extreme",
+   "onset": "2026-12-24T19:00:00-05:00",
    "ends": "2026-12-26T07:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Minor lakeshore flooding expected.\n\n* WHERE...Lake Erie shore of Erie county.\n\n* WHEN...From 7 AM Thursday to 7 AM EST Saturday. Two periods of\nelevated water levels are expected. A brief rise in levels will\noccur Thursday morning just behind a strong cold front, then the\nwater level will fall by Thursday afternoon. Another period\nelevated water levels will occur Christmas Day into Christmas\nevening as southwest winds increase.\n\n* IMPACTS...Some water on low lying roads and property along the\nlakeshore, especially where wave action impacts the shoreline.\nSpray and overwash possible on Route 5 in Athol Springs.",
-   "instruction": "Residents on or near the shore should take appropriate action to\nprotect property from rising water levels.",
+   "description": "* WHAT...Heavy lake effect snow expected. Total snow accumulations 8\nto 14 inches in the most persistent lake snows, with very localized\namounts of 15 to 20 inches. Winds gusting as high as 50 mph will\nproduce blowing and drifting snow and very poor visibility,\nespecially in open areas.\n\n* WHERE...Erie, Genesee, and Wyoming Counties.\n\n* WHEN...From 7 PM this evening to 7 AM EST Saturday.\n\n* IMPACTS...Travel will be very difficult within the band of lake\neffect snow with very poor visibility and deep snow cover on roads.\nGusty winds will down tree branches and cause isolated power\noutages.\n\n* ADDITIONAL DETAILS...The greatest snow accumulations are expected\nfrom central portions of metro Buffalo to Pembroke and vicinity.",
+   "instruction": "Heavy snow will fall in relatively narrow bands. If traveling, be\nprepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
    "places": [
     "Orchard Park"
    ]
   },
-  "urn:oid:2.49.0.1.840.0.b6031e2b80ac3d4bfccfbc01a986e9226ad4d9ac.004.1": {
+  "urn:oid:2.49.0.1.840.0.83753ec5556a81e0c497e2e548f079f45ad00fd9.004.1": {
    "event": "Winter Weather Advisory",
-   "headline": "Winter Weather Advisory issued December 23 at 1:40PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+   "headline": "Winter Weather Advisory issued December 24 at 2:16AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
    "severity": "Moderate",
    "onset": "2026-12-24T19:00:00-05:00",
    "ends": "2026-12-26T07:00:00-05:00",
    "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Lake effect snow expected. Total snow accumulations 3 to 6\ninches in the most persistent lake snows. Winds gusting as high as\n40 mph will produce some blowing and drifting snow.\n\n* WHERE...Monroe County. The greatest accumulations will be across\nwestern Monroe County, with minor accumulations possible east of\nRochester.\n\n* WHEN...From 7 PM Thursday to 7 AM EST Saturday.\n\n* IMPACTS...Travel will be difficult at times with snow covered roads\nand reduced visibility in lake effect snow bands.",
+   "description": "* WHAT...Lake effect snow expected. Total snow accumulations 3 to 6\ninches in the most persistent lake snows. Winds gusting as high as\n40 mph will produce some blowing and drifting snow.\n\n* WHERE...Monroe County.\n\n* WHEN...From 7 PM this evening to 7 AM EST Saturday.\n\n* IMPACTS...Travel will be difficult at times with snow covered roads\nand reduced visibility in lake effect snow bands.\n\n* ADDITIONAL DETAILS...The greatest snow accumulations are expected\nin western portions of Monroe County.",
    "instruction": "Lake effect snow will fall in relatively narrow bands. If traveling,\nbe prepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
    "places": [
     "Scottsville"
