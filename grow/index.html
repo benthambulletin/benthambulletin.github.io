@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23m';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23n';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -557,9 +557,9 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .top .row{gap:0}.top #hdl{flex:1 1 100%;min-width:0}
 /* no banner box: the B hangs on the wall like a lit sign */
 .top{background:#0b0c0b!important;border:0!important;box-shadow:none!important}.top:has(.crest){background:radial-gradient(150px 92px at 50% 58px,rgba(230,184,102,.2),rgba(230,184,102,.06) 55%,transparent 100%),#0b0c0b!important}
-.crest{display:flex;flex-direction:column;align-items:center;text-align:center;margin:-3px 0 -3px}.crest .lg{position:relative;display:block;width:96px;height:96px;margin:0;filter:drop-shadow(0 0 9px rgba(233,190,110,.28))}.crest .lg img{position:absolute;inset:0;width:96px;height:96px}
+.crest{display:flex;flex-direction:column;align-items:center;text-align:center;margin:-3px 0 -3px}.crest .lg{position:relative;display:block;width:102px;height:88px;margin:0;filter:drop-shadow(0 0 9px rgba(233,190,110,.28))}.crest .lg img{position:absolute;inset:0;width:102px;height:88px}
 .crest b{margin-top:7px;font:700 21px/1.2 'Playfair Display',Georgia,serif;letter-spacing:.06em;margin-right:-.06em;white-space:nowrap;text-transform:uppercase;color:#efe9da}.crest b span{color:var(--gold2)}.crest .cs{margin:5px 0 4px;font:500 12.5px/1.35 Inter,sans-serif;color:#aab1a9}.crest .cs h1{display:inline;margin:0;font:700 12.5px/1.35 Inter,sans-serif;color:var(--gold2)}.crest .old{color:#f2c14e;font-weight:600}
-.wl{transform-origin:44.5% 43%;animation:wbl 8s linear infinite}.wr{transform-origin:55.5% 43%;animation:wbr 8s linear infinite}
+.wl{transform-origin:41.2% 43%;animation:wbl 8s linear infinite}.wr{transform-origin:50.7% 43%;animation:wbr 8s linear infinite}
 @keyframes wbl{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(9deg) scaleX(.86)}}@keyframes wbr{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(-9deg) scaleX(.86)}}
 .updf{padding:20px 0 2px;text-align:center;font:500 12.5px/1.35 Inter,sans-serif;color:#8b928a}.updf.old{color:#f2c14e;font-weight:600}.scene+.updf{padding-top:23px;margin-bottom:-18px}
 /* the shelf: the photo on top, the words under it, so nothing covers the buds */
@@ -631,7 +631,7 @@ const dayOf=t=>t.startDate?dd(t.startDate,today())+(Number(t.dayOffset)||0):null
 const route=()=>{const m=/^#tent-([A-Za-z0-9-]+)$/.exec(location.hash);return m&&tById(m[1])?m[1]:null};
 const resRoute=()=>{const m=/^#res-([a-z-]+)$/.exec(location.hash);return m&&RES[m[1]]?m[1]:null};
 /* four tabs along the bottom; tent pages and guide pages open on top of them */
-const hb=line=>`<div class="crest"><span class="lg"><img src="logo-b.webp?2" alt="" width="94" height="94"><img class="wl" src="logo-l.webp?2" alt="" width="94" height="94"><img class="wr" src="logo-r.webp?2" alt="" width="94" height="94"></span><b>Bentham <span>Garden</span></b>${line?`<div class="cs">${line}</div>`:''}</div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
+const hb=line=>`<div class="crest"><span class="lg"><img src="logo-b.webp?3" alt="" width="102" height="88"><img class="wl" src="logo-l.webp?3" alt="" width="102" height="88"><img class="wr" src="logo-r.webp?3" alt="" width="102" height="88"></span><b>Bentham <span>Garden</span></b>${line?`<div class="cs">${line}</div>`:''}</div>`;const vr=v=>v[0].toFixed(1)+'–'+v[1].toFixed(1);
 /* Tent photos. On the website the list lives in board.json under "photos" ({tent,src,d} each, any number, kept as history); this list is only the fallback.
    Older note: crop to 1200x900 JPEG, save as photos/<tent id>-MMDD.jpg,
    put {src,d:'YYYY-MM-DD'} at the FRONT of that tent's list, publish, and in the same publish remove the file of any photo dropped off the end. */
