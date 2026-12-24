@@ -181,7 +181,7 @@
   },
   "e47": {
    "date": "2026-12-27",
-   "detail": "Timer to 12 on, 12 off. Strip the weak shoots off the lower stem the same day.",
+   "detail": "Timer to 12 on, 12 off. Strip the weak shoots off the lower stem the same day, the same on the left and right halves. The light test compares them.",
    "done": false,
    "tent": "aci632",
    "title": "Flip the Loft to 12 hours",
@@ -237,6 +237,15 @@
    "title": "Take cuts from the Stardawg before the flip",
    "short": "Cuts",
    "plain": "Cuttings come off the Hive plants before they flower"
+  },
+  "e67": {
+   "date": "2027-01-14",
+   "detail": "Two PPFD readings: one at the tops, one at the lowest buds. Send both numbers. Under a fifth of the top means the under-canopy light test is on.",
+   "done": false,
+   "tent": "aci632",
+   "title": "Meter the light under the Moonrocks",
+   "short": "Meter",
+   "plain": "A light reading under the Loft plant decides the next test"
   }
  },
  "plants": {
@@ -572,11 +581,100 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-24d",
+  "build": "2026-12-24e",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-24",
    "parts": [
+    {
+     "title": "On trial here",
+     "intro": "Each big tent answers one question this winter. By April, what wins becomes how every run is done.",
+     "items": [
+      {
+       "name": "Lights under the canopy",
+       "short": "The Loft. Do the shaded buds bulk up?",
+       "big": "Jan 14",
+       "added": "2026-12-24",
+       "more": [
+        "The lab test used about 35 watts of light for every square meter of plants. The Loft needs only about 20 watts to match that. A small waterproof kit does it, about $50. The $100 and $200 bars are built for bigger rooms.",
+        "The kit goes under one half of the plant. The other half gets nothing. Same plant, same soil, same day, so the two halves can be compared fairly."
+       ],
+       "steps": [
+        [
+         "2026-12-27",
+         "Flip. Clean up the lower stem the same on both sides."
+        ],
+        [
+         "2027-01-14",
+         "Meter the light at the top and at the lower buds. If the lower buds get less than a fifth of the top, it goes ahead. If they get more, there is nothing to fix and nothing to buy."
+        ],
+        [
+         "2027-01-20",
+         "Two bars under the right half, on the same timer."
+        ],
+        [
+         "2027-02-21",
+         "Bars off. The study’s authors say the last two or three weeks may not help."
+        ],
+        [
+         "2027-03-07",
+         "Harvest. Weigh the lower buds in two piles, left and right."
+        ]
+       ],
+       "fit": "If the lit side’s lower buds weigh at least 20% more, the same kit moves to the Hive, where it is enough for the middle three feet. If not, the idea is done here. One plant is a strong hint, not proof.",
+       "src": "Garrido and others, Plants, 2025."
+      },
+      {
+       "name": "A 13-hour day",
+       "short": "The Den. Does one more hour of light mean more flower?",
+       "big": "Dec 30",
+       "added": "2026-12-24",
+       "more": [
+        "Flowering plants get 12 hours of light because that is how it has always been done. In one study, two strains gave 35% and 50% more at 13 hours, and were just as strong.",
+        "It costs nothing but an hour of power a day."
+       ],
+       "steps": [
+        [
+         "2026-12-30",
+         "Flip to 13 hours on, 11 off."
+        ],
+        [
+         "2027-01-13",
+         "White hairs should be showing. If not, go back to 12."
+        ],
+        [
+         "2027-03-10",
+         "Harvest window opens. It may run a week late."
+        ]
+       ],
+       "fit": "If it flowers on time and beats 40 grams a square foot, the Den’s last weighed run, 13 hours goes to a second tent next. The house strain moves over last."
+      },
+      {
+       "name": "Only the bright middle",
+       "short": "The Hive. Can less plant give the same harvest?",
+       "big": "Jan 1",
+       "added": "2026-12-24",
+       "more": [
+        "The corners of the Hive get less than half the light of the center. The next run holds two plants to the middle three feet under a stiff wood grid, and cuts away the rest."
+       ],
+       "steps": [
+        [
+         "2027-01-01",
+         "Both plants in, grid hung."
+        ],
+        [
+         "2027-01-23",
+         "Flip. Anything that cannot reach the grid comes off."
+        ],
+        [
+         "2027-04-03",
+         "Harvest window opens."
+        ]
+       ],
+       "fit": "It wins if it beats 24 grams a square foot of tent, the last weighed run of this strain here, with less tying and trimming. Then it stays."
+      }
+     ]
+    },
     {
      "title": "How it works",
      "items": [
@@ -660,14 +758,14 @@
      "title": "Real or hype",
      "items": [
       {
-       "name": "Lights under the canopy",
+       "name": "Do under-canopy lights work?",
        "short": "Real. The best case of anything new",
        "big": "+25%",
        "more": [
         "A 2025 study added lights below the plants and got about 25% more dried flower for about 13% more lighting power. An older one found 20 to 24%. It was not stronger, but it smelled stronger: more terpenes.",
         "The catch: one strain, packed much tighter than here."
        ],
-       "fit": "If one upgrade ever earns its place, it is probably this. Keeping the canopy in the bright middle comes first.",
+       "fit": "Worth a real test, so it is getting one. See On trial here.",
        "src": "Garrido and others, Plants, 2025. Hawley and others, HortScience, 2018.",
        "added": "2026-12-24"
       },
