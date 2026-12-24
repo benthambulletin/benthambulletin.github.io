@@ -355,13 +355,13 @@ def storm():
     maps that load into data/storm/, with their Last-Modified times. Never fatal."""
     out = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "source": "National Weather Service, api.weather.gov forecast grids", "places": {}, "images": {}, "errors": []}
-    for place, (lat, lon) in SNOW_PLACES.items():
+    for place, (lat, lon) in {**SNOW_PLACES, "Buffalo": (42.8864, -78.8784)}.items():
         try:
             pt = json.loads(get(f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}"))["properties"]
             g = json.loads(get(pt["forecastGridData"]))["properties"]
             keep = lambda k: [[v["validTime"], v["value"]] for v in g.get(k, {}).get("values", [])][:120]
             hr = json.loads(get(pt["forecastHourly"]))["properties"]["periods"][:72]
-            out["places"][place] = {"updated": g.get("updateTime"),
+            out["places"][place] = {"updated": g.get("updateTime"), "grid": pt["forecastGridData"],
                 "snow_mm": keep("snowfallAmount"), "gust_kmh": keep("windGust"), "ice_mm": keep("iceAccumulation"),
                 "hourly": [{"start": h["startTime"], "temp": h["temperature"], "short": h["shortForecast"],
                             "pop": (h.get("probabilityOfPrecipitation") or {}).get("value")} for h in hr]}
@@ -374,11 +374,8 @@ def storm():
         out["afd"] = {"issued": d.get("issuanceTime"), "text": d.get("productText", "")[:14000]}
     except Exception as e:
         out["errors"].append("afd: " + str(e)[:150])
-    imgs = {"nws-snow-1.jpg": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb1.jpg",
-            "nws-snow-1.png": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb1.png",
-            "nws-snow.jpg": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb.jpg",
-            "nws-snow.png": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb.png",
-            "nws-alerts.png": "https://www.weather.gov/wwamap/png/buf.png",
+    # weather.gov/images/buf/winter/StormTotalSnowWeb* are dead (last changed 2022 and 2024): never use them
+    imgs = {"nws-alerts.png": "https://www.weather.gov/wwamap/png/buf.png",
             "wpc-day1-4in.gif": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
             "wpc-day2-4in.gif": "https://www.wpc.ncep.noaa.gov/wwd/day2_psnow_gt_04.gif"}
     d = ROOT / "data" / "storm"; d.mkdir(parents=True, exist_ok=True)

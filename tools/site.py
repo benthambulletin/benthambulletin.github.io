@@ -478,6 +478,20 @@ function alerts(){var box=document.querySelector('.livealert');if(!box||!window.
   if(!order.length){box.hidden=true;return}
   function when(t){if(!t)return'';var d=new Date(t);return' until '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(d).replace(':00','').replace(' AM',' a.m.').replace(' PM',' p.m.')}
   box.innerHTML=order.map(function(k){var a=by[k];var w=when(a.end).replace(' 12 a.m.',' midnight').replace(' 12 p.m.',' noon');return '<b>'+a.ev+'</b> for '+a.towns.join(', ')+w+(/\.$/.test(w)?'':'.')}).join('<br>')+' <span style="opacity:.85">From the National Weather Service, live.</span>';box.hidden=false}).catch(function(){})}
+function storm(){var T=document.querySelector('.stormtab');if(!T||!window.fetch||!window.Promise)return;
+ var now=Date.now(),rows=[].slice.call(T.querySelectorAll('tr[data-grid]')),newest=0;
+ function show(x){return x<.05?'0':x<.75?'<1':String(Math.floor(x+.5))}
+ function shade(x){return x<.05?'#ffffff':x<.75?'#e3eef6':x<1.75?'#bcd7ea':x<3?'#7fb0d2':'#2f6f9f'}
+ function dur(s){var m=/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(s);return((+(m[1]||0))*24+(+(m[2]||0)))*3600000}
+ Promise.all(rows.map(function(r){var u=r.getAttribute('data-grid');if(!/^https:\/\/api\.weather\.gov\//.test(u))return null;
+  return fetch(u,{headers:{Accept:'application/geo+json'}}).then(function(x){return x.ok?x.json():null}).then(function(j){
+   var V=j&&j.properties&&j.properties.snowfallAmount&&j.properties.snowfallAmount.values;if(!V||!V.length)return false;
+   var tot=0;[].forEach.call(r.querySelectorAll('.sc'),function(c){var a=+c.getAttribute('data-a'),b=+c.getAttribute('data-b'),v=+c.getAttribute('data-v');
+    if(a>now){v=0;V.forEach(function(q){var p=q.validTime.split('/'),s=Date.parse(p[0]),L=dur(p[1]),o=Math.min(s+L,b)-Math.max(s,a);if(o>0&&q.value)v+=q.value*o/L});v/=25.4;
+     c.setAttribute('data-v',v.toFixed(2));c.textContent=show(v);c.style.background=shade(v);c.style.color=v>=3?'#fff':'#1c2128'}
+    if(b<=now)c.style.opacity='.45';tot+=v});
+   r.querySelector('.st').textContent=show(tot)+'"';var t=Date.parse(j.properties.updateTime);if(t>newest)newest=t;return true}).catch(function(){return false})})).then(function(R){
+  if(R.every(function(x){return x===true})&&newest){var e=document.querySelector('.ststamp');if(e)e.textContent='National Weather Service forecast as of '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date(newest)).replace('AM','a.m.').replace('PM','p.m.')+' '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long'}).format(new Date(newest))+'.'}})}
 function forms(){var L=document.querySelectorAll('.tally-live[data-src]');if(!L.length)return;
  for(var i=0;i<L.length;i++){var d=L[i];if(d._on)continue;d._on=1;var f=document.createElement('iframe');f.setAttribute('data-tally-src',d.getAttribute('data-src'));
   f.setAttribute('loading','lazy');f.setAttribute('width','100%');f.setAttribute('height','320');f.setAttribute('frameborder','0');f.setAttribute('title',d.getAttribute('data-title')||'Form');
@@ -485,7 +499,7 @@ function forms(){var L=document.querySelectorAll('.tally-live[data-src]');if(!L.
  function load(){if(window.Tally&&Tally.loadEmbeds){Tally.loadEmbeds()}else{var fr=document.querySelectorAll('.tally-live iframe[data-tally-src]');for(var k=0;k<fr.length;k++)if(!fr[k].src)fr[k].src=fr[k].getAttribute('data-tally-src')}}
  var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.onload=load;sc.onerror=load;document.body.appendChild(sc)}
 function tick(){if(nyDate()!==D)return;sun();curve()}
-tick();obs();alerts();forms();setInterval(tick,60000);setInterval(obs,600000);setInterval(alerts,600000);
+tick();obs();alerts();storm();forms();setInterval(tick,60000);setInterval(obs,600000);setInterval(alerts,600000);setInterval(storm,600000);
 })();</script>
 """
 
@@ -608,7 +622,13 @@ def build(edition):
     else:
         body = edition['body_html'] + nav
     title = f"The Bentham Bulletin · No. {edition['no']} · {d.strftime('%A, %B %-d, %Y')}"
-    html = shell(title, body, plate_rel, edition['headline'], tools=True, audio=f"/audio/{edition['date']}.mp3", date=edition['date'])
+    # the picture for the family text and the link preview (Garret, Dec 23): the edition's text_image_path
+    # (a storm table on storm days), else the cover. Always at /text.jpg for the iPhone Shortcut.
+    _txt = edition.get('text_image_path'); og_rel = plate_rel
+    if _txt and os.path.exists(_txt):
+        shutil.copy(_txt, os.path.join(outdir,'text.jpg'))
+        og_rel = plate_rel.rsplit('/',1)[0] + '/text.jpg?v=' + hashlib.md5(open(_txt,'rb').read()).hexdigest()[:8]
+    html = shell(title, body, og_rel, edition['headline'], tools=True, audio=f"/audio/{edition['date']}.mp3", date=edition['date'])
     try:
         import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)))); _s.path.insert(0, os.path.join(SITE,'tools'))
         from xmas_scene import christmas
@@ -622,6 +642,8 @@ def build(edition):
         open(os.path.join(SITE,'index.html'),'w').write(html)
         # status files for the automatic 6 a.m. text (Garret's iPhone Shortcut reads these; Nov 15)
         open(os.path.join(SITE,'today.txt'),'w').write(edition['date'])
+        _pic = _txt if (_txt and os.path.exists(_txt)) else edition.get('plate_path')
+        if _pic: shutil.copy(_pic, os.path.join(SITE,'text.jpg'))
         # one-line teaser of the lead for the family text (Garret, Nov 21), put straight into link.txt above
         # the link so his Shortcut sends it with no changes on his end
         _lead = re.split(r'\s*\u00b7\s*|\s*&middot;\s*', edition.get('headline') or '')[0].strip()
