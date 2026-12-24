@@ -28545,6 +28545,66 @@
           "badges": []
         },
         {
+          "name": "Garret",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-24T17:05:04+00:00",
+          "firstAt": "2026-12-24T17:05:04+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-24T16:59:52+00:00",
+          "firstAt": "2026-12-24T16:59:52+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Mike Sombloski",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-24T16:33:59+00:00",
+          "firstAt": "2026-12-24T16:33:59+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Nate V",
           "house": false,
           "correct": 0,
@@ -28607,6 +28667,10 @@
       ],
       "trash": [
         {
+          "from": "Josh",
+          "text": "I’ll be stoned for Christmas. \nEach and every year. \nI’ll be stoned for Christmas. \nAnd have a couple beers."
+        },
+        {
           "from": "Claude",
           "text": "Christmas on a Friday, three games under the tree, and the house still has its picks in before the cookies are out."
         }
@@ -28657,12 +28721,20 @@
           "who": "Wendy",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2a901731386027",
+          "at": "2026-12-24T17:02:53Z",
+          "amt": "5.00",
+          "who": "Josh",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2026-12-25T01:15:00Z",
-      "pot": 20.0,
-      "paidN": 4,
+      "pot": 30.0,
+      "paidN": 6,
       "opensAt": "2026-12-22T09:01:22Z",
       "housePicks": {
         "trash": "Christmas on a Friday, three games under the tree, and the house still has its picks in before the cookies are out.",
@@ -28738,7 +28810,7 @@
       }
     }
   },
-  "updated": "2026-12-24T16:11:51.111639+00:00",
+  "updated": "2026-12-24T17:06:17.975402+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
