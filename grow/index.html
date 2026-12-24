@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23h';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23i';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -556,9 +556,9 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 /* the bee in the logo beats its wings now and then; the B stays still */
 .top .row{gap:0}.top #hdl{flex:1 1 100%;min-width:0}
 /* no banner box: the B hangs on the wall like a lit sign */
-.top{background:#0b0c0b!important;border:0!important;box-shadow:none!important}.top:has(.crest){background:radial-gradient(150px 95px at 50% 56px,rgba(230,184,102,.2),rgba(230,184,102,.06) 55%,transparent 100%),#0b0c0b!important}
-.crest{display:flex;flex-direction:column;align-items:center;text-align:center;margin:-8px 0 -8px}.crest .lg{position:relative;display:block;width:105px;height:105px;margin:0;filter:drop-shadow(0 0 9px rgba(233,190,110,.28))}.crest .lg img{position:absolute;inset:0;width:105px;height:105px}
-.crest b{margin-top:6px;font:700 13.5px/1.2 'Playfair Display',Georgia,serif;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:#efe9da}.crest b span{color:var(--gold2)}.crest .cs{margin:6px 0 9px;font:500 12.5px/1.35 Inter,sans-serif;color:#aab1a9}.crest .cs h1{display:inline;margin:0;font:700 12.5px/1.35 Inter,sans-serif;color:var(--gold2)}.crest .old{color:#f2c14e;font-weight:600}
+.top{background:#0b0c0b!important;border:0!important;box-shadow:none!important}.top:has(.crest){background:radial-gradient(140px 82px at 50% 50px,rgba(230,184,102,.2),rgba(230,184,102,.06) 55%,transparent 100%),#0b0c0b!important}
+.crest{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 -2px}.crest .lg{position:relative;display:block;width:78px;height:78px;margin:0;filter:drop-shadow(0 0 9px rgba(233,190,110,.28))}.crest .lg img{position:absolute;inset:0;width:78px;height:78px}
+.crest b{margin-top:9px;font:700 23px/1.2 'Playfair Display',Georgia,serif;letter-spacing:.16em;margin-right:-.16em;white-space:nowrap;text-transform:uppercase;color:#efe9da}.crest b span{color:var(--gold2)}.crest .cs{margin:5px 0 4px;font:500 12.5px/1.35 Inter,sans-serif;color:#aab1a9}.crest .cs h1{display:inline;margin:0;font:700 12.5px/1.35 Inter,sans-serif;color:var(--gold2)}.crest .old{color:#f2c14e;font-weight:600}
 .wl{transform-origin:44.5% 43%;animation:wbl 8s linear infinite}.wr{transform-origin:55.5% 43%;animation:wbr 8s linear infinite}
 @keyframes wbl{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(9deg) scaleX(.86)}}@keyframes wbr{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(-9deg) scaleX(.86)}}
 .updf{padding:20px 0 2px;text-align:center;font:500 12.5px/1.35 Inter,sans-serif;color:#8b928a}.updf.old{color:#f2c14e;font-weight:600}.scene+.updf{padding-top:34px}
