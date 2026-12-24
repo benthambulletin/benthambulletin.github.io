@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23d';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23e';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -1486,8 +1486,8 @@ function analysisParts(t,cardLvl){const id=t.id,k=stageKey(t),g=guideOf(t),now=D
   if(!noGoal){const days=[];for(let i=6;i>=0;i--)days.push(ymd(new Date(now-i*864e5)));const by={};R7.forEach(r=>{const d=ymd(new Date(r.t));(by[d]||(by[d]=[])).push(r)});
     const rowFor=(ok,label)=>{const C=days.map(d=>{const A=(by[d]||[]).map(ok).filter(v=>v!=null);return A.length>=3?A.filter(Boolean).length/A.length:null});if(C.filter(v=>v!=null).length<2)return'';const tdv=C[6];
       return `<div class="abr"><small><b>${label}</b>${tdv!=null?'today '+rd(tdv*100)+'%':''}</small><div class="abs">${C.map((v,i)=>`<span${i===6?' class="td"':''} title="${esc(fd(days[i]))}: ${v==null?'no readings':rd(v*100)+'% in goal'}"><u>${v==null?'':`<i style="height:${Math.max(v>0?8:0,rd(v*100))}%"></i>`}</u><em>${esc(fd(days[i],{weekday:'narrow'}))}</em></span>`).join('')}</div></div>`};
-    const r1=g.rh?rowFor(hOK,'Humidity'):'',r2=rowFor(fOK,'Temperature');if(r1||r2)bars=`<div class="ab"><div class="abt">Share of each day in goal</div>${r1}${r2}</div>`}
-  /* one row per subject, always in the same order; the worst finding on a subject speaks for it and the rest fold under More detail */
+    const r1=g.rh?rowFor(hOK,'Humidity'):'',r2=rowFor(fOK,'Temperature');if(r1||r2)bars=`<div class="ab"><div class="abt">Time in goal, each day</div>${r1}${r2}</div>`}
+  /* one row per subject, always in the same order; the worst finding on a subject speaks for it and the rest is left out: Climate has the current numbers */
   const capL=l=>cardLvl==='red'||!/^(act|watch)$/.test(l)?l:cardLvl==='yellow'?'watch':'info';
   const row=f=>`<div class="af af-${capL(f.lvl)}"><b>${esc(f.head)}</b>${f.sub?`<span>${esc(f.sub)}${f.link?` · <a href="#res-${f.link}">chart ›</a>`:''}</span>`:''}</div>`;
   const TOP=['Humidity','Temperature','VPD','Light','Fan'],topicOf=f=>/^VPD/.test(f.head)?'VPD':/^Fan/.test(f.head)?'Fan':/^(Light |Lights look|Lights on about|Day length|No dark period)/.test(f.head)?'Light':/^(Temp|Lights on \d|Averaged)/.test(f.head)?'Temperature':'Humidity';
@@ -1496,8 +1496,8 @@ function analysisParts(t,cardLvl){const id=t.id,k=stageKey(t),g=guideOf(t),now=D
   const G={};F.forEach(f=>{const tp=topicOf(f);(G[tp]||(G[tp]=[])).push(f)});Object.keys(G).forEach(tp=>{const own=f=>f.head.indexOf(tp==='Light'?'Light':tp)===0?0:1;G[tp].sort((a,b)=>wt[a.lvl]-wt[b.lvl]||own(a)-own(b)||a.rank-b.rank)});
   const at=tp=>{const f=G[tp][0],calm=f.lvl==='good'||f.lvl==='info',v=calm?val(f):'';
     return `<div class="at at-${f.lvl}"><small>${tp}</small><div><b>${esc(short(f,tp))}${v?`<em>${esc(v)}</em>`:''}</b>${!calm&&f.sub?`<span>${esc(f.sub)}${f.link?` · <a href="#res-${f.link}">chart ›</a>`:''}</span>`:''}</div></div>`};
-  const have=TOP.filter(tp=>G[tp]),moreRows=have.map(tp=>{const R=G[tp];return R.length?`<div class="atg">${tp}</div>${R.map(row).join('')}`:''}).join('');
-  return {verdict,top:'',more:moreRows||bars?`${moreRows}${bars}<p class="ans">From ${pl(R1.length,'hourly reading')} in the last day${R7.length>R1.length?' and '+R7.length+' in the last week':''}.</p>`:''}}
+  const have=TOP.filter(tp=>G[tp]),moreRows=have.map(tp=>{const R=G[tp].filter((f,i)=>/^(Hum|Temp)/.test(tp)?i===0:/^(act|watch)$/.test(f.lvl));return R.map(row).join('')}).join('');
+  return {verdict,top:'',more:moreRows||bars?bars+(moreRows?'<div class="atg">Last 24 hours</div>'+moreRows:''):''}}
 /* controller changes: one dated line each time a fan or light setting moved, written by the hourly check from the controller's own log */
 function changesHTML(id){
   const C=changes.filter(c=>c.tent===id&&c.t&&c.text).sort((a,b)=>b.t-a.t);if(!C.length)return'';
@@ -1523,7 +1523,7 @@ function tentPage(id){
   let h=`${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of ${esc(inS(t.size||id))}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}<h2>Analysis</h2><div class="card dx" style="--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
     ${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
     ${AT.quiet?`<div class="cns"><h3>Out of our hands</h3><p>${esc(AT.quiet)} I will flag it if it gets worse.</p></div>`:''}${counselHTML(CN)}${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
-    ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
+    ${more?`<details class="anm" data-k="an"><summary>The past week</summary>${more}</details>`:''}
     </div>`;
   h+=plantsHere(id);
   const hasClim=readings(id,Date.now()-7*864e5).length>0,dryH=k==='drying'?dryHTML(t):'';
