@@ -212,4 +212,14 @@ im=Image.open('shot.png'); w,h=im.size
 for i in range(5): im.crop((0,i*h//5,w,(i+1)*h//5)).resize((w//2,h//10)).save(f'r{i}.png')
 print('\n--- WARNINGS ---'); [print(' ?',x) for x in warns] or print(' none')
 print('--- FAILURES ---'); [print(' X',x) for x in fails] or print(' none')
+# the picture for the morning text and the link card (Garret, Dec 24)
+try:
+    from PIL import Image as _PI
+    _root = next(d for d in ('/home/claude/site', '/home/claude/benthambulletin.github.io', '.') if os.path.exists(os.path.join(d, 'link.txt')))
+    _og = re.search(r'property="og:image" content="https://benthambulletin\.github\.io/([^"?]+)', open(os.path.join(_root, TODAY.replace('-', '/'), 'index.html')).read())
+    for _p in ([_og.group(1)] if _og else []) + ['text.jpg']:
+        if _PI.open(os.path.join(_root, _p)).width < 900: print('  TEXT PICTURE under 900px wide:', _p); fails.append('TEXT PICTURE too small: ' + _p)
+    if not _og: print('  TEXT PICTURE: no og:image'); fails.append('TEXT PICTURE: the page has no og:image')
+except Exception as _e:
+    print('  TEXT PICTURE missing:', _e); fails.append(f'TEXT PICTURE missing: {_e}')
 print('\nRESULT:', 'BLOCKED' if fails else 'clear')
