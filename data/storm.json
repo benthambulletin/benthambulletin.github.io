@@ -1,17 +1,13 @@
 {
- "generated_utc": "2026-12-24T18:11Z",
+ "generated_utc": "2026-12-24T21:31Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-24T17:57:36+00:00",
+   "updated": "2026-12-24T20:57:44+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -77,15 +73,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     53.708
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT1H",
-     62.968
-    ],
-    [
-     "2026-12-24T13:00:00+00:00/PT2H",
+     "2026-12-24T14:00:00+00:00/PT1H",
      68.524
     ],
     [
@@ -341,52 +329,44 @@
      14.816
     ],
     [
-     "2026-12-28T11:00:00+00:00/PT1H",
+     "2026-12-28T11:00:00+00:00/PT2H",
      16.668
-    ],
-    [
-     "2026-12-28T12:00:00+00:00/PT1H",
-     14.816
     ],
     [
      "2026-12-28T13:00:00+00:00/PT1H",
-     16.668
+     18.52
     ],
     [
      "2026-12-28T14:00:00+00:00/PT1H",
-     18.52
+     20.372
     ],
     [
      "2026-12-28T15:00:00+00:00/PT1H",
-     20.372
+     22.224
     ],
     [
      "2026-12-28T16:00:00+00:00/PT1H",
-     22.224
+     24.076
     ],
     [
      "2026-12-28T17:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-28T18:00:00+00:00/PT1H",
      25.928
     ],
     [
-     "2026-12-28T19:00:00+00:00/PT1H",
-     24.076
+     "2026-12-28T18:00:00+00:00/PT2H",
+     27.78
     ],
     [
      "2026-12-28T20:00:00+00:00/PT1H",
-     22.224
+     24.076
     ],
     [
      "2026-12-28T21:00:00+00:00/PT1H",
-     20.372
+     22.224
     ],
     [
      "2026-12-28T22:00:00+00:00/PT1H",
-     18.52
+     20.372
     ],
     [
      "2026-12-28T23:00:00+00:00/PT1H",
@@ -397,107 +377,83 @@
      14.816
     ],
     [
-     "2026-12-29T01:00:00+00:00/PT2H",
+     "2026-12-29T01:00:00+00:00/PT4H",
      12.964
     ],
     [
-     "2026-12-29T03:00:00+00:00/PT1H",
+     "2026-12-29T05:00:00+00:00/PT9H",
      11.112
     ],
     [
-     "2026-12-29T04:00:00+00:00/PT3H",
-     9.26
-    ],
-    [
-     "2026-12-29T07:00:00+00:00/PT2H",
-     11.112
-    ],
-    [
-     "2026-12-29T09:00:00+00:00/PT4H",
+     "2026-12-29T14:00:00+00:00/PT1H",
      12.964
-    ],
-    [
-     "2026-12-29T13:00:00+00:00/PT2H",
-     14.816
     ],
     [
      "2026-12-29T15:00:00+00:00/PT1H",
-     16.668
-    ],
-    [
-     "2026-12-29T16:00:00+00:00/PT2H",
-     18.52
-    ],
-    [
-     "2026-12-29T18:00:00+00:00/PT4H",
-     20.372
-    ],
-    [
-     "2026-12-29T22:00:00+00:00/PT1H",
-     18.52
-    ],
-    [
-     "2026-12-29T23:00:00+00:00/PT1H",
-     16.668
-    ],
-    [
-     "2026-12-30T00:00:00+00:00/PT1H",
      14.816
     ],
     [
-     "2026-12-30T01:00:00+00:00/PT4H",
-     12.964
-    ],
-    [
-     "2026-12-30T05:00:00+00:00/PT3H",
-     14.816
-    ],
-    [
-     "2026-12-30T08:00:00+00:00/PT2H",
+     "2026-12-29T16:00:00+00:00/PT1H",
      16.668
     ],
     [
-     "2026-12-30T10:00:00+00:00/PT2H",
+     "2026-12-29T17:00:00+00:00/PT1H",
      18.52
     ],
     [
-     "2026-12-30T12:00:00+00:00/PT1H",
+     "2026-12-29T18:00:00+00:00/PT3H",
      20.372
+    ],
+    [
+     "2026-12-29T21:00:00+00:00/PT1H",
+     18.52
+    ],
+    [
+     "2026-12-29T22:00:00+00:00/PT2H",
+     16.668
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT8H",
+     14.816
+    ],
+    [
+     "2026-12-30T08:00:00+00:00/PT5H",
+     16.668
     ],
     [
      "2026-12-30T13:00:00+00:00/PT2H",
-     22.224
-    ],
-    [
-     "2026-12-30T15:00:00+00:00/PT2H",
-     24.076
-    ],
-    [
-     "2026-12-30T17:00:00+00:00/PT5H",
-     25.928
-    ],
-    [
-     "2026-12-30T22:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-30T23:00:00+00:00/PT1H",
-     20.372
-    ],
-    [
-     "2026-12-31T00:00:00+00:00/PT1H",
      18.52
     ],
     [
-     "2026-12-31T01:00:00+00:00/PT4H",
+     "2026-12-30T15:00:00+00:00/PT1H",
+     20.372
+    ],
+    [
+     "2026-12-30T16:00:00+00:00/PT2H",
+     22.224
+    ],
+    [
+     "2026-12-30T18:00:00+00:00/PT4H",
+     24.076
+    ],
+    [
+     "2026-12-30T22:00:00+00:00/PT1H",
+     22.224
+    ],
+    [
+     "2026-12-30T23:00:00+00:00/PT1H",
+     18.52
+    ],
+    [
+     "2026-12-31T00:00:00+00:00/PT1H",
      16.668
     ],
     [
-     "2026-12-31T05:00:00+00:00/PT3H",
+     "2026-12-31T01:00:00+00:00/PT4H",
      14.816
     ],
     [
-     "2026-12-31T08:00:00+00:00/PT3H",
+     "2026-12-31T05:00:00+00:00/PT6H",
      16.668
     ],
     [
@@ -525,21 +481,21 @@
      20.372
     ],
     [
-     "2026-12-31T22:00:00+00:00/PT2H",
+     "2026-12-31T22:00:00+00:00/PT1H",
      18.52
     ],
     [
+     "2026-12-31T23:00:00+00:00/PT1H",
+     14.816
+    ],
+    [
      "2027-01-01T00:00:00+00:00/PT1H",
-     16.668
+     12.964
     ]
    ],
    "ice_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -604,24 +560,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T13:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
-     "pop": 5
-    },
-    {
-     "start": "2026-12-24T14:00:00-05:00",
-     "temp": 39,
-     "short": "Partly Sunny",
-     "pop": 7
-    },
-    {
-     "start": "2026-12-24T15:00:00-05:00",
-     "temp": 38,
-     "short": "Partly Sunny",
-     "pop": 8
-    },
     {
      "start": "2026-12-24T16:00:00-05:00",
      "temp": 37,
@@ -1035,19 +973,33 @@
      "temp": 40,
      "short": "Slight Chance Rain Showers",
      "pop": 24
+    },
+    {
+     "start": "2026-12-27T13:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain Showers",
+     "pop": 31
+    },
+    {
+     "start": "2026-12-27T14:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain Showers",
+     "pop": 31
+    },
+    {
+     "start": "2026-12-27T15:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain Showers",
+     "pop": 31
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-24T17:57:36+00:00",
+   "updated": "2026-12-24T20:57:44+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1112,18 +1064,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     48.152
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT1H",
-     66.672
-    ],
-    [
-     "2026-12-24T13:00:00+00:00/PT1H",
-     53.708
-    ],
     [
      "2026-12-24T14:00:00+00:00/PT1H",
      59.264
@@ -1349,7 +1289,15 @@
      9.26
     ],
     [
-     "2026-12-27T20:00:00+00:00/PT11H",
+     "2026-12-27T20:00:00+00:00/PT4H",
+     7.408
+    ],
+    [
+     "2026-12-28T00:00:00+00:00/PT2H",
+     5.556
+    ],
+    [
+     "2026-12-28T02:00:00+00:00/PT5H",
      7.408
     ],
     [
@@ -1365,95 +1313,91 @@
      12.964
     ],
     [
-     "2026-12-28T11:00:00+00:00/PT1H",
+     "2026-12-28T11:00:00+00:00/PT2H",
      14.816
-    ],
-    [
-     "2026-12-28T12:00:00+00:00/PT1H",
-     12.964
     ],
     [
      "2026-12-28T13:00:00+00:00/PT1H",
-     14.816
+     16.668
     ],
     [
      "2026-12-28T14:00:00+00:00/PT1H",
-     16.668
+     18.52
     ],
     [
      "2026-12-28T15:00:00+00:00/PT1H",
-     18.52
+     20.372
     ],
     [
      "2026-12-28T16:00:00+00:00/PT1H",
-     20.372
+     22.224
     ],
     [
      "2026-12-28T17:00:00+00:00/PT1H",
-     22.224
-    ],
-    [
-     "2026-12-28T18:00:00+00:00/PT3H",
      24.076
     ],
     [
-     "2026-12-28T21:00:00+00:00/PT1H",
+     "2026-12-28T18:00:00+00:00/PT2H",
+     25.928
+    ],
+    [
+     "2026-12-28T20:00:00+00:00/PT1H",
      22.224
     ],
     [
-     "2026-12-28T22:00:00+00:00/PT1H",
+     "2026-12-28T21:00:00+00:00/PT1H",
      20.372
     ],
     [
-     "2026-12-28T23:00:00+00:00/PT1H",
-     16.668
-    ],
-    [
-     "2026-12-29T00:00:00+00:00/PT1H",
-     14.816
-    ],
-    [
-     "2026-12-29T01:00:00+00:00/PT1H",
-     12.964
-    ],
-    [
-     "2026-12-29T02:00:00+00:00/PT2H",
-     11.112
-    ],
-    [
-     "2026-12-29T04:00:00+00:00/PT4H",
-     9.26
-    ],
-    [
-     "2026-12-29T08:00:00+00:00/PT5H",
-     11.112
-    ],
-    [
-     "2026-12-29T13:00:00+00:00/PT2H",
-     12.964
-    ],
-    [
-     "2026-12-29T15:00:00+00:00/PT1H",
-     14.816
-    ],
-    [
-     "2026-12-29T16:00:00+00:00/PT1H",
-     16.668
-    ],
-    [
-     "2026-12-29T17:00:00+00:00/PT3H",
+     "2026-12-28T22:00:00+00:00/PT1H",
      18.52
     ],
     [
-     "2026-12-29T20:00:00+00:00/PT3H",
-     16.668
-    ],
-    [
-     "2026-12-29T23:00:00+00:00/PT3H",
+     "2026-12-28T23:00:00+00:00/PT1H",
      14.816
     ],
     [
-     "2026-12-30T02:00:00+00:00/PT6H",
+     "2026-12-29T00:00:00+00:00/PT1H",
+     12.964
+    ],
+    [
+     "2026-12-29T01:00:00+00:00/PT10H",
+     11.112
+    ],
+    [
+     "2026-12-29T11:00:00+00:00/PT3H",
+     9.26
+    ],
+    [
+     "2026-12-29T14:00:00+00:00/PT1H",
+     11.112
+    ],
+    [
+     "2026-12-29T15:00:00+00:00/PT1H",
+     12.964
+    ],
+    [
+     "2026-12-29T16:00:00+00:00/PT1H",
+     14.816
+    ],
+    [
+     "2026-12-29T17:00:00+00:00/PT1H",
+     16.668
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT3H",
+     18.52
+    ],
+    [
+     "2026-12-29T21:00:00+00:00/PT1H",
+     16.668
+    ],
+    [
+     "2026-12-29T22:00:00+00:00/PT2H",
+     14.816
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT8H",
      12.964
     ],
     [
@@ -1461,51 +1405,47 @@
      14.816
     ],
     [
-     "2026-12-30T11:00:00+00:00/PT2H",
+     "2026-12-30T11:00:00+00:00/PT3H",
      16.668
     ],
     [
-     "2026-12-30T13:00:00+00:00/PT1H",
+     "2026-12-30T14:00:00+00:00/PT2H",
      18.52
     ],
     [
-     "2026-12-30T14:00:00+00:00/PT1H",
+     "2026-12-30T16:00:00+00:00/PT1H",
      20.372
     ],
     [
-     "2026-12-30T15:00:00+00:00/PT1H",
+     "2026-12-30T17:00:00+00:00/PT1H",
      22.224
     ],
     [
-     "2026-12-30T16:00:00+00:00/PT1H",
+     "2026-12-30T18:00:00+00:00/PT4H",
      24.076
-    ],
-    [
-     "2026-12-30T17:00:00+00:00/PT5H",
-     25.928
     ],
     [
      "2026-12-30T22:00:00+00:00/PT1H",
-     24.076
+     22.224
     ],
     [
      "2026-12-30T23:00:00+00:00/PT1H",
      20.372
     ],
     [
-     "2026-12-31T00:00:00+00:00/PT1H",
+     "2026-12-31T00:00:00+00:00/PT2H",
      18.52
     ],
     [
-     "2026-12-31T01:00:00+00:00/PT4H",
+     "2026-12-31T02:00:00+00:00/PT3H",
      16.668
     ],
     [
-     "2026-12-31T05:00:00+00:00/PT6H",
+     "2026-12-31T05:00:00+00:00/PT3H",
      14.816
     ],
     [
-     "2026-12-31T11:00:00+00:00/PT2H",
+     "2026-12-31T08:00:00+00:00/PT5H",
      16.668
     ],
     [
@@ -1538,20 +1478,16 @@
     ],
     [
      "2026-12-31T23:00:00+00:00/PT1H",
-     16.668
+     14.816
     ],
     [
      "2027-01-01T00:00:00+00:00/PT1H",
-     14.816
+     11.112
     ]
    ],
    "ice_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1616,24 +1552,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T13:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
-     "pop": 11
-    },
-    {
-     "start": "2026-12-24T14:00:00-05:00",
-     "temp": 39,
-     "short": "Mostly Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-24T15:00:00-05:00",
-     "temp": 38,
-     "short": "Partly Sunny",
-     "pop": 4
-    },
     {
      "start": "2026-12-24T16:00:00-05:00",
      "temp": 37,
@@ -2047,19 +1965,33 @@
      "temp": 40,
      "short": "Chance Rain And Snow Showers",
      "pop": 27
+    },
+    {
+     "start": "2026-12-27T13:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T14:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T15:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 32
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-24T17:57:36+00:00",
+   "updated": "2026-12-24T20:57:44+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2124,18 +2056,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     55.56
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT1H",
-     72.228
-    ],
-    [
-     "2026-12-24T13:00:00+00:00/PT1H",
-     64.82
-    ],
     [
      "2026-12-24T14:00:00+00:00/PT1H",
      66.672
@@ -2341,15 +2261,15 @@
      14.816
     ],
     [
-     "2026-12-28T02:00:00+00:00/PT1H",
+     "2026-12-28T02:00:00+00:00/PT2H",
      16.668
     ],
     [
-     "2026-12-28T03:00:00+00:00/PT2H",
+     "2026-12-28T04:00:00+00:00/PT2H",
      18.52
     ],
     [
-     "2026-12-28T05:00:00+00:00/PT2H",
+     "2026-12-28T06:00:00+00:00/PT1H",
      20.372
     ],
     [
@@ -2365,15 +2285,15 @@
      25.928
     ],
     [
-     "2026-12-28T12:00:00+00:00/PT2H",
-     24.076
+     "2026-12-28T12:00:00+00:00/PT5H",
+     27.78
     ],
     [
-     "2026-12-28T14:00:00+00:00/PT3H",
-     25.928
+     "2026-12-28T17:00:00+00:00/PT3H",
+     29.632
     ],
     [
-     "2026-12-28T17:00:00+00:00/PT4H",
+     "2026-12-28T20:00:00+00:00/PT1H",
      27.78
     ],
     [
@@ -2385,77 +2305,69 @@
      24.076
     ],
     [
-     "2026-12-29T00:00:00+00:00/PT5H",
+     "2026-12-29T00:00:00+00:00/PT2H",
      22.224
     ],
     [
-     "2026-12-29T05:00:00+00:00/PT9H",
+     "2026-12-29T02:00:00+00:00/PT9H",
      20.372
     ],
     [
+     "2026-12-29T11:00:00+00:00/PT3H",
+     18.52
+    ],
+    [
      "2026-12-29T14:00:00+00:00/PT3H",
+     20.372
+    ],
+    [
+     "2026-12-29T17:00:00+00:00/PT3H",
      22.224
     ],
     [
-     "2026-12-29T17:00:00+00:00/PT12H",
+     "2026-12-29T20:00:00+00:00/PT12H",
      24.076
     ],
     [
-     "2026-12-30T05:00:00+00:00/PT5H",
+     "2026-12-30T08:00:00+00:00/PT9H",
      25.928
-    ],
-    [
-     "2026-12-30T10:00:00+00:00/PT2H",
-     27.78
-    ],
-    [
-     "2026-12-30T12:00:00+00:00/PT2H",
-     29.632
-    ],
-    [
-     "2026-12-30T14:00:00+00:00/PT3H",
-     27.78
     ],
     [
      "2026-12-30T17:00:00+00:00/PT3H",
-     29.632
-    ],
-    [
-     "2026-12-30T20:00:00+00:00/PT3H",
-     31.484
-    ],
-    [
-     "2026-12-30T23:00:00+00:00/PT3H",
-     29.632
-    ],
-    [
-     "2026-12-31T02:00:00+00:00/PT3H",
      27.78
     ],
     [
-     "2026-12-31T05:00:00+00:00/PT6H",
-     25.928
+     "2026-12-30T20:00:00+00:00/PT5H",
+     29.632
     ],
     [
-     "2026-12-31T11:00:00+00:00/PT9H",
+     "2026-12-31T01:00:00+00:00/PT2H",
      27.78
     ],
     [
-     "2026-12-31T20:00:00+00:00/PT3H",
+     "2026-12-31T03:00:00+00:00/PT5H",
      25.928
     ],
     [
-     "2026-12-31T23:00:00+00:00/PT2H",
+     "2026-12-31T08:00:00+00:00/PT12H",
+     27.78
+    ],
+    [
+     "2026-12-31T20:00:00+00:00/PT2H",
+     25.928
+    ],
+    [
+     "2026-12-31T22:00:00+00:00/PT2H",
      24.076
+    ],
+    [
+     "2027-01-01T00:00:00+00:00/PT1H",
+     22.224
     ]
    ],
    "ice_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2520,24 +2432,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T13:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
-     "pop": 10
-    },
-    {
-     "start": "2026-12-24T14:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
-     "pop": 7
-    },
-    {
-     "start": "2026-12-24T15:00:00-05:00",
-     "temp": 39,
-     "short": "Partly Sunny",
-     "pop": 4
-    },
     {
      "start": "2026-12-24T16:00:00-05:00",
      "temp": 38,
@@ -2951,19 +2845,33 @@
      "temp": 41,
      "short": "Chance Rain And Snow Showers",
      "pop": 30
+    },
+    {
+     "start": "2026-12-27T13:00:00-05:00",
+     "temp": 42,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 36
+    },
+    {
+     "start": "2026-12-27T14:00:00-05:00",
+     "temp": 42,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 36
+    },
+    {
+     "start": "2026-12-27T15:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 36
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-24T17:57:36+00:00",
+   "updated": "2026-12-24T20:57:44+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3029,15 +2937,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     40.744
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT1H",
-     46.3
-    ],
-    [
-     "2026-12-24T13:00:00+00:00/PT3H",
+     "2026-12-24T14:00:00+00:00/PT2H",
      48.152
     ],
     [
@@ -3266,15 +3166,15 @@
     ],
     [
      "2026-12-28T12:00:00+00:00/PT1H",
-     18.52
-    ],
-    [
-     "2026-12-28T13:00:00+00:00/PT1H",
      22.224
     ],
     [
+     "2026-12-28T13:00:00+00:00/PT1H",
+     24.076
+    ],
+    [
      "2026-12-28T14:00:00+00:00/PT1H",
-     25.928
+     27.78
     ],
     [
      "2026-12-28T15:00:00+00:00/PT1H",
@@ -3285,20 +3185,24 @@
      31.484
     ],
     [
-     "2026-12-28T17:00:00+00:00/PT3H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      33.336
     ],
     [
+     "2026-12-28T18:00:00+00:00/PT2H",
+     35.188
+    ],
+    [
      "2026-12-28T20:00:00+00:00/PT1H",
-     31.484
+     33.336
     ],
     [
      "2026-12-28T21:00:00+00:00/PT1H",
-     29.632
+     31.484
     ],
     [
      "2026-12-28T22:00:00+00:00/PT1H",
-     25.928
+     27.78
     ],
     [
      "2026-12-28T23:00:00+00:00/PT1H",
@@ -3309,19 +3213,27 @@
      20.372
     ],
     [
-     "2026-12-29T01:00:00+00:00/PT4H",
+     "2026-12-29T01:00:00+00:00/PT1H",
      18.52
     ],
     [
-     "2026-12-29T05:00:00+00:00/PT3H",
+     "2026-12-29T02:00:00+00:00/PT6H",
      16.668
     ],
     [
-     "2026-12-29T08:00:00+00:00/PT5H",
+     "2026-12-29T08:00:00+00:00/PT3H",
      18.52
     ],
     [
-     "2026-12-29T13:00:00+00:00/PT2H",
+     "2026-12-29T11:00:00+00:00/PT2H",
+     16.668
+    ],
+    [
+     "2026-12-29T13:00:00+00:00/PT1H",
+     18.52
+    ],
+    [
+     "2026-12-29T14:00:00+00:00/PT1H",
      20.372
     ],
     [
@@ -3329,15 +3241,7 @@
      22.224
     ],
     [
-     "2026-12-29T16:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-29T17:00:00+00:00/PT3H",
-     25.928
-    ],
-    [
-     "2026-12-29T20:00:00+00:00/PT1H",
+     "2026-12-29T16:00:00+00:00/PT5H",
      24.076
     ],
     [
@@ -3353,75 +3257,75 @@
      18.52
     ],
     [
-     "2026-12-30T00:00:00+00:00/PT1H",
+     "2026-12-30T00:00:00+00:00/PT5H",
      16.668
     ],
     [
-     "2026-12-30T01:00:00+00:00/PT4H",
-     14.816
-    ],
-    [
-     "2026-12-30T05:00:00+00:00/PT1H",
-     16.668
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT1H",
+     "2026-12-30T05:00:00+00:00/PT3H",
      18.52
     ],
     [
-     "2026-12-30T07:00:00+00:00/PT2H",
+     "2026-12-30T08:00:00+00:00/PT3H",
      20.372
     ],
     [
-     "2026-12-30T09:00:00+00:00/PT1H",
+     "2026-12-30T11:00:00+00:00/PT2H",
      22.224
-    ],
-    [
-     "2026-12-30T10:00:00+00:00/PT2H",
-     24.076
-    ],
-    [
-     "2026-12-30T12:00:00+00:00/PT1H",
-     25.928
     ],
     [
      "2026-12-30T13:00:00+00:00/PT1H",
-     27.78
+     24.076
     ],
     [
      "2026-12-30T14:00:00+00:00/PT1H",
-     29.632
-    ],
-    [
-     "2026-12-30T15:00:00+00:00/PT1H",
-     31.484
-    ],
-    [
-     "2026-12-30T16:00:00+00:00/PT5H",
-     33.336
-    ],
-    [
-     "2026-12-30T21:00:00+00:00/PT1H",
-     31.484
-    ],
-    [
-     "2026-12-30T22:00:00+00:00/PT1H",
-     27.78
-    ],
-    [
-     "2026-12-30T23:00:00+00:00/PT1H",
      25.928
     ],
     [
-     "2026-12-31T00:00:00+00:00/PT1H",
-     22.224
+     "2026-12-30T15:00:00+00:00/PT1H",
+     27.78
     ],
     [
-     "2026-12-31T01:00:00+00:00/PT11H",
+     "2026-12-30T16:00:00+00:00/PT1H",
+     29.632
+    ],
+    [
+     "2026-12-30T17:00:00+00:00/PT1H",
+     31.484
+    ],
+    [
+     "2026-12-30T18:00:00+00:00/PT2H",
+     33.336
+    ],
+    [
+     "2026-12-30T20:00:00+00:00/PT1H",
+     31.484
+    ],
+    [
+     "2026-12-30T21:00:00+00:00/PT1H",
+     29.632
+    ],
+    [
+     "2026-12-30T22:00:00+00:00/PT1H",
+     25.928
+    ],
+    [
+     "2026-12-30T23:00:00+00:00/PT1H",
+     24.076
+    ],
+    [
+     "2026-12-31T00:00:00+00:00/PT1H",
      20.372
     ],
     [
-     "2026-12-31T12:00:00+00:00/PT1H",
+     "2026-12-31T01:00:00+00:00/PT4H",
+     18.52
+    ],
+    [
+     "2026-12-31T05:00:00+00:00/PT3H",
+     20.372
+    ],
+    [
+     "2026-12-31T08:00:00+00:00/PT5H",
      22.224
     ],
     [
@@ -3433,12 +3337,24 @@
      25.928
     ],
     [
-     "2026-12-31T15:00:00+00:00/PT5H",
+     "2026-12-31T15:00:00+00:00/PT1H",
      27.78
     ],
     [
+     "2026-12-31T16:00:00+00:00/PT1H",
+     29.632
+    ],
+    [
+     "2026-12-31T17:00:00+00:00/PT2H",
+     31.484
+    ],
+    [
+     "2026-12-31T19:00:00+00:00/PT1H",
+     29.632
+    ],
+    [
      "2026-12-31T20:00:00+00:00/PT1H",
-     25.928
+     27.78
     ],
     [
      "2026-12-31T21:00:00+00:00/PT1H",
@@ -3446,7 +3362,7 @@
     ],
     [
      "2026-12-31T22:00:00+00:00/PT1H",
-     22.224
+     20.372
     ],
     [
      "2026-12-31T23:00:00+00:00/PT1H",
@@ -3454,16 +3370,12 @@
     ],
     [
      "2027-01-01T00:00:00+00:00/PT1H",
-     16.668
+     14.816
     ]
    ],
    "ice_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3528,24 +3440,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T13:00:00-05:00",
-     "temp": 46,
-     "short": "Chance Rain Showers",
-     "pop": 35
-    },
-    {
-     "start": "2026-12-24T14:00:00-05:00",
-     "temp": 45,
-     "short": "Chance Rain Showers",
-     "pop": 36
-    },
-    {
-     "start": "2026-12-24T15:00:00-05:00",
-     "temp": 43,
-     "short": "Chance Rain Showers",
-     "pop": 37
-    },
     {
      "start": "2026-12-24T16:00:00-05:00",
      "temp": 41,
@@ -3959,19 +3853,33 @@
      "temp": 41,
      "short": "Mostly Cloudy",
      "pop": 11
+    },
+    {
+     "start": "2026-12-27T13:00:00-05:00",
+     "temp": 42,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 16
+    },
+    {
+     "start": "2026-12-27T14:00:00-05:00",
+     "temp": 42,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 16
+    },
+    {
+     "start": "2026-12-27T15:00:00-05:00",
+     "temp": 42,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 16
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-24T17:57:36+00:00",
+   "updated": "2026-12-24T20:57:44+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -4037,15 +3945,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     57.412
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT1H",
-     64.82
-    ],
-    [
-     "2026-12-24T13:00:00+00:00/PT2H",
+     "2026-12-24T14:00:00+00:00/PT1H",
      68.524
     ],
     [
@@ -4285,15 +4185,15 @@
      12.964
     ],
     [
-     "2026-12-28T10:00:00+00:00/PT3H",
+     "2026-12-28T10:00:00+00:00/PT2H",
      14.816
     ],
     [
-     "2026-12-28T13:00:00+00:00/PT1H",
+     "2026-12-28T12:00:00+00:00/PT1H",
      16.668
     ],
     [
-     "2026-12-28T14:00:00+00:00/PT1H",
+     "2026-12-28T13:00:00+00:00/PT2H",
      18.52
     ],
     [
@@ -4305,20 +4205,24 @@
      22.224
     ],
     [
-     "2026-12-28T17:00:00+00:00/PT3H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      24.076
     ],
     [
+     "2026-12-28T18:00:00+00:00/PT2H",
+     25.928
+    ],
+    [
      "2026-12-28T20:00:00+00:00/PT1H",
-     22.224
+     24.076
     ],
     [
      "2026-12-28T21:00:00+00:00/PT1H",
-     20.372
+     22.224
     ],
     [
      "2026-12-28T22:00:00+00:00/PT1H",
-     18.52
+     20.372
     ],
     [
      "2026-12-28T23:00:00+00:00/PT1H",
@@ -4329,55 +4233,39 @@
      14.816
     ],
     [
-     "2026-12-29T01:00:00+00:00/PT2H",
+     "2026-12-29T01:00:00+00:00/PT4H",
      12.964
     ],
     [
-     "2026-12-29T03:00:00+00:00/PT1H",
+     "2026-12-29T05:00:00+00:00/PT8H",
      11.112
-    ],
-    [
-     "2026-12-29T04:00:00+00:00/PT3H",
-     9.26
-    ],
-    [
-     "2026-12-29T07:00:00+00:00/PT2H",
-     11.112
-    ],
-    [
-     "2026-12-29T09:00:00+00:00/PT4H",
-     12.964
     ],
     [
      "2026-12-29T13:00:00+00:00/PT2H",
-     14.816
+     12.964
     ],
     [
      "2026-12-29T15:00:00+00:00/PT1H",
-     16.668
-    ],
-    [
-     "2026-12-29T16:00:00+00:00/PT1H",
-     18.52
-    ],
-    [
-     "2026-12-29T17:00:00+00:00/PT4H",
-     20.372
-    ],
-    [
-     "2026-12-29T21:00:00+00:00/PT1H",
-     18.52
-    ],
-    [
-     "2026-12-29T22:00:00+00:00/PT2H",
-     16.668
-    ],
-    [
-     "2026-12-30T00:00:00+00:00/PT1H",
      14.816
     ],
     [
-     "2026-12-30T01:00:00+00:00/PT4H",
+     "2026-12-29T16:00:00+00:00/PT1H",
+     16.668
+    ],
+    [
+     "2026-12-29T17:00:00+00:00/PT4H",
+     18.52
+    ],
+    [
+     "2026-12-29T21:00:00+00:00/PT1H",
+     16.668
+    ],
+    [
+     "2026-12-29T22:00:00+00:00/PT2H",
+     14.816
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT5H",
      12.964
     ],
     [
@@ -4385,59 +4273,43 @@
      14.816
     ],
     [
-     "2026-12-30T08:00:00+00:00/PT3H",
+     "2026-12-30T08:00:00+00:00/PT5H",
      16.668
-    ],
-    [
-     "2026-12-30T11:00:00+00:00/PT2H",
-     18.52
     ],
     [
      "2026-12-30T13:00:00+00:00/PT2H",
-     20.372
-    ],
-    [
-     "2026-12-30T15:00:00+00:00/PT1H",
-     22.224
-    ],
-    [
-     "2026-12-30T16:00:00+00:00/PT2H",
-     24.076
-    ],
-    [
-     "2026-12-30T18:00:00+00:00/PT4H",
-     25.928
-    ],
-    [
-     "2026-12-30T22:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-30T23:00:00+00:00/PT1H",
-     22.224
-    ],
-    [
-     "2026-12-31T00:00:00+00:00/PT2H",
-     20.372
-    ],
-    [
-     "2026-12-31T02:00:00+00:00/PT2H",
      18.52
     ],
     [
-     "2026-12-31T04:00:00+00:00/PT1H",
+     "2026-12-30T15:00:00+00:00/PT1H",
+     20.372
+    ],
+    [
+     "2026-12-30T16:00:00+00:00/PT2H",
+     22.224
+    ],
+    [
+     "2026-12-30T18:00:00+00:00/PT4H",
+     24.076
+    ],
+    [
+     "2026-12-30T22:00:00+00:00/PT2H",
+     22.224
+    ],
+    [
+     "2026-12-31T00:00:00+00:00/PT1H",
+     20.372
+    ],
+    [
+     "2026-12-31T01:00:00+00:00/PT2H",
+     18.52
+    ],
+    [
+     "2026-12-31T03:00:00+00:00/PT5H",
      16.668
     ],
     [
-     "2026-12-31T05:00:00+00:00/PT3H",
-     14.816
-    ],
-    [
-     "2026-12-31T08:00:00+00:00/PT3H",
-     16.668
-    ],
-    [
-     "2026-12-31T11:00:00+00:00/PT3H",
+     "2026-12-31T08:00:00+00:00/PT6H",
      18.52
     ],
     [
@@ -4461,21 +4333,21 @@
      20.372
     ],
     [
-     "2026-12-31T22:00:00+00:00/PT2H",
+     "2026-12-31T22:00:00+00:00/PT1H",
      18.52
     ],
     [
-     "2027-01-01T00:00:00+00:00/PT1H",
+     "2026-12-31T23:00:00+00:00/PT1H",
      16.668
+    ],
+    [
+     "2027-01-01T00:00:00+00:00/PT1H",
+     14.816
     ]
    ],
    "ice_mm": [
     [
-     "2026-12-24T11:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-24T12:00:00+00:00/PT6H",
+     "2026-12-24T14:00:00+00:00/PT4H",
      0
     ],
     [
@@ -4540,24 +4412,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T13:00:00-05:00",
-     "temp": 41,
-     "short": "Mostly Cloudy",
-     "pop": 6
-    },
-    {
-     "start": "2026-12-24T14:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
-     "pop": 7
-    },
-    {
-     "start": "2026-12-24T15:00:00-05:00",
-     "temp": 39,
-     "short": "Partly Sunny",
-     "pop": 7
-    },
     {
      "start": "2026-12-24T16:00:00-05:00",
      "temp": 38,
@@ -4971,6 +4825,24 @@
      "temp": 40,
      "short": "Chance Rain Showers",
      "pop": 27
+    },
+    {
+     "start": "2026-12-27T13:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T14:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T15:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain Showers",
+     "pop": 32
     }
    ]
   }
@@ -4978,23 +4850,23 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Thu, 24 Dec 2026 18:10:24 GMT",
-   "bytes": 37800
+   "last_modified": "Thu, 24 Dec 2026 21:30:13 GMT",
+   "bytes": 35756
   },
   "wpc-day1-4in.gif": {
    "url": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
-   "last_modified": "Thu, 24 Dec 2026 08:25:05 GMT",
-   "bytes": 19366
+   "last_modified": "Thu, 24 Dec 2026 21:14:08 GMT",
+   "bytes": 19112
   },
   "wpc-day2-4in.gif": {
    "url": "https://www.wpc.ncep.noaa.gov/wwd/day2_psnow_gt_04.gif",
-   "last_modified": "Thu, 24 Dec 2026 08:33:05 GMT",
-   "bytes": 16889
+   "last_modified": "Thu, 24 Dec 2026 21:22:09 GMT",
+   "bytes": 17272
   }
  },
  "errors": [],
  "afd": {
-  "issued": "2026-12-24T11:33:00+00:00",
-  "text": "\n000\nFXUS61 KBUF 241133\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n633 AM EST Thu Dec 24 2026\n\n.WHAT HAS CHANGED...\nOnly minor changes to the forecast with this update.\n\n&&\n\n.KEY MESSAGES...\n1) Periods of rain, gusty winds, and possibly a few strong to\nsevere thunderstorms through this afternoon as a strong cold\nfront approaches and then sweeps eastward through Western and\nCentral NY.\n\n2) Locally heavy lake effect snow and gusty winds late Thursday \nnight through Christmas Day northeast of the lakes.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Periods of rain, gusty winds, and possibly a \nfew strong to severe thunderstorms through this afternoon as a \nstrong cold front approaches and then sweeps eastward through \nWestern and Central NY.\n\nStrong surface low pressure will move north-northeastward from\nthe northwestern Great Lakes and reach Hudson Bay by early\nFriday morning. A strong cold front will sweep east across our\nCWA between about daybreak and mid-afternoon today. Ahead of \nthe front, a deep plume of moisture from the Gulf and southern\nGulf Stream, and strong warm advection/isentropic ascent will \ncontinue to support periods of rain. Rainfall amounts and the \nlocation of the most persistent rain will be modulated by \nterrain, with the steadiest rain and highest QPF focusing across\nthe higher terrain of the Southern Tier and especially the \nsouthern Tug Hill Plateau due to upslope flow. Meanwhile, \npersistent and strong downslope flow will keep rainfall amounts\nmuch lighter and rain intermittent across the lower elevation \nlake plains. \n\nA narrow, focused band of moderate to heavy rain showers and a\nfew embedded thunderstorms will sweep from west to east across \nthe region as low-level convergence/moist ascent along the cold\nfront release up to ~300 J/kg of MUCAPE. If a narrow, focused \nline of frontally forced convection develops (with or without\nlightning), localized damaging wind gusts are possible since\nheavy precip may be efficient at transporting much stronger flow\njust aloft down to the surface amidst strong low-level and\ndeep-layer bulk shear. SPC continues with a Marginal Risk of \nsevere thunderstorms for most of the area to cover this \npotential. The cold front will exit Lewis County by this early\nto mid-afternoon, ending the severe convective weather risk.\n\nIt will remain balmy and quite windy ahead of the cold front as\na strong and southerly 60-70 knot low level jet remains in \nplace over the eastern Great Lakes, strongest over the eastern \nportion of the area, and results in strong low-level WAA. \nForecast soundings depict an environment not particularly \nfavorable for mechanical mixing of these stronger winds aloft to\nthe surface, with weak low- level lapse rates preventing \ntraditional full mixing, and a lack of a strong inversion \npreventing a full downslope wind event. Nonetheless, expect \nsoutheasterly to southerly surface gusts of 35 to 45 mph \nareawide, and localized 45-50 mph gusts from the Western \nSouthern Tier through the Finger Lakes, especially along \nhilltops and along the northwest slopes of the Chautauqua Ridge.\nThe strongest gusts will likely be across the North Country, \nwhere some downsloping off the Tug Hill Plateau may support \nlocal 50-60 mph gusts across portions of Jefferson and northern \nLewis counties.\n\nGusty southwesterly winds will continue Thursday into Friday \nbehind the cold front, especially across the Niagara Frontier \nwhere gusts will continue to be in the 35-45 mph range as low-\nlevel lapse rates steepen amidst low-level winds/CAA increasing \nwith height, respectively, which will promote deeper mechanical \nmixing of the boundary layer tapping into relatively-strong flow\naloft. There is potential for gusts to be as high as 50 mph at \ntimes immediately downwind of the eastern Great Lakes. \nTherefore, the Wind Advisory may have to be expanded and \nextended in portions of our CWA. Will let the day shift \nreevaluate that when the current wind headlines are set to \nexpire later this morning. \n\nKEY MESSAGE 2...Locally heavy lake effect snow and gusty winds late \nThursday night through Christmas Day northeast of the lakes.\n\nPrior to the lake effect snow, model guidance continues to \nsuggest a baroclinic wave of low pressure, at the surface and\naloft, will run north along the advancing cold front Thursday \nnight, resulting in increasing precipitation on the cold side of\nthe boundary across Central NY as frontogenetical forcing for\nascent develops and strengthens. This will likely support a \nperiod of accumulating wet snow across Central NY, with 1-3\" \npossible by daybreak Friday; greatest amounts across the higher\nterrain of the Tug Hill Plateau and western Adirondacks.\n\nCold air will deepen from west to east Thursday night, allowing lake \ninduced-equilibrium levels to briefly rise to around 10k feet \nabove lake level on Christmas Day before inversion heights and \nlake-induced equilibrium levels drop rapidly Christmas night. \nThe setup supports a relatively brief, yet potent lake response \nespecially off Lake Erie, focused on the Christmas holiday.\n\nWestern NY...\n\nInitial lake effect precip (wet snow, perhaps mixed with rain) \ndevelopment Thursday evening will likely be north of Buffalo \nacross the Northtowns and Niagara County. During the first few \nhours of lake effect snow, air temperatures and wet-bulb \ntemperatures at/near the surface should be above 32F and allow \nfor some melting. Overnight, the precip band will will settle \nsouthward across the Northtowns and into the heart of the \nBuffalo Metro area, intensifying as it moves south. In addition,\nprecip type will easily become all snow by mid-evening.\n\nA band of heavy lake effect snow will continue to focus on the \nBuffalo Metro area east-northeastward into Genesee County and\nvicinity through much of Christmas Day as the band shifts \nsouthward slightly. During Christmas evening into the predawn \nhours of Saturday morning, the lake effect snow band will weaken\nrapidly as inversion heights/lake-induced equilibrium levels \nlower and warm advection begins ahead of a prominent shortwave \ntrough that will approach from the Upper Midwest and vicinity. \nSight backing of mean low-level flow should allow the band to \nshift back northward slightly, but still remain focused on metro\nBuffalo into Genesee County and vicinity. The lake effect snow\nshould end by daybreak as low-level WAA continues and as a\nresult, lake-induced CAPE wanes further. The peak time for lake\neffect snow intensity still appears to be from roughly 3 AM to \n3 PM EST Christmas Day. Snowfall rates will likely reach 2\" per\nhour in the heart of the band, with some local/brief 3\" per \nhour rates possible since model soundings continue to indicate\nlow-level convergence along the major axis of the lake effect\nsnow banding will contribute to strong, maximized ascent in a\ncloudy DGZ about 1 km deep.\n\nA far as snow accumulations go, still expect a band of 8-14\" \nacross northern Erie and western Genesee Counties, but a narrow \nswath of 15-20\" is expected from near Buffalo Niagara International \nAirport to near Pembroke. Expect sharp gradients of storm-total \nsnowfall on both sides of the band, with snowfall amounts rapidly \ndecreasing with northward extent across southern Niagara County, and \nwith southern extent across the Buffalo Southtowns. The band will \nhave deep inland extent at times on Christmas Day, and should \nproduce localized 3-6\" amounts across western Monroe County.\n\nNorth-Central NY...\n\nLake effect snow (LES) will become organized late Christmas Eve\nevening and especially Christmas morning, and continue through \nChristmas evening before tapering off overnight. Expect a multi-band\nsetup much of the time, with an upstream moisture connection to\nLake Erie and upslope flow across the Tug Hill Plateau. A \nsecond LES band is likely to develop farther north, from near \nWatertown to Fort Drum. The northern band may drift south into \nthe northern Tug Hill Plateau Friday evening and add to the \nupslope enhancement of snow across the higher terrain.\n\nOverall, expect weaker intensity and lower snowfall rates across the \nNorth Country compared to the Lake Erie LES band. Peak intensity\nwill only reach 1-2\" per hour for snowfall rates, and these\nrates will likely be intermittent. Total snow accumulations are\nstill expected to reach 6-12\" across the Tug Hill Plateau, with\nlesser accumulations elsewhere, including 3-6\" along the \nWatertown to Fort Drum corridor.\n\nThe lake effect snow should persist through daybreak generally \neast-northeast of the lake. This lake-effect precip should then\nshift northward to the St. Lawrence Valley and vicinity by late\nafternoon as mean low-level flow backs toward south-\nsouthwesterly and then dissipate by early evening as lake-\ninduced CAPE wanes amidst the low-level WAA regime. As the \nlake effect precip shifts northward, the precip should remain \nsnow in the colder, higher terrain, but at lower elevations, \nsnow should mix with and then change to rain as temperatures and\nwet-bulb temperatures moderate at/near the surface.\n\n---- \n\nFinally,t will be quite windy Friday through Friday evening. \nPeak wind gusts may reach 50 mph in the LES areas northeast of \nthe lakes. The relatively mild surface temperatures and higher \ndensity snowpack will help to mitigate wind impacts somewhat, \nbut still expect some blowing and drifting snow especially in \nopen areas. Also, subtle shortwave disturbances embedded in \nW'erly flow at/near 700 mb may trigger isolated and periodic \nsnow showers outside the LES Christmas Eve night through \nChristmas Day night, but these snow showers are expected to \nproduce little or no snow accumulation.\n\n&&\n\n.AVIATION /12Z THURSDAY THROUGH MONDAY/...\nStrong 50-65 knot LLJ overhead at 925mb will continue to support \nLLWS and gusty winds across area terminals. The strongest winds \n(downslope) will 'likely' be found across North-Central New York, \nwhere KART/KGTB could see gusts of 45 to 55 knots. Elsewhere, expect \ngusts of 35 to 45 knots through early this morning. \n\nOtherwise...a 984mb low near Lake Superior will continue to \nstrengthen (~ 972mb) while tracking northward into Ontario Canada \ntoday. As it steams northward, it will send a strong cold into and \nacross western New York this morning, then exit North-Central New \nYork by early this afternoon. With the front...CAMs continue to \nsuggest the potential for some convection (thunder) or at least a \ndecent line of showers moving from west to east across the region. \nThis aforementioned line or convection may produce some localized \nstrong wind gusts as it moves through the region. With the passage \nof the front, we will then see VFR develop and a decrease in \ncoverage of showers. Even so...strong cold air advection behind the \nfront will continue to support breezy to windy conditions today. \nExpect winds to gust in the 30-40 knot range northeast of Lake Erie, \nand 20 to 30 knots elsewhere.\n\nAs colder air continues to deepen this evening-tonight lake effect \nsnow will begin to develop northeast of both lakes, and then become \nheavy by Friday morning. Expect localized restrictions within the \nthe heart of the lake effect bands with IFR to VLIFR conditions, \nespecially at KBUF, with some impacts at KART/KGTB. Outside of the \nlake effect snows terminals will mainly see VFR/MVFR, with \noccasional passing snow showers which may briefly bring lower \ncigs/vsbys. \n\nOutlook... \n\nFriday...Localized heavy lake effect snow northeast of the lakes \nwith LIFR/VLIFR in bands of snow. Significant impacts likely at \nKBUF, with some impacts at KROC and KART. VFR-MVFR outside of the \nmain lake effect areas. Gusty winds areawide, especially northeast \nof the lakes KBUF/KIAG and KART.\n\nSaturday...Lake effect snows end then mainly dry with VFR/MVFR CIGS.\n\nSunday...VFR/MVFR with a chance of rain/snow showers.\n\nMonday...VFR/MVFR with a chance of rain/snow showers, mainly in \nNorth-Central NY.\n\n&&\n\n.MARINE...\nSmall Craft Advisories and a Gale Warning remain in effect for\nour eastern Great Lakes waters.\n\nA potent low wobbles NNE'ward from the northwestern Great Lakes\ntoward Hudson Bay and strengthens further today, while allowing\na strong cold front to sweep E'ward across our eastern Great\nLakes waters between about daybreak and early afternoon. The\nfront's passage will cause SE'erly to S'erly winds around 20 to\n30 knots to veer to SW'erly and freshen to around 25 to 35 knots.\nWaves as large as 5 feet on Lake Erie and as large as 5 to 8 \nfeet on Lake America, ahead of the front, build to as large as \n12 feet on Lake Erie and as large as 15 feet on Lake America, \nbehind the front. SW'erly to W'erly winds as strong as 30 to \nabout 45 knots should affect both lakes tonight through Friday \nevening as the potent low drifts NE'ward to Hudson Bay, becomes\nnearly-stationary, and begins to weaken, albeit slowly, and \ninteracts with ridging building from the southeastern United \nStates. Waves as large as 10 to 15 feet should persist on both \nlakes, but occasional 18 footers are possible on Lake America.\n\nSW'erly to W'erly winds should ease gradually to around 10 to \n20 knots over the course of Saturday as the ridge exits E'ward \nand a trough begins to overspread the eastern Great Lakes from \nthe Upper Midwest. Waves should subside gradually to 6 feet or\nless by midnight Saturday night. Winds should become variable \nin direction and around 5 to 15 knots on Sunday as the trough\nlingers over our eastern Great Lakes waters. Waves subside\nfurther to 3 feet or less. On Monday, NW'erly winds around 10 to\n15 knots over Lake Erie and freshening to around 15 to 25 knots\nover Lake America are expected as the trough lingers over the \nlakes and within this trough, a potent low develops NE'ward from\nnear the Delmarva Peninsula to near the Gulf of Maine. Waves \nshould remain 3 feet or less on Lake Erie, but build to as large\nas 4 to 6 feet on Lake America.\n\n&&\n\n.TIDES/COASTAL FLOODING...\nExpect a rise of water at the"
+  "issued": "2026-12-24T18:43:00+00:00",
+  "text": "\n000\nFXUS61 KBUF 241843\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n143 PM EST Thu Dec 24 2026\n\n.WHAT HAS CHANGED...\nMinor changes made with this forecast update.\n\n&&\n\n.KEY MESSAGES...\n1) Periods of rain and gusty winds are exiting east across north \ncentral New York this afternoon, as a strong cold front is in the \nmidst of crossing the New York State.\n\n2) Locally heavy lake effect snow and gusty winds late Thursday \nnight through Christmas Day northeast of the lakes.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Periods of rain and gusty winds are exiting east \nacross north central New York this afternoon, as a strong cold front \nis in the midst of crossing the New York State.\n\nAs of 1PM, a strong gold front is in the midst of crossing across \nNew York state as being depicted not only by the line of rain \nshowers across north central New York but also the sharp gradient of \ntemperature. Where as of 1PM, the Rochester Airport is observing a \ntemperature in the 40s, where as east of Syracuse temperatures are \nin the upper 50s to low 60s. The cold front and associated narrow \nband of rain showers will continue to exit east, leaving Lewis \ncounty within the next few hours. In addition to the rain, breezy \nwinds persist this afternoon ahead of and behind the cold front. The \nstronger winds ahead of the front with gusts between 40 and 45 mph \nwill persist for the next few hours until the front exits the \nregion. Meanwhile, to the west, gusty southwest winds are developing \nand will continue tonight and into Christmas morning. The highest \ngusts will lie across the Niagara Frontier, where gusts will be in \nthe 35 to 45 mph range due to low-level lapse rates steepening \nwithin a cold air advection regime. \n\nKEY MESSAGE 2...Locally heavy lake effect snow and gusty winds late \nThursday night through Christmas Day northeast of the lakes.\n\nBefore turning our attention the locally heavy lake effect snow and \ngusty winds for tonight through Christmas day, a baroclinic wave of \nlow pressure, at the surface and aloft, will progress northward \nalong the advancing cold front tonight. This will result in an \nincrease in precipitation on the colder side of the boundary across \ncentral NY due to frontogenetical forcing for ascent strengthening \nand thusly result in a period of accumulating wet snow across \nCentral NY, with a dusting to up to an inch possible across central \nNY by daybreak Christmas day. \n\nCold air aloft will continue to deepen from west to east tonight, \nsupporting lake-induced equilibrium levels to briefly rise to around \n10k feet on Christmas Day. This being said however, lake-induced \nequilibrium levels and inversion heights will quickly drop Christmas \nnight. Overall, the synoptic and mesoscale setup supports a \nrelatively brief, yet potent lake response especially off Lake Erie, \nfocused on the Christmas holiday.\n\nWestern NY...\n\nInitial lake effect precip (wet snow, perhaps mixed with rain) \ndevelops this evening over the area north of Buffalo across the \nNorthtowns and Niagara County. During the first few hours of lake \neffect snow, air temperatures and wet-bulb temperatures at/near the \nsurface should be above 32F and allow for some melting. Overnight, \nthe precip band will will settle southward across the Northtowns and \ninto the heart of the Buffalo Metro area, intensifying as it moves \nsouth. In addition, precip type will easily become all snow by mid-\nevening.\n\nA band of heavy lake effect snow will continue to focus on the \nBuffalo Metro area east-northeastward into Genesee County and\nvicinity through much of Christmas Day as the band shifts \nsouthward slightly. During Christmas evening into the predawn \nhours of Saturday morning, the lake effect snow band will weaken\nrapidly as inversion heights/lake-induced equilibrium levels \nlower and warm advection begins ahead of a prominent shortwave \ntrough that will approach from the Upper Midwest and vicinity. \nSight backing of mean low-level flow should allow the band to \nshift back northward slightly, but still remain focused on metro\nBuffalo into Genesee County and vicinity. The lake effect snow\nshould end by daybreak as low-level WAA continues and as a\nresult, lake-induced CAPE wanes further. The peak time for lake\neffect snow intensity still appears to be from roughly 3 AM to \n3 PM EST Christmas Day. Snowfall rates will likely reach 2\" per\nhour in the heart of the band, with some local/brief 3\" per \nhour rates possible since model soundings continue to indicate\nlow-level convergence along the major axis of the lake effect\nsnow banding will contribute to strong, maximized ascent in a\ncloudy DGZ about 1 km deep.\n\nA far as snow accumulations go, still expect a band of 8-14\" \nacross northern Erie and western Genesee Counties, but a narrow \nswath of 15-20\" is expected from near Buffalo Niagara International \nAirport to near Pembroke. Expect sharp gradients of storm-total \nsnowfall on both sides of the band, with snowfall amounts rapidly \ndecreasing with northward extent across southern Niagara County, and \nwith southern extent across the Buffalo Southtowns. The band will \nhave deep inland extent at times on Christmas Day, and should \nproduce localized 3-6\" amounts across western Monroe County.\n\nNorth-Central NY...\n\nLake effect snow (LES) will become organized late this evening and \nespecially Christmas morning, where it will continue through \nChristmas evening before tapering off early Saturday. Expect a multi-\nband setup much of the time, with an upstream moisture connection to \nLake Erie and upslope flow across the Tug Hill Plateau. A second LES \nband is likely to develop farther north, from near Watertown to Fort \nDrum. The northern band may drift south into the northern Tug Hill \nPlateau Friday evening and add to the upslope enhancement of snow \nacross the higher terrain.\n\nOverall, expect weaker intensity and lower snowfall rates across the \nNorth Country compared to the Lake Erie LES band. Peak intensity\nwill only reach 1-2\" per hour for snowfall rates, and these\nrates will likely be intermittent. Total snow accumulations are\nstill expected to reach 6-12\" across the Tug Hill Plateau, with\nlesser accumulations elsewhere, including 3-6\" along the \nWatertown to Fort Drum corridor.\n\nThe lake effect snow should persist through daybreak generally \neast-northeast of the lake. This lake-effect precip should then\nshift northward to the St. Lawrence Valley and vicinity by late\nafternoon as mean low-level flow backs toward south-\nsouthwesterly and then dissipate by early evening as lake-\ninduced CAPE wanes amidst the low-level WAA regime. As the \nlake effect precip shifts northward, the precip should remain \nsnow in the colder, higher terrain, but at lower elevations, \nsnow should mix with and then change to rain as temperatures and\nwet-bulb temperatures moderate at/near the surface.\n\n---- \n\nFinally, it will be quite windy Christmas Day through Christmas \nevening. Peak wind gusts may reach 50 mph in the LES areas northeast \nof the lakes. The relatively mild surface temperatures and higher \ndensity snowpack will help to mitigate wind impacts somewhat, but \nstill expect some blowing and drifting snow especially in open \nareas. Also, subtle shortwave disturbances embedded in westerly flow \nat/near 700 mb may trigger isolated and periodic snow showers \noutside the LES tonight through Christmas Night, but these snow \nshowers are expected to produce little or no snow accumulation.\n\n&&\n\n.AVIATION /18Z THURSDAY THROUGH TUESDAY/...\nA strong cold front is in the midst of exiting the North Country \nthis afternoon, where it not only supporting a strong thermal \ngradient between Rochester to Oneida but also supporting a narrow \nband of rain. Meanwhile in the wake of the front, strong cold air \nadvection is supporting strong southwesterly winds this afternoon \nwith gusts between 30 to 40 knots northeast of Lake Erie and 20 to \n30 knots elsewhere. Overall, a mix of MVFR to IFR conditons can be \nfound across the region as of 18Z, with the lower flight conditions \ncorresponding to areas where rain/showers are present. \n\nCold air will continue to deepen through tonight, supporting lake \neffect snow to develop northeast of both lakes, before becoming \nheavy by Friday morning and persisting throughout the day. Expect \nlocalized restrictions within the the heart of the lake effect bands \nwith IFR to VLIFR conditions, especially at KBUF, with some impacts \nat KART/KGTB. Outside of the lake effect snows terminals will mainly \nsee VFR/MVFR, with occasional passing snow showers which may briefly \nbring lower cigs/vsbys.\n\nOutlook... \n\nFriday night...Localized heavy lake effect snow northeast of the \nlakes will first come to an end Friday night across WNY before \nending across the North Country Saturday morning. Expect improving \nconditions to MVFR/VFR as lake effect ends.\n\nSaturday...Lake effect snows end then mainly dry with VFR/MVFR CIGS.\n\nSunday...VFR/MVFR with a chance of rain/snow showers.\n\nMonday through Tuesday...VFR/MVFR with a chance of rain/snow \nshowers, mainly in North-Central NY.\n\n&&\n\n.MARINE...\nSmall Craft Advisories and a Gale Warning remain in effect for\nour eastern Great Lakes waters.\n\nA strong cold front is in the midst of exiting Lake America early \nthis afternoon. In the wake of the frontal passage, winds have \nshifted to the southwest and are freshening to between 25 to 35 \nknots. Waves will build to as large as 12 feet on Lake Erie and as \nlarge as 15 feet on Lake America this afternoon. Southwesterly to \nwesterly winds as strong as 30 to about 45 knots should affect both \nlakes tonight through Friday evening as the potent low drifts \nNE'ward to Hudson Bay, becomes nearly-stationary, and begins to \nweaken, albeit slowly, and interacts with ridging building from the \nsoutheastern United States. Waves as large as 10 to 15 feet should \npersist on both lakes, but occasional 18 footers are possible on \nLake America.\n\nSouthwesterly to westerly winds should ease gradually to around 10 \nto 20 knots over the course of Saturday as the ridge exits eastward \nand a trough begins to overspread the eastern Great Lakes from the \nUpper Midwest. Waves should subside gradually to 6 feet or less by \nmidnight Saturday night. Winds should become variable in direction \nand around 5 to 15 knots on Sunday as the trough lingers over our \neastern Great Lakes waters. Waves subside further to 3 feet or less. \nOn Monday, NW'erly winds around 10 to 15 knots over Lake Erie and \nfreshening to around 15 to 25 knots over Lake America are expected \nas the trough lingers over the lakes and within this trough, a \npotent low develops northeastward from near the Delmarva Peninsula \nto near the Gulf of Maine. Waves should remain 3 feet or less on \nLake Erie, but build to as large as 4 to 6 feet on Lake America.\n\n&&\n\n.TIDES/COASTAL FLOODING...\nExpect a second rise on Lake Erie to arrive Christmas Day as \nsouthwesterly gales increase. The water level will again \napproach or exceed the 6 foot above low water datum advisory \nthreshold.\n\nThe chance of reaching the 8 foot warning threshold is very low\nwith this setup, so any impacts will be very minor.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...Winter Weather Advisory from 7 PM this evening to 7 AM EST \n     Saturday for NYZ001>003.\n     Lake Effect Snow Warning from 10 PM this evening to 7 AM EST \n     Saturday for NYZ006>008.\n     Lakeshore Flood Advisory until 7 AM EST Saturday for NYZ010-\n     085.\n     Lake Effect Snow Warning from 7 PM this evening to 7 AM EST \n     Saturday for NYZ010>012-085.\nMARINE...Small Craft Advisory until 7 PM EST Saturday for LEZ020.\n         Gale Warning until 7 AM EST Saturday for LEZ040-041.\n         Small Craft Advisory until 7 PM EST Saturday for \n         LOZ030.\n         Gale Warning until 7 AM EST Saturday for LOZ042-062.\n         Small Craft Advisory until 1 AM EST Friday for LOZ043>045.\n         Gale Warning from 1 AM Friday to 7 AM EST Saturday for \n         LOZ043>045-063>065.\n\n&&\n\n$$\n\nDISCUSSION...EAL/Jaszka\nAVIATION...EAL\nMARINE...EAL/Jaszka\nTIDES/COASTAL FLOODING...Hitchcock\n"
  }
 }
