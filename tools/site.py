@@ -481,14 +481,14 @@ function alerts(){var box=document.querySelector('.livealert');if(!box||!window.
 function storm(){var T=document.querySelector('.stormtab');if(!T||!window.fetch||!window.Promise)return;
  var now=Date.now(),rows=[].slice.call(T.querySelectorAll('tr[data-grid]')),newest=0;
  function show(x){return x<.05?'0':x<.75?'<1':String(Math.floor(x+.5))}
- function shade(x){return x<.05?'#ffffff':x<.75?'#e3eef6':x<1.75?'#bcd7ea':x<3?'#7fb0d2':'#2f6f9f'}
+ function shade(x){return x<.05?'#ffffff':x<.75?'#e3eef6':x<1.5?'#bcd7ea':x<3.5?'#7fb0d2':'#2f6f9f'}
  function dur(s){var m=/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(s);return((+(m[1]||0))*24+(+(m[2]||0)))*3600000}
  Promise.all(rows.map(function(r){var u=r.getAttribute('data-grid');if(!/^https:\/\/api\.weather\.gov\//.test(u))return null;
   return fetch(u,{headers:{Accept:'application/geo+json'}}).then(function(x){return x.ok?x.json():null}).then(function(j){
    var V=j&&j.properties&&j.properties.snowfallAmount&&j.properties.snowfallAmount.values;if(!V||!V.length)return false;
    var tot=0;[].forEach.call(r.querySelectorAll('.sc'),function(c){var a=+c.getAttribute('data-a'),b=+c.getAttribute('data-b'),v=+c.getAttribute('data-v');
     if(a>now){v=0;V.forEach(function(q){var p=q.validTime.split('/'),s=Date.parse(p[0]),L=dur(p[1]),o=Math.min(s+L,b)-Math.max(s,a);if(o>0&&q.value)v+=q.value*o/L});v/=25.4;
-     c.setAttribute('data-v',v.toFixed(2));c.textContent=show(v);c.style.background=shade(v);c.style.color=v>=3?'#fff':'#1c2128'}
+     c.setAttribute('data-v',v.toFixed(2));c.textContent=show(v);c.style.background=shade(v);c.style.color=v>=3.5?'#fff':'#1c2128'}
     if(b<=now)c.style.opacity='.45';tot+=v});
    r.querySelector('.st').textContent=show(tot)+'"';var t=Date.parse(j.properties.updateTime);if(t>newest)newest=t;return true}).catch(function(){return false})})).then(function(R){
   if(R.every(function(x){return x===true})&&newest){var e=document.querySelector('.ststamp');if(e)e.textContent='National Weather Service forecast as of '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date(newest)).replace('AM','a.m.').replace('PM','p.m.')+' '+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long'}).format(new Date(newest))+'.'}})}

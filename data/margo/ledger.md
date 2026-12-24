@@ -195,3 +195,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Call-out: Gregg — Christmas Eve dinner starts A) by 5 B) about 6 C) whenever Tommy's fish is done (poll=callout-2026-12-23).
 - New poll: Christmas shopping status.
 - Desk ran: AI audits of science papers (Margo: let the robots dig, check by hand).
+
+## No. 183 · Thu Dec 24 (storm update lead)
+- Kaylani · Ask Margo: "Love your hat Margo!" Margo: "That's not a question… Tell no one I said thank you."
+- Gregg answered (tap, Dec 23): dinner starts whenever Tommy's fish is done. Margo: "a hostage situation."
+- Shopping poll: done not wrapped (Ariel, Leah, Tommy); done and wrapped (Kaylani); gift cards (Gregg).
+- Call-out: Claire — bringing to Dunkirk: A dessert, B a side, C just herself (poll=callout-2026-12-24).
+- New poll: how much snow in North Tonawanda by Saturday morning; results Saturday.
+- Margo's calls, on the record: home from Dunkirk by midnight; don't cross Buffalo Christmas Day.

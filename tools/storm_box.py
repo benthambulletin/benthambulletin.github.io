@@ -29,8 +29,8 @@ def show(x):
     if x < 0.75: return '&lt;1'
     return str(int(x + 0.5))
 def shade(x):
-    return '#ffffff' if x < .05 else '#e3eef6' if x < .75 else '#bcd7ea' if x < 1.75 else '#7fb0d2' if x < 3 else '#2f6f9f'
-def ink(x): return '#ffffff' if x >= 3 else '#1c2128'
+    return '#ffffff' if x < .05 else '#e3eef6' if x < .75 else '#bcd7ea' if x < 1.5 else '#7fb0d2' if x < 3.5 else '#2f6f9f'
+def ink(x): return '#ffffff' if x >= 3.5 else '#1c2128'
 def _h(d):
     d = d.astimezone(NY); return f"{(d.hour % 12) or 12} {'a.m.' if d.hour < 12 else 'p.m.'}"
 def _day(d): return d.astimezone(NY).strftime('%a')
@@ -57,7 +57,7 @@ def table(st, start_iso, n, scale=1.0):
 def storm_table(st, start_iso, n=5):
     return ('<div class="stormbox">' + table(st, start_iso, n) +
             f'<div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4"><span class="ststamp">National Weather Service forecast as of {stamp(st)}.</span> '
-            'These numbers refresh on your phone all day; they&rsquo;re rounded, so rows may not add up exactly. The band is narrow: a shift of a few miles changes everything.</div></div>')
+            'These numbers refresh on your phone all day; they&rsquo;re rounded, so rows may not add up exactly. The band is narrow: a shift of a few miles changes a town&rsquo;s number a lot.</div></div>')
 
 def text_image(st, start_iso, n, title, facts, out_jpg, foot=()):
     from playwright.sync_api import sync_playwright
