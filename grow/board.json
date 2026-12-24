@@ -164,25 +164,17 @@
   }
  },
  "events": {
-  "e45": {
-   "date": "2026-12-31",
-   "detail": "Do this the day the dried harvest comes down, before the seedlings go in. Center the board over the bed, level it, then take the same nine PPFD readings at 16, 18 and 20 inches. Keep the height that gives the edges of the 3×3 the most light without the center passing 1,400.",
-   "done": false,
-   "tent": "4x4",
-   "title": "Center and level the light, then re-measure the empty tent",
-   "plain": "The Hive’s light gets re-aimed and measured"
-  },
   "e46": {
    "date": "2027-01-01",
-   "detail": "Frame built Dec 12. Before it goes in: dowels trimmed to 40 inches, a screw eye in each corner block, wood sealed. Hang it from the top bars by the four corners, a rope from each corner down and out, 10–12 inches above the soil. Both plants train into it; anything that cannot reach it comes off at the flip.",
+   "detail": "Plant the tall seedling deep.\nHang the grid from the top bars by its four corners, over the middle 3×3 feet, 10–12 inches above the soil. Tie each corner down and out.\nBefore it goes in: dowels at 40 inches, a screw eye in each corner, wood sealed.",
    "done": false,
    "tent": "4x4",
-   "title": "Hang the dowel grid over the middle 3×3 feet",
-   "plain": "A support grid goes up in the Hive for the next run"
+   "title": "Plant both Stardawg and hang the grid",
+   "plain": "Two Stardawg go into the Hive under a support grid"
   },
   "e47": {
    "date": "2026-12-27",
-   "detail": "Set the timer to 12 on and 12 off. Two weeks after planting, not four: this plant went in tall, and it will about double in the stretch. Strip the weak shoots off the lower stem the same day.",
+   "detail": "Timer to 12 on, 12 off. Strip the weak shoots off the lower stem the same day.",
    "done": false,
    "tent": "aci632",
    "title": "Flip the Loft to 12 hours",
@@ -190,23 +182,15 @@
   },
   "e50": {
    "date": "2026-12-31",
-   "detail": "The day the dried harvest comes down. Cut the old stalks flush. Wipe the bed frame with alcohol, into the joints and screw holes, then the poles and corners. Then the soil: break the dry crust up with your fingers, do not till. Wet the whole surface slowly until the top two inches are damp, top-dress, and cover it with an inch or two of mulch so it stays damp. The worms are already in the bed.",
+   "detail": "1. Weigh the harvest into jars.\n2. Cut the old stalks flush with the soil.\n3. Wipe the bed frame, poles and corners with alcohol, into the joints and screw holes.\n4. Break up the dry crust with your fingers. Do not till: the worms are in there.\n5. Wet the surface slowly until the top two inches are damp. Top-dress, then an inch or two of mulch.\n6. Center and level the light. Take the nine PPFD readings at 16, 18 and 20 inches. Keep the height that lights the 3×3 edges best with the center under 1,400.\n7. Turn the basement dehumidifier down about 5 points, and leave it there for the run.",
    "done": false,
    "tent": "4x4",
-   "title": "Reset the Hive before the seedlings go in",
-   "plain": "The Hive gets cleaned and reset for its next plants"
-  },
-  "e56": {
-   "date": "2026-12-31",
-   "detail": "Once the dried harvest is down, not before: the dry wants about 60%. At night the Hive runs within about 2 points of the basement air, so a drier basement is what gets the next run's nights under 60%. Leave it at the new setting for the run.",
-   "done": false,
-   "tent": "4x4",
-   "title": "Turn the dehumidifier down about 5 points",
-   "plain": "The basement dehumidifier gets turned down a notch"
+   "title": "Jar the harvest and reset the Hive",
+   "plain": "The harvest goes into jars and the Hive gets reset"
   },
   "e60": {
    "date": "2026-12-30",
-   "detail": "Set the timer to 13 on and 11 off, not 12 and 12. This is the 13-hour flowering day test. Two weeks after planting: the tent is short, and the plant will about double in the stretch.",
+   "detail": "Timer to 13 on, 11 off, not 12 and 12. This is the 13-hour test.",
    "done": false,
    "tent": "2x3",
    "title": "Flip the Den to 13 hours",
@@ -222,7 +206,7 @@
   },
   "e64": {
    "date": "2026-12-26",
-   "detail": "The flip is tomorrow. Any cuttings come off today, from the tops, and go in the dome.",
+   "detail": "From the tops, into the dome. The flip is tomorrow.",
    "done": false,
    "tent": "aci632",
    "title": "Take cuts from the Moonrocks before the flip",
@@ -231,7 +215,7 @@
   },
   "e65": {
    "date": "2026-12-29",
-   "detail": "The flip is tomorrow. Any cuttings come off today and go in the dome. The plant is young, so there may be only one or two worth taking.",
+   "detail": "Into the dome. The plant is young, so there may be only one or two worth taking. The flip is tomorrow.",
    "done": false,
    "tent": "2x3",
    "title": "Take cuts from the Girl Scout Cookies before the flip",
@@ -240,7 +224,7 @@
   },
   "e66": {
    "date": "2027-01-22",
-   "detail": "The flip is tomorrow. Any cuttings come off today, from the tops, and go in the dome.",
+   "detail": "From the tops, into the dome. The flip is tomorrow.",
    "done": false,
    "tent": "4x4",
    "title": "Take cuts from the Stardawg before the flip",
@@ -581,7 +565,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-23f"
+  "build": "2026-12-23g"
  },
  "strains": {
   "kushberry-moonrocks": {
@@ -595,9 +579,8 @@
    "terps": "Myrcene, caryophyllene, pinene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "A regular here: it has run six times, most of them before these records begin in spring 2026. The latest went to flower in the Hive, the 4×4 tent, on Sep 27, 2026 and was cut on Dec 17, day 81. The full run has the story.",
-    "One more is growing behind it, planted in the Loft on Dec 13.",
-    "Each run gets a number. Jars from runs 3.0, 4.0 and 5.0 are on the shelf."
+    "A regular here: six runs so far, most of them before these records begin in spring 2026.",
+    "Each run gets a number. The jars on the shelf are from 3.0, 4.0 and 5.0."
    ],
    "bank": "MSNL"
   },
@@ -612,10 +595,9 @@
    "terps": "Caryophyllene, myrcene, limonene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "The house strain. It has been grown here longer than anything else. It has a slot in every rotation, and nothing gets tested on it.",
-    "Spring 2026: one plant alone in the Hive (4×4) gave 387 g dry. That was the most weight of the round and the least per square foot, because one plant could not fill the tent and the light is weak at its edges.",
-    "Fall 2026: one plant in a fabric pot in the old 3×3. Dense, frosty colas, and the healthiest-looking of the three tents in late September. It was not weighed.",
-    "Next: two seedlings, up on Dec 17, go into the Hive around the new year, under the dowel grid over the middle three feet."
+    "The house strain, and the one grown here longest. It has a slot in every rotation, and nothing gets tested on it.",
+    "In spring, one plant could not fill the Hive, and the light is weak at the edges. So the next run is two plants, kept to the middle three feet.",
+    "In fall it had dense, frosty colas and was the healthiest-looking plant in the garden in late September."
    ],
    "bank": "MSNL"
   },
@@ -630,9 +612,7 @@
    "terps": "Caryophyllene, myrcene, limonene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "It has not flowered here yet.",
-    "One plant went into the Den, a 2×3 tent, on Dec 16. It flowers from Dec 30, on a 13-hour day.",
-    "It runs the garden's one experiment: a 13-hour flowering day against the usual 12. The number to beat is 40.0 g per square foot, set in that tent in spring 2026."
+    "It has not flowered here yet. The first one flowers from Dec 30, on a 13-hour day against the usual 12."
    ],
    "bank": "MSNL"
   },
@@ -647,10 +627,7 @@
    "terps": "Caryophyllene, myrcene, limonene",
    "src": "From MSNL's listing for GG4, read Dec 15, 2026.",
    "here": [
-    "Fall 2026: one plant in the Den.",
-    "It stretched tall for a 63-inch tent. The tops were tied down and spread during the stretch, which kept them off the light and left a wide, even canopy.",
-    "Jarred on Dec 5, 2026. At its best from about Jan 2.",
-    "It was not weighed."
+    "It stretched tall for a 63-inch tent. The tops were tied down and spread during the stretch, which kept them off the light and left a wide, even canopy."
    ],
    "bank": "MSNL"
   },
@@ -666,8 +643,7 @@
    "terps": "Myrcene, caryophyllene, limonene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "Spring 2026: one plant in the old 3×3 gave 350 g dry, 38.9 g per square foot.",
-    "It nearly matched the Hive's weight that round in a tent a little over half the size."
+    "One plant in the old 3×3, the only run on record."
    ]
   },
   "pineapple-express": {
@@ -682,7 +658,6 @@
    "terps": "Myrcene, caryophyllene, pinene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "Spring 2026: one plant in the Den gave 200 g dry, 40.0 g per square foot. That is still the most per square foot of any run here.",
     "It was cut early, so it never had a full finish."
    ]
   },
