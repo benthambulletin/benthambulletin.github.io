@@ -239,13 +239,22 @@
    "plain": "Cuttings come off the Hive plants before they flower"
   },
   "e67": {
-   "date": "2027-01-14",
-   "detail": "Two PPFD readings: one at the tops, one at the lowest buds. Send both numbers. Under a fifth of the top means the under-canopy light test is on.",
+   "date": "2027-01-17",
+   "detail": "Two PPFD readings first: one at the tops, one at the lowest buds. Send both.\nThen two IONBEAM bars under the right half, facing up, below the lowest buds. Brightness 5 of 10.\nPlug them into the same timer as the main light. They must be dark when it is.",
    "done": false,
    "tent": "aci632",
-   "title": "Meter the light under the Moonrocks",
-   "short": "Meter",
-   "plain": "A light reading under the Loft plant decides the next test"
+   "title": "Light bars under the Moonrocks",
+   "short": "Bars",
+   "plain": "Light bars go under half of the Loft plant, to see if the shaded buds bulk up"
+  },
+  "e68": {
+   "date": "2027-02-21",
+   "detail": "Unplug them. The last two weeks run on the main light only.",
+   "done": false,
+   "tent": "aci632",
+   "title": "Under-canopy bars off",
+   "short": "Bars off",
+   "plain": "The light bars under the Loft plant come off"
   }
  },
  "plants": {
@@ -593,11 +602,11 @@
       {
        "name": "Lights under the canopy",
        "short": "The Loft. Do the shaded buds bulk up?",
-       "big": "Jan 14",
+       "big": "Jan 17",
        "added": "2026-12-24",
        "more": [
-        "The lab test used about 35 watts of light for every square meter of plants. The Loft needs only about 20 watts to match that. A small waterproof kit does it, about $50. The $100 and $200 bars are built for bigger rooms.",
-        "The kit goes under one half of the plant. The other half gets nothing. Same plant, same soil, same day, so the two halves can be compared fairly."
+        "The lab test used about 35 watts of light for every square meter of plants. Two short AC Infinity IONBEAM S16 bars at half brightness match that under half of the Loft. They were already here, waterproof and unused, so this costs nothing.",
+        "They go under one half of the plant. The other half gets nothing. Same plant, same soil, same day, so the two halves can be compared fairly."
        ],
        "steps": [
         [
@@ -605,12 +614,8 @@
          "Flip. Clean up the lower stem the same on both sides."
         ],
         [
-         "2027-01-14",
-         "Meter the light at the top and at the lower buds. If the lower buds get less than a fifth of the top, it goes ahead. If they get more, there is nothing to fix and nothing to buy."
-        ],
-        [
-         "2027-01-20",
-         "Two bars under the right half, on the same timer."
+         "2027-01-17",
+         "Stretch is over. Meter the light at the tops and at the lowest buds, then two bars go under the right half, facing up, on the same timer as the main light."
         ],
         [
          "2027-02-21",
@@ -618,10 +623,10 @@
         ],
         [
          "2027-03-07",
-         "Harvest. Weigh the lower buds in two piles, left and right."
+         "Harvest window opens. Weigh the lower buds in two piles, left and right."
         ]
        ],
-       "fit": "If the lit side’s lower buds weigh at least 20% more, the same kit moves to the Hive, where it is enough for the middle three feet. If not, the idea is done here. One plant is a strong hint, not proof.",
+       "fit": "If the lit side’s lower buds weigh at least 20% more, all four bars move to the Hive, where they are enough for the middle three feet. If not, the idea is done here. One plant is a strong hint, not proof.",
        "src": "Garrido and others, Plants, 2025."
       },
       {
