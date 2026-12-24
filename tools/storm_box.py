@@ -57,18 +57,19 @@ def table(st, start_iso, n, scale=1.0):
 def storm_table(st, start_iso, n=5):
     return ('<div class="stormbox">' + table(st, start_iso, n) +
             f'<div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4"><span class="ststamp">National Weather Service forecast as of {stamp(st)}.</span> '
-            'These numbers refresh on your phone all day. A band can miss you by a few miles, so treat them as the middle of the range.</div></div>')
+            'These numbers refresh on your phone all day; they&rsquo;re rounded, so rows may not add up exactly. The band is narrow: a shift of a few miles changes everything.</div></div>')
 
-def text_image(st, start_iso, n, title, facts, out_jpg):
+def text_image(st, start_iso, n, title, facts, out_jpg, foot=()):
     from playwright.sync_api import sync_playwright
     from PIL import Image
     fx = ''.join(f'<div style="flex:1;border-top:5px solid #8f1d2c;padding-top:10px"><div style="font:800 19px Archivo,Arial;letter-spacing:.06em;color:#1f4d3a">{k}</div><div style="font:700 31px/1.15 \'Playfair Display\',Georgia,serif;margin-top:5px">{v}</div></div>' for k, v in facts)
+    ft = ''.join(f'<div style="font-size:28px;line-height:1.3;margin-top:14px"><b>{k}</b> {v}</div>' for k, v in foot)
     h = f'''<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Lora:ital@0;1&family=Playfair+Display:wght@700;900&display=swap">
 <body style="margin:0;width:1080px;height:1080px;box-sizing:border-box;padding:44px 46px;background:#f4f2ec;color:#1c2128;font-family:Lora,Georgia,serif;overflow:hidden">
 <div style="font:800 21px Archivo,Arial;letter-spacing:.1em;color:#1f4d3a">THE BENTHAM BULLETIN</div>
 <div style="font:900 74px/1.05 'Playfair Display',Georgia,serif;margin:8px 0 26px">{title}</div>
 <div style="display:flex;gap:24px;margin-bottom:24px">{fx}</div>{table(st, start_iso, n, 2.05)}
-<div style="font:italic 23px/1.4 Lora,Georgia,serif;color:#4c5661;margin-top:16px">National Weather Service forecast as of {stamp(st)}. Buffalo is on there because everyone drives through it. Open the paper for the latest.</div></body>'''
+<div style="font:italic 23px/1.4 Lora,Georgia,serif;color:#4c5661;margin-top:16px">National Weather Service forecast as of {stamp(st)}. Buffalo is on there because everyone drives through it. Rounded, so rows may not add up exactly.</div>{ft}</body>'''
     tmp = out_jpg.rsplit('.', 1)[0] + '.png'
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page(viewport={'width': 1080, 'height': 1080}); g.set_content(h); g.wait_for_timeout(900)
