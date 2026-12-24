@@ -22,7 +22,7 @@ A={p:[amount(st['places'][p]['snow_mm'],a,b) for a,b in BL] for p in ORDER}
 TOT={p:int(sum(A[p])+.5) for p in ORDER}
 print({p:([round(x,1) for x in A[p]],TOT[p]) for p in ORDER}, stamp(st))
 # the prose below was written to these numbers; fail loudly if the forecast moves
-assert (TOT['Buffalo'],TOT['North Tonawanda'],TOT['Orchard Park'],TOT['Dunkirk'],TOT['Scottsville'])==(18,6,10,2,3), 'numbers moved: rewrite the lead'
+assert (TOT['Buffalo'],TOT['North Tonawanda'],TOT['Orchard Park'],TOT['Dunkirk'],TOT['Scottsville'])==(13,5,8,1,1), 'numbers moved: rewrite the lead'
 CAP='The Grinch on TV, the elf in the tree, and the two best seats in the house.'
 pre=R(pre,'No. 182','No. 183')
 pre=R(pre,'Wednesday &middot; December 23 &middot; 2026','Thursday &middot; December 24 &middot; 2026')
@@ -36,18 +36,18 @@ D='2026-12-24'
 CO='https://tally.so/r/gbGYaN?poll=callout-2026-12-24'
 def row(k,v): return f'<div style="display:flex;gap:.7rem;padding:.4rem 0;border-top:1px solid var(--rule,#c5ccd3)"><div style="flex:0 0 5.2rem;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8f1d2c;padding-top:.15rem">{k}</div><div style="flex:1">{v}</div></div>'
 facts='<div style="margin:.6rem 0 .5rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Starts','After 7 tonight, around North Tonawanda first.')+row('Worst','Buffalo, 3 a.m. to 3 p.m. Christmas Day.')+row('Over','Before daybreak Saturday.')+'</div>'
-drives='<div style="margin:.9rem 0 .6rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Today, to Dunkirk','<b>Go after 1.</b> The storms are done by then (after 2 from Scottsville). Take the Thruway, not Route 5; the lake can wash over it at Athol Springs.')+row('Tonight, home','<b>Be in by midnight.</b> Dunkirk gets barely any snow. It&rsquo;s the last few miles to North Tonawanda that get slick, and after 1 a.m. it really comes down.')+row('Christmas, to Orchard Park','<b>Don&rsquo;t cross Buffalo, either way.</b> It gets about 11 inches between 7 and 7, with gusts to 52. From Scottsville, the band sits across the Thruway at Pembroke too. Go to Orchard Park tonight and stay until Saturday, or have dinner Saturday, when it&rsquo;s 42 and partly sunny.')+'</div>'
-mapimg='<a href="https://www.weather.gov/buf/"><img src="https://www.weather.gov/wwamap/png/buf.png" onerror="this.onerror=null;this.src=\'/data/storm/nws-alerts.png\'" alt="National Weather Service map of western New York warnings and advisories" style="width:100%;display:block;margin:.8rem 0 .25rem;border:1px solid var(--rule,#c5ccd3)"></a><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">Teal is the heavy snow warning, purple the lighter snow advisory. Orange is this morning&rsquo;s thunderstorms. Image: National Weather Service.</div>'
+drives='<div style="margin:.9rem 0 .6rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Today, to Dunkirk','<b>Go whenever you&rsquo;re ready.</b> The storms are gone; from Scottsville, maybe a passing shower. Take the Thruway, not Route 5; the lake can wash over it at Athol Springs.')+row('Tonight, home','<b>Be in by midnight. Earlier is better.</b> No snow to speak of in Dunkirk. North Tonawanda has about 2 inches down by 1 a.m. and 2 more by 7. Headed for Scottsville, the Thruway past Buffalo gets under an inch by 1 a.m., then it gets worse.')+row('Christmas, to Orchard Park','<b>Don&rsquo;t cross Buffalo, either way.</b> It gets about 9 inches from 7 a.m. to 7 p.m., with gusts to 52. From Scottsville, the band sits across the Thruway at Pembroke. Go to Orchard Park tonight and stay until Saturday, or have dinner Saturday, when it&rsquo;s 42 and partly sunny.')+'</div>'
+mapimg='<a href="https://www.weather.gov/buf/"><img src="https://www.weather.gov/wwamap/png/buf.png" onerror="this.onerror=null;this.src=\'/data/storm/nws-alerts.png\'" alt="National Weather Service map of western New York warnings and advisories" style="width:100%;display:block;margin:.8rem 0 .25rem;border:1px solid var(--rule,#c5ccd3)"></a><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">Teal is the heavy snow warning, purple the lighter snow advisory. Image: National Weather Service.</div>'
 lead=f"""<h2 class="sec">The National Wire</h2>
-<div class="wire lead"><div><span class="kick">The Lead &middot; Margo</span><h3>Update: Buffalo Gets the Worst of It</h3>
+<div class="wire lead"><div><span class="kick">The Lead &middot; Margo &middot; Updated 1:30 p.m.</span><h3>Update: Buffalo Gets the Worst of It</h3>
 <p>The snow comes tonight. The most of it lands on Buffalo on Christmas Day, right between most of you and Orchard Park.</p>
 {facts}
 {storm_table(st,T0)}
 {drives}
-<p>If the band parks on them, Orchard Park could see 18 inches and North Tonawanda a foot. Yesterday I gave you Orchard Park&rsquo;s number and left out Buffalo&rsquo;s. Buffalo&rsquo;s is the one that matters.</p>
-<p>I told this town to get the f&#8209;&#8209;&#8209; off the roads in 1985 and it cost me my job. I&rsquo;d do it again tomorrow. Merry Christmas.</p></div></div>
+<p>This morning I told you 18 inches for Buffalo. The Weather Service has cut it to 13 and trimmed everybody else. The warning still allows 15 to 20 in a few spots, likeliest from Buffalo to Pembroke.</p>
+<p>I told this town to get the f&#8209;&#8209;&#8209; off the roads in 1985 and it cost me my job. I&rsquo;d do it again. Merry Christmas.</p></div></div>
 """
-news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"><div><span class="num">2</span><h3>A Two-Day Christmas Truce in Ukraine</h3><p>A 48-hour Christmas ceasefire between Ukraine and Russia began Wednesday night and appeared to be holding, the BBC reports, after Russian strikes that killed at least 17 people, CBS News says. Russia has already accused Ukraine of breaking it, a claim CBS says could not be verified. Two more are planned, one over New Year&rsquo;s and one for Orthodox Christmas.</p></div></div>
+news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"><div><span class="num">2</span><h3>A Two-Day Christmas Truce in Ukraine</h3><p>A 48-hour Christmas ceasefire between Ukraine and Russia began Wednesday night, hours after Russian strikes that killed at least 17 people, CBS News says. Each side accused the other today of breaking it, but both leaders say it is largely holding, the BBC reports. Two more are planned, one over New Year&rsquo;s and one for Orthodox Christmas.</p></div></div>
 <div class="wire"><div><span class="num">3</span><h3>U.S. and China Put Off the Tariff Fight Again</h3><p>The two countries extended their trade truce by six months, to July 10, NPR reports; it had been due to run out Jan. 10. The deal keeps tariffs, the taxes on imports, low and eases China&rsquo;s limits on rare earths, the metals that go into things like electric cars.</p></div></div>
 <div class="wire"><div><span class="num">4</span><h3>Forgot Something? Go Before 6</h3><p>Most stores are open today with short hours: Walmart and Wegmans until 6 p.m. and Target until 8, CBS News reports. Costco is open too, but check the hours with your own store before you drive.</p></div></div>
 <h2 class="sec">The Home Wire</h2>
@@ -57,14 +57,14 @@ news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"
 <h2 class="sec">The Marquee</h2>
 <div class="wire"><div><span class="num">8</span><h3>The Kid From &lsquo;Elf&rsquo; Is a Doctor Now</h3><p>Daniel Tay, who played Will Ferrell&rsquo;s little brother Michael in &ldquo;Elf&rdquo; 23 years ago, is 35 and started this summer as a psychiatry resident at Northwell Health, Us Weekly reports. Andy Richter couldn&rsquo;t find him for a new book about the making of the movie, E! News reports.</p></div></div>
 <div class="wire"><div><span class="num">9</span><h3>&lsquo;Emily in Paris&rsquo; Says Au Revoir</h3><p>The last 10 episodes land on Netflix today, ending the show after six seasons, E! News reports. We won&rsquo;t tell you who she picks.</p></div></div>
-<div class="wire"><div><span class="num">10</span><h3>Jake Paul Fights on Christmas Eve</h3><p>Jake Paul comes back from a year-long injury layoff tonight against MMA fighter C&eacute;dric Doumb&eacute;, eight rounds in Dubai, The Hollywood Reporter says. The main event is expected around 5 p.m. our time, and it&rsquo;s $49.99 on DAZN.</p></div></div>
+<div class="wire"><div><span class="num">10</span><h3>Jake Paul Fights on Christmas Eve</h3><p>Jake Paul comes back from a year-long injury layoff today against MMA fighter C&eacute;dric Doumb&eacute;, eight rounds in Dubai, The Hollywood Reporter says. The card starts at 2 p.m. our time, with the main event late this afternoon, and it&rsquo;s $49.99 on DAZN.</p></div></div>
 """
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Yesterday&rsquo;s vote, Christmas shopping:</b> done but not wrapped, 3 (Ariel, Leah, Tommy); done and wrapped, 1 (Kaylani); gift cards save lives, 1 (Gregg).</p>
 <p style="font-size:.9rem;font-style:italic;margin:.1rem 0 .7rem">Margo: Three of you have tonight and a roll of tape. Kaylani&rsquo;s done and wrapped, because of course she is.</p>
 <p style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;margin:.2rem 0 .4rem">Call it: how much snow in North Tonawanda by Saturday morning?</p>
 <p style="margin:.2rem 0"><b>A</b> &nbsp;Under 4 inches<br><b>B</b> &nbsp;4 to 8<br><b>C</b> &nbsp;8 to 12<br><b>D</b> &nbsp;More than a foot</p>
-<p style="font-size:.9rem;margin:.3rem 0">The Weather Service says about 6. We&rsquo;ll print who was right as soon as the gauge reports, them included.</p>
+<p style="font-size:.9rem;margin:.3rem 0">The Weather Service says about 5. We&rsquo;ll print who was right as soon as the gauge reports, them included.</p>
 <div class="tally-live" data-title="Today&rsquo;s Poll" data-src="https://tally.so/embed/gbGYaN?poll={D}&amp;{EMB}"><div class="tally-fallback"><a href="https://tally.so/r/gbGYaN?poll={D}">Vote &rarr;</a></div></div>
 """
 ask=f"""<h2 class="sec">Ask Margo</h2>
@@ -81,19 +81,20 @@ grid="""<h2 class="sec">The Gridiron</h2>
 news=news+poll+ask+grid
 hourly=f['towns']['North Tonawanda']['hourly']
 crv=curve(hourly,7*60+44,16*60+45)
-erie=erie_block(json.load(open(S+'data/climate.json')),45,'Wednesday')
-alerts="""<div class="alert"><b>7 tonight to 7 a.m. Saturday:</b> Lake Effect Snow Warning for Orchard Park and the rest of Erie County; Winter Weather Advisory for North Tonawanda and Scottsville. <b>Now to 7 a.m. Saturday:</b> minor flooding on the Erie County lakeshore. <b>Until 10 this morning:</b> Wind Advisory for Dunkirk and Orchard Park.</div>
+erie=erie_block(json.load(open(S+'data/climate.json')),45,'Thursday')
+erie=R(erie,'Lake Erie this morning','Lake Erie at 1 p.m.')+'<div class="line"><span class="lbl t">The lake</span> That&rsquo;s more than six feet of tilt, end to end.</div>'
+alerts="""<div class="alert"><b>7 tonight to 7 a.m. Saturday:</b> Lake Effect Snow Warning for Orchard Park and the rest of Erie County; Winter Weather Advisory for North Tonawanda and Scottsville. <b>Now to 7 a.m. Saturday:</b> minor flooding on the Erie County lakeshore.</div>
 """
 notes=('Dry after about 11 a.m.; go after 1','At home: about 1" by 1 a.m., the rest after','On the way, Buffalo: about 11" from 7 to 7','On the way, Buffalo: easing, about 16" already down')
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """ + alerts + BYLINE + f"""
-<p class="wlede">Sixty-three before dawn, three short of Buffalo&rsquo;s record for Christmas Eve, and it&rsquo;s all downhill from there: storms by breakfast, 37 by afternoon, snow after dark. Claire, you&rsquo;re one tap from ending a long silence. Tonight in Dunkirk you&rsquo;re bringing: <a href="{CO}&amp;pick=A">A) dessert</a>, <a href="{CO}&amp;pick=B">B) a side</a>, or <a href="{CO}&amp;pick=C">C) just yourself</a>?<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Sixty-three before dawn, three short of Buffalo&rsquo;s record for Christmas Eve, and it&rsquo;s all downhill from there: storms this morning, 37 by lunchtime, snow after dark. Claire, you&rsquo;re one tap from ending a long silence. Tonight in Dunkirk you&rsquo;re bringing: <a href="{CO}&amp;pick=A">A) dessert</a>, <a href="{CO}&amp;pick=B">B) a side</a>, or <a href="{CO}&amp;pick=C">C) just yourself</a>?<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">26&deg;</div><div class="s">snow after 7</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">SW 16&ndash;23</div><div class="s">gusts 43</div></div>
-  <div class="wxc"><div class="k">Storms</div><div class="v">7&ndash;11</div><div class="s">this morning</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">SW 23</div><div class="s">gusts 41</div></div>
+  <div class="wxc"><div class="k">Storms</div><div class="v">Done</div><div class="s">snow is next</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">35&deg;</div><div class="s">for the date</div></div>
 </div>
 <div class="line"><span class="lbl t">Next 24 hours</span></div>""" + crv + """
@@ -101,9 +102,9 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="touch-head" style="margin-top:1.1rem">This week</div>
 <div class="strip5">
   <div><div class="d">Thu</div><div class="i">&#9928;</div><div class="h">63</div><div class="w">storms, then snow</div></div>
-  <div><div class="d">Fri</div><div class="i">&#127784;</div><div class="h">33</div><div class="w">snow, windy</div></div>
+  <div><div class="d">Fri</div><div class="i">&#127784;</div><div class="h">32</div><div class="w">snow, windy</div></div>
   <div><div class="d">Sat</div><div class="i">&#9925;</div><div class="h">42</div><div class="w">partly sunny</div></div>
-  <div><div class="d">Sun</div><div class="i">&#127782;</div><div class="h">42</div><div class="w">chance of rain</div></div>
+  <div><div class="d">Sun</div><div class="i">&#127782;</div><div class="h">41</div><div class="w">chance of rain</div></div>
   <div><div class="d">Mon</div><div class="i">__MI__</div><div class="h">__MH__</div><div class="w">__MW__</div></div>
 </div>
 """ + mapimg + """
@@ -114,19 +115,19 @@ alm="""<div class="part"><span>The Almanac</span></div>
   <div class="town"><div class="n">Scottsville</div><div class="t">63<sup>&deg;</sup></div><div class="d">Mostly cloudy<br>42&deg; by afternoon</div></div>
 </div>
 <div class="towns lakes">
-  <div class="town"><div class="n">Lake Erie</div><div class="t">45<sup>&deg;</sup></div><div class="d">off Buffalo &middot; Wed</div></div>
-  <div class="town"><div class="n">Lake Ontario</div><div class="t">45<sup>&deg;</sup></div><div class="d">off Rochester &middot; Wed</div></div>
+  <div class="town"><div class="n">Lake Erie</div><div class="t">45<sup>&deg;</sup></div><div class="d">off Buffalo &middot; Thu</div></div>
+  <div class="town"><div class="n">Lake Ontario</div><div class="t">46<sup>&deg;</sup></div><div class="d">off Rochester &middot; Thu</div></div>
 </div>
 """ + erie + """
 <div class="line" style="margin-top:.4rem"><span class="lbl t">Snow so far</span> since July 1, through Wednesday. Take a picture of these zeros.</div>
-<div class="towns snow"><div class="town"><div class="n">North Tonawanda</div><div class="t">0.1<sup>"</sup></div><div class="d">normal 20.1"</div></div><div class="town"><div class="n">Orchard Park</div><div class="t">0.0<sup>"</sup></div><div class="d">normal 27.4"</div></div><div class="town"><div class="n">Dunkirk</div><div class="t">0.2<sup>"</sup></div><div class="d">normal 27.4"</div></div><div class="town"><div class="n">Scottsville</div><div class="t">0.7<sup>"</sup></div><div class="d">normal 24.9" &middot; thru Tue</div></div></div>
+<div class="towns snow"><div class="town"><div class="n">North Tonawanda</div><div class="t">0.1<sup>"</sup></div><div class="d">normal 20.1"</div></div><div class="town"><div class="n">Orchard Park</div><div class="t">0.0<sup>"</sup></div><div class="d">normal 27.4"</div></div><div class="town"><div class="n">Dunkirk</div><div class="t">0.2<sup>"</sup></div><div class="d">normal 27.4"</div></div><div class="town"><div class="n">Scottsville</div><div class="t">0.7<sup>"</sup></div><div class="d">normal 24.9"</div></div></div>
 <h2 class="sec">The Almanac Sky</h2>
 <div class="wxrow">
   <div class="wxc"><div class="k">Moon</div><svg class="moonmini" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#1c2128" opacity=".25"/><path d="M50 4 A46 46 0 0 0 50 96 A45.3 46 0 0 0 50 4Z" fill="#e9eef2"/></svg><div class="s">99% lit</div></div>
   <div class="wxc"><div class="k">Sunrise</div><div class="v">7:44</div><div class="s">a.m.</div></div>
   <div class="wxc"><div class="k">Daylight</div><div class="v">9h 1m</div><div class="s">+12 sec</div></div>
 </div>
-<p class="skynote"><b>Tonight:</b> The moon, a day past full in Gemini, comes up at 5:26 and stays until 8:37 a.m. Dunkirk has the best shot at a break in the clouds. Saturn is high in the south around 7; Jupiter clears the eastern horizon at 9:03. Next full moon Jan. 22. Any other lights moving across the sky tonight are none of our business.</p>
+<p class="skynote"><b>Tonight:</b> The moon, a day past full in Gemini, comes up at 5:26 and stays until 8:37 a.m. Clouds will hide most of it. Saturn is high in the south around 7; Jupiter clears the eastern horizon at 9:03. Next full moon Jan. 22. Any other lights moving across the sky tonight are none of our business.</p>
 <div class="touch-head">The Stars &middot; for fun</div>
 <div class="stars slim">
 <div class="star"><span class="sgn">Aries</span> <span class="who">Kaylani, Luka</span><br>A little push and pull at bedtime. One of you is three and will win.</div>
