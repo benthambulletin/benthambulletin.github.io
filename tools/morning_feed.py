@@ -348,6 +348,53 @@ def alerts():
     (ROOT / "data" / "alerts.json").write_text(json.dumps(out, indent=1))
 
 
+def storm():
+    """Storm timeline from the NWS forecast grid (Garret, Dec 23: "extremely clear about the weather... leverage
+    national weather service data"). Writes data/storm.json: for each town, the NWS snowfall amounts by time block,
+    hourly wind gusts and temperatures, plus the latest NWS Buffalo forecast discussion. Also saves the official NWS
+    maps that load into data/storm/, with their Last-Modified times. Never fatal."""
+    out = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+           "source": "National Weather Service, api.weather.gov forecast grids", "places": {}, "images": {}, "errors": []}
+    for place, (lat, lon) in SNOW_PLACES.items():
+        try:
+            pt = json.loads(get(f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}"))["properties"]
+            g = json.loads(get(pt["forecastGridData"]))["properties"]
+            keep = lambda k: [[v["validTime"], v["value"]] for v in g.get(k, {}).get("values", [])][:120]
+            hr = json.loads(get(pt["forecastHourly"]))["properties"]["periods"][:72]
+            out["places"][place] = {"updated": g.get("updateTime"),
+                "snow_mm": keep("snowfallAmount"), "gust_kmh": keep("windGust"), "ice_mm": keep("iceAccumulation"),
+                "hourly": [{"start": h["startTime"], "temp": h["temperature"], "short": h["shortForecast"],
+                            "pop": (h.get("probabilityOfPrecipitation") or {}).get("value")} for h in hr]}
+            print("storm", place, len(out["places"][place]["snow_mm"]))
+        except Exception as e:
+            out["errors"].append(f"{place}: {str(e)[:150]}")
+    try:
+        L = json.loads(get("https://api.weather.gov/products/types/AFD/locations/BUF"))["@graph"]
+        d = json.loads(get(L[0]["@id"]))
+        out["afd"] = {"issued": d.get("issuanceTime"), "text": d.get("productText", "")[:14000]}
+    except Exception as e:
+        out["errors"].append("afd: " + str(e)[:150])
+    imgs = {"nws-snow-1.jpg": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb1.jpg",
+            "nws-snow-1.png": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb1.png",
+            "nws-snow.jpg": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb.jpg",
+            "nws-snow.png": "https://www.weather.gov/images/buf/winter/StormTotalSnowWeb.png",
+            "nws-alerts.png": "https://www.weather.gov/wwamap/png/buf.png",
+            "wpc-day1-4in.gif": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
+            "wpc-day2-4in.gif": "https://www.wpc.ncep.noaa.gov/wwd/day2_psnow_gt_04.gif"}
+    d = ROOT / "data" / "storm"; d.mkdir(parents=True, exist_ok=True)
+    for name, url in imgs.items():
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Accept": "image/*"}), timeout=30) as r:
+                raw = r.read(); ct = r.headers.get("Content-Type", "")
+                if not ct.startswith("image/"): raise ValueError("not an image: " + ct)
+                (d / name).write_bytes(raw)
+                out["images"][name] = {"url": url, "last_modified": r.headers.get("Last-Modified"), "bytes": len(raw)}
+        except Exception as e:
+            out["errors"].append(f"{name}: {str(e)[:100]}")
+    (ROOT / "data" / "storm.json").write_text(json.dumps(out, indent=1))
+    print("storm images", list(out["images"]), out["errors"])
+
+
 def normals():
     """30-year (1991-2020) daily normal highs and lows from NOAA NCEI, fetched once into data/normals.json."""
     path = ROOT / "data" / "normals.json"
@@ -556,6 +603,8 @@ if __name__ == "__main__":
     alerts()
     snow()
     climate_day()
+    try: storm()
+    except Exception as e: print('storm failed', e)
     market()
     (ROOT / "data" / "forecast.json").write_text(json.dumps(fc, indent=1))
     (ROOT / "data" / "news.json").write_text(json.dumps(news(), indent=1))

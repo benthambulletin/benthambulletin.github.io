@@ -34,6 +34,7 @@ jobs:
           git add data/alerts.json 2>/dev/null || true
           git add data/climate.json 2>/dev/null || true
           git add data/market.json 2>/dev/null || true
+          git add data/storm.json data/storm 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Morning feed: $(date -u +'%Y-%m-%d %H:%MZ')"
           for i in 1 2 3; do
