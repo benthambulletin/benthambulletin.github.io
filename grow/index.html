@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23e';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23f';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -1344,7 +1344,7 @@ function chartSVG(t,key){const span={'24h':864e5,'3d':3*864e5,'7d':7*864e5}[cran
   if(P.length<2)return'<div class="mute sm" style="padding:8px 0">Not enough readings in this range yet.</div>';
   const g=guideOf(t)||{},W=340,H=150,L=30,R=12,T=14,B=22,bandOf=lit=>key==='h'?g.rh:(lit===false?g.night:g.day);
   const vals=P.map(p=>p[key]),bs=[bandOf(true),bandOf(false)].filter(Boolean).flat();let lo=Math.min(...vals,...bs),hi=Math.max(...vals,...bs);const pad=Math.max(2,(hi-lo)*.12);lo=Math.floor(lo-pad);hi=Math.ceil(hi+pad);
-  const x=ms=>L+(ms-from)/(to-from)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),sch=t.lightsOn!=null&&t.lightsOff!=null;let bg='';
+  const x=ms=>L+(ms-from)/(to-from)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),sch=t.lightsOn!=null&&t.lightsOff!=null&&!['drying','curing','resting'].includes(stageKey(t));let bg='';
   if(sch){let a=from;while(a<to){const lit=litAt(t,a+6e4),d=new Date(a),c=[];for(let i=0;i<2;i++){[t.lightsOn,t.lightsOff].forEach(h=>{const e=new Date(d);e.setDate(d.getDate()+i);e.setHours(h,0,0,0);if(e.getTime()>a+6e4)c.push(e.getTime())})}
       const b=Math.min(to,Math.min(...c)),bd=bandOf(lit);if(!lit)bg+=`<rect x="${x(a).toFixed(1)}" y="${T}" width="${(x(b)-x(a)).toFixed(1)}" height="${H-T-B}" fill="currentColor" opacity=".07"/>`;
       if(bd)bg+=`<rect x="${x(a).toFixed(1)}" y="${y(bd[1]).toFixed(1)}" width="${(x(b)-x(a)).toFixed(1)}" height="${(y(bd[0])-y(bd[1])).toFixed(1)}" fill="var(--leaf)" opacity=".16"/>`;a=b}}
@@ -1399,7 +1399,7 @@ function dryStats(t){const g=guideOf(t);if(stageKey(t)!=='drying'||!t.startDate|
   const n=R.length,avg=f=>R.reduce((a,r)=>a+r[f],0)/n,sh=f=>R.filter(f).length/n,L=R.filter(r=>r.t>=Date.now()-864e5),h24=L.length>=3?L.reduce((a,r)=>a+r.h,0)/L.length:null;
   return{n,days,h24,pct:Math.round(sh(ok)*100),h:avg('h'),f:avg('f'),wet:sh(r=>r.h>g.rh[1]),dry:sh(r=>r.h<g.rh[0]),warm:tg?sh(r=>r.f>tg[1]):0,cool:tg?sh(r=>r.f<tg[0]):0,late:R[0].t-t0>18*36e5,g,tg}}
 function dryBars(S){const D=S.days,W=340,H=118,L=4,R=4,T=18,B=22,slot=Math.min(44,(W-L-R)/D.length),bw=Math.max(8,Math.min(30,slot-8)),x0=L+((W-L-R)-slot*D.length)/2,y=v=>T+(100-v)/100*(H-T-B),td=today();
-  let s='';D.forEach((d,i)=>{const cx=x0+slot*i+slot/2,yy=Math.min(y(d.pct),H-B-5),c=d.pct>=75?'var(--leaf)':d.pct>=50?'var(--amber)':'var(--warn)',lab=fd(d.d,{weekday:D.length>9?'narrow':'short'});
+  let s='';D.forEach((d,i)=>{const cx=x0+slot*i+slot/2,yy=Math.min(y(d.pct),H-B-5),c=d.pct>=75?'var(--leaf)':'var(--amber)',lab=fd(d.d,{weekday:D.length>9?'narrow':'short'});
     s+=`<path d="M${(cx-bw/2).toFixed(1)} ${H-B}V${(yy+4).toFixed(1)}a4 4 0 0 1 4-4h${(bw-8).toFixed(1)}a4 4 0 0 1 4 4V${H-B}Z" fill="${c}"${d.d===td?' opacity=".55"':''}><title>${esc(fd(d.d))}: in range ${d.pct}% of ${d.n} readings</title></path><text x="${cx.toFixed(1)}" y="${(yy-5).toFixed(1)}" text-anchor="middle" class="lab">${d.pct}</text><text x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle" class="ax">${esc(lab)}</text>`});
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of each day in range">${s}<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/></svg>`}
 /* as buds give up water the tent's humidity falls, then levels off; a duct port change moves it too, so this is a lead and not a verdict */
@@ -1518,7 +1518,7 @@ function tentPage(id){
   const subj=x=>/^(Temp|Warm|Cool)/.test(x)?'T':/humid|night/i.test(x)?'H':/cut|amber|trichome/i.test(x)?'A':x;
   const CN=counsel(t,AT),DM=lvl==='green'?[]:D.filter(x=>x.lvl!=='info'&&!(CN&&subj(x.title)===CN.what)).map(x=>lvl==='yellow'&&x.lvl==='red'?{...x,lvl:'yellow'}:x),DI=D.filter(x=>(lvl==='green'||x.lvl==='info')&&!(CN&&subj(x.title)===CN.what));
   const rest=AT.why.filter(w=>!DM.some(x=>x.title===w||subj(x.title)===subj(w)));
-  const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=extra+(AN&&AN.more?AN.more:'')+changesHTML(id);
+  const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=k==='drying'?'':extra+(AN&&AN.more?AN.more:'');/* the Dry card already shows time in range; controller changes feed the analysis and are not listed */
   const PH=phs(id),ph0=PH[0];
   let h=`${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of ${esc(inS(t.size||id))}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}<h2>Analysis</h2><div class="card dx" style="--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
     ${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
@@ -1533,25 +1533,24 @@ function tentPage(id){
     const FLp=flagged(AT),big=fresh?[['Temp',lr.f!=null?Math.round(lr.f)+'°':'—',tg?'goal '+rng(tg):'',colF(lr.f==null?null:Math.round(lr.f),tg,5,FLp.t),trend(id,'f',1.5)],['Humidity',lr.h!=null?Math.round(lr.h)+'%':'—',g&&g.rh?'goal '+rng(g.rh):'',g?colF(lr.h==null?null:Math.round(lr.h),g.rh,10,FLp.h):'',trend(id,'h',2)],['VPD',vp!=null?vp.toFixed(2):'—',vgA?(dark?'lights-on goal ':'goal ')+vr(vgA):'',colF(vp==null?null:Number(vp.toFixed(2)),vg,.3,false),'']].filter(f=>!['drying','resting'].includes(k)||f[0]!=='VPD'):[];
     const pl=progLine(t),cap=pl?[lightLine(t),pl].filter(Boolean).join(' · '):[lightLine(t),c0&&c0.fan!=null?'fan '+c0.fan+' of 10':'',c0&&c0.light!=null&&Number(c0.light)>0?'light '+c0.light+' of 10':''].filter(Boolean).join(' · '),nb=t.lightsOn!=null&&isFlower(t)?nightBars(t):'';
     h+=`<h2>Climate</h2><div class="card"><span class="gh">Now<em>${lr?esc(clk(lr.t)+' · '+ago(lr.t)):''}</em></span>${big.length?`<span class="big">${big.map(f=>`<span><b${f[3]?` style="color:${f[3]}"`:''}>${esc(f[1])}${f[4]?`<i class="tr">${f[4]}</i>`:''}</b><small${f[0]==='VPD'?' data-gl="vpd"':''}>${esc(f[0])}</small>${f[2]?`<em>${esc(f[2])}</em>`:''}</span>`).join('')}</span>`:'<p class="mute sm" style="margin-top:8px">No reading in the last day.</p>'}
-      ${cap?`<p class="clc">${esc(cap)}</p>`:''}
+      ${(x=>x?`<p class="clc">${esc(x.charAt(0).toUpperCase()+x.slice(1))}</p>`:'')([cap,wateredLine(t)?'watered '+wateredLine(t).replace(/^[TY]/,m=>m.toLowerCase()):''].filter(Boolean).join(' · '))}
       <details class="chd" data-k="charts"><summary>Charts</summary><div class="rg" role="group" aria-label="Chart range" style="margin-top:4px">${[['24h','24 hours'],['3d','3 days'],['7d','7 days']].map(([a,l])=>`<button type="button" data-range="${a}" aria-pressed="${crange===a}">${l}</button>`).join('')}</div>
-      <div class="ct">Humidity<small>%, green band is the goal${t.lightsOn!=null?', shaded is lights off':''}</small></div>${chartSVG(t,'h')}
+      <div class="ct">Humidity<small>%, green is the goal${t.lightsOn!=null&&k!=='drying'?', gray is dark':''}</small></div>${chartSVG(t,'h')}
       <div class="ct">Temperature<small>°F</small></div>${chartSVG(t,'f')}
       ${nb?`<div class="ct">Highest humidity each night<small>%</small></div>${nb}`:''}</details></div>`}
   h+=storyLink(t);
   const TLp=isFlower(t)?triLogs(id):[],zz=TLp[TLp.length-1],pj=triProject(id),PR=[];
   if(t.endDate&&!barHTML(t)){const ws=t.windowStart||t.endDate,d=dd(today(),ws),past=dd(today(),t.endDate)<0;PR.push([(t.endLabel||'Done').replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),(past?'Past due':d>1?'in '+d+' days':d===1?'Tomorrow':t.windowStart?'Open now':'Today')+' · '+endRange(t)])}
-  {const wl=wateredLine(t);if(wl)PR.push(['Watered, read from humidity',wl])}
   if(zz)PR.push(['Trichomes',triText(zz.tri)+' · scoped '+md(zz.date)]);
   const plantBits=barHTML(t)+(PR.length?`<span class="rows" style="margin-top:14px">${PR.map(r=>`<span class="rw"><small${r[0]==='Trichomes'?' data-gl="tri"':''}>${esc(r[0])}</small><span class="v"><b>${esc(r[1])}</b></span></span>`).join('')}</span>`:'')+triChart(id)+(curCycle(id).length?`<div class="sm mute" style="margin:14px 0 0;font-weight:600">Spray cycle</div>${kdStrip(id)}`:'');
   const acts='';/* harvest, jarring and cure-finished are set by Claude from the chat, not tapped here */
   const ph=null,phAge=0,phH=ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of ${esc(inS(t.size||id))}"><figcaption>Photo · ${esc(md(ph.d))}${phAge>9?' · '+phAge+' days old':''}</figcaption></figure>`:'';
-  if(!dryH&&plantBits)h+=`<details class="sec" data-k="plant" style="--c:${c}"><summary>${t.group==='jar'?'Cure':k==='resting'?'Bed':'Plant'}<small>${dayOf(t)!=null?'day '+dayOf(t):''}</small></summary><div class="in">${plantBits}</div></details>`;
+  if(!dryH&&plantBits&&k!=='veg')h+=`<details class="sec" data-k="plant" style="--c:${c}"><summary>${t.group==='jar'?'Cure':k==='resting'?'Bed':'Plant'}<small>${dayOf(t)!=null?'day '+dayOf(t):''}</small></summary><div class="in">${plantBits}</div></details>`;
   const cyc=curCycle(id),needResult=cyc.find(e=>e.scope&&e.done&&!e.result),openCyc=cyc.some(e=>!e.done);
   h+=testHTML(t);
   /* to-dos live on the Plan tab as one dated list, not on each tent */
 
-  if(t.watch||(t.msnl&&t.msnl.length)){h+=`<details class="sec" data-k="watch"><summary>Notes</summary><div class="in">${t.watch?`<div class="note" style="margin-top:0"><b>Grower&rsquo;s note</b> ${esc(t.watch)}</div>`:''}${msnlHTML(t)}</div></details>`}
+  if(t.watch){h+=`<details class="sec" data-k="watch"><summary>Notes</summary><div class="in">${t.watch?`<div class="note" style="margin-top:0"><b>Grower&rsquo;s note</b> ${esc(t.watch)}</div>`:''}</div></details>`}
   if(L.length)h+=`<details class="sec" data-k="hist"><summary>History<small>${L.length?L.length+(L.length===1?' entry':' entries'):'empty'}</small></summary><div class="in">${L.length?L.slice(0,50).map(entHTML).join(''):'<div class="mute">Nothing logged yet.</div>'}</div></details>`;
   $('view').innerHTML=h;
   applyAct();wireCharts();
