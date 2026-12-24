@@ -159,7 +159,14 @@
     "cups": 2,
     "at": "2026-12-21",
     "strain": "Stardawg, Moonrocks",
-    "say": "Two new sprouts"
+    "say": "Two new sprouts",
+    "dome": true
+   },
+   "goals": {
+    "rh": [
+     40,
+     85
+    ]
    }
   }
  },
@@ -261,7 +268,7 @@
    "date": "2027-01-01",
    "name": "Stardawg, two seedlings",
    "next": "Both into the Hive around Jan 1",
-   "note": "one sturdy, one tall and thin",
+   "note": "one sturdy, one tall and thin; under a dome",
    "order": 5,
    "tent": "seedlings"
   }
@@ -565,7 +572,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-23n"
+  "build": "2026-12-23o"
  },
  "strains": {
   "kushberry-moonrocks": {
