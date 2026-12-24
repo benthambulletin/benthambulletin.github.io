@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23g';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23h';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -526,7 +526,7 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .top h1.mast{font-size:29px}
 #view h2{font-size:23px;font-weight:600;line-height:1.2;text-transform:none;margin:34px 2px 14px}
 .hero:has(>img){position:relative;margin:0 -16px;border:0;border-radius:0;box-shadow:none}
-.hero>img{aspect-ratio:1.25/1}.sbd>.sbr:first-child{border-top:0;padding-top:2px}.tdr p{white-space:pre-line}
+.hero>img{aspect-ratio:1.25/1}.deal{border-color:var(--gold2)}.deal small{display:block;font:700 11.5px/1 Archivo,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}.deal b{display:block;margin:8px 0 2px;font:700 26px/1.15 Archivo,Inter,sans-serif}.deal p{margin:0 0 6px}.deal span{font-size:13px;color:var(--mute)}.ti i.g{background:var(--gold)}.sbd>.sbr:first-child{border-top:0;padding-top:2px}.tdr p{white-space:pre-line}
 .hero:has(>img)::after,.hm-t:has(>img)::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,6,.05) 8%,rgba(6,7,6,.72) 38%,rgba(6,7,6,.94) 100%);pointer-events:none}
 .hero:has(>img)>.hm-hb{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 20px 22px;color:#f6f3ea}
 .hero:has(>img) .cu-k{color:#cfc9ba}.hm-hb b{font-size:36px;line-height:1.08}.hm-hb>span{font-size:16px}.hero .cu-t{background:rgba(255,255,255,.2)}
@@ -644,8 +644,13 @@ const strainRoute=()=>{const m=/^#strain-([a-z0-9-]+)$/.exec(location.hash);retu
 const runRoute=()=>{const m=/^#run-([A-Za-z0-9_-]+)$/.exec(location.hash);return m&&runs.some(r=>r.id===m[1])?m[1]:null};
 const rkey=()=>route()||resRoute()||(strainRoute()?'strain-'+strainRoute():'')||(runRoute()?'run-'+runRoute():'')||'tab-'+tab();
 const TICON={home:'<path d="M4 11 12 4l8 7"/><path d="M6.5 10v9.5h11V10"/>',jars:'<path d="M8.5 3.5h7v3h-7z"/><path d="M7.5 6.5h9A1.5 1.5 0 0 1 18 8v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M6 12h12"/>',tents:'<path d="M3.5 19.5 12 4.5l8.5 15z"/><path d="M12 12.5 9.2 19.5h5.6z"/>',today:'<path d="m4 7 2 2 3.5-4"/><path d="m4 16 2 2 3.5-4"/><path d="M13 7.5h7M13 16.5h7"/>',plan:'<path d="M4 6.5h9M8.5 12H20M4 17.5h7.5" stroke-width="2.6"/>',guides:'<path d="M5.5 4.5H15a3 3 0 0 1 3 3v12H8.5a3 3 0 0 1-3-3z"/><path d="M5.5 16.5a3 3 0 0 1 3-3H18"/>'};
+/* seed prices: the usual price is one fact on the two strain pages. A lower price or a sale puts a card at the top of Plan and a gold dot on its tab, until the price goes back or the check is three days old. */
+const SEED_USUAL=70.85,SEED_FOR=['stardawg','kushberry-moonrocks'];
+function seedDeal(){if(!seeds||!seeds.price||!seeds.checked||dd(seeds.checked,today())>3)return null;const n=(String(seeds.price).match(/\$\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>+x.slice(1).replace(/,/g,'')),lo=n.length?Math.min(...n):null,sale=String(seeds.sale||'').trim(),low=lo!=null&&lo<SEED_USUAL-.01;
+  return sale||low?{price:seeds.price,sale,save:low&&n.length===1?SEED_USUAL-lo:0}:null}
+function dealHTML(){const d=seedDeal();return d?`<div class="card deal first"><small>Seed deal</small><b>${esc(d.price)}</b><p>${esc([d.sale,d.save?`$${d.save.toFixed(2)} off the usual $${SEED_USUAL}`:''].filter(Boolean).join('. ').replace(/([^.])$/,'$1.'))}</p><span>Stardawg and Kushberry Moonrocks, 5 seeds · MSNL · checked ${esc(md(seeds.checked))}</span></div>`:''}
 function drawTabs(){const cur=route()?(tById(route()).group==='jar'?'jars':'tents'):resRoute()?'guides':(strainRoute()||runRoute())?'jars':tab(),td=today(),due=events.filter(e=>!e.done&&e.date&&e.date<=td).length,lv=tents.map(x=>attention(x).lvl),dot=lv.includes('red')?'r':lv.some(l=>l!=='green')?'y':'';
-  const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='tents'&&dot?`<i class="${dot}"></i>`:''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='tents'&&dot?'<span class="vh">, a tent needs you</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
+  const html=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===cur?' aria-current="page"':''}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>${k==='today'&&due?`<b>${due}</b>`:k==='tents'&&dot?`<i class="${dot}"></i>`:k==='plan'&&seedDeal()?'<i class="g"></i>':''}</span><span>${n}</span>${k==='today'&&due?`<span class="vh">, ${due} to do</span>`:k==='tents'&&dot?'<span class="vh">, a tent needs you</span>':k==='plan'&&seedDeal()?'<span class="vh">, a seed deal</span>':''}</button>`).join('');['tabs','tabs2'].forEach(i=>{const el=$(i);if(el)el.innerHTML=html})}
 
 /* stage guide: one source for targets */
 const GUIDE={
@@ -1104,7 +1109,7 @@ function home(){
     const chip=`<span class="chip c-${at.lvl}"><i></i>${at.lvl==='red'?'Needs you':at.lvl==='yellow'?'Worth a look':'On track'}</span>`;
     const why=at.lvl==='green'?'':`<span class="ctas"><span class="cta ${at.lvl==='red'?'r':'y'}"><i></i><span>${esc(at.text)}</span></span></span>`;
     const nxt2='';
-    const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+    const tag=tn.tagline||tn.strain||'Empty',sub=/^empty/i.test(tag)?tag:[tag,[tn.stage,n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · '),ph=phs(tn.id)[0],subH=/^empty/i.test(tag)?glWrap(glKey(tn),tag):[esc(tag),[tn.stage&&!(tn.draw&&tn.draw.cups!=null)?glWrap(glKey(tn),tn.stage):'',n!=null?'Day '+n:''].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
     return `<button class="tk" data-open="${esc(tn.id)}" style="--c:${at.color}${at.lvl==='yellow'?';--warn:var(--amber)':''}" aria-label="${esc((tn.size||tn.id)+' '+(tn.strain||'')+', '+(at.lvl==='red'?'needs you':at.lvl==='yellow'?'worth a look':'on track'))}">${ph?`<span class="tkp"><img data-ph src="${esc(ph.src)}" alt=""></span>`:`<span class="tkp">${hmI('tents')}</span>`}<span class="tkb"><span class="tkn"><b>${esc(tn.size||tn.id)}</b><small class="tsz">${esc((String(tn.dims||'').match(/\d+\s*[×x]\s*\d+/)||[''])[0])}</small>${lightIcon(tn)}${NEWS[tn.id]?`<em class="nw">${esc(NEWS[tn.id])}</em>`:''}<i class="tkd ${at.lvl}"></i></span><span class="tks">${subH}</span>${nums}${cap?`<span class="cap">${cap}</span>`:''}</span>${why||tl||kd?`<span class="tkf">${why}${tl}${kd}</span>`:''}</button>`};
   const tb=tab(),jars=sorted().filter(x=>x.group==='jar'),head=(ti,sub)=>hb(`<h1>${ti}</h1> · ${sub}`);lastTab=tb;
   if(tb==='home'){$('hdl').innerHTML=mast;h=homeHTML()+upd}
@@ -1116,10 +1121,7 @@ function home(){
     $('hdl').innerHTML=head('Today',esc(fd(t,{weekday:'long',month:'short',day:'numeric'}))+' · '+(due.length?due.length+' to do'+(ov?', '+ov+' overdue':''):'nothing due'));
     h=`<div class="card compact first">${due.length?due.map(e=>taskRow(e,true,true)).join(''):'<div class="mute">Nothing due today.</div>'}</div><div class="msg gap" id="tmsg"></div>${weeklyHTML()}${later.length?`<h2>Coming up</h2><div class="card compact">${later.map(e=>taskRow(e,true)).join('')}</div>`:''}`}
   else if(tb==='plan'){$('hdl').innerHTML=head('Plan','The rotation and what is next');
-    const one=seeds&&/^\$[\d.,]+$/.test(String(seeds.price||'').trim());
-    const sd=seeds&&seeds.price?(one&&!seeds.sale?`<h2>Seed prices</h2><div class="card seed1"><span><b>${esc(seeds.price)}</b> Stardawg and Kushberry Moonrocks</span><small>MSNL feminized, 5 seeds · no sale${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</small></div>`
-      :`<h2>Seed prices</h2><div class="card seeds">${one?['Stardawg','Kushberry Moonrocks'].map(n=>`<div class="rw"><small>${n}</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`).join(''):`<div class="rw"><small>Prices</small><span class="v"><b>${esc(seeds.price)}</b></span></div>`}<div class="seedfoot"><strong>On sale: ${esc(seeds.sale||'')}</strong><span>MSNL feminized, 5 seeds${seeds.checked?' · checked '+esc(md(seeds.checked)):''}</span></div></div>`):'';
-    h=rotationHTML()+todoHTML()+sd}
+    h=dealHTML()+rotationHTML()+todoHTML()}
   else{$('hdl').innerHTML=head('Guides','Procedures and research');
     h=`<div class="card first">${Object.entries(RES).map(([k,r])=>`<a class="reslink" href="#res-${k}"><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><i>›</i></a>`).join('')}</div>`}
   $('view').innerHTML=h;
@@ -1187,6 +1189,7 @@ mites:{title:'Mite strategy',sub:'Sprays only. Neem, soap, spinosad. Veg only.',
 function resPage(k){const r=RES[k];$('hdl').innerHTML=`<button class="back" data-home>‹ Guides</button><h1>${esc(r.title)}</h1><div class="sub">${esc(r.sub)}</div>`;$('view').innerHTML=`<div class="res" style="margin-top:16px">${r.body()}</div>`}
 const seasonOf=s=>{const m=+String(s).slice(5,7),y=String(s).slice(0,4);return (m>=3&&m<=5?'Spring ':m>=6&&m<=8?'Summer ':m>=9&&m<=11?'Fall ':'Winter ')+y};
 const isD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x),inJars=r=>!!(r.jarred||r.done||r.dryG),runWhen=r=>r.when||(r.flip?seasonOf(r.flip):''),runKey=r=>(isD(r.jarred)&&r.jarred)||r.harvest||r.at||r.flip||'';
+const hasStory=r=>Array.isArray(r.story)&&r.story.length>0;
 function runsTable(){
   const R=scored(),P=R.filter(r=>r.g&&!r.experiment),bp=P.slice().sort((a,b)=>b.g-a.g)[0],pc=(a,b)=>{const v=Math.round((a/b-1)*100);return (v>=0?'+':'−')+Math.abs(v)+'%'};
   const vs=r=>{if(!r.experiment||!r.g||!bp)return'';const sm=P.filter(x=>x.tent===r.tent).sort((a,b)=>(b.flip||'').localeCompare(a.flip||''))[0];const w=/13/.test(r.experiment)?'12-hour':'plain';return (sm&&sm!==bp?pc(r.g,sm.g)+' on this tent’s last '+w+' run ('+sm.g.toFixed(1)+'), ':'')+pc(r.g,bp.g)+' on the best '+w+' run ('+bp.g.toFixed(1)+')'};
@@ -1194,7 +1197,7 @@ function runsTable(){
   const meta=r=>[r.tentName||tName(r.tent),runWhen(r)].filter(Boolean).join(' · ');
   const sub=r=>[r.note?String(r.note).replace(/\.?$/,'.'):'',r.experiment?'Tested: '+r.experiment+(vs(r)?'. '+vs(r)+'.':'.'):''].filter(Boolean).join(' ');
   const rate=r=>inJars(r)?'':`<small>${r.harvest?'drying':'growing'}</small>`;
-  const row=r=>`<a href="#run-${esc(r.id)}" class="sbr"><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${r.g?`<small>${esc(String(r.dryG))} g dry · ${r.g.toFixed(1)} g per sq ft</small>`:''}${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv">${rate(r)}</span><i class="sbc">›</i></a>`;
+  const row=r=>`<a href="#${hasStory(r)?'run-'+esc(r.id):'strain-'+esc((strains.find(x=>String(x.name).toLowerCase()===String(r.strain).toLowerCase())||{}).id||'')}" class="sbr"><div class="sbm"><b>${esc(r.strain)}</b><small>${esc(meta(r))}</small>${r.g?`<small>${esc(String(r.dryG))} g dry · ${r.g.toFixed(1)} g per sq ft</small>`:''}${sub(r)?`<em>${esc(sub(r))}</em>`:''}</div><span class="sbv">${rate(r)}</span><i class="sbc">›</i></a>`;
   return L.length?L.map(row).join(''):'';
 }
 /* run report: one page per harvest, built from what the board already holds. While the run is still in its tent it shows the live night and trichome charts;
@@ -1233,10 +1236,10 @@ function dryLine(r){const D=r.dry,rg=(a,u)=>Array.isArray(a)&&a.length===2?Math.
   const t=tById(r.tent);if(!r.harvest||inJars(r)||!t||stageKey(t)!=='drying'||t.startDate!==r.harvest)return'';
   const R=readings(r.tent,pd(r.harvest).getTime()+18*36e5).filter(x=>x.src!=='you'&&x.f!=null&&x.h!=null);if(R.length<6)return'';
   const f=R.map(x=>x.f),h=R.map(x=>x.h);return `Day ${dd(r.harvest,today())}, at ${rg([Math.min(...f),Math.max(...f)],'°F')} and ${rg([Math.min(...h),Math.max(...h)],'% humidity')}`}
-function whereFrom(RU){return RU.map(r=>`<a class="reslink" href="#run-${esc(r.id)}"><span><b>${esc([r.tentName||tName(r.tent),runWhen(r)].filter(Boolean).join(' · '))}</b><small>${esc([r.g?`${r.dryG} g dry · ${r.g.toFixed(1)} g per sq ft`:inJars(r)?(isD(r.jarred)?'Jarred '+md(r.jarred)+' · not weighed':'Not weighed'):r.harvest?'Hanging to dry':'Still growing',r.note&&!/^not weighed\.?$/i.test(r.note)?String(r.note).charAt(0).toLowerCase()+String(r.note).slice(1):''].filter(Boolean).join(' · '))}</small></span><i>›</i></a>`).join('')}
+function whereFrom(RU){return RU.map(r=>`<${hasStory(r)?`a href="#run-${esc(r.id)}"`:'div'} class="reslink"><span><b>${esc([r.tentName||tName(r.tent),runWhen(r)].filter(Boolean).join(' · '))}</b><small>${esc([r.g?`${r.dryG} g dry · ${r.g.toFixed(1)} g per sq ft`:inJars(r)?(isD(r.jarred)?'Jarred '+md(r.jarred)+' · not weighed':'Not weighed'):r.harvest?'Hanging to dry':'Still growing',r.note&&!/^not weighed\.?$/i.test(r.note)?String(r.note).charAt(0).toLowerCase()+String(r.note).slice(1):''].filter(Boolean).join(' · '))}</small></span>${hasStory(r)?'<i>›</i></a>':'</div>'}`).join('')}
 function strainPage(k){const s=strains.find(x=>x.id===k),low=String(s.name||'').toLowerCase();
   $('hdl').innerHTML=`<button class="back" data-home>‹ Jars</button><h1>${esc(s.name)}</h1><div class="sub">${esc(s.type||'')}</div>`;
-  const facts=[['Seed bank',s.bank],['Parents',s.lineage],['Flowering time, by the seed bank',s.flower],['Smell and taste',s.taste],['Main terpenes',s.terps]].filter(r=>r[1]).map(r=>[esc(r[0]),esc(r[1])]);
+  const facts=[['Seed bank',s.bank&&SEED_FOR.includes(k)&&seeds&&/^\$[\d.,]+$/.test(String(seeds.price||'').trim())?`${s.bank} · ${seeds.price} for 5 seeds, checked ${md(seeds.checked)}`:s.bank],['Parents',s.lineage],['Flowering time, by the seed bank',s.flower],['Smell and taste',s.taste],['Main terpenes',s.terps]].filter(r=>r[1]).map(r=>[esc(r[0]),esc(r[1])]);
   const RU=scored().filter(r=>String(r.strain||'').toLowerCase()===low).sort((a,b)=>runKey(b).localeCompare(runKey(a)));
   const T=sorted().filter(t=>String(t.strain||'').toLowerCase().includes(low)),PL=plants.filter(p=>p&&!p.gone&&typeof p.name==='string'&&p.name.toLowerCase().includes(low)&&!T.some(t=>t.id===p.tent));
   const now=T.map(t=>`<a class="reslink" href="#tent-${esc(t.id)}"><span><b>${esc(t.size||t.id)}</b><small>${esc([t.stage,dayOf(t)!=null&&(isFlower(t)||stageKey(t)==='veg')?'day '+dayOf(t):''].filter(Boolean).join(' · '))}</small></span><i>›</i></a>`).join('')+PL.map(p=>`<div class="reslink"><span><b>${esc(p.tent?tName(p.tent):p.name)}</b><small>${esc(p.next||'')}</small></span></div>`).join('');
