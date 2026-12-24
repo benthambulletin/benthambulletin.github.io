@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23o';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-24a';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -669,10 +669,10 @@ const GUIDE={
     ['Fade','Yellowing fan leaves now is normal — leave them.']]},
   curing:{name:'Curing',rh:[58,62],rhLabel:'Inside the jar',watch:[
     ['Smell','Hay or ammonia = too wet. Lid off an hour or two.'],
-    ['Jar humidity','58–62%. Crispy buds = too dry, add a 62% Boveda.'],
-    ['Burping','Week 1: once or twice a day, 10–15 min. Week 2: daily. Weeks 3–4: every few days.']]},
+    ['Jar humidity','55–62%. Never sealed above 65%. Crispy buds = too dry, add a 62% Boveda.'],
+    ['Burping','By the reading, not the calendar. Over 62%: lid off an hour, daily. Holding at 62% or under for three days: leave it shut.']]},
   drying:{name:'Drying',day:[58,65],night:[58,65],rh:[55,62],watch:[
-    ['Too fast','Leaves crispy within 3–4 days = too dry/warm. Aim 60°F / 60% RH, 10–14 days.'],
+    ['Too fast','Leaves crispy within 3–4 days = too dry/warm. Aim 58–65°F and 55–62% RH.'],
     ['Mold','Musty smell or fuzz on buds — more airflow, never fans blowing directly on buds.'],
     ['Done?','Small stems snap instead of bend. Then into jars.']]},
   resting:{name:'Soil resting',watch:[
@@ -1042,7 +1042,7 @@ if(window.ResizeObserver&&$('scr'))new ResizeObserver(()=>fitScene()).observe($(
 function homeHTML(){return sceneHTML(sorted().filter(x=>x.group!=='jar'))}
 /* the jars: what is curing (the jar cards), and every strain on hand with what its seed bank says about it. Names only, never amounts. */
 function cureCard(t){const td=today(),s=t.startDate,e=t.endDate,u=t.windowStart,n=s?dd(s,td):null,tot=s&&e?Math.max(1,dd(s,e)):28,done=n!=null&&n>=tot,p=phs(t.id)[0],at=attention(t);
-  const burp=done?'No more burping needed':n==null?'':n<7?'Burp once or twice a day':n<14?'Burp once a day':'Burp every few days';
+  const burp=done?'No more burping needed':n==null?'':n<7?'Open daily while the jar reads over 62%':'Leave it shut unless it reads over 62%';
   const pct=n==null?0:Math.max(0,Math.min(100,n/tot*100)),up=s&&u?Math.max(0,Math.min(100,dd(s,u)/tot*100)):null;
   const line=[done?'The cure is set':n!=null?'Day '+n+' of '+tot:'',!u||done?'':td<u?'usable from '+md(u):'usable now'].filter(Boolean).join(' · ');
   return `<a class="hero cu" href="#tent-${esc(t.id)}">${p?`<img data-ph src="${esc(p.src)}" alt="${esc(t.strain||'Jars')}">`:''}<span class="hm-hb"><small>${done?'Cured':'In the cure'}</small><b>${esc(t.strain||'Jars')}</b><span>${esc(line)}</span>${s&&e?`<span class="cu-t"><i style="width:${pct.toFixed(1)}%"></i>${up!=null&&up>4&&up<96?`<u style="left:${up.toFixed(1)}%"></u>`:''}</span><span class="cu-k"><span>Jarred ${esc(md(s))}</span>${up!=null&&up>28&&up<72?`<span class="m" style="left:${up.toFixed(1)}%">Usable ${esc(md(u))}</span>`:''}<span>Set ${esc(md(e))}</span></span>`:''}${burp?`<span class="cu-l">${esc(burp)}</span>`:''}${at.lvl!=='green'&&at.text?`<span class="cu-w">${esc(at.text)}</span>`:''}<em>See the jars<i aria-hidden="true">›</i></em></span></a>`}
@@ -1133,7 +1133,7 @@ const RES_MAX={title:'Maximizing the garden',sub:'What the research says pays of
 <li><b>Phosphorus: enough, not more.</b> Extra bloom phosphorus adds no yield and no potency. Craft Blend already carries enough, so nothing goes on top.</li>
 <li><b>Light to the lower buds.</b> Lollipop at flip, cleanup at day 21, then hands off. It evens out quality; it does not add grams.</li>
 <li><b>Patience at harvest.</b> Flower weight rises every week. Cut on trichomes, not the date.</li>
-<li><b>A slow dry on the stem.</b> Whole branches, 58–65°F, 55–62% humidity, 10–14 days.</li></ul></div>
+<li><b>A cool dry on the stem.</b> Whole branches, 58–65°F, 55–62% humidity. It is done when the small stems snap and a sealed test jar settles at 55–62% overnight, usually day 7–14. Longer is not better.</li></ul></div>
 <div class="card"><h3>Living soil</h3><ul><li>Mycorrhizae on the roots at every transplant.</li><li>No tilling unless pests force it. Top-dress and mulch.</li><li>Water 5–10% of the soil volume at a time. Evenly damp.</li><li>One to five inches of mulch on every bed.</li><li>The soil program stays as written.</li></ul></div>
 <div class="card"><h3>Not worth the effort</h3><ul><li>Bloom boosters and extra phosphorus</li><li>Heavy defoliation for yield</li><li>Flushing</li><li>Fast or warm drying</li></ul></div>
 <div class="card"><h3>One change per run</h3><p>Each tent tests one thing per run, compared in grams per square foot. The current test is on that tent’s page.</p></div>`};
@@ -1376,7 +1376,7 @@ function playbook(t){const k=stageKey(t),P=[],A=(d,title,why)=>P.push({d,title,w
     A(addDays(f,28),'Last useful top-dress','Organic inputs take two to three weeks to reach the plant.');
     if(ws){A(addDays(ws,-14),'Scope every 2–3 days','Tell Claude what you see: clear, cloudy, amber.');A(addDays(ws,-10),'Water at the low end','Top two inches dry between waterings. Never to wilting.');A(ws,'Harvest window opens','Weight still rises every week. Cut on trichomes, not the date.')}
 }
-  if(k==='drying'&&t.startDate){A(t.startDate,'Hang whole branches','Dark, 58–65°F, 55–62% humidity, air moving but not on the buds.');A(addDays(t.startDate,10),'Start the snap test','Small stems snap instead of bend: into jars.');}
+  if(k==='drying'&&t.startDate){A(t.startDate,'Hang whole branches','Dark, 58–65°F, 55–62% humidity, air moving but not on the buds.');A(addDays(t.startDate,10),'Start the snap test','Small stems snap: seal a few buds in a test jar overnight. 55–62% means jar the rest.');}
   return P.sort((a,b)=>a.d.localeCompare(b.d))}
 function playbookHTML(t){const P=playbook(t),td=today();if(!P.length)return'';const past=P.filter(x=>x.d<=td),up=P.filter(x=>x.d>td),show=[...past.slice(-2),...up.slice(0,2)];
   return `<div class="sm mute" style="margin:16px 0 4px;font-weight:600">This run’s playbook</div><div class="pb">${show.map(x=>{const n=dd(td,x.d);return `<div class="pbi ${n<=0?'on':''}"><i></i><div><b>${esc(x.title)}</b>${n<=0?(x.why?`<p>${esc(x.why)}</p>`:''):`<span>in ${n} day${n===1?'':'s'} · ${esc(md(x.d))}</span>`}</div></div>`}).join('')}</div>`}
@@ -1408,7 +1408,7 @@ function dryHTML(t){const S=dryStats(t);if(!S)return'';const n=dayOf(t)||0,rd=v=
     body=`<div class="ct">In range ${S.pct}% of the time<small>${S.late?'since readings began':'since it was hung'}</small></div>${dryBars(S)}
       <p class="dyp"><b>Averaging ${rd(S.f)}° and ${rd(S.h)}%.</b> ${pace}${port}${temp}</p>${dryTrend(S,n)}`}
   body+=`<p class="dyp mute">Done when small stems snap, not bend. Weigh it as it goes into jars.</p>`;
-  return `<div class="dyh"><b>Day ${n}</b><span>of 10–14</span><em>goal ${rng(S.g?S.g.day:[58,65])}° and ${rng(S.g?S.g.rh:[55,62])}%</em></div>${barHTML(t)}${body}`}
+  return `<div class="dyh"><b>Day ${n}</b><span>usually 7–14</span><em>goal ${rng(S.g?S.g.day:[58,65])}° and ${rng(S.g?S.g.rh:[55,62])}%</em></div>${barHTML(t)}${body}`}
 /* ---------- the one test a tent is running, and the plain runs it has to beat ---------- */
 const scored=()=>runs.map(r=>({...r,sq:Number(r.sqft)||sqOf(r.tent)})).map(r=>({...r,g:r.sq&&r.dryG?r.dryG/r.sq:null}));
 function testHTML(t){if(!t.experiment)return'';
