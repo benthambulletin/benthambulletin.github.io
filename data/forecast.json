@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-24T01:31Z",
+ "generated_utc": "2026-12-24T03:08Z",
  "towns": {
   "North Tonawanda": {
-   "issued": "2026-12-23T23:57:38+00:00",
+   "issued": "2026-12-24T02:57:38+00:00",
    "periods": [
     {
      "name": "Tonight",
      "temp": 54,
-     "wind": "S 16 to 21 mph",
-     "pop": 67,
-     "short": "Light Rain Likely then Chance Rain Showers",
-     "detail": "Rain likely before 9pm, then a chance of rain showers. Mostly cloudy. Low around 54, with temperatures rising to around 61 overnight. South wind 16 to 21 mph, with gusts as high as 38 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
+     "wind": "S 21 mph",
+     "pop": 49,
+     "short": "Chance Rain Showers",
+     "detail": "A chance of rain showers. Mostly cloudy. Low around 54, with temperatures rising to around 61 overnight. South wind around 21 mph, with gusts as high as 38 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
     },
     {
      "name": "Thursday",
@@ -119,23 +119,11 @@
    ],
    "observation": {
     "station": "KIAG",
-    "time": "2026-12-24T00:55:00+00:00",
+    "time": "2026-12-24T02:35:00+00:00",
     "text": "Cloudy",
-    "temp_f": 59
+    "temp_f": 61
    },
    "hourly": [
-    {
-     "start": "2026-12-23T20:00:00-05:00",
-     "temp": 57,
-     "short": "Light Rain Likely",
-     "pop": 67
-    },
-    {
-     "start": "2026-12-23T21:00:00-05:00",
-     "temp": 58,
-     "short": "Chance Rain Showers",
-     "pop": 47
-    },
     {
      "start": "2026-12-23T22:00:00-05:00",
      "temp": 58,
@@ -267,19 +255,31 @@
      "temp": 38,
      "short": "Slight Chance Snow Showers",
      "pop": 15
+    },
+    {
+     "start": "2026-12-24T20:00:00-05:00",
+     "temp": 38,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
+    },
+    {
+     "start": "2026-12-24T21:00:00-05:00",
+     "temp": 37,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
     }
    ]
   },
   "Dunkirk": {
-   "issued": "2026-12-23T23:57:38+00:00",
+   "issued": "2026-12-24T02:57:38+00:00",
    "periods": [
     {
      "name": "Tonight",
      "temp": 52,
-     "wind": "S 20 to 28 mph",
+     "wind": "S 20 to 26 mph",
      "pop": 65,
      "short": "Light Rain Likely then Chance Rain Showers",
-     "detail": "Rain likely before 9pm, then a chance of rain showers between 9pm and 10pm, then rain likely between 10pm and midnight, then a chance of rain showers. Mostly cloudy. Low around 52, with temperatures rising to around 60 overnight. South wind 20 to 28 mph, with gusts as high as 52 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
+     "detail": "Rain likely before midnight, then a chance of rain showers. Mostly cloudy. Low around 52, with temperatures rising to around 60 overnight. South wind 20 to 26 mph, with gusts as high as 52 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
     },
     {
      "name": "Thursday",
@@ -388,13 +388,13 @@
    ],
    "observation": {
     "station": "KDKK",
-    "time": "2026-12-24T00:55:00+00:00",
+    "time": "2026-12-24T02:35:00+00:00",
     "text": "Light Rain",
     "temp_f": 61
    }
   },
   "Scottsville": {
-   "issued": "2026-12-23T23:57:38+00:00",
+   "issued": "2026-12-24T02:57:38+00:00",
    "periods": [
     {
      "name": "Tonight",
@@ -511,8 +511,8 @@
    ],
    "observation": {
     "station": "KROC",
-    "time": "2026-12-24T00:55:00+00:00",
-    "text": "Light Rain",
+    "time": "2026-12-24T02:35:00+00:00",
+    "text": "Mostly Cloudy",
     "temp_f": 63
    }
   }
@@ -529,7 +529,7 @@
      "temp": 52,
      "pop": 65,
      "short": "Light Rain Likely then Chance Rain Showers",
-     "detail": "Rain likely before 9pm, then a chance of rain showers between 9pm and 10pm, then rain likely between 10pm and midnight, then a chance of rain showers. Mostly cloudy. Low around 52, with temperatures rising to around 60 overnight. South wind 20 to 28 mph, with gusts as high as 52 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
+     "detail": "Rain likely before midnight, then a chance of rain showers. Mostly cloudy. Low around 52, with temperatures rising to around 60 overnight. South wind 20 to 26 mph, with gusts as high as 52 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
     },
     {
      "name": "Thursday",
@@ -632,9 +632,9 @@
     {
      "name": "Tonight",
      "temp": 54,
-     "pop": 57,
-     "short": "Light Rain Likely then Chance Rain Showers",
-     "detail": "Rain likely before 9pm, then a chance of rain showers. Mostly cloudy. Low around 54, with temperatures rising to around 62 overnight. South wind 18 to 23 mph, with gusts as high as 43 mph. Chance of precipitation is 60%. New rainfall amounts less than a tenth of an inch possible."
+     "pop": 50,
+     "short": "Chance Rain Showers",
+     "detail": "A chance of rain showers. Mostly cloudy. Low around 54, with temperatures rising to around 62 overnight. South wind 18 to 22 mph, with gusts as high as 43 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
     },
     {
      "name": "Thursday",
@@ -731,8 +731,8 @@
   }
  },
  "lakes": {
-  "fetched_utc": "2026-12-24T01:31Z",
-  "text": "Lake Temperatures window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-736JJ6NL0V'); gtag('config', 'G-Z9CZEQW57Z'); $(document).ready(function() { $('img.nocache').each(function () { var $this = $(this); $this.attr('src', noCache($this.attr('src'))); }); }); function noCache(url) { return url + (url.indexOf('?') >= 0 ? '&nocache=' : '?') + $.now(); } var domains = { weather: \"https://www.weather.gov\", forecast: \"https://forecast.weather.gov\", airquality: \"https://airquality.weather.gov\", aviation: \"https://aviationweather.gov\", water: \"https://water.weather.gov\", graphical: \"https://graphical.weather.gov\", api: \"https://api.weather.gov\", radar: \"https://radar.weather.gov\", esriGeocode: \"https://geocode.arcgis.com\" } function goBack() { if (document.referrer.toLowerCase().indexOf(\"weather.gov\") != -1) { history.back(); } else { document.location.href = \"https://www.weather.gov\"; } } HOME FORECAST Local Graphical Aviation Marine Rivers and Lakes Hurricanes Severe Weather Fire Weather Sunrise/Sunset Long Range Forecasts Climate Prediction Space Weather PAST WEATHER Past Weather Astronomical Data Certified Weather Data SAFETY INFORMATION Wireless Emergency Alerts Weather-Ready Nation Brochures Cooperative Observers Daily Briefing Damage/Fatality/Injury Statistics Forecast Models GIS Data Portal NOAA Weather Radio Publications SKYWARN Storm Spotters StormReady TsunamiReady Service Change Notices EDUCATION NEWS SEARCH Search For NWS All NOAA ABOUT About NWS Organization For NWS Employees National Centers Careers Contact Us Glossary Social Media NWS Transformation Local forecast by \"City, St\" or ZIP code Sorry, the location you searched for was not found. Please try another search. Multiple locations were found. Please select one of the following: Location Help #topnews.important { background-color: #d2d2d2; height: 100%; margin-bottom: 5px; position: relative; } #topnews .icon { display: none; } #topnews.important .icon { background-color: #135997; display: table-cell; height: 100%; text-align: center; vertical-align: middle; width: 80px; } #topnews.important .body { color: #141414; display: table-cell; padding: 10px; } Significant Storm System Impacting the Central and Eastern U.S. Through Christmas; Series of Pacific Storms for the West A strong storm system tracking across the central U.S. will continue to impact the central and eastern U.S. with areas of heavy snow, gusty winds, heavy rain, and severe thunderstorms through Christmas likely resulting in expansive travel disruptions. A series of Pacific storms will bring periods of gusty winds, low elevation rain, and heavy mountain snow to the western U.S. into next week. Read More > Customize Your Weather.gov Enter Your City, ST or ZIP Code Remember Me Privacy Policy LOADING... --> Buffalo, NY Weather Forecast Office Lake Temperatures Weather.gov > Buffalo, NY > Lake Temperatures Current Hazards River Flooding Briefing Page Winter Local Outlook Space Drought Thunderstorms Hurricanes Enhanced Hazardous Weather Outlook (EHWO) Current Conditions Observations (Map) Air Quality Satellite Observations (List) Rainfall Marine Obs (Map) Lake Temperatures Latest Reports (Public Information Statement) Radar Local KBUF Enhanced Radar Local KBUF Standard Radar (low bandwidth) Regional Standard Radar (low bandwidth) National Standard Radar (low bandwidth) Local KTYX Standard Radar (low bandwidth) Local KTYX Enhanced Radar Forecasts Tropical Map View Hourly View Forecasters' Discussion Aviation Marine UltraViolet Fire Weather Surf Zone/Beach Winter Rivers and Lakes Current & Past Streamflow Ensemble River Guidance River Observations (Map) River Forecast Centers River Forecasts (Map) Climate and Past Weather Past Rainfall CoCoRaHS Past Observed Weather Snowfall Records Drought Outlook Climate Prediction Winter Season Summaries Cooperative Observer Data Lake Effect Page Drought Information Statement Local Programs Tours SKYWARN StormReady Upper Air NOAA Weather Radio Student Opportunities Submit a Storm Report Emergency Management Support River Ice Spotter Form // WFO Name and Social Media variables wfoName= \"Buffalo NY\"; fbID= \"NWSBuffalo\"; twID= \"NWSBuffalo\"; ytID= \"NWSBuffalo\"; // Enter lat/lon coordinates for default forecast widget value= '42.940156,-78.722453'; // This is for the dropdown product selector. Add pils to the filters list to remove products, extras list to add something extra filters= [\"HML\",\"VFT\",\"RRS\",\"SAF\",\"RR1\",\"RR3\",\"FWO\",\"FWM\",\"FWN\"]; extras= [\"CLIROC\",\"CLIART\",\"CF6ROC\",\"CF6ART\"]; // Radar Id and Satellite Sector (i.e. ne, se, cgl) radarId= \"BUF\"; // must be uppercase satSector= \"ne\"; // must be lowercase Lake Erie The reported Lake Erie water temperature is taken at the Buffalo Water Treatment Plant located on Lake Erie at the entrance to the Niagara River. The reading is taken at a depth of 30 feet. This data is unofficial. Lake America The reported Lake America water temperature is taken at the Monroe County Water Treatment Plant near Greece, N.Y. The temperatures is measured at the intake pipes about 1500 feet offshore at a approximate depth of 35 feet. The Lake America temperature occasionally may not be representative of the surface temperature due to upwelling. This process, more common during the summer months, brings colder water from the deeper parts of the lake toward the surface near the temperature sensor. The surface water may be significantly warmer. This data is unofficial. Latest Lake Temperatures 1004 AM EST Wed Dec 23 2026 The water temperature off Buffalo is 45 degrees. 1004 AM EST Wed Dec 23 2026 The water temperature off Rochester is 45 degrees. Monthly Lake Erie Temperatures January February March April May June July August September October November December Historical Lake Erie Temperatures (Unofficial Normals and Extremes) The daily lake temperatures for Lake Erie off Buffalo and for Lake America off Rochester are included in the Nearshore Marine Forecast. Click the link for previous versions of the Nearshore Marine Forecast . NearShore Marine Forecast 129 FZUS51 KBUF 232105 NSHBUF Nearshore Marine Forecast National Weather Service Buffalo NY 404 PM EST Wed Dec 23 2026 For waters within five nautical miles of shore Waves are the significant wave height - the average of the highest 1/3 of the wave spectrum. Occasional wave height is the average of the highest 1/10 of the wave spectrum. LEZ040-041-240400- Buffalo to Ripley along Lake Erie- 404 PM EST Wed Dec 23 2026 ...SMALL CRAFT ADVISORY IN EFFECT THROUGH THURSDAY MORNING... ...GALE WARNING IN EFFECT FROM THURSDAY MORNING THROUGH SATURDAY MORNING... .TONIGHT...Southeast winds to 30 knots becoming south. Rain likely this evening, then a chance of showers after midnight. Waves 2 to 4 feet building to 3 to 5 feet, then subsiding to 2 to 4 feet. Waves occasionally around 6 feet. .THURSDAY...Southwest winds to 30 knots. Periods of rain in the morning, then a chance of rain showers in the afternoon. Waves 3 to 6 feet building to 7 to 11 feet. Waves occasionally around 14 feet. .THURSDAY NIGHT...Southwest winds to 30 knots increasing to 35 knot gales. Snow showers likely overnight. Waves 8 to 12 feet. Waves occasionally around 15 feet. .FRIDAY...Southwest gales to 35 knots increasing to 45 knots. Lake effect snow. Waves 10 to 15 feet building to 12 to 16 feet. Waves occasionally around 20 feet. .FRIDAY NIGHT...Southwest gales to 45 knots diminishing to 30 knots. Lake effect snow in the evening. Waves 11 to 16 feet subsiding to 10 to 14 feet. Waves occasionally around 20 feet. .SATURDAY...Southwest winds to 30 knots diminishing to 15 to 25 knots. Mostly cloudy. Waves 7 to 11 feet subsiding to 3 to 5 feet. Waves occasionally around 14 feet. .SUNDAY...Southwest winds 10 knots or less becoming north 10 to 15 knots. A chance of rain and snow showers Sunday night. Waves 1 to 3 feet. .MONDAY...North winds 10 to 15 knots becoming northwest. A chance of snow showers. Waves 1 to 3 feet building to 2 to 4 feet, then subsiding to 1 to 3 feet. $$ LEZ020-240400- Upper Niagara River and Buffalo Harbor- 404 PM EST Wed Dec 23 2026 ...SMALL CRAFT ADVISORY IN EFFECT THROUGH SATURDAY EVENING... .TONIGHT...Southeast winds 15 to 20 knots becoming south. Periods of rain early, then a chance of showers from late evening on. .THURSDAY...Southwest winds 15 to 20 knots. Periods of rain in the morning. .THURSDAY NIGHT...Southwest winds 15 to 25 knots becoming west. Snow showers likely in the evening, then lake effect snow overnight. .FRIDAY...West winds 15 to 25 knots increasing to 30 knots. Lake effect snow. .FRIDAY NIGHT...West winds to 30 knots becoming southwest. Snow showers likely in the evening. .SATURDAY...Southwest winds 15 to 25 knots diminishing to 5 to 10 knots. Mostly cloudy. .SUNDAY...West winds less than 10 knots. Mostly cloudy. .MONDAY...North winds 5 to 10 knots becoming northwest. Mostly cloudy. The water temperature off Buffalo is 45 deg",
+  "fetched_utc": "2026-12-24T03:08Z",
+  "text": "Lake Temperatures window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-736JJ6NL0V'); gtag('config', 'G-Z9CZEQW57Z'); $(document).ready(function() { $('img.nocache').each(function () { var $this = $(this); $this.attr('src', noCache($this.attr('src'))); }); }); function noCache(url) { return url + (url.indexOf('?') >= 0 ? '&nocache=' : '?') + $.now(); } var domains = { weather: \"https://www.weather.gov\", forecast: \"https://forecast.weather.gov\", airquality: \"https://airquality.weather.gov\", aviation: \"https://aviationweather.gov\", water: \"https://water.weather.gov\", graphical: \"https://graphical.weather.gov\", api: \"https://api.weather.gov\", radar: \"https://radar.weather.gov\", esriGeocode: \"https://geocode.arcgis.com\" } function goBack() { if (document.referrer.toLowerCase().indexOf(\"weather.gov\") != -1) { history.back(); } else { document.location.href = \"https://www.weather.gov\"; } } HOME FORECAST Local Graphical Aviation Marine Rivers and Lakes Hurricanes Severe Weather Fire Weather Sunrise/Sunset Long Range Forecasts Climate Prediction Space Weather PAST WEATHER Past Weather Astronomical Data Certified Weather Data SAFETY INFORMATION Wireless Emergency Alerts Weather-Ready Nation Brochures Cooperative Observers Daily Briefing Damage/Fatality/Injury Statistics Forecast Models GIS Data Portal NOAA Weather Radio Publications SKYWARN Storm Spotters StormReady TsunamiReady Service Change Notices EDUCATION NEWS SEARCH Search For NWS All NOAA ABOUT About NWS Organization For NWS Employees National Centers Careers Contact Us Glossary Social Media NWS Transformation Local forecast by \"City, St\" or ZIP code Sorry, the location you searched for was not found. Please try another search. Multiple locations were found. Please select one of the following: Location Help #topnews.important { background-color: #d2d2d2; height: 100%; margin-bottom: 5px; position: relative; } #topnews .icon { display: none; } #topnews.important .icon { background-color: #135997; display: table-cell; height: 100%; text-align: center; vertical-align: middle; width: 80px; } #topnews.important .body { color: #141414; display: table-cell; padding: 10px; } Significant Storm System Impacting the Central and Eastern U.S. Through Christmas; Series of Pacific Storms for the West A strong storm system tracking across the central U.S. will continue to impact the central and eastern U.S. with areas of heavy snow, gusty winds, heavy rain, and severe thunderstorms through Christmas likely resulting in expansive travel disruptions. A series of Pacific storms will bring periods of gusty winds, low elevation rain, and heavy mountain snow to the western U.S. into next week. Read More > Customize Your Weather.gov Enter Your City, ST or ZIP Code Remember Me Privacy Policy LOADING... --> Buffalo, NY Weather Forecast Office Lake Temperatures Weather.gov > Buffalo, NY > Lake Temperatures Current Hazards River Flooding Briefing Page Winter Local Outlook Space Drought Thunderstorms Hurricanes Enhanced Hazardous Weather Outlook (EHWO) Current Conditions Rainfall Observations (Map) Air Quality Satellite Observations (List) Marine Obs (Map) Lake Temperatures Latest Reports (Public Information Statement) Radar Local KBUF Enhanced Radar Local KBUF Standard Radar (low bandwidth) Regional Standard Radar (low bandwidth) National Standard Radar (low bandwidth) Local KTYX Standard Radar (low bandwidth) Local KTYX Enhanced Radar Forecasts Tropical Map View Hourly View Forecasters' Discussion Aviation Marine UltraViolet Fire Weather Surf Zone/Beach Winter Rivers and Lakes Current & Past Streamflow Ensemble River Guidance River Observations (Map) River Forecast Centers River Forecasts (Map) Climate and Past Weather Past Rainfall CoCoRaHS Past Observed Weather Snowfall Records Drought Outlook Climate Prediction Winter Season Summaries Cooperative Observer Data Lake Effect Page Drought Information Statement Local Programs Tours SKYWARN StormReady Upper Air NOAA Weather Radio Student Opportunities Submit a Storm Report Emergency Management Support River Ice Spotter Form // WFO Name and Social Media variables wfoName= \"Buffalo NY\"; fbID= \"NWSBuffalo\"; twID= \"NWSBuffalo\"; ytID= \"NWSBuffalo\"; // Enter lat/lon coordinates for default forecast widget value= '42.940156,-78.722453'; // This is for the dropdown product selector. Add pils to the filters list to remove products, extras list to add something extra filters= [\"HML\",\"VFT\",\"RRS\",\"SAF\",\"RR1\",\"RR3\",\"FWO\",\"FWM\",\"FWN\"]; extras= [\"CLIROC\",\"CLIART\",\"CF6ROC\",\"CF6ART\"]; // Radar Id and Satellite Sector (i.e. ne, se, cgl) radarId= \"BUF\"; // must be uppercase satSector= \"ne\"; // must be lowercase Lake Erie The reported Lake Erie water temperature is taken at the Buffalo Water Treatment Plant located on Lake Erie at the entrance to the Niagara River. The reading is taken at a depth of 30 feet. This data is unofficial. Lake America The reported Lake America water temperature is taken at the Monroe County Water Treatment Plant near Greece, N.Y. The temperatures is measured at the intake pipes about 1500 feet offshore at a approximate depth of 35 feet. The Lake America temperature occasionally may not be representative of the surface temperature due to upwelling. This process, more common during the summer months, brings colder water from the deeper parts of the lake toward the surface near the temperature sensor. The surface water may be significantly warmer. This data is unofficial. Latest Lake Temperatures 1004 AM EST Wed Dec 23 2026 The water temperature off Buffalo is 45 degrees. 1004 AM EST Wed Dec 23 2026 The water temperature off Rochester is 45 degrees. Monthly Lake Erie Temperatures January February March April May June July August September October November December Historical Lake Erie Temperatures (Unofficial Normals and Extremes) The daily lake temperatures for Lake Erie off Buffalo and for Lake America off Rochester are included in the Nearshore Marine Forecast. Click the link for previous versions of the Nearshore Marine Forecast . NearShore Marine Forecast 458 FZUS51 KBUF 240304 NSHBUF Nearshore Marine Forecast National Weather Service Buffalo NY 1004 PM EST Wed Dec 23 2026 For waters within five nautical miles of shore Waves are the significant wave height - the average of the highest 1/3 of the wave spectrum. Occasional wave height is the average of the highest 1/10 of the wave spectrum. LEZ040-041-241000- Buffalo to Ripley along Lake Erie- 1004 PM EST Wed Dec 23 2026 ...SMALL CRAFT ADVISORY IN EFFECT UNTIL 7 AM EST THURSDAY... ...GALE WARNING IN EFFECT FROM 7 AM EST THURSDAY THROUGH SATURDAY MORNING... .REST OF TONIGHT...Southeast winds to 30 knots becoming south. Rain likely late this evening, then a chance of showers after midnight. Waves 3 to 5 feet subsiding to 2 to 4 feet. Waves occasionally around 6 feet. .THURSDAY...Southwest winds to 30 knots. Periods of rain in the morning, then a chance of rain showers in the afternoon. Waves 3 to 6 feet building to 7 to 11 feet. Waves occasionally around 14 feet. .THURSDAY NIGHT...Southwest winds to 30 knots increasing to 35 knot gales. Snow showers likely overnight. Waves 8 to 12 feet. Waves occasionally around 15 feet. .FRIDAY...Southwest gales to 35 knots increasing to 45 knots. Lake effect snow. Waves 10 to 15 feet building to 12 to 16 feet. Waves occasionally around 20 feet. .FRIDAY NIGHT...Southwest gales to 45 knots diminishing to 30 knots. Lake effect snow in the evening. Waves 11 to 16 feet subsiding to 10 to 14 feet. Waves occasionally around 20 feet. .SATURDAY...Southwest winds to 30 knots diminishing to 15 to 25 knots. Mostly cloudy. Waves 7 to 11 feet subsiding to 3 to 5 feet. Waves occasionally around 14 feet. .SUNDAY...Southwest winds 10 knots or less becoming north 10 to 15 knots. A chance of rain and snow showers Sunday night. Waves 1 to 3 feet. .MONDAY...North winds 10 to 15 knots becoming northwest. A chance of snow showers. Waves 1 to 3 feet building to 2 to 4 feet, then subsiding to 1 to 3 feet. $$ LEZ020-241000- Upper Niagara River and Buffalo Harbor- 1004 PM EST Wed Dec 23 2026 ...SMALL CRAFT ADVISORY IN EFFECT THROUGH SATURDAY EVENING... .REST OF TONIGHT...South winds 15 to 20 knots. A chance of showers. .THURSDAY...Southwest winds 15 to 20 knots. Periods of rain in the morning. .THURSDAY NIGHT...Southwest winds 15 to 25 knots becoming west. Snow showers likely in the evening, then lake effect snow overnight. .FRIDAY...West winds 15 to 25 knots increasing to 30 knots. Lake effect snow. .FRIDAY NIGHT...West winds to 30 knots becoming southwest. Snow showers likely in the evening. .SATURDAY...Southwest winds 15 to 25 knots diminishing to 5 to 10 knots. Mostly cloudy. .SUNDAY...West winds less than 10 knots. Mostly cloudy. .MONDAY...North winds 5 to 10 knots becoming northwest. Mostly cloudy. The water temperature off Buffalo is 45 degrees. $$ LOZ030-241000- Lower Niagara River- 1004 PM EST Wed Dec 23 2026 .",
   "readings": {
    "Lake Erie (Buffalo)": 45,
    "Lake Ontario (Rochester)": 45
