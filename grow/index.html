@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23d';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -385,13 +385,6 @@ svg .ax{font:11px Inter,sans-serif;fill:var(--mute)}svg .lab{font:700 12px Archi
 .wstrip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
 .wstrip i{height:14px;border-radius:4px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line)}
 .wstrip i.on{background:var(--rh);box-shadow:none}
-.lm{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
-.lmw{display:grid;gap:4px;justify-items:center}.lmw small{font-size:11.5px;color:var(--mute);line-height:1}
-.lmg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%}
-.lmg span{display:grid;place-items:center;aspect-ratio:1.25;border-radius:4px;background:color-mix(in srgb,var(--leaf) var(--a),var(--card))}
-.lmg b{font:700 12.5px/1 Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.lmg span.ok{box-shadow:inset 0 0 0 2px var(--leaf)}
-.lmt b{display:block;font-size:14.5px;line-height:1.3}.lmt p{margin:4px 0 0;font-size:13px;line-height:1.4}
 .li{display:inline-block;width:15px;height:15px;margin-left:7px;vertical-align:-2px}.li.on{color:var(--amber)}.li.off{color:var(--mute)}#hdl .li.on{color:#f0a83a}#hdl .li.off{color:#c9d9cc}
 .at{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
 .at small{position:relative;padding-left:16px;font:600 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -546,8 +539,8 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 .tc3 .tpw .chip{left:16px;top:16px;z-index:1}.tc3 .tpw:not(.nop)+.hd{position:relative;z-index:1;margin-top:-62px}.tc3 .tpw.nop{padding-top:16px}.tc3>.hd:first-child{padding-top:16px}
 .tc3 .hd>b{font-size:28px;font-weight:700;line-height:1.15}.tc3 .sb{position:relative;z-index:1}
 .tc3 .nums{gap:6px 24px;margin-top:16px}.tc3 .nums b{font-size:32px;font-weight:700}
-.dx{display:flex;flex-direction:column;margin-top:0!important;border-radius:0 0 18px 18px;border-top:0}.dx:has(.phb){margin-left:-16px;margin-right:-16px;border-left:0;border-right:0}.dx>.phw{order:-1;margin:-16px -16px 18px}.dx .phb{margin:0;border-radius:0;aspect-ratio:1/1}.dx:not(:has(.phb)){margin-top:16px!important;border-radius:14px;border-top:1px solid var(--line)}
-.dx .pln2{margin-top:10px}.phd{left:16px;bottom:16px}.phw .tlp{right:16px;bottom:16px}
+.phw{margin:14px 0 0}.phw .phb{margin:0;border-radius:14px;aspect-ratio:2/1}.phw .phb img{object-position:50% 18%}.dx .cns+.anm{margin-top:18px}.dx .cns+.anm>summary{margin-top:0}.phw+h2{margin-top:24px!important}
+.dx .pln2{margin-top:10px}.phw .tlp{padding:0 14px}
 .big b{font-size:32px}
 /* Dec 21, third pass: the Tents tab is a quick check, all four on about one screen. The thumbnail is a close-up, so it is not the Home photo again. */
 .tk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;width:100%;margin:0 0 10px;padding:12px;border:0;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-align:left;cursor:pointer;transition:transform .08s ease}.tk:active{transform:scale(.985)}
@@ -572,7 +565,7 @@ body.shell .tabs.tabs-b{background:linear-gradient(180deg,#171b17,#0b0d0b);borde
 /* the shelf: the photo on top, the words under it, so nothing covers the buds */
 .shg .hm-t:has(>img){border:1px solid var(--line)}.shg .hm-t:has(>img)::after{display:none}.shg .hm-t>img,.shg .hm-e{aspect-ratio:1/1}.shg .hm-t:has(>img)>.hm-tb{position:static;padding:10px 12px 12px}.shg .hm-t:has(>img) small{color:var(--mute)}.shg .hm-t:has(>img) small.jn2{color:var(--ink)}
 .jph{display:block;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/3;object-fit:cover}
-.cns{margin-top:18px;padding-top:4px}.cns h3{font:700 17px/1.2 'Playfair Display',Georgia,serif;color:var(--gold2);margin:18px 0 6px}.cns h3:first-child{margin-top:0}.cns ul{margin:0;padding:0;list-style:none}.cns li{position:relative;padding:4px 0 4px 16px;color:var(--ink)}.cns li:before{content:'';position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--gold)}.cns p{margin:0;color:var(--ink)}
+.cns{margin-top:18px;padding-top:4px}.cns h3{font:700 15px/1.3 Inter,sans-serif;color:var(--ink);margin:18px 0 6px}.cns h3:first-child{margin-top:0}.cns ul{margin:0;padding:0;list-style:none}.cns li{position:relative;padding:4px 0 4px 16px;color:var(--ink)}.cns li:before{content:'';position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--gold)}.cns p{margin:0;color:var(--ink)}
 /* Home, drawn */
 .scene{margin:0 -16px -22px}.scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}.sct{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.sct:active{opacity:.75}.sct:focus-visible>rect:first-child{stroke:var(--gold2);stroke-width:2}
 .sn{font:700 20px 'Playfair Display',Georgia,serif;fill:#f6f3ea}.tsz{font:600 13px Archivo,Inter,sans-serif;color:var(--gold2);align-self:center}.sz{font:600 13px Archivo,Inter,sans-serif;fill:var(--gold2)}.sv{font:700 15.5px Archivo,Inter,sans-serif;fill:#f3f4ee}.sk{font:500 13px Inter,sans-serif;fill:#aab1a9}.sq{font:600 13px Inter,sans-serif;fill:#f0ede2}.ss{font:500 12.5px Inter,sans-serif;fill:#a3aba3}
@@ -1396,13 +1389,6 @@ function playbook(t){const k=stageKey(t),P=[],A=(d,title,why)=>P.push({d,title,w
   return P.sort((a,b)=>a.d.localeCompare(b.d))}
 function playbookHTML(t){const P=playbook(t),td=today();if(!P.length)return'';const past=P.filter(x=>x.d<=td),up=P.filter(x=>x.d>td),show=[...past.slice(-2),...up.slice(0,2)];
   return `<div class="sm mute" style="margin:16px 0 4px;font-weight:600">This run’s playbook</div><div class="pb">${show.map(x=>{const n=dd(td,x.d);return `<div class="pbi ${n<=0?'on':''}"><i></i><div><b>${esc(x.title)}</b>${n<=0?(x.why?`<p>${esc(x.why)}</p>`:''):`<span>in ${n} day${n===1?'':'s'} · ${esc(md(x.d))}</span>`}</div></div>`}).join('')}</div>`}
-/* ---------- the light, as measured: nine PPFD readings, back row first ---------- */
-function lightMapHTML(t){const L=t.light,G=L&&Array.isArray(L.grid)&&L.grid.length===9?L.grid.map(Number):null;if(!G||G.some(v=>!(v>0)))return'';
-  const [lo,hi]=BAS[3].ppfdR,n=G.filter(v=>v>=lo).length,mx=Math.max(...G,hi),avg=Math.round(G.reduce((a,v)=>a+v,0)/9);
-  const cell=v=>`<span style="--a:${(8+Math.round(v/mx*52))}%"${v>=lo?' class="ok"':''}><b>${Math.round(v).toLocaleString()}</b></span>`;
-  const said=n===9?'Every spot reaches the flowering chart.':n===0?'No spot reaches the flowering chart.':n===1&&G[4]>=lo?'Only the center reaches the flowering chart.':`${n} of 9 spots reach the flowering chart.`;
-  return `<details class="sec" data-k="light"><summary>Light<small>averages ${avg.toLocaleString()} PPFD</small></summary><div class="in"><div class="lm"><div class="lmw"><small>Back</small><div class="lmg" role="img" aria-label="PPFD at nine spots, back row first: ${G.join(', ')}">${G.map(cell).join('')}</div><small>Door</small></div>
-    <div class="lmt"><b>${esc(said)}</b><p>Most of flower asks for ${lo.toLocaleString()}–${hi.toLocaleString()} PPFD. These nine average ${avg.toLocaleString()}.</p><p class="mute">Measured ${esc(L.date?md(L.date):'')}${L.height?` · board ${esc(L.height)} in above the tops`:''}${L.est?' · estimate':''}</p></div></div></div></details>`}
 /* ---------- the dry: days hanging, share of the time in range, and which way the misses lean ---------- */
 function dryStats(t){const g=guideOf(t);if(stageKey(t)!=='drying'||!t.startDate||!g||!g.rh)return null;
   const tg=g.day||g.night,run=runs.find(r=>r.id===t.runId),t0=run&&run.ts&&ymd(new Date(run.ts))===t.startDate?run.ts:pd(t.startDate).getTime()+12*36e5;
@@ -1426,7 +1412,7 @@ function dryHTML(t){const S=dryStats(t);if(!S)return'';const n=dayOf(t)||0,rd=v=
   if(!S.n)body=`<p class="dyp">The scorecard starts once a few hours of readings are in.</p>`;
   else{const lo=S.g.rh[0],hi=S.g.rh[1],fast=S.h<lo||S.dry-S.wet>.3,slow=!fast&&(S.h>hi||S.wet-S.dry>.3),snap=addDays(t.startDate,fast?7:slow?12:10);
     const pace=fast?`It has run dry, so expect the short end: start the snap test ${fd(snap)}.`:slow?`It has run humid, so expect the long end: snap test from ${fd(snap)}.`:`On pace: start the snap test ${fd(snap)}.`;
-    const own=!!ctrl(t.id),port=S.h24==null?'':own?(S.h24>hi?' Humid over the last day: raise the fan’s lowest speed a step.':S.h24<lo?' Dry over the last day: lower the fan a step.':' In range over the last day, so leave the fan where it is.'):(S.h24>hi?' Humid over the last day: open the duct port a step.':S.h24<lo?' Dry over the last day: close the duct port a step.':' In range over the last day, so leave the duct port where it is.');
+    const own=!!ctrl(t.id),port=S.h24==null?'':own?(S.h24>hi?' Humid over the last day: raise the fan’s lowest speed a step.':S.h24<lo?' Dry over the last day: lower the fan a step.':' Humidity is in range over the last day, so leave the fan where it is.'):(S.h24>hi?' Humid over the last day: open the duct port a step.':S.h24<lo?' Dry over the last day: close the duct port a step.':' Humidity is in range over the last day, so leave the duct port where it is.');
     const temp=S.tg&&S.f>S.tg[1]?` Warm for a dry: smell leaves faster above ${S.tg[1]}°.`:S.tg&&S.f<S.tg[0]?' Cool, which slows the dry.':'';
     body=`<div class="ct">In range ${S.pct}% of the time<small>${S.late?'since readings began':'since it was hung'}</small></div>${dryBars(S)}
       <p class="dyp"><b>Averaging ${rd(S.f)}° and ${rd(S.h)}%.</b> ${pace}${port}${temp}</p>${dryTrend(S,n)}`}
@@ -1451,7 +1437,7 @@ function testHTML(t){if(!t.experiment)return'';
 /* ---------- analysis: a verdict and the three lines that matter most; the rest folds away ---------- */
 function analysisParts(t,cardLvl){const id=t.id,k=stageKey(t),g=guideOf(t),now=Date.now(),since=(isFlower(t)||k==='veg')&&t.startDate?pd(t.startDate).getTime()+864e5:0,R7=readings(id,Math.max(now-7*864e5,since)).filter(r=>r.src!=='you'),R1=R7.filter(r=>r.t>=now-864e5),P1=R7.filter(r=>r.t<now-864e5&&r.t>=now-2*864e5);
   if(t.group==='jar'||R1.length<6)return null;
-  const sch=t.lightsOn!=null&&t.lightsOff!=null,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rd=v=>Math.round(v),pl=(n,w)=>n+' '+w+(n===1?'':'s'),
+  const sch=t.lightsOn!=null&&t.lightsOff!=null&&!['drying','curing','resting'].includes(stageKey(t)),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rd=v=>Math.round(v),pl=(n,w)=>n+' '+w+(n===1?'':'s'),
     part=(A,lit)=>A.filter(r=>!sch||litAt(t,r.t)===lit),mean=(A,key)=>avg(A.filter(r=>r[key]!=null).map(r=>r[key])),
     hOK=r=>g&&g.rh&&r.h!=null?rd(r.h)>=g.rh[0]&&rd(r.h)<=g.rh[1]:null,fOK=r=>{const tg=g?tempGoal(t,r.t):null;return tg&&r.f!=null?rd(r.f)>=tg[0]&&rd(r.f)<=tg[1]:null},
     clock=ms=>new Date(ms).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}).toLowerCase(),F=[],add=(rank,lvl,head,sub,link)=>F.push({rank,lvl,head,sub,link}),bs=basOf(t);
@@ -1488,10 +1474,8 @@ function analysisParts(t,cardLvl){const id=t.id,k=stageKey(t),g=guideOf(t),now=D
     if(TL.flat)add(sch?2:6,sch?'watch':'info','No dark period showing',`Temperature held within ${TL.swing}° for ${TL.days} days, so the light looks ${TL.avg>=74?'on around the clock':'stuck on or stuck off'}${exp?` · ${what} ${exp} hours`:''}`);
     else if(exp!=null&&Math.abs(TL.hours-exp)>=2)add(1,'watch',`Lights look on about ${TL.hours} hours a day`,`The ${what} says ${exp} · read from the temperature step`);
     else add(8,'good',`Lights on about ${TL.hours} hours a day`,`Read from the temperature step${exp!=null?` · matches the ${exp}-hour ${sch?'schedule':'chart'}`:''}`)}}
-  if(bs){const hrs=sch?((t.lightsOff-t.lightsOn+24)%24):null,L=t.light&&Number(t.light.ppfd)>0?t.light:null;
-    if(L){const p=Number(L.ppfd),pos=p<bs.ppfdR[0]?'under the chart':p>bs.ppfdR[1]?'over the chart':'on the chart',dli=hrs?p*hrs*.0036:null;
-      add(7,'info',`Light ${L.est?'about ':'averages '}${p.toLocaleString()} PPFD${L.est?' (estimate)':''}, ${pos}`,`Chart ${bs.ppfd}${dli?` · ${rd(dli)} mol a day, chart ${bs.dli}`:''}${hrs?` · ${hrs}-hour day, chart ${bs.hours}`:''}`,'bas')}
-    else if(hrs)add(8,'info',`Day length ${hrs} hours`,`Chart lists ${bs.hours} · no light reading on file`,'bas');
+  if(bs){const hrs=sch?((t.lightsOff-t.lightsOn+24)%24):null;
+    if(hrs)add(8,'info',`Day length ${hrs} hours`,`Chart lists ${bs.hours}`,'bas');
     const A=(sch?part(R1,true):R1).filter(r=>r.f!=null&&r.h!=null);if(A.length){const dh=mean(A,'h'),hr=rd(dh)>bs.rh[1]?pl(rd(dh)-bs.rh[1],'point')+' wetter than the chart':rd(dh)<bs.rh[0]?pl(bs.rh[0]-rd(dh),'point')+' drier than the chart':'Humidity inside the chart’s band';
       add(9,'info',hr.charAt(0).toUpperCase()+hr.slice(1),`They list ${bs.night}° / ${bs.day}° and ${bs.rh[0]}–${bs.rh[1]}% · VPD settles it`,'bas')}}
   if(!F.length)return null;
@@ -1536,12 +1520,12 @@ function tentPage(id){
   const rest=AT.why.filter(w=>!DM.some(x=>x.title===w||subj(x.title)===subj(w)));
   const AN=analysisParts(t,lvl),extra=DI.map(x=>`<div class="af af-info"><b>${esc(x.title)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</div>`).join(''),more=extra+(AN&&AN.more?AN.more:'')+changesHTML(id);
   const PH=phs(id),ph0=PH[0];
-  let h=`<div class="card dx" style="margin-top:16px;--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
-    ${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of ${esc(inS(t.size||id))}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
+  let h=`${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of ${esc(inS(t.size||id))}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}<h2>Analysis</h2><div class="card dx" style="--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
+    ${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
     ${AT.quiet?`<div class="cns"><h3>Out of our hands</h3><p>${esc(AT.quiet)} I will flag it if it gets worse.</p></div>`:''}${counselHTML(CN)}${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
     ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
     </div>`;
-  h+=storyLink(t)+plantsHere(id);
+  h+=plantsHere(id);
   const hasClim=readings(id,Date.now()-7*864e5).length>0,dryH=k==='drying'?dryHTML(t):'';
   const jarForm=`<form class="f" id="jarf" style="margin-top:12px"><label>Dry weight (g)<input id="jarg" type="number" inputmode="decimal" step="0.1" required></label><span></span><button class="save full" type="submit">Into jars</button><div class="msg full" id="jarmsg"></div></form>`;
   if(dryH){const ph=null;h+=`<h2>Dry</h2><div class="card" style="--c:${c}">${ph?`<figure class="tpp"><img data-ph src="${esc(ph.src)}" alt="Latest photo of ${esc(inS(t.size||id))}"><figcaption>Photo · ${esc(md(ph.d))}</figcaption></figure>`:''}${dryH}</div>`}
@@ -1554,7 +1538,7 @@ function tentPage(id){
       <div class="ct">Humidity<small>%, green band is the goal${t.lightsOn!=null?', shaded is lights off':''}</small></div>${chartSVG(t,'h')}
       <div class="ct">Temperature<small>°F</small></div>${chartSVG(t,'f')}
       ${nb?`<div class="ct">Highest humidity each night<small>%</small></div>${nb}`:''}</details></div>`}
-  h+=lightMapHTML(t);
+  h+=storyLink(t);
   const TLp=isFlower(t)?triLogs(id):[],zz=TLp[TLp.length-1],pj=triProject(id),PR=[];
   if(t.endDate&&!barHTML(t)){const ws=t.windowStart||t.endDate,d=dd(today(),ws),past=dd(today(),t.endDate)<0;PR.push([(t.endLabel||'Done').replace('Harvest window','Harvest').replace(/\s*(until|by)\s*$/i,''),(past?'Past due':d>1?'in '+d+' days':d===1?'Tomorrow':t.windowStart?'Open now':'Today')+' · '+endRange(t)])}
   {const wl=wateredLine(t);if(wl)PR.push(['Watered, read from humidity',wl])}
@@ -1568,7 +1552,7 @@ function tentPage(id){
   /* to-dos live on the Plan tab as one dated list, not on each tent */
 
   if(t.watch||(t.msnl&&t.msnl.length)){h+=`<details class="sec" data-k="watch"><summary>Notes</summary><div class="in">${t.watch?`<div class="note" style="margin-top:0"><b>Grower&rsquo;s note</b> ${esc(t.watch)}</div>`:''}${msnlHTML(t)}</div></details>`}
-  h+=`<details class="sec" data-k="hist"><summary>History<small>${L.length?L.length+(L.length===1?' entry':' entries'):'empty'}</small></summary><div class="in">${L.length?L.slice(0,50).map(entHTML).join(''):'<div class="mute">Nothing logged yet.</div>'}</div></details>`;
+  if(L.length)h+=`<details class="sec" data-k="hist"><summary>History<small>${L.length?L.length+(L.length===1?' entry':' entries'):'empty'}</small></summary><div class="in">${L.length?L.slice(0,50).map(entHTML).join(''):'<div class="mute">Nothing logged yet.</div>'}</div></details>`;
   $('view').innerHTML=h;
   applyAct();wireCharts();
 }
