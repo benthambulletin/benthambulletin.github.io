@@ -35,12 +35,12 @@ assert '4:45' in pre
 D='2026-12-24'
 CO='https://tally.so/r/gbGYaN?poll=callout-2026-12-24'
 def row(k,v): return f'<div style="display:flex;gap:.7rem;padding:.4rem 0;border-top:1px solid var(--rule,#c5ccd3)"><div style="flex:0 0 5.2rem;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8f1d2c;padding-top:.15rem">{k}</div><div style="flex:1">{v}</div></div>'
-facts='<div style="margin:.6rem 0 .5rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Starts','After 7 tonight, around North Tonawanda first.')+row('Worst','Buffalo, 3 a.m. to 3 p.m. Christmas Day.')+row('Over','Before daybreak Saturday.')+'</div>'
-drives='<div style="margin:.9rem 0 .6rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Today, to Dunkirk','<b>Go whenever you&rsquo;re ready.</b> The storms are gone; from Scottsville, maybe a passing shower. Take the Thruway, not Route 5; the lake can wash over it at Athol Springs.')+row('Tonight, home','<b>Be in by midnight. Earlier is better.</b> No snow to speak of in Dunkirk. North Tonawanda has about 2 inches down by 1 a.m. and 2 more by 7. Headed for Scottsville, the Thruway past Buffalo gets under an inch by 1 a.m., then it gets worse.')+row('Christmas, to Orchard Park','<b>Don&rsquo;t cross Buffalo, either way.</b> It gets about 9 inches from 7 a.m. to 7 p.m., with gusts to 52. From Scottsville, the band sits across the Thruway at Pembroke. Go to Orchard Park tonight and stay until Saturday, or have dinner Saturday, when it&rsquo;s 42 and partly sunny.')+'</div>'
+facts='<div style="margin:.6rem 0 .5rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Starts','Around 7 tonight, North Tonawanda first.')+row('Worst','Buffalo, 3 a.m. to 3 p.m. Christmas Day.')+row('Over','Before daybreak Saturday.')+'</div>'
+drives='<div style="margin:.9rem 0 .6rem;border-bottom:1px solid var(--rule,#c5ccd3)">'+row('Tonight, home','<b>Leave Dunkirk by 10. Earlier is better.</b> It&rsquo;s the last miles into North Tonawanda that get you: snow from around 7, wet at first, about 2 inches by 1 a.m. and 2 more by 7. Slow down north of Buffalo. Headed for Scottsville, the Thruway past Buffalo gets under an inch by 1 a.m., then the band moves in. Stay off Route 5; the lake can wash over it at Athol Springs.')+row('Christmas, to Orchard Park','<b>Don&rsquo;t cross Buffalo, either way.</b> It gets about 9 inches from 7 a.m. to 7 p.m., with gusts to 52. From Scottsville, the band sits across the Thruway at Pembroke. Go to Orchard Park tonight and stay until Saturday, or have dinner Saturday, when it&rsquo;s 42 and partly sunny.')+'</div>'
 mapimg='<a href="https://www.weather.gov/buf/"><img src="https://www.weather.gov/wwamap/png/buf.png" onerror="this.onerror=null;this.src=\'/data/storm/nws-alerts.png\'" alt="National Weather Service map of western New York warnings and advisories" style="width:100%;display:block;margin:.8rem 0 .25rem;border:1px solid var(--rule,#c5ccd3)"></a><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">Teal is the heavy snow warning, purple the lighter snow advisory. Image: National Weather Service.</div>'
 lead=f"""<h2 class="sec">The National Wire</h2>
-<div class="wire lead"><div><span class="kick">The Lead &middot; Margo &middot; Updated 1:30 p.m.</span><h3>Update: Buffalo Gets the Worst of It</h3>
-<p>The snow comes tonight. The most of it lands on Buffalo on Christmas Day, right between most of you and Orchard Park.</p>
+<div class="wire lead"><div><span class="kick">The Lead &middot; Margo &middot; Updated 4:30 p.m.</span><h3>Update: Buffalo Gets the Worst of It</h3>
+<p>The snow comes tonight. Most of it lands on Buffalo on Christmas Day, right between most of you and Orchard Park.</p>
 {facts}
 {storm_table(st,T0)}
 {drives}
@@ -57,7 +57,7 @@ news='<div class="part"><span>The News</span></div>\n'+lead+"""<div class="wire"
 <h2 class="sec">The Marquee</h2>
 <div class="wire"><div><span class="num">8</span><h3>The Kid From &lsquo;Elf&rsquo; Is a Doctor Now</h3><p>Daniel Tay, who played Will Ferrell&rsquo;s little brother Michael in &ldquo;Elf&rdquo; 23 years ago, is 35 and started this summer as a psychiatry resident at Northwell Health, Us Weekly reports. Andy Richter couldn&rsquo;t find him for a new book about the making of the movie, E! News reports.</p></div></div>
 <div class="wire"><div><span class="num">9</span><h3>&lsquo;Emily in Paris&rsquo; Says Au Revoir</h3><p>The last 10 episodes land on Netflix today, ending the show after six seasons, E! News reports. We won&rsquo;t tell you who she picks.</p></div></div>
-<div class="wire"><div><span class="num">10</span><h3>Jake Paul Fights on Christmas Eve</h3><p>Jake Paul comes back from a year-long injury layoff today against MMA fighter C&eacute;dric Doumb&eacute;, eight rounds in Dubai, The Hollywood Reporter says. The card starts at 2 p.m. our time, with the main event late this afternoon, and it&rsquo;s $49.99 on DAZN.</p></div></div>
+<div class="wire"><div><span class="num">10</span><h3>Jake Paul Fights on Christmas Eve</h3><p>Jake Paul comes back from a year-long injury layoff today against MMA fighter C&eacute;dric Doumb&eacute;, eight rounds in Dubai, The Hollywood Reporter says. The card started at 2 p.m. our time, with the main event due late this afternoon, and it&rsquo;s $49.99 on DAZN.</p></div></div>
 """
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Yesterday&rsquo;s vote, Christmas shopping:</b> done but not wrapped, 3 (Ariel, Leah, Tommy); done and wrapped, 1 (Kaylani); gift cards save lives, 1 (Gregg).</p>
@@ -82,7 +82,7 @@ news=news+poll+ask+grid
 hourly=f['towns']['North Tonawanda']['hourly']
 crv=curve(hourly,7*60+44,16*60+45)
 erie=erie_block(json.load(open(S+'data/climate.json')),45,'Thursday')
-erie=R(erie,'Lake Erie this morning','Lake Erie at 1 p.m.')+'<div class="line"><span class="lbl t">The lake</span> That&rsquo;s more than six feet of tilt, end to end.</div>'
+erie=R(erie,'Lake Erie this morning','Lake Erie at 4 p.m.')+'<div class="line"><span class="lbl t">The lake</span> At 1 p.m. that was more than six feet. It&rsquo;s settling now, but the Weather Service expects the water up again Christmas Day.</div>'
 alerts="""<div class="alert"><b>7 tonight to 7 a.m. Saturday:</b> Lake Effect Snow Warning for Orchard Park and the rest of Erie County; Winter Weather Advisory for North Tonawanda and Scottsville. <b>Now to 7 a.m. Saturday:</b> minor flooding on the Erie County lakeshore.</div>
 """
 notes=('Dry after about 11 a.m.; go after 1','At home: about 1" by 1 a.m., the rest after','On the way, Buffalo: about 11" from 7 to 7','On the way, Buffalo: easing, about 16" already down')
@@ -93,7 +93,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">26&deg;</div><div class="s">snow after 7</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">SW 23</div><div class="s">gusts 41</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">SW 15&ndash;20</div><div class="s">gusts 37 tonight</div></div>
   <div class="wxc"><div class="k">Storms</div><div class="v">Done</div><div class="s">snow is next</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">35&deg;</div><div class="s">for the date</div></div>
 </div>
@@ -157,8 +157,8 @@ mon=[p for p in f['towns']['North Tonawanda']['periods'] if p['name']=='Monday']
 alm=alm.replace('__OTD__',OTD).replace('__MH__',str(mon['temp'])).replace('__MI__','&#9729;').replace('__MW__',MONW:=open(S+'data/drafts/mon.txt').read().strip())
 body=pre+news+alm
 TXT='/home/claude/text183.jpg'
-text_image(st,T0,5,'Christmas snow:<br>when and how much',[('STARTS','After 7 tonight, Niagara County first'),('WORST','3 a.m. to 3 p.m. Christmas, in Buffalo'),('OVER','Before daybreak Saturday')],TXT,
-  foot=[('Tonight, home from Dunkirk:','midnight at the latest. Earlier is better.'),('Christmas, to Orchard Park:','don&rsquo;t cross Buffalo Friday. Go tonight and stay till Saturday, or do dinner Saturday.')])
+text_image(st,T0,5,'Christmas snow:<br>when and how much',[('STARTS','Around 7 tonight, Niagara County first'),('WORST','3 a.m. to 3 p.m. Christmas, in Buffalo'),('OVER','Before daybreak Saturday')],TXT,
+  foot=[('Tonight, home:','leave Dunkirk by 10, sooner is better. Snow at the end.'),('Christmas, to Orchard Park:','don&rsquo;t cross Buffalo Friday. Go tonight and stay till Saturday, or do dinner Saturday.')])
 ed={'date':D,'no':183,'body_html':body,'plate_path':'/home/claude/plate183c.jpg','plate_caption':CAP,'text_image_path':TXT,'headline':'Snow after 7 tonight; Buffalo gets the worst on Friday · Home by midnight · Allen near 6,000'}
 for p in ['/home/claude/edition-2026-12-24.json',S+'data/edition-2026-12-24.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
