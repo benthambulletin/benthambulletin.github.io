@@ -239,22 +239,22 @@
    "plain": "Cuttings come off the Hive plants before they flower"
   },
   "e67": {
-   "date": "2027-01-17",
-   "detail": "All four IONBEAM bars under the plant, facing up, below the lowest buds. Brightness 5 of 10.\nPlug them into the same timer as the main light. They must be dark when it is.",
+   "date": "2027-02-13",
+   "detail": "All four IONBEAM bars under the grid, facing up, below the lowest buds. Brightness 7 of 10.\nSet their own timer to start 15 minutes after the main light and stop 15 minutes before it. Never on in the dark.",
    "done": false,
-   "tent": "aci632",
-   "title": "Light bars under the Moonrocks",
+   "tent": "4x4",
+   "title": "Light bars under the Hive",
    "short": "Bars",
-   "plain": "Light bars go under the Loft plant, for the shaded lower buds"
+   "plain": "Light bars go under the Hive’s grid, for the shaded lower buds"
   },
   "e68": {
-   "date": "2027-02-21",
+   "date": "2027-03-20",
    "detail": "Unplug them. The last two weeks run on the main light only.",
    "done": false,
-   "tent": "aci632",
+   "tent": "4x4",
    "title": "Under-canopy bars off",
    "short": "Bars off",
-   "plain": "The light bars under the Loft plant come off"
+   "plain": "The light bars under the Hive come off"
   }
  },
  "plants": {
@@ -597,32 +597,36 @@
    "parts": [
     {
      "title": "What we are trying",
-     "intro": "One new thing in each big tent this winter. What works stays.",
+     "intro": "What is new this winter. What works stays.",
      "items": [
       {
        "name": "Lights under the canopy",
-       "short": "The Loft. Light for the shaded lower buds.",
-       "big": "Jan 17",
+       "short": "The Hive. Light for the shaded lower buds.",
+       "big": "Feb 13",
        "added": "2026-12-24",
        "more": [
         "Two studies got roughly 20 to 25% more dried flower by lighting plants from below. Four short AC Infinity IONBEAM S16 bars were already here, waterproof and unused, so it costs nothing to do.",
-        "All four go under the plant at half brightness. That is about what the 2025 study used for the space."
+        "They go in the Hive because it is the biggest tent with the most uneven light. Four bars are about right for the middle three feet, where the next two plants will be."
        ],
        "steps": [
         [
-         "2027-01-17",
-         "Stretch is over. Four bars go under the plant, facing up, on the same timer as the main light."
+         "2027-01-23",
+         "Flip. Strip the bare bottom third, but leave the buds just under the grid."
         ],
         [
-         "2027-02-21",
+         "2027-02-13",
+         "Stretch is over. Four bars go under the grid, facing up. Their timer starts 15 minutes after the main light and stops 15 minutes before it."
+        ],
+        [
+         "2027-03-20",
          "Bars off. The study’s authors say the last two or three weeks may not help."
         ],
         [
-         "2027-03-07",
+         "2027-04-03",
          "Harvest window opens."
         ]
        ],
-       "fit": "No side-by-side, so this will not prove anything on its own. If the lower buds come in fuller than usual, the bars go under the Hive next.",
+       "fit": "No side-by-side, so this will not prove anything on its own. If the lower buds come in fuller than usual, the bars stay in the Hive for good.",
        "src": "Garrido and others, Plants, 2025. Hawley and others, HortScience, 2018."
       },
       {
@@ -656,7 +660,7 @@
        "big": "Jan 1",
        "added": "2026-12-24",
        "more": [
-        "The corners of the Hive get less than half the light of the center. The next run holds two plants to the middle three feet under a stiff wood grid, and cuts away the rest."
+        "The corners of the Hive get less than half the light of the center. The next run holds two plants to the middle three feet under a stiff wood grid. Nothing grows out to the dim corners."
        ],
        "steps": [
         [
@@ -665,7 +669,7 @@
         ],
         [
          "2027-01-23",
-         "Flip. Anything that cannot reach the grid comes off."
+         "Flip. Strip the bottom third. Buds just under the grid stay, since they get their own light."
         ],
         [
          "2027-04-03",
