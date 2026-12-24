@@ -40,9 +40,9 @@ def stamp(st):
 
 def table(st, start_iso, n, scale=1.0):
     B = blocks(start_iso, n); f = lambda r: f'{r*scale:.3f}rem'
-    th = f'font-family:Archivo,Arial,sans-serif;font-size:{f(.6)};font-weight:800;line-height:1.25;padding:{f(.25)} 0;text-align:center;vertical-align:bottom;color:#4c5661'
+    th = f'font-family:Archivo,Arial,sans-serif;font-size:{f(.56)};font-weight:800;line-height:1.3;padding:{f(.25)} 0;text-align:center;vertical-align:bottom;color:#4c5661'
     out = f'<table class="stormtab" style="width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;margin:{f(.5)} 0 {f(.3)}"><tr><th style="{th};text-align:left;width:27%">Inches of snow</th>'
-    for a, b in B: out += f'<th style="{th}">{_day(a)}<br>{_h(a)} to {_h(b)}</th>'
+    for a, b in B: out += f'<th style="{th}">{_day(a)}<br>{ {19:'night',1:'overnight',7:'morning',13:'afternoon'}.get(a.astimezone(NY).hour,'') }<br>{(a.astimezone(NY).hour%12) or 12} to {(b.astimezone(NY).hour%12) or 12}</th>'
     out += f'<th style="{th};color:#1c2128">Total</th></tr>'
     for p in ORDER:
         if p not in st['places']: continue
