@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-23b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-23c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -717,6 +717,14 @@ function nightRange(t){const on=t.lightsOn??10,off=t.lightsOff??22,len=((on-off+
   let V=readings(t.id,a).filter(x=>x.t<=b&&x.h!=null);
   if(now&&!V.length){b=lastOn;a=b-len*36e5;now=false;V=readings(t.id,a).filter(x=>x.t<=b&&x.h!=null)}
   return V.length?{lo:Math.round(Math.min(...V.map(x=>x.h))),hi:Math.round(nightPeak(t.id,V,b,now)),now}:null}
+/* Something out of his control that has not moved for three days goes quiet: the tent is green again, with a note on its page. Only two things may: the temperature of a dark drying tent, which follows the basement, and dry air in seedlings or veg while it is cold out. High humidity, a fast dry and anything red never go quiet. It speaks up again when it gets clearly worse. */
+function quiet(t,Y){const k=stageKey(t),dry=k==='drying',young=(k==='veg'||/seed/i.test(t.stage||''))&&!isFlower(t),N=Date.now(),H=36e5,g=guideOf(t),r=latest(t.id);if(Y.length!==1||!r)return'';
+  const T=dry&&/^Temp/.test(Y[0]),W=young&&/^Humidity/.test(Y[0])&&g&&g.rh&&r.h<g.rh[0];if(!T&&!W)return'';
+  const V=readings(t.id,N-72*H).filter(x=>x.f!=null&&x.h!=null);if(V.length<48||V[0].t>N-66*H)return'';
+  const tg=T?tempGoal(t,r.t):null,hot=T&&r.f>tg[1],bad=x=>T?(hot?x.f>tg[1]+3:x.f<tg[0]-3):/seed/i.test(t.stage||'')?x.h<g.rh[0]-5:x.h<40;if(V.filter(bad).length<V.length*.85)return'';
+  const q=T?'f':'h',m=V.map(x=>x[q]).sort((a,b)=>a-b)[V.length>>1],worse=T?(hot?r.f-m:m-r.f)>2:m-r.h>5;if(worse)return'';
+  if(W){const O=(window.__outside?window.__outside().out:[]).filter(x=>x[0]>N-72*H&&x[0]<=N).map(x=>x[1]);if(O.length<6||O.reduce((a,b)=>a+b,0)/O.length>=50)return'';return'The air has been this dry for days. It is the winter and the furnace, not the tent. The sensor cannot see under a cup, so covered seedlings are better off than this number.'}
+  return`The basement has kept this tent ${hot?'warm':'cool'} for days, and the settings cannot change that. ${hot?'It will dry a little faster, so do the snap test a day or two early.':'Cool and slow is fine for a dry.'}`}
 /* attention level for a tent card: red = act now, yellow = something today or drifting, green = on track */
 function attention(t){const R=[],Y=[],td=today(),g=guideOf(t),r=latest(t.id),age=r?Date.now()-r.t:null,fresh=r&&age<864e5,k=stageKey(t),fl=isFlower(t),dry=k==='drying',grow=fl||k==='veg';
   /* climate and equipment first */
@@ -747,8 +755,9 @@ function attention(t){const R=[],Y=[],td=today(),g=guideOf(t),r=latest(t.id),age
   const ev=events.filter(e=>e.tent===t.id&&!e.done&&e.date&&e.date<td);
   ev.filter(e=>e.product).forEach(e=>R.push('Spray overdue: '+(e.short||e.product)));
   
+  const qt=!R.length&&Y.length?quiet(t,Y):'';if(qt)Y.length=0;
   const why=[...R,...Y],lvl=R.length?'red':Y.length?'yellow':'green';
-  return{lvl,why,color:lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)',text:why.length?why[0]+(why.length>1?' · +'+(why.length-1)+' more':''):'On track'}}
+  return{lvl,why,quiet:qt,color:lvl==='red'?'var(--warn)':lvl==='yellow'?'var(--amber)':'var(--leaf)',text:why.length?why[0]+(why.length>1?' · +'+(why.length-1)+' more':''):'On track'}}
 /* air VPD (kPa) and dew point (°F) from temperature °F and humidity % */
 const VPDG={veg:[0.8,1.2],early:[1.0,1.4],late:[1.2,1.7]};
 function vpd(f,h){if(f==null||h==null)return null;const c=(f-32)/1.8;return 0.6108*Math.exp(17.27*c/(c+237.3))*(1-h/100)}
@@ -1529,7 +1538,7 @@ function tentPage(id){
   const PH=phs(id),ph0=PH[0];
   let h=`<div class="card dx" style="margin-top:16px;--c:${sc}"><span class="st st-${lvl}"><i></i><span>${lvl==='red'?'Needs you now':lvl==='yellow'?'Worth a look':'On track'}${rest.length?`<small>${esc(rest.join(' · '))}</small>`:''}</span></span>
     ${ph0?`<div class="phw"><button class="phb" data-zoom="${esc(ph0.src)}" data-zt="${esc(id)}" aria-label="Open the photos of ${esc(inS(t.size||id))}"><img data-ph src="${esc(ph0.src)}" alt=""><span class="phd">${esc(md(ph0.d))}${PH.length>1?' · '+PH.length+' photos':''}</span></button>${PH.length>=3?`<button type="button" class="tlp" data-play="${esc(id)}" aria-label="Play this tent&rsquo;s photos, oldest to newest">▶ Watch it grow</button>`:''}</div>`:''}${plainLine(t)?`<p class="pln2">${esc(plainLine(t))}</p>`:''}
-    ${counselHTML(CN)}${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
+    ${AT.quiet?`<div class="cns"><h3>Out of our hands</h3><p>${esc(AT.quiet)} I will flag it if it gets worse.</p></div>`:''}${counselHTML(CN)}${DM.length?`<div class="iss">${DM.map(x=>`<div class="is"><i style="background:${dotc[x.lvl]}"></i><div><b>${esc(x.title)}</b>${x.why?`<p class="why">${esc(x.why)}</p>`:''}${x.fix?`<p class="fix">${esc(x.fix)}</p>`:''}</div></div>`).join('')}</div>`:''}
     ${more?`<details class="anm" data-k="an"><summary>More detail</summary>${more}</details>`:''}
     </div>`;
   h+=storyLink(t)+plantsHere(id);
@@ -1768,7 +1777,7 @@ window.__gardenStatus=()=>tents.filter(t=>t.group!=='jar').sort((a,b)=>(a.order?
   return{id:t.id,name:t.wname||t.size||t.id,lvl:a.lvl,note:a.lvl!=='green',line:a.lvl==='green'?(s+(n!=null&&n>0&&(k==='early'||k==='late'||k==='veg')?', day '+n:'')):a.why[0],
     f:r&&r.f!=null&&Date.now()-r.t<864e5?Math.round(r.f):null,h:r&&r.h!=null&&Date.now()-r.t<864e5?Math.round(r.h):null,
     lit:lightState(t),due:events.some(e=>!e.done&&e.tent===t.id&&e.date===today()),ms:(()=>{const left=t.endDate?Math.max(0,dd(today(),t.endDate)):null,job=events.filter(e=>!e.done&&e.tent===t.id&&e.date===today())[0];if(job)return String(job.short||String(job.title||'').replace(/^[^A-Za-z]*/,'').split(/[^A-Za-z]/)[0]||'Today').slice(0,8);if(k==='early'||k==='late')return n!=null?'Day '+n:'Flower';if(k==='drying')return!n?'Drying':n<8?'Dry d'+n:n<10?'Jar '+(10-n)+'d':'Jar time';if(/seed/i.test(s))return'Sprouts';if(k==='veg')return left!=null&&/flip/i.test(t.endLabel||'')?'Flip '+left+'d':n!=null&&n>0?'Veg d'+n:'Veg';if(k==='resting')return left!=null?'Plant '+left+'d':'Resting';return s.slice(0,8)})(),st:k==='early'||k==='late'?'Flower':k==='veg'?(/seed/i.test(s)?'Seedlings':'Veg'):k==='drying'?'Drying':k==='resting'?'Resting':s,day:n!=null&&n>0&&(k==='early'||k==='late'||k==='veg'||k==='drying')&&!/seed/i.test(s)?n:null}});
-window.__gardenCounsel=()=>tents.filter(t=>t.group!=='jar').map(t=>{const a=attention(t);return{id:t.id,lvl:a.lvl,why:a.why,counsel:counsel(t,a)}});
+window.__gardenCounsel=()=>tents.filter(t=>t.group!=='jar').map(t=>{const a=attention(t);return{id:t.id,lvl:a.lvl,why:a.why,quiet:a.quiet,counsel:counsel(t,a)}});
 window.__gardenNext=()=>events.filter(e=>!e.done&&e.date&&e.date>=today()).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(0,3).map(e=>({d:e.date,t:String(e.title||e.plain||'')}));
 }
 </script>
