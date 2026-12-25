@@ -1,18 +1,14 @@
 {
- "generated_utc": "2026-12-25T14:31Z",
+ "generated_utc": "2026-12-25T17:11Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-25T11:57:40+00:00",
+   "updated": "2026-12-25T14:57:52+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     7.62
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
-     66.04
+     "2026-12-25T08:00:00+00:00/PT4H",
+     43.18
     ],
     [
      "2026-12-25T12:00:00+00:00/PT6H",
@@ -81,7 +77,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-25T05:00:00+00:00/PT5H",
+     "2026-12-25T08:00:00+00:00/PT2H",
      38.892
     ],
     [
@@ -511,11 +507,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -584,24 +576,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-25T09:00:00-05:00",
-     "temp": 27,
-     "short": "Snow Showers Likely And Patchy Blowing Snow",
-     "pop": 70
-    },
-    {
-     "start": "2026-12-25T10:00:00-05:00",
-     "temp": 28,
-     "short": "Snow Showers Likely And Patchy Blowing Snow",
-     "pop": 68
-    },
-    {
-     "start": "2026-12-25T11:00:00-05:00",
-     "temp": 29,
-     "short": "Snow Showers Likely And Areas Of Blowing Snow",
-     "pop": 65
-    },
     {
      "start": "2026-12-25T12:00:00-05:00",
      "temp": 30,
@@ -1015,20 +989,34 @@
      "temp": 32,
      "short": "Partly Sunny",
      "pop": 9
+    },
+    {
+     "start": "2026-12-28T09:00:00-05:00",
+     "temp": 34,
+     "short": "Partly Sunny",
+     "pop": 9
+    },
+    {
+     "start": "2026-12-28T10:00:00-05:00",
+     "temp": 35,
+     "short": "Partly Sunny",
+     "pop": 9
+    },
+    {
+     "start": "2026-12-28T11:00:00-05:00",
+     "temp": 36,
+     "short": "Partly Sunny",
+     "pop": 9
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-25T11:57:40+00:00",
+   "updated": "2026-12-25T14:57:52+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
-     10.16
+     "2026-12-25T08:00:00+00:00/PT4H",
+     7.62
     ],
     [
      "2026-12-25T12:00:00+00:00/PT6H",
@@ -1096,14 +1084,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     40.744
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT2H",
-     42.596
-    ],
     [
      "2026-12-25T08:00:00+00:00/PT2H",
      44.448
@@ -1495,11 +1475,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1568,24 +1544,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-25T09:00:00-05:00",
-     "temp": 27,
-     "short": "Snow Showers Likely And Areas Of Blowing Snow",
-     "pop": 72
-    },
-    {
-     "start": "2026-12-25T10:00:00-05:00",
-     "temp": 28,
-     "short": "Snow Showers Likely And Areas Of Blowing Snow",
-     "pop": 73
-    },
-    {
-     "start": "2026-12-25T11:00:00-05:00",
-     "temp": 29,
-     "short": "Snow Showers Likely And Areas Of Blowing Snow",
-     "pop": 74
-    },
     {
      "start": "2026-12-25T12:00:00-05:00",
      "temp": 29,
@@ -1999,19 +1957,33 @@
      "temp": 32,
      "short": "Slight Chance Snow Showers",
      "pop": 15
+    },
+    {
+     "start": "2026-12-28T09:00:00-05:00",
+     "temp": 33,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
+    },
+    {
+     "start": "2026-12-28T10:00:00-05:00",
+     "temp": 34,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
+    },
+    {
+     "start": "2026-12-28T11:00:00-05:00",
+     "temp": 35,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-25T11:57:40+00:00",
+   "updated": "2026-12-25T14:57:52+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2081,11 +2053,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-25T05:00:00+00:00/PT2H",
-     51.856
-    ],
-    [
-     "2026-12-25T07:00:00+00:00/PT2H",
+     "2026-12-25T08:00:00+00:00/PT1H",
      53.708
     ],
     [
@@ -2379,11 +2347,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2452,24 +2416,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-25T09:00:00-05:00",
-     "temp": 29,
-     "short": "Chance Snow Showers",
-     "pop": 40
-    },
-    {
-     "start": "2026-12-25T10:00:00-05:00",
-     "temp": 30,
-     "short": "Chance Snow Showers",
-     "pop": 40
-    },
-    {
-     "start": "2026-12-25T11:00:00-05:00",
-     "temp": 31,
-     "short": "Chance Snow Showers",
-     "pop": 43
-    },
     {
      "start": "2026-12-25T12:00:00-05:00",
      "temp": 31,
@@ -2883,20 +2829,34 @@
      "temp": 34,
      "short": "Partly Sunny",
      "pop": 14
+    },
+    {
+     "start": "2026-12-28T09:00:00-05:00",
+     "temp": 35,
+     "short": "Partly Sunny",
+     "pop": 14
+    },
+    {
+     "start": "2026-12-28T10:00:00-05:00",
+     "temp": 36,
+     "short": "Partly Sunny",
+     "pop": 14
+    },
+    {
+     "start": "2026-12-28T11:00:00-05:00",
+     "temp": 37,
+     "short": "Partly Sunny",
+     "pop": 14
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-25T11:57:40+00:00",
+   "updated": "2026-12-25T14:57:52+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
-     2.54
     ],
     [
      "2026-12-25T12:00:00+00:00/PT6H",
@@ -2965,11 +2925,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     31.484
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT3H",
+     "2026-12-25T08:00:00+00:00/PT1H",
      33.336
     ],
     [
@@ -3411,11 +3367,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3484,24 +3436,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-25T09:00:00-05:00",
-     "temp": 28,
-     "short": "Chance Snow Showers",
-     "pop": 30
-    },
-    {
-     "start": "2026-12-25T10:00:00-05:00",
-     "temp": 30,
-     "short": "Chance Snow Showers",
-     "pop": 36
-    },
-    {
-     "start": "2026-12-25T11:00:00-05:00",
-     "temp": 30,
-     "short": "Chance Snow Showers",
-     "pop": 40
-    },
     {
      "start": "2026-12-25T12:00:00-05:00",
      "temp": 31,
@@ -3915,20 +3849,34 @@
      "temp": 33,
      "short": "Slight Chance Rain And Snow Showers",
      "pop": 21
+    },
+    {
+     "start": "2026-12-28T09:00:00-05:00",
+     "temp": 34,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
+    },
+    {
+     "start": "2026-12-28T10:00:00-05:00",
+     "temp": 35,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
+    },
+    {
+     "start": "2026-12-28T11:00:00-05:00",
+     "temp": 36,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-25T11:57:40+00:00",
+   "updated": "2026-12-25T14:57:52+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     2.54
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
-     91.44
+     "2026-12-25T08:00:00+00:00/PT4H",
+     60.96
     ],
     [
      "2026-12-25T12:00:00+00:00/PT6H",
@@ -3997,15 +3945,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     53.708
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT1H",
-     51.856
-    ],
-    [
-     "2026-12-25T07:00:00+00:00/PT2H",
+     "2026-12-25T08:00:00+00:00/PT1H",
      50.004
     ],
     [
@@ -4387,11 +4327,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-25T05:00:00+00:00/PT1H",
-     0
-    ],
-    [
-     "2026-12-25T06:00:00+00:00/PT6H",
+     "2026-12-25T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -4460,24 +4396,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-25T09:00:00-05:00",
-     "temp": 28,
-     "short": "Snow Showers And Blowing Snow",
-     "pop": 97
-    },
-    {
-     "start": "2026-12-25T10:00:00-05:00",
-     "temp": 29,
-     "short": "Snow Showers And Blowing Snow",
-     "pop": 97
-    },
-    {
-     "start": "2026-12-25T11:00:00-05:00",
-     "temp": 30,
-     "short": "Snow Showers And Blowing Snow",
-     "pop": 97
-    },
     {
      "start": "2026-12-25T12:00:00-05:00",
      "temp": 31,
@@ -4891,6 +4809,24 @@
      "temp": 32,
      "short": "Partly Sunny",
      "pop": 10
+    },
+    {
+     "start": "2026-12-28T09:00:00-05:00",
+     "temp": 34,
+     "short": "Partly Sunny",
+     "pop": 10
+    },
+    {
+     "start": "2026-12-28T10:00:00-05:00",
+     "temp": 35,
+     "short": "Partly Sunny",
+     "pop": 10
+    },
+    {
+     "start": "2026-12-28T11:00:00-05:00",
+     "temp": 36,
+     "short": "Partly Sunny",
+     "pop": 10
     }
    ]
   }
@@ -4898,7 +4834,7 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Fri, 25 Dec 2026 14:30:12 GMT",
+   "last_modified": "Fri, 25 Dec 2026 17:08:23 GMT",
    "bytes": 35449
   },
   "wpc-day1-4in.gif": {
