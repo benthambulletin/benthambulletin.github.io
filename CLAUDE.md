@@ -48,6 +48,7 @@ Photos from other sources (e.g. ESPN, a police department) get credited in the c
 ## Lessons from the runs
 
 - **Sep 27:** the 6:59 run did not publish, and the hand-built paper missed Friday night's North Tonawanda car-show crash because local research only looked at Saturday. **Home Wire looks back 48 hours**, and North Tonawanda/Tonawanda/Niagara County get searched by name on WKBW, WGRZ and WIVB every morning.
+- **Dec 25:** a midday rebuild crashed and qc.py passed the old page. Always chain builder && generator && qc.py, and check that the page carries the new time stamp before spawning the reviewer. After about 9 a.m. the NWS calls tonight's period "Tonight".
 - **Never state a time or a number you did not look up.** Check `git log` for times; cut any clause without a source.
 - **Oct 4:** the dawn strip once used 3 a.m. temperatures. Dawn temps come from `forecast.json` → `towns[*].observation` (temp_f, text, ~6:45 a.m.).
 - **Nov 21:** Dunkirk's airport station (KDKK) reported sky but no temperature all morning, and the paper ran a dash; Garret asked for a number. When a town's observation has `temp_f` null, the cell runs that town's own NWS forecast low for the morning (the Overnight period), with the small line reading "forecast low" above the high. Never a dash, never another city's reading passed off as the town's.

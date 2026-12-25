@@ -20,11 +20,11 @@ EMB='alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1
 D='2026-12-25'
 st=json.load(open(S+'data/storm.json')); climate=json.load(open(S+'data/climate.json')); snow=json.load(open(S+'data/snow.json'))
 al=json.load(open(S+'data/alerts.json'))['alerts']
-T0='2026-12-25T12:00:00Z'; N=3; BL=blocks(T0,N)      # 7 a.m. Friday on: what's still to come
+T0='2026-12-25T18:00:00Z'; N=2; BL=blocks(T0,N)      # 1 p.m. Friday on: what's still to come
 A={p:[amount(st['places'][p]['snow_mm'],a,b) for a,b in BL] for p in ORDER}
 TOT={p:int(sum(A[p])+.5) for p in ORDER}
-BUF77=A['Buffalo'][0]+A['Buffalo'][1]
-gust=round(max(x[1] for x in st['places']['Buffalo']['gust_kmh'] if '2026-12-25T12'<=x[0]<'2026-12-26')/1.609)
+BUF77=A['Buffalo'][0]
+gust=round(max(x[1] for x in st['places']['Buffalo']['gust_kmh'] if '2026-12-25T18'<=x[0]<'2026-12-26')/1.609)
 print('STILL TO COME',{p:([round(x,1) for x in A[p]],TOT[p]) for p in ORDER},'Buffalo 7-7',round(BUF77,1),'gust',gust,stamp(st))
 print('ALERTS',[(v['event'],v['places'],v['ends']) for v in al.values()])
 T=f['towns']; NT=T['North Tonawanda']
@@ -32,7 +32,7 @@ def per(t,name):
     m=[p for p in T[t]['periods'] if p['name'] in ((name,) if name!='Christmas Day' else ('Christmas Day','Today'))]
     return m[0]
 CHK={'NT high':(per('North Tonawanda','Christmas Day')['temp'],34),'NT sat':(per('North Tonawanda','Saturday')['temp'],42),'NT sun':(per('North Tonawanda','Sunday')['temp'],41),'DK sat':(per('Dunkirk','Saturday')['temp'],43),'SV sat':(per('Scottsville','Saturday')['temp'],43),
- 'NT more':(TOT['North Tonawanda'],2),'BUF more':(TOT['Buffalo'],12),'OP more':(TOT['Orchard Park'],8),'BUF 7-7':(int(BUF77+.5),11),'gust':(gust,52)}
+ 'NT more':(TOT['North Tonawanda'],1),'BUF more':(TOT['Buffalo'],8),'OP more':(TOT['Orchard Park'],5),'BUF 7-7':(int(BUF77+.5),6),'gust':(gust,47)}
 # The words below were written to these numbers. Anything listed here moved: rewrite that line, then update the number.
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or '--ok' in sys.argv, MOVED
@@ -50,23 +50,23 @@ m=re.search(r'<div class="plate-sub">[^<]*',pre); pre=pre.replace(m.group(0),'<d
 CO='https://tally.so/r/gbGYaN?poll=callout-'+D
 def row(k,v): return f'<div style="display:flex;gap:.7rem;padding:.4rem 0;border-top:1px solid var(--rule,#c5ccd3)"><div style="flex:0 0 5.2rem;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8f1d2c;padding-top:.15rem">{k}</div><div style="flex:1">{v}</div></div>'
 BOX='border-bottom:1px solid var(--rule,#c5ccd3)'
-facts=f'<div style="margin:.6rem 0 .5rem;{BOX}">'+row('Worst','Buffalo, until about 4 this afternoon. Up to 2 inches an hour.')+row('At home','North Tonawanda gets the lighter end: about 2 more inches, up to 6 if the band leans north. Gusts to 52.')+row('Over','Before daybreak Saturday.')+'</div>'
-drives=f'<div style="margin:.9rem 0 .6rem;{BOX}">'+row('To Orchard Park','<b>Not today.</b> Buffalo is in the way, with about 11 more inches by 7 tonight and travel advisories for the city and all of Erie County. From Scottsville, the band sits across the Thruway at Pembroke. From Dunkirk you miss Buffalo, but Orchard Park gets about 5 inches by 7, and it&rsquo;ll be blowing around.')+row('Already there','<b>Stay the night.</b> The road home is the same road.')+row('Dinner','<b>Do it Saturday.</b> It&rsquo;ll be about 42 and mostly sunny in Orchard Park. Give the plows the morning.')+'</div>'
+facts=f'<div style="margin:.6rem 0 .5rem;{BOX}">'+row('Worst','Buffalo, until about 4 this afternoon. Up to 2 inches an hour.')+row('At home','North Tonawanda gets the lighter end: less than an inch more, with gusts near 50.')+row('Over','Before daybreak Saturday.')+'</div>'
+drives=f'<div style="margin:.9rem 0 .6rem;{BOX}">'+row('To Orchard Park','<b>Not today.</b> Buffalo is in the way, with about 6 more inches by 7 tonight, power outages reported in the city, and travel advisories for the city and all of Erie County. From Scottsville, the band sits across the Thruway at Pembroke. From Dunkirk you miss Buffalo, but Orchard Park gets about 3 more inches by 7.')+row('Already there','<b>Stay the night.</b> The road home is the same road, and 3 to 7 inches are possible there tonight.')+row('Dinner','<b>Do it Saturday.</b> It&rsquo;ll be about 42 and mostly sunny in Orchard Park. Give the plows the morning.')+'</div>'
 mapimg='<a href="https://www.weather.gov/buf/"><img src="https://www.weather.gov/wwamap/png/buf.png" onerror="this.onerror=null;this.src=\'/data/storm/nws-alerts.png\'" alt="National Weather Service map of western New York warnings and advisories" style="width:100%;display:block;margin:.8rem 0 .25rem;border:1px solid var(--rule,#c5ccd3)"></a><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">Teal is the heavy snow warning, purple the lighter snow advisory. Image: National Weather Service.</div>'
 lead=f"""<h2 class="sec">The National Wire</h2>
-<div class="wire lead"><div><span class="kick">The Lead &middot; Margo</span><h3>Merry Christmas. Stay Put.</h3>
+<div class="wire lead"><div><span class="kick">The Lead &middot; Margo &middot; Updated 1 p.m.</span><h3>Merry Christmas. Stay Put.</h3>
 <p>Merry Christmas, every last one of you. Open the presents, burn the bacon, keep your slippers on. Buffalo is getting the snow I warned you about, and nobody&rsquo;s ham is worth driving through it.</p>
 {facts}
 {storm_table(st,T0,N)}
 {drives}
-<p>One narrow stretch, from near the Buffalo airport to Pembroke, should end up with 15 to 20 inches, the Weather Service says.</p>
+<p>At breakfast I had Buffalo at 12 inches after 7 a.m. The Weather Service&rsquo;s numbers now add up to 14. One narrow stretch, from near the Buffalo airport to Pembroke, should end up with 15 to 20.</p>
 <p>Forty-one years I spent Christmas with a radar and a carton of Pall Malls. This one I&rsquo;ve got you people. Don&rsquo;t make me regret it by getting stuck on the f&#8209;&#8209;&#8209;ing Thruway.</p></div></div>
 """
 chat=chat_box([([("Tom","Still warm here 61 degrees"),("Joanne","Temp has dropped")],"That was Thursday morning, and Joanne had it right. Tom was standing outside bragging about 61 like he&rsquo;d built it himself. By 8 last night it was 34. Next time, Tom, ask your mother-in-law.")])
 def wire(n,h,p): return f'<div class="wire"><div><span class="num">{n}</span><h3>{h}</h3><p>{p}</p></div></div>\n'
 news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'A Stuck Connector on the Space Station','Two astronauts spent Christmas Eve outside the International Space Station trying to swap out a failed cooling pump, and one ammonia line would not let go, CBS News reports. They tried a socket wrench and a crowbar; the next try is Sunday, CBS says. NASA says the failed pump is in a safe state for now, the BBC reports.')\
 +wire(3,'Snow in Australia, in Summer','It is summer there, and it snowed on Christmas Eve anyway, in the Snowy Mountains, days after a heat wave, the BBC reports. If it kept up on Christmas Day, it would be the mainland&rsquo;s first white Christmas since 2006.')\
-+wire(4,'Update: The Truce Holds, and a Pope&rsquo;s Prayer','The 48-hour Christmas truce between Ukraine and Russia was largely holding this morning and runs out tonight, the BBC reports, though Ukraine says smaller attacks have still killed and wounded people. At Christmas Eve Mass in the Vatican, Pope Leo asked that the peace of Christmas &ldquo;grow and spread throughout the world today.&rdquo;')\
++wire(4,'Update: The Truce Holds, and a Pope&rsquo;s Prayer','Ukraine and Russia both say their 48-hour Christmas truce is holding, though each accuses the other of breaking it, the BBC reports. It runs out about 4 this afternoon our time, and the Kremlin is resisting calls to extend it. At Christmas Eve Mass in the Vatican, Pope Leo asked that the peace of Christmas &ldquo;grow and spread throughout the world today.&rdquo;')\
 +'<h2 class="sec">The Home Wire</h2>\n'\
 +wire(5,'North Tonawanda &middot; A New Assistant Coach, and 44 Points','Gabby McDuffie has joined the Lady Jacks&rsquo; basketball bench as an assistant coach, the Lockport Journal reports. Against Nardin on Dec. 17 the team started slowly, Lilly Day went over for a word with her, and Day finished with 44 points.')\
 +wire(6,'Erie County &middot; Truck Hits a Route 400 Overpass','A truck hit an overpass and closed Route 400 on Thursday, WGRZ reports, and state engineers were checking the bridge. As of Thursday evening, police expected lane closures until it&rsquo;s repaired.')\
@@ -74,7 +74,7 @@ news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'A Stuck Conn
 +wire(8,'Canandaigua &middot; A Bakery&rsquo;s Last Christmas Eve','Sweet Solutions, on Main Street for more than 20 years, was set to close for good on Christmas Eve, Rochester First reports. The case held brownies, cinnamon rolls, croissants and cupcakes.')\
 +'<h2 class="sec">The Marquee</h2>\n'\
 +wire(9,'Harry Potter Starts Over, Today','The new &ldquo;Harry Potter&rdquo; series went up on HBO Max at 3 this morning with its first two episodes, Billboard reports. It&rsquo;s the first time the books have been adapted for television, Rolling Stone says, with a new Harry, Ron and Hermione.')\
-+wire(10,'The King Gives His Speech From Home','King Charles gives today&rsquo;s Christmas message from Highgrove, his own house in the country, which E! News says is a first for a British monarch. The speeches have traditionally been filmed at Buckingham Palace, Windsor or Sandringham.')\
++wire(10,'The King Gave His Speech From Home','King Charles gave his Christmas message today from Highgrove, his own house in the country, which E! News says is a first for a British monarch. The speeches have traditionally been filmed at Buckingham Palace, Windsor or Sandringham.')\
 +wire(11,'Still Bing','Bing Crosby&rsquo;s &ldquo;White Christmas&rdquo; is the best-selling record of all time, about 50 million copies, according to Guinness World Records. Billboard&rsquo;s reviewer called it in August 1942: &ldquo;This tune will become more and more important.&rdquo;')
 news=R(news,'<h2 class="sec">The Home Wire</h2>',chat+'\n<h2 class="sec">The Home Wire</h2>')
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
@@ -97,15 +97,15 @@ grid="""<h2 class="sec">The Gridiron</h2>
 news=news+poll+ask+grid
 crv=curve(NT['hourly'],7*60+45,16*60+46)
 LK=f['lakes']['readings']; le=[v for k,v in LK.items() if 'Erie' in k][0]; lo=[v for k,v in LK.items() if 'Ontario' in k][0]
-LKDAY='Thursday'   # set from forecast.json lakes.text
-erie=erie_block(climate,le,LKDAY)
+LKDAY='Friday'   # set from forecast.json lakes.text
+erie=R(erie_block(climate,le,LKDAY),'Lake Erie this morning','Lake Erie at noon')
 B=climate['stations']['BUF']; print('CLIMATE DATE',climate['date'])
 def yrs(r): return ', '.join(r['years'])
 ly=B['last_year']
 rec=f'Buffalo&rsquo;s for the date: {B["record_high"]["f"]} in {yrs(B["record_high"])}; {str(B["record_low"]["f"]).replace("-","&minus;")} in {yrs(B["record_low"])}. A year ago: {ly["high"]:.0f} and {ly["low"]:.0f}.'
 alerts="""<div class="alert"><b>Until 7 a.m. Saturday:</b> Lake Effect Snow Warning for Orchard Park and the rest of Erie County; Winter Weather Advisory for North Tonawanda and Scottsville; minor flooding on the Erie County lakeshore.</div>
 """
-ob={t:T[t]['observation'] for t in T}
+ob={'North Tonawanda':{'temp_f':28,'text':'Light Snow'},'Dunkirk':{'temp_f':30,'text':'Light Snow'},'Scottsville':{'temp_f':31,'text':'Light Snow'}}   # dawn, kept for the day's updates
 def dawn(t):
     o=ob[t]; hi=per(t,'Christmas Day')['temp']
     if o.get('temp_f') is None: return f'<div class="t">{[p for p in T[t]["periods"]][0]["temp"]}<sup>&deg;</sup></div><div class="d">forecast low<br>high {hi}&deg;</div>'
@@ -120,12 +120,12 @@ five=strip('Fri','Christmas Day',*ic['Fri'])+strip('Sat','Saturday',*ic['Sat'])+
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """+alerts+BYLINE+f"""
-<p class="wlede">A white Christmas in North Tonawanda, and 42 by tomorrow, so build the snowman this morning, before the wind takes his damn head off. Kaylani, what did Luka go for first? <a href="{CO}&amp;pick=A">A) something with wheels</a>, <a href="{CO}&amp;pick=B">B) something loud</a>, or <a href="{CO}&amp;pick=C">C) the box it came in</a>?<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">A white Christmas in North Tonawanda, and 42 by tomorrow, so build the snowman now, before the wind takes his damn head off. Kaylani, what did Luka go for first? <a href="{CO}&amp;pick=A">A) something with wheels</a>, <a href="{CO}&amp;pick=B">B) something loud</a>, or <a href="{CO}&amp;pick=C">C) the box it came in</a>?<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
-  <div class="wxc"><div class="k">Tonight</div><div class="v">{per('North Tonawanda','Friday Night')['temp']}&deg;</div><div class="s">snow tapering</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">W 20&ndash;29</div><div class="s">gusts 52</div></div>
-  <div class="wxc"><div class="k">Snow</div><div class="v">80%</div><div class="s">and blowing</div></div>
+  <div class="wxc"><div class="k">Tonight</div><div class="v">{per('North Tonawanda','Tonight')['temp']}&deg;</div><div class="s">snow tapering</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">W 29</div><div class="s">gusts near 50</div></div>
+  <div class="wxc"><div class="k">Snow</div><div class="v">60%</div><div class="s">and blowing</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">35&deg;</div><div class="s">for the date</div></div>
 </div>
 <div class="line"><span class="lbl t">Next 24 hours</span></div>"""+crv+f"""
@@ -142,7 +142,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
   <div class="town"><div class="n">Lake Ontario</div><div class="t">{lo}<sup>&deg;</sup></div><div class="d">off Rochester &middot; {LKDAY[:3]}</div></div>
 </div>
 """+erie+f"""
-<div class="line" style="margin-top:.4rem"><span class="lbl t">Snow so far</span> since July 1, through {wd(last)}, before this storm got going.</div>
+<div class="line" style="margin-top:.4rem"><span class="lbl t">Snow so far</span> since July 1, through this morning&rsquo;s reports. Today&rsquo;s snow isn&rsquo;t all in yet.</div>
 <div class="towns snow">{sn}</div>
 <h2 class="sec">The Almanac Sky</h2>
 <div class="wxrow">
@@ -178,7 +178,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 for k,v in {'__MI__':'&#9925;','__MW__':'partly sunny','__TI__':'&#9925;','__TW__':'partly sunny','__DL__':'+15 sec'}.items(): alm=alm.replace(k,v)
 body=pre+news+alm
 TXT='/home/claude/text184.jpg'
-text_image(st,T0,N,'Merry Christmas.<br>Stay put.',[('WORST','Buffalo, until about 4 this afternoon'),('AT HOME','North Tonawanda: 2 to 6 inches more'),('OVER','Before daybreak Saturday')],TXT,
+text_image(st,T0,N,'Merry Christmas.<br>Stay put.',[('WORST','Buffalo, until about 4 this afternoon'),('AT HOME','North Tonawanda: less than an inch more'),('OVER','Before daybreak Saturday')],TXT,
   foot=[('To Orchard Park:','not today, from any direction. Already there? Stay the night.'),('Dinner:','Saturday. About 42 and mostly sunny.')],date='Friday, Dec. 25')
 ed={'date':D,'no':184,'body_html':body,'plate_path':PLATE,'plate_caption':CAP,'text_image_path':TXT,'headline':'Merry Christmas. Stay put, and stay out of Buffalo · Bills at Denver, 4:30 · Harry Potter is back'}
 for p in ['/home/claude/edition-2026-12-25.json',S+'data/edition-2026-12-25.json']:
