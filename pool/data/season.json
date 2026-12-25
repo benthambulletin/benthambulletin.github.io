@@ -28272,7 +28272,7 @@
       "rollOut": 0
     },
     "16": {
-      "status": "pre",
+      "status": "live",
       "games": [
         {
           "away": "Texans",
@@ -28280,12 +28280,36 @@
           "kickoff": "2026-12-25T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "sealed",
+          "status": "live",
           "fav": "Texans",
-          "line": "Texans −7",
+          "line": "Texans −7 (Jalen Hurts out; Tanner McKee starts)",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Texans": [
+              "Thom",
+              "Dan",
+              "Andy S",
+              "Nate V",
+              "Wendy",
+              "Mike Sombloski",
+              "Garret",
+              "Ariel",
+              "Tom",
+              "Ryan Holovics",
+              "Devin",
+              "Mrs. Sombloski",
+              "Andy R",
+              "Arod",
+              "Walczyk",
+              "Claude"
+            ],
+            "Eagles": [
+              "Josh",
+              "Leah",
+              "B-rad"
+            ]
+          }
         },
         {
           "away": "Packers",
@@ -28493,7 +28517,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T18:54:50+00:00",
           "firstAt": "2026-12-24T18:54:50+00:00",
           "free": false,
@@ -28513,7 +28539,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-23T21:32:36+00:00",
           "firstAt": "2026-12-23T21:32:36+00:00",
           "free": false,
@@ -28533,7 +28561,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T17:12:45+00:00",
           "firstAt": "2026-12-24T17:12:45+00:00",
           "free": false,
@@ -28553,7 +28583,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T19:31:37+00:00",
           "firstAt": "2026-12-24T19:31:37+00:00",
           "free": false,
@@ -28573,7 +28605,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Eagles"
+          },
           "filedAt": "2026-12-24T18:19:32+00:00",
           "firstAt": "2026-12-24T18:19:32+00:00",
           "free": false,
@@ -28593,7 +28627,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-22T09:01:22+00:00",
           "firstAt": "2026-12-22T09:01:22+00:00",
           "free": false,
@@ -28613,7 +28649,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-23T16:35:34+00:00",
           "firstAt": "2026-12-23T16:35:34+00:00",
           "free": false,
@@ -28633,7 +28671,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T17:41:40+00:00",
           "firstAt": "2026-12-24T17:41:40+00:00",
           "free": false,
@@ -28653,7 +28693,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T17:05:04+00:00",
           "firstAt": "2026-12-24T17:05:04+00:00",
           "free": false,
@@ -28673,7 +28715,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Eagles"
+          },
           "filedAt": "2026-12-24T16:59:52+00:00",
           "firstAt": "2026-12-24T16:59:52+00:00",
           "free": false,
@@ -28693,7 +28737,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Eagles"
+          },
           "filedAt": "2026-12-24T17:12:23+00:00",
           "firstAt": "2026-12-24T17:12:23+00:00",
           "free": false,
@@ -28713,7 +28759,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T16:33:59+00:00",
           "firstAt": "2026-12-24T16:33:59+00:00",
           "free": false,
@@ -28733,7 +28781,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T17:46:18+00:00",
           "firstAt": "2026-12-24T17:46:18+00:00",
           "free": false,
@@ -28753,7 +28803,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T13:27:44+00:00",
           "firstAt": "2026-12-24T13:27:44+00:00",
           "free": false,
@@ -28773,7 +28825,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T17:32:38+00:00",
           "firstAt": "2026-12-24T17:32:38+00:00",
           "free": false,
@@ -28793,7 +28847,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-23T02:34:40+00:00",
           "firstAt": "2026-12-23T02:34:40+00:00",
           "free": true,
@@ -28813,7 +28869,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T17:18:11+00:00",
           "firstAt": "2026-12-24T17:18:11+00:00",
           "free": false,
@@ -28833,7 +28891,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T20:59:03+00:00",
           "firstAt": "2026-12-24T20:59:03+00:00",
           "free": false,
@@ -28853,7 +28913,9 @@
           "remaining": 16,
           "max": 16,
           "tb": null,
-          "sheet": {},
+          "sheet": {
+            "0": "Texans"
+          },
           "filedAt": "2026-12-24T15:50:21+00:00",
           "firstAt": "2026-12-24T15:50:21+00:00",
           "free": false,
@@ -29042,7 +29104,18 @@
       "rollIn": 0,
       "asks": [],
       "stats": {
-        "games": {},
+        "games": {
+          "0": {
+            "away": 15,
+            "home": 3,
+            "minority": "Eagles",
+            "minorityWho": [
+              "Josh",
+              "Leah",
+              "B-rad"
+            ]
+          }
+        },
         "upsets": 0,
         "decided": 0,
         "best": null,
@@ -29050,15 +29123,41 @@
         "bills": null,
         "jets": null
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 0,
+          "away": [
+            "Thom",
+            "Dan",
+            "Andy S",
+            "Nate V",
+            "Wendy",
+            "Mike Sombloski",
+            "Garret",
+            "Ariel",
+            "Tom",
+            "Ryan Holovics",
+            "Devin",
+            "Mrs. Sombloski",
+            "Andy R",
+            "Arod",
+            "Walczyk"
+          ],
+          "home": [
+            "Josh",
+            "Leah",
+            "B-rad"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
       "updates": [],
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
-      "columnHead": "Eighteen in; Andy R and Arod still deadlocked",
-      "column": "Eighteen humans now. Walczyk filed at 3:59 on Christmas Eve, which is a bold amount of procrastination for a sheet that's been open since Tuesday. Andy R and Arod are both in, and their season series sits at 4–4 with four more weeks dead even, the most stubborn standoff on the board. Somebody finally blinks this weekend, or Santa breaks the tie.\n\nTexans at Eagles kicks off at 8:15 tonight. Kaylani & Luka have until then. Got a gripe? Ask the Commissioner on the pick sheet.",
+      "columnHead": "Fifteen and the house on Houston; three dissent",
+      "column": "Texans at Eagles is on, and the room went chalk: fifteen humans and the house took Houston, laying a touchdown against a Philadelphia team down to its third quarterback. Three went the other way. Leah and B-rad both took the Eagles, so that rivalry doesn't budge tonight. Josh is the third, which is either a read on Tanner McKee nobody else made or the eggnog talking.\n\nIf Philly pulls it off, those three start the weekend a game up on fifteen people. Kaylani & Luka never filed. Got a gripe? Ask the Commissioner on the pick sheet.",
       "columnN": 18,
       "threads": {},
       "face": {
@@ -29070,7 +29169,7 @@
       }
     }
   },
-  "updated": "2026-12-25T01:11:29.731876+00:00",
+  "updated": "2026-12-25T01:21:10.145600+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -29186,12 +29285,6 @@
   "columnLog": [
     {
       "week": 16,
-      "at": "2026-12-24T14:11:23.417293+00:00",
-      "head": "Kickoff tonight, and the season leader's still shopping",
-      "text": "Week 16 starts tonight, Texans at Eagles at 8:15, and the board reads like a holiday skeleton crew: Andy S, Dan, Thom and the house. Dan is going for two in a row on a sheet he filed before the eggnog came out.\n\nSeason leader Tom (121–53) and Devin, three games back, haven't filed, which is either holiday travel or the most confident move in pool history. Every game locks at its own kickoff, so the ham can wait."
-    },
-    {
-      "week": 16,
       "at": "2026-12-24T14:11:34.683264+00:00",
       "head": "Nate V files with the turkey still frozen",
       "text": "Nate V got his sheet in at 8:27 Christmas Eve morning, which makes four humans on the board and the first one this week who clearly filed between stocking stuffers. He joins Andy S, Dan and Thom, a lineup that looks less like a pool and more like the people who showed up early to help set the table.\n\nTom and Devin, first and second on the season, are still out, and Ryan Holovics, bottom three two weeks running, has a free night to rethink everything. Texans at Eagles kicks off at 8:15 tonight. Santa is not extending the deadline."
@@ -29231,6 +29324,12 @@
       "at": "2026-12-24T21:11:47.831544+00:00",
       "head": "Eighteen in; Andy R and Arod still deadlocked",
       "text": "Eighteen humans now. Walczyk filed at 3:59 on Christmas Eve, which is a bold amount of procrastination for a sheet that's been open since Tuesday. Andy R and Arod are both in, and their season series sits at 4–4 with four more weeks dead even, the most stubborn standoff on the board. Somebody finally blinks this weekend, or Santa breaks the tie.\n\nTexans at Eagles kicks off at 8:15 tonight. Kaylani & Luka have until then. Got a gripe? Ask the Commissioner on the pick sheet."
+    },
+    {
+      "week": 16,
+      "at": "2026-12-25T01:21:10.145600+00:00",
+      "head": "Fifteen and the house on Houston; three dissent",
+      "text": "Texans at Eagles is on, and the room went chalk: fifteen humans and the house took Houston, laying a touchdown against a Philadelphia team down to its third quarterback. Three went the other way. Leah and B-rad both took the Eagles, so that rivalry doesn't budge tonight. Josh is the third, which is either a read on Tanner McKee nobody else made or the eggnog talking.\n\nIf Philly pulls it off, those three start the weekend a game up on fifteen people. Kaylani & Luka never filed. Got a gripe? Ask the Commissioner on the pick sheet."
     }
   ],
   "rivals": [
