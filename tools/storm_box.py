@@ -69,7 +69,7 @@ def text_image(st, start_iso, n, title, facts, out_jpg, foot=(), date=''):
 <div style="font:800 21px Archivo,Arial;letter-spacing:.1em;color:#1f4d3a">THE BENTHAM BULLETIN{' &middot; '+date.upper() if date else ''}</div>
 <div style="font:900 74px/1.05 'Playfair Display',Georgia,serif;margin:8px 0 26px">{title}</div>
 <div style="display:flex;gap:24px;margin-bottom:24px">{fx}</div>{table(st, start_iso, n, 2.05)}
-<div style="font:italic 23px/1.4 Lora,Georgia,serif;color:#4c5661;margin-top:16px">National Weather Service forecast as of {stamp(st)}. Buffalo is on there because everyone drives through it. Rounded, so rows may not add up exactly.</div>{ft}</body>'''
+<div style="font:italic 23px/1.4 Lora,Georgia,serif;color:#4c5661;margin-top:16px">National Weather Service forecast as of {stamp(st)}. Buffalo is on there because most of you drive through it. Rounded, so rows may not add up exactly.</div>{ft}</body>'''
     tmp = out_jpg.rsplit('.', 1)[0] + '.png'
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page(viewport={'width': 1080, 'height': 1080}); g.set_content(h); g.wait_for_timeout(900)

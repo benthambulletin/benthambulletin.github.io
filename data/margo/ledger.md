@@ -203,3 +203,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Call-out: Claire — bringing to Dunkirk: A dessert, B a side, C just herself (poll=callout-2026-12-24).
 - New poll: how much snow in North Tonawanda by Saturday morning; results Saturday.
 - Margo's calls, on the record: home from Dunkirk by midnight; don't cross Buffalo Christmas Day.
+
+## No. 184, Fri Dec 25
+- Garret (Ask Margo): "What if Santa ate too many cookies and shits his pants?"
+- Tom (group chat, Thu morning): "Still warm here 61 degrees." Joanne: "Temp has dropped."
+- Snow bet for North Tonawanda by Sat morning: Ariel and Kaylani 4 to 8 inches; Gregg more than a foot.
+- Claire's call-out (what she's bringing) went unanswered by Claire; Ariel said a side, Tommy said just himself.
+- Call-out: Kaylani, what Luka went for first (poll=callout-2026-12-25).
