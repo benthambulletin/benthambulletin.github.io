@@ -28280,11 +28280,32 @@
           "kickoff": "2026-12-25T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "live",
+          "status": "final",
           "fav": "Texans",
           "line": "Texans −7 (Jalen Hurts out; Tanner McKee starts)",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Thom",
+            "Dan",
+            "Andy S",
+            "Nate V",
+            "Wendy",
+            "Mike Sombloski",
+            "Garret",
+            "Ariel",
+            "Tom",
+            "Ryan Holovics",
+            "Devin",
+            "Mrs. Sombloski",
+            "Andy R",
+            "Arod",
+            "Walczyk",
+            "Claude"
+          ],
+          "misses": [
+            "Josh",
+            "Leah",
+            "B-rad"
+          ],
           "sides": {
             "Texans": [
               "Thom",
@@ -28310,8 +28331,8 @@
               "B-rad"
             ]
           },
-          "live": "Texans 17–13 · 4th qtr",
-          "liveAt": "2026-12-25T04:10:48Z"
+          "winner": "Texans",
+          "score": "17–13"
         },
         {
           "away": "Packers",
@@ -28513,10 +28534,10 @@
         {
           "name": "Andy R",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28535,10 +28556,10 @@
         {
           "name": "Andy S",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28557,10 +28578,10 @@
         {
           "name": "Ariel",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28579,10 +28600,10 @@
         {
           "name": "Arod",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28599,34 +28620,12 @@
           "badges": []
         },
         {
-          "name": "B-rad",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Eagles"
-          },
-          "filedAt": "2026-12-24T18:19:32+00:00",
-          "firstAt": "2026-12-24T18:19:32+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Claude",
           "house": true,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28645,10 +28644,10 @@
         {
           "name": "Dan",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28667,10 +28666,10 @@
         {
           "name": "Devin",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28689,10 +28688,10 @@
         {
           "name": "Garret",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28709,56 +28708,12 @@
           "badges": []
         },
         {
-          "name": "Josh",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Eagles"
-          },
-          "filedAt": "2026-12-24T16:59:52+00:00",
-          "firstAt": "2026-12-24T16:59:52+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
-          "name": "Leah",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Eagles"
-          },
-          "filedAt": "2026-12-24T17:12:23+00:00",
-          "firstAt": "2026-12-24T17:12:23+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28777,10 +28732,10 @@
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28799,10 +28754,10 @@
         {
           "name": "Nate V",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28821,10 +28776,10 @@
         {
           "name": "Ryan Holovics",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28843,10 +28798,10 @@
         {
           "name": "Thom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28865,10 +28820,10 @@
         {
           "name": "Tom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28887,10 +28842,10 @@
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28909,10 +28864,10 @@
         {
           "name": "Wendy",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -28924,6 +28879,72 @@
           "paypal": false,
           "rank": 1,
           "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "B-rad",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Eagles"
+          },
+          "filedAt": "2026-12-24T18:19:32+00:00",
+          "firstAt": "2026-12-24T18:19:32+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": -16,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Eagles"
+          },
+          "filedAt": "2026-12-24T16:59:52+00:00",
+          "firstAt": "2026-12-24T16:59:52+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": -16,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Leah",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Eagles"
+          },
+          "filedAt": "2026-12-24T17:12:23+00:00",
+          "firstAt": "2026-12-24T17:12:23+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": -16,
           "state": "alive",
           "paid": true,
           "badges": []
@@ -29115,20 +29136,18 @@
               "Josh",
               "Leah",
               "B-rad"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 15
           }
         },
         "upsets": 0,
-        "decided": 0,
-        "best": null,
-        "worst": null,
-        "bills": null,
-        "jets": null
-      },
-      "decides": [
-        {
+        "decided": 1,
+        "best": {
           "game": 0,
-          "away": [
+          "n": 15,
+          "who": [
             "Thom",
             "Dan",
             "Andy S",
@@ -29144,22 +29163,46 @@
             "Andy R",
             "Arod",
             "Walczyk"
-          ],
-          "home": [
-            "Josh",
-            "Leah",
-            "B-rad"
           ]
-        }
-      ],
+        },
+        "worst": {
+          "game": 0,
+          "n": 15,
+          "who": [
+            "Thom",
+            "Dan",
+            "Andy S",
+            "Nate V",
+            "Wendy",
+            "Mike Sombloski",
+            "Garret",
+            "Ariel",
+            "Tom",
+            "Ryan Holovics",
+            "Devin",
+            "Mrs. Sombloski",
+            "Andy R",
+            "Arod",
+            "Walczyk"
+          ]
+        },
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
-      "updates": [],
-      "decidedAtLastRun": 0,
+      "updates": [
+        {
+          "at": "2026-12-25T04:33:21.207178+00:00",
+          "note": "1 of 16 final. 14 tied at 1–0."
+        }
+      ],
+      "decidedAtLastRun": 1,
       "outAtLastRun": [],
-      "columnHead": "Fifteen and the house on Houston; three dissent",
-      "column": "Texans at Eagles is on, and the room went chalk: fifteen humans and the house took Houston, laying a touchdown against a Philadelphia team down to its third quarterback. Three went the other way. Leah and B-rad both took the Eagles, so that rivalry doesn't budge tonight. Josh is the third, which is either a read on Tanner McKee nobody else made or the eggnog talking.\n\nIf Philly pulls it off, those three start the weekend a game up on fifteen people. Kaylani & Luka never filed. Got a gripe? Ask the Commissioner on the pick sheet.",
+      "columnHead": "Houston holds; Josh, Leah and B-rad eat it",
+      "column": "Texans 17–13, and the chalk held. Sixteen sheets sit at 1–0, the house among them; Josh, Leah and B-rad are 0–1 and start Christmas a game down to everybody, which is a lot of family to chase with fifteen games left.\n\nNothing separates the top yet. Tom (121–53 on the season) and Devin (118–56) both got it right, so the three-game gap survives the night. Ryan Holovics is 1–0 and, for one evening at least, nowhere near the cellar. Packers at Bears kicks off at 1 on Christmas afternoon.",
       "columnN": 18,
       "threads": {},
       "face": {
@@ -29168,10 +29211,11 @@
         "by": "Dan",
         "week": 15,
         "line": "With all due respect. Portrait by Thomas Nast, Harper's Weekly, 1881."
-      }
+      },
+      "thuDone": true
     }
   },
-  "updated": "2026-12-25T04:11:38.793033+00:00",
+  "updated": "2026-12-25T04:33:21.207178+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
