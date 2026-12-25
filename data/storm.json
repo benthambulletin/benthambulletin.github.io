@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-24T21:31Z",
+ "generated_utc": "2026-12-25T01:31Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-24T20:57:44+00:00",
+   "updated": "2026-12-24T23:57:26+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -72,18 +72,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-24T14:00:00+00:00/PT1H",
-     68.524
-    ],
-    [
-     "2026-12-24T15:00:00+00:00/PT1H",
-     48.152
-    ],
-    [
-     "2026-12-24T16:00:00+00:00/PT1H",
-     57.412
-    ],
     [
      "2026-12-24T17:00:00+00:00/PT2H",
      66.672
@@ -495,7 +483,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -560,30 +548,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T16:00:00-05:00",
-     "temp": 37,
-     "short": "Partly Sunny",
-     "pop": 10
-    },
-    {
-     "start": "2026-12-24T17:00:00-05:00",
-     "temp": 37,
-     "short": "Chance Snow Showers",
-     "pop": 26
-    },
-    {
-     "start": "2026-12-24T18:00:00-05:00",
-     "temp": 36,
-     "short": "Chance Snow Showers",
-     "pop": 43
-    },
-    {
-     "start": "2026-12-24T19:00:00-05:00",
-     "temp": 36,
-     "short": "Snow Showers Likely",
-     "pop": 59
-    },
     {
      "start": "2026-12-24T20:00:00-05:00",
      "temp": 35,
@@ -991,15 +955,39 @@
      "temp": 41,
      "short": "Chance Rain Showers",
      "pop": 31
+    },
+    {
+     "start": "2026-12-27T16:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain Showers",
+     "pop": 31
+    },
+    {
+     "start": "2026-12-27T17:00:00-05:00",
+     "temp": 39,
+     "short": "Chance Rain Showers",
+     "pop": 31
+    },
+    {
+     "start": "2026-12-27T18:00:00-05:00",
+     "temp": 38,
+     "short": "Chance Rain Showers",
+     "pop": 31
+    },
+    {
+     "start": "2026-12-27T19:00:00-05:00",
+     "temp": 38,
+     "short": "Slight Chance Rain Showers",
+     "pop": 17
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-24T20:57:44+00:00",
+   "updated": "2026-12-24T23:57:26+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -1064,18 +1052,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-24T14:00:00+00:00/PT1H",
-     59.264
-    ],
-    [
-     "2026-12-24T15:00:00+00:00/PT1H",
-     51.856
-    ],
-    [
-     "2026-12-24T16:00:00+00:00/PT1H",
-     57.412
-    ],
     [
      "2026-12-24T17:00:00+00:00/PT1H",
      62.968
@@ -1487,7 +1463,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -1552,30 +1528,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T16:00:00-05:00",
-     "temp": 37,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-24T17:00:00-05:00",
-     "temp": 37,
-     "short": "Mostly Sunny",
-     "pop": 3
-    },
-    {
-     "start": "2026-12-24T18:00:00-05:00",
-     "temp": 36,
-     "short": "Mostly Cloudy",
-     "pop": 6
-    },
-    {
-     "start": "2026-12-24T19:00:00-05:00",
-     "temp": 36,
-     "short": "Mostly Cloudy",
-     "pop": 8
-    },
     {
      "start": "2026-12-24T20:00:00-05:00",
      "temp": 35,
@@ -1983,15 +1935,39 @@
      "temp": 40,
      "short": "Chance Rain And Snow Showers",
      "pop": 32
+    },
+    {
+     "start": "2026-12-27T16:00:00-05:00",
+     "temp": 39,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T17:00:00-05:00",
+     "temp": 38,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T18:00:00-05:00",
+     "temp": 37,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T19:00:00-05:00",
+     "temp": 38,
+     "short": "Chance Rain Showers",
+     "pop": 28
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-24T20:57:44+00:00",
+   "updated": "2026-12-24T23:57:26+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2056,18 +2032,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-24T14:00:00+00:00/PT1H",
-     66.672
-    ],
-    [
-     "2026-12-24T15:00:00+00:00/PT1H",
-     62.968
-    ],
-    [
-     "2026-12-24T16:00:00+00:00/PT1H",
-     59.264
-    ],
     [
      "2026-12-24T17:00:00+00:00/PT2H",
      53.708
@@ -2367,7 +2331,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2432,30 +2396,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T16:00:00-05:00",
-     "temp": 38,
-     "short": "Partly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-24T17:00:00-05:00",
-     "temp": 38,
-     "short": "Partly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-24T18:00:00-05:00",
-     "temp": 36,
-     "short": "Mostly Cloudy",
-     "pop": 2
-    },
-    {
-     "start": "2026-12-24T19:00:00-05:00",
-     "temp": 35,
-     "short": "Mostly Cloudy",
-     "pop": 3
-    },
     {
      "start": "2026-12-24T20:00:00-05:00",
      "temp": 34,
@@ -2863,15 +2803,39 @@
      "temp": 41,
      "short": "Chance Rain And Snow Showers",
      "pop": 36
+    },
+    {
+     "start": "2026-12-27T16:00:00-05:00",
+     "temp": 41,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 36
+    },
+    {
+     "start": "2026-12-27T17:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 36
+    },
+    {
+     "start": "2026-12-27T18:00:00-05:00",
+     "temp": 39,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 36
+    },
+    {
+     "start": "2026-12-27T19:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain Showers",
+     "pop": 38
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-24T20:57:44+00:00",
+   "updated": "2026-12-24T23:57:26+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2937,11 +2901,7 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-24T14:00:00+00:00/PT2H",
-     48.152
-    ],
-    [
-     "2026-12-24T16:00:00+00:00/PT2H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      50.004
     ],
     [
@@ -3375,7 +3335,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3440,30 +3400,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T16:00:00-05:00",
-     "temp": 41,
-     "short": "Chance Rain Showers",
-     "pop": 38
-    },
-    {
-     "start": "2026-12-24T17:00:00-05:00",
-     "temp": 40,
-     "short": "Chance Rain Showers",
-     "pop": 38
-    },
-    {
-     "start": "2026-12-24T18:00:00-05:00",
-     "temp": 39,
-     "short": "Chance Rain And Snow Showers",
-     "pop": 38
-    },
-    {
-     "start": "2026-12-24T19:00:00-05:00",
-     "temp": 38,
-     "short": "Chance Snow Showers",
-     "pop": 38
-    },
     {
      "start": "2026-12-24T20:00:00-05:00",
      "temp": 37,
@@ -3871,15 +3807,39 @@
      "temp": 42,
      "short": "Slight Chance Rain And Snow Showers",
      "pop": 16
+    },
+    {
+     "start": "2026-12-27T16:00:00-05:00",
+     "temp": 41,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 16
+    },
+    {
+     "start": "2026-12-27T17:00:00-05:00",
+     "temp": 40,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 16
+    },
+    {
+     "start": "2026-12-27T18:00:00-05:00",
+     "temp": 38,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 16
+    },
+    {
+     "start": "2026-12-27T19:00:00-05:00",
+     "temp": 38,
+     "short": "Slight Chance Rain Showers",
+     "pop": 15
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-24T20:57:44+00:00",
+   "updated": "2026-12-24T23:57:26+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3944,18 +3904,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-24T14:00:00+00:00/PT1H",
-     68.524
-    ],
-    [
-     "2026-12-24T15:00:00+00:00/PT1H",
-     55.56
-    ],
-    [
-     "2026-12-24T16:00:00+00:00/PT1H",
-     61.116
-    ],
     [
      "2026-12-24T17:00:00+00:00/PT2H",
      66.672
@@ -4347,7 +4295,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-24T14:00:00+00:00/PT4H",
+     "2026-12-24T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -4412,30 +4360,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-24T16:00:00-05:00",
-     "temp": 38,
-     "short": "Partly Sunny",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-24T17:00:00-05:00",
-     "temp": 38,
-     "short": "Slight Chance Snow Showers",
-     "pop": 22
-    },
-    {
-     "start": "2026-12-24T18:00:00-05:00",
-     "temp": 37,
-     "short": "Chance Snow Showers",
-     "pop": 35
-    },
-    {
-     "start": "2026-12-24T19:00:00-05:00",
-     "temp": 37,
-     "short": "Chance Snow Showers",
-     "pop": 49
-    },
     {
      "start": "2026-12-24T20:00:00-05:00",
      "temp": 36,
@@ -4843,6 +4767,30 @@
      "temp": 41,
      "short": "Chance Rain Showers",
      "pop": 32
+    },
+    {
+     "start": "2026-12-27T16:00:00-05:00",
+     "temp": 40,
+     "short": "Chance Rain Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T17:00:00-05:00",
+     "temp": 39,
+     "short": "Chance Rain Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T18:00:00-05:00",
+     "temp": 38,
+     "short": "Chance Rain Showers",
+     "pop": 32
+    },
+    {
+     "start": "2026-12-27T19:00:00-05:00",
+     "temp": 38,
+     "short": "Slight Chance Rain Showers",
+     "pop": 22
     }
    ]
   }
@@ -4850,8 +4798,8 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Thu, 24 Dec 2026 21:30:13 GMT",
-   "bytes": 35756
+   "last_modified": "Fri, 25 Dec 2026 01:30:12 GMT",
+   "bytes": 37659
   },
   "wpc-day1-4in.gif": {
    "url": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
@@ -4866,7 +4814,7 @@
  },
  "errors": [],
  "afd": {
-  "issued": "2026-12-24T18:43:00+00:00",
-  "text": "\n000\nFXUS61 KBUF 241843\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n143 PM EST Thu Dec 24 2026\n\n.WHAT HAS CHANGED...\nMinor changes made with this forecast update.\n\n&&\n\n.KEY MESSAGES...\n1) Periods of rain and gusty winds are exiting east across north \ncentral New York this afternoon, as a strong cold front is in the \nmidst of crossing the New York State.\n\n2) Locally heavy lake effect snow and gusty winds late Thursday \nnight through Christmas Day northeast of the lakes.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Periods of rain and gusty winds are exiting east \nacross north central New York this afternoon, as a strong cold front \nis in the midst of crossing the New York State.\n\nAs of 1PM, a strong gold front is in the midst of crossing across \nNew York state as being depicted not only by the line of rain \nshowers across north central New York but also the sharp gradient of \ntemperature. Where as of 1PM, the Rochester Airport is observing a \ntemperature in the 40s, where as east of Syracuse temperatures are \nin the upper 50s to low 60s. The cold front and associated narrow \nband of rain showers will continue to exit east, leaving Lewis \ncounty within the next few hours. In addition to the rain, breezy \nwinds persist this afternoon ahead of and behind the cold front. The \nstronger winds ahead of the front with gusts between 40 and 45 mph \nwill persist for the next few hours until the front exits the \nregion. Meanwhile, to the west, gusty southwest winds are developing \nand will continue tonight and into Christmas morning. The highest \ngusts will lie across the Niagara Frontier, where gusts will be in \nthe 35 to 45 mph range due to low-level lapse rates steepening \nwithin a cold air advection regime. \n\nKEY MESSAGE 2...Locally heavy lake effect snow and gusty winds late \nThursday night through Christmas Day northeast of the lakes.\n\nBefore turning our attention the locally heavy lake effect snow and \ngusty winds for tonight through Christmas day, a baroclinic wave of \nlow pressure, at the surface and aloft, will progress northward \nalong the advancing cold front tonight. This will result in an \nincrease in precipitation on the colder side of the boundary across \ncentral NY due to frontogenetical forcing for ascent strengthening \nand thusly result in a period of accumulating wet snow across \nCentral NY, with a dusting to up to an inch possible across central \nNY by daybreak Christmas day. \n\nCold air aloft will continue to deepen from west to east tonight, \nsupporting lake-induced equilibrium levels to briefly rise to around \n10k feet on Christmas Day. This being said however, lake-induced \nequilibrium levels and inversion heights will quickly drop Christmas \nnight. Overall, the synoptic and mesoscale setup supports a \nrelatively brief, yet potent lake response especially off Lake Erie, \nfocused on the Christmas holiday.\n\nWestern NY...\n\nInitial lake effect precip (wet snow, perhaps mixed with rain) \ndevelops this evening over the area north of Buffalo across the \nNorthtowns and Niagara County. During the first few hours of lake \neffect snow, air temperatures and wet-bulb temperatures at/near the \nsurface should be above 32F and allow for some melting. Overnight, \nthe precip band will will settle southward across the Northtowns and \ninto the heart of the Buffalo Metro area, intensifying as it moves \nsouth. In addition, precip type will easily become all snow by mid-\nevening.\n\nA band of heavy lake effect snow will continue to focus on the \nBuffalo Metro area east-northeastward into Genesee County and\nvicinity through much of Christmas Day as the band shifts \nsouthward slightly. During Christmas evening into the predawn \nhours of Saturday morning, the lake effect snow band will weaken\nrapidly as inversion heights/lake-induced equilibrium levels \nlower and warm advection begins ahead of a prominent shortwave \ntrough that will approach from the Upper Midwest and vicinity. \nSight backing of mean low-level flow should allow the band to \nshift back northward slightly, but still remain focused on metro\nBuffalo into Genesee County and vicinity. The lake effect snow\nshould end by daybreak as low-level WAA continues and as a\nresult, lake-induced CAPE wanes further. The peak time for lake\neffect snow intensity still appears to be from roughly 3 AM to \n3 PM EST Christmas Day. Snowfall rates will likely reach 2\" per\nhour in the heart of the band, with some local/brief 3\" per \nhour rates possible since model soundings continue to indicate\nlow-level convergence along the major axis of the lake effect\nsnow banding will contribute to strong, maximized ascent in a\ncloudy DGZ about 1 km deep.\n\nA far as snow accumulations go, still expect a band of 8-14\" \nacross northern Erie and western Genesee Counties, but a narrow \nswath of 15-20\" is expected from near Buffalo Niagara International \nAirport to near Pembroke. Expect sharp gradients of storm-total \nsnowfall on both sides of the band, with snowfall amounts rapidly \ndecreasing with northward extent across southern Niagara County, and \nwith southern extent across the Buffalo Southtowns. The band will \nhave deep inland extent at times on Christmas Day, and should \nproduce localized 3-6\" amounts across western Monroe County.\n\nNorth-Central NY...\n\nLake effect snow (LES) will become organized late this evening and \nespecially Christmas morning, where it will continue through \nChristmas evening before tapering off early Saturday. Expect a multi-\nband setup much of the time, with an upstream moisture connection to \nLake Erie and upslope flow across the Tug Hill Plateau. A second LES \nband is likely to develop farther north, from near Watertown to Fort \nDrum. The northern band may drift south into the northern Tug Hill \nPlateau Friday evening and add to the upslope enhancement of snow \nacross the higher terrain.\n\nOverall, expect weaker intensity and lower snowfall rates across the \nNorth Country compared to the Lake Erie LES band. Peak intensity\nwill only reach 1-2\" per hour for snowfall rates, and these\nrates will likely be intermittent. Total snow accumulations are\nstill expected to reach 6-12\" across the Tug Hill Plateau, with\nlesser accumulations elsewhere, including 3-6\" along the \nWatertown to Fort Drum corridor.\n\nThe lake effect snow should persist through daybreak generally \neast-northeast of the lake. This lake-effect precip should then\nshift northward to the St. Lawrence Valley and vicinity by late\nafternoon as mean low-level flow backs toward south-\nsouthwesterly and then dissipate by early evening as lake-\ninduced CAPE wanes amidst the low-level WAA regime. As the \nlake effect precip shifts northward, the precip should remain \nsnow in the colder, higher terrain, but at lower elevations, \nsnow should mix with and then change to rain as temperatures and\nwet-bulb temperatures moderate at/near the surface.\n\n---- \n\nFinally, it will be quite windy Christmas Day through Christmas \nevening. Peak wind gusts may reach 50 mph in the LES areas northeast \nof the lakes. The relatively mild surface temperatures and higher \ndensity snowpack will help to mitigate wind impacts somewhat, but \nstill expect some blowing and drifting snow especially in open \nareas. Also, subtle shortwave disturbances embedded in westerly flow \nat/near 700 mb may trigger isolated and periodic snow showers \noutside the LES tonight through Christmas Night, but these snow \nshowers are expected to produce little or no snow accumulation.\n\n&&\n\n.AVIATION /18Z THURSDAY THROUGH TUESDAY/...\nA strong cold front is in the midst of exiting the North Country \nthis afternoon, where it not only supporting a strong thermal \ngradient between Rochester to Oneida but also supporting a narrow \nband of rain. Meanwhile in the wake of the front, strong cold air \nadvection is supporting strong southwesterly winds this afternoon \nwith gusts between 30 to 40 knots northeast of Lake Erie and 20 to \n30 knots elsewhere. Overall, a mix of MVFR to IFR conditons can be \nfound across the region as of 18Z, with the lower flight conditions \ncorresponding to areas where rain/showers are present. \n\nCold air will continue to deepen through tonight, supporting lake \neffect snow to develop northeast of both lakes, before becoming \nheavy by Friday morning and persisting throughout the day. Expect \nlocalized restrictions within the the heart of the lake effect bands \nwith IFR to VLIFR conditions, especially at KBUF, with some impacts \nat KART/KGTB. Outside of the lake effect snows terminals will mainly \nsee VFR/MVFR, with occasional passing snow showers which may briefly \nbring lower cigs/vsbys.\n\nOutlook... \n\nFriday night...Localized heavy lake effect snow northeast of the \nlakes will first come to an end Friday night across WNY before \nending across the North Country Saturday morning. Expect improving \nconditions to MVFR/VFR as lake effect ends.\n\nSaturday...Lake effect snows end then mainly dry with VFR/MVFR CIGS.\n\nSunday...VFR/MVFR with a chance of rain/snow showers.\n\nMonday through Tuesday...VFR/MVFR with a chance of rain/snow \nshowers, mainly in North-Central NY.\n\n&&\n\n.MARINE...\nSmall Craft Advisories and a Gale Warning remain in effect for\nour eastern Great Lakes waters.\n\nA strong cold front is in the midst of exiting Lake America early \nthis afternoon. In the wake of the frontal passage, winds have \nshifted to the southwest and are freshening to between 25 to 35 \nknots. Waves will build to as large as 12 feet on Lake Erie and as \nlarge as 15 feet on Lake America this afternoon. Southwesterly to \nwesterly winds as strong as 30 to about 45 knots should affect both \nlakes tonight through Friday evening as the potent low drifts \nNE'ward to Hudson Bay, becomes nearly-stationary, and begins to \nweaken, albeit slowly, and interacts with ridging building from the \nsoutheastern United States. Waves as large as 10 to 15 feet should \npersist on both lakes, but occasional 18 footers are possible on \nLake America.\n\nSouthwesterly to westerly winds should ease gradually to around 10 \nto 20 knots over the course of Saturday as the ridge exits eastward \nand a trough begins to overspread the eastern Great Lakes from the \nUpper Midwest. Waves should subside gradually to 6 feet or less by \nmidnight Saturday night. Winds should become variable in direction \nand around 5 to 15 knots on Sunday as the trough lingers over our \neastern Great Lakes waters. Waves subside further to 3 feet or less. \nOn Monday, NW'erly winds around 10 to 15 knots over Lake Erie and \nfreshening to around 15 to 25 knots over Lake America are expected \nas the trough lingers over the lakes and within this trough, a \npotent low develops northeastward from near the Delmarva Peninsula \nto near the Gulf of Maine. Waves should remain 3 feet or less on \nLake Erie, but build to as large as 4 to 6 feet on Lake America.\n\n&&\n\n.TIDES/COASTAL FLOODING...\nExpect a second rise on Lake Erie to arrive Christmas Day as \nsouthwesterly gales increase. The water level will again \napproach or exceed the 6 foot above low water datum advisory \nthreshold.\n\nThe chance of reaching the 8 foot warning threshold is very low\nwith this setup, so any impacts will be very minor.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...Winter Weather Advisory from 7 PM this evening to 7 AM EST \n     Saturday for NYZ001>003.\n     Lake Effect Snow Warning from 10 PM this evening to 7 AM EST \n     Saturday for NYZ006>008.\n     Lakeshore Flood Advisory until 7 AM EST Saturday for NYZ010-\n     085.\n     Lake Effect Snow Warning from 7 PM this evening to 7 AM EST \n     Saturday for NYZ010>012-085.\nMARINE...Small Craft Advisory until 7 PM EST Saturday for LEZ020.\n         Gale Warning until 7 AM EST Saturday for LEZ040-041.\n         Small Craft Advisory until 7 PM EST Saturday for \n         LOZ030.\n         Gale Warning until 7 AM EST Saturday for LOZ042-062.\n         Small Craft Advisory until 1 AM EST Friday for LOZ043>045.\n         Gale Warning from 1 AM Friday to 7 AM EST Saturday for \n         LOZ043>045-063>065.\n\n&&\n\n$$\n\nDISCUSSION...EAL/Jaszka\nAVIATION...EAL\nMARINE...EAL/Jaszka\nTIDES/COASTAL FLOODING...Hitchcock\n"
+  "issued": "2026-12-24T23:58:00+00:00",
+  "text": "\n000\nFXUS61 KBUF 242358\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n658 PM EST Thu Dec 24 2026\n\n.WHAT HAS CHANGED...\nMinor changes made with this forecast update.\n\n&&\n\n.KEY MESSAGES...\n1) Periods of rain and gusty winds are exiting east across north \ncentral New York this afternoon, as a strong cold front is in \nthe midst of crossing the New York State.\n\n2) Locally heavy lake effect snow and gusty winds late Thursday \nnight through Christmas Day northeast of the lakes.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Periods of rain and gusty winds are exiting east \nacross north central New York this afternoon, as a strong cold front \nis in the midst of crossing the New York State.\n\nAs of 1PM, a strong gold front is in the midst of crossing across \nNew York state as being depicted not only by the line of rain \nshowers across north central New York but also the sharp gradient of \ntemperature. Where as of 1PM, the Rochester Airport is observing a \ntemperature in the 40s, where as east of Syracuse temperatures are \nin the upper 50s to low 60s. The cold front and associated narrow \nband of rain showers will continue to exit east, leaving Lewis \ncounty within the next few hours. In addition to the rain, breezy \nwinds persist this afternoon ahead of and behind the cold front. The \nstronger winds ahead of the front with gusts between 40 and 45 mph \nwill persist for the next few hours until the front exits the \nregion. Meanwhile, to the west, gusty southwest winds are developing \nand will continue tonight and into Christmas morning. The highest \ngusts will lie across the Niagara Frontier, where gusts will be in \nthe 35 to 45 mph range due to low-level lapse rates steepening \nwithin a cold air advection regime. \n\nKEY MESSAGE 2...Locally heavy lake effect snow and gusty winds late \nThursday night through Christmas Day northeast of the lakes.\n\nBefore turning our attention the locally heavy lake effect snow and \ngusty winds for tonight through Christmas day, a baroclinic wave of \nlow pressure, at the surface and aloft, will progress northward \nalong the advancing cold front tonight. This will result in an \nincrease in precipitation on the colder side of the boundary across \ncentral NY due to frontogenetical forcing for ascent strengthening \nand thusly result in a period of accumulating wet snow across \nCentral NY, with a dusting to up to an inch possible across central \nNY by daybreak Christmas day. \n\nCold air aloft will continue to deepen from west to east tonight, \nsupporting lake-induced equilibrium levels to briefly rise to around \n10k feet on Christmas Day. This being said however, lake-induced \nequilibrium levels and inversion heights will quickly drop Christmas \nnight. Overall, the synoptic and mesoscale setup supports a \nrelatively brief, yet potent lake response especially off Lake Erie, \nfocused on the Christmas holiday.\n\nWestern NY...\n\nInitial lake effect precip (wet snow, perhaps mixed with rain) \ndevelops this evening over the area north of Buffalo across the \nNorthtowns and Niagara County. During the first few hours of lake \neffect snow, air temperatures and wet-bulb temperatures at/near the \nsurface should be above 32F and allow for some melting. Overnight, \nthe precip band will will settle southward across the Northtowns and \ninto the heart of the Buffalo Metro area, intensifying as it moves \nsouth. In addition, precip type will easily become all snow by mid-\nevening.\n\nA band of heavy lake effect snow will continue to focus on the \nBuffalo Metro area east-northeastward into Genesee County and\nvicinity through much of Christmas Day as the band shifts \nsouthward slightly. During Christmas evening into the predawn \nhours of Saturday morning, the lake effect snow band will weaken\nrapidly as inversion heights/lake-induced equilibrium levels \nlower and warm advection begins ahead of a prominent shortwave \ntrough that will approach from the Upper Midwest and vicinity. \nSight backing of mean low-level flow should allow the band to \nshift back northward slightly, but still remain focused on metro\nBuffalo into Genesee County and vicinity. The lake effect snow\nshould end by daybreak as low-level WAA continues and as a\nresult, lake-induced CAPE wanes further. The peak time for lake\neffect snow intensity still appears to be from roughly 3 AM to \n3 PM EST Christmas Day. Snowfall rates will likely reach 2\" per\nhour in the heart of the band, with some local/brief 3\" per \nhour rates possible since model soundings continue to indicate\nlow-level convergence along the major axis of the lake effect\nsnow banding will contribute to strong, maximized ascent in a\ncloudy DGZ about 1 km deep.\n\nA far as snow accumulations go, still expect a band of 8-14\" \nacross northern Erie and western Genesee Counties, but a narrow \nswath of 15-20\" is expected from near Buffalo Niagara International \nAirport to near Pembroke. Expect sharp gradients of storm-total \nsnowfall on both sides of the band, with snowfall amounts rapidly \ndecreasing with northward extent across southern Niagara County, and \nwith southern extent across the Buffalo Southtowns. The band will \nhave deep inland extent at times on Christmas Day, and should \nproduce localized 3-6\" amounts across western Monroe County.\n\nNorth-Central NY...\n\nLake effect snow (LES) will become organized late this evening and \nespecially Christmas morning, where it will continue through \nChristmas evening before tapering off early Saturday. Expect a multi-\nband setup much of the time, with an upstream moisture connection to \nLake Erie and upslope flow across the Tug Hill Plateau. A second LES \nband is likely to develop farther north, from near Watertown to Fort \nDrum. The northern band may drift south into the northern Tug Hill \nPlateau Friday evening and add to the upslope enhancement of snow \nacross the higher terrain.\n\nOverall, expect weaker intensity and lower snowfall rates across the \nNorth Country compared to the Lake Erie LES band. Peak intensity\nwill only reach 1-2\" per hour for snowfall rates, and these\nrates will likely be intermittent. Total snow accumulations are\nstill expected to reach 6-12\" across the Tug Hill Plateau, with\nlesser accumulations elsewhere, including 3-6\" along the \nWatertown to Fort Drum corridor.\n\nThe lake effect snow should persist through daybreak generally \neast-northeast of the lake. This lake-effect precip should then\nshift northward to the St. Lawrence Valley and vicinity by late\nafternoon as mean low-level flow backs toward south-\nsouthwesterly and then dissipate by early evening as lake-\ninduced CAPE wanes amidst the low-level WAA regime. As the \nlake effect precip shifts northward, the precip should remain \nsnow in the colder, higher terrain, but at lower elevations, \nsnow should mix with and then change to rain as temperatures and\nwet-bulb temperatures moderate at/near the surface.\n\n---- \n\nFinally, it will be quite windy Christmas Day through Christmas \nevening. Peak wind gusts may reach 50 mph in the LES areas northeast \nof the lakes. The relatively mild surface temperatures and higher \ndensity snowpack will help to mitigate wind impacts somewhat, but \nstill expect some blowing and drifting snow especially in open \nareas. Also, subtle shortwave disturbances embedded in westerly flow \nat/near 700 mb may trigger isolated and periodic snow showers \noutside the LES tonight through Christmas Night, but these snow \nshowers are expected to produce little or no snow accumulation.\n\n&&\n\n.AVIATION /00Z FRIDAY THROUGH TUESDAY/...\nPost-frontal conditions are supporting cold air advection and \ngusty southwest winds across the region this evening. Rain \nshowers will linger across the North Country early this evening before\nchanging to snow showers tonight. Attention turns to the \nupcoming lake effect snow event. KBUF radar is showing lake\neffect snow showers starting on the eastern end of Lake Erie. \nOverall, a mix of MVFR to IFR conditons can be found across the \nregion as of 00Z, with the lower flight conditions corresponding\nto areas where showers are present. \n\nCold air will continue to deepen through tonight, supporting lake \neffect snow to develop northeast of both lakes, before becoming \nheavy by Friday morning and persisting throughout the day. Expect \nlocalized restrictions within the the heart of the lake effect bands \nwith IFR to VLIFR conditions, especially at KBUF, with some impacts \nat KART/KGTB. Outside of the lake effect snows terminals will mainly \nsee VFR/MVFR, with occasional passing snow showers which may briefly \nbring lower cigs/vsbys.\n\nSouthwest winds will increase across the region Friday with\ngusts 40-45 knots expected at KIAG/KBUF. Blowing snow is\npossible in and around the lake effect snow band. \n\nOutlook... \n\nFriday night...Localized heavy lake effect snow northeast of the \nlakes will first come to an end Friday night across WNY before \nending across the North Country Saturday morning. Expect improving \nconditions to MVFR/VFR as lake effect ends.\n\nSaturday...Lake effect snows end then mainly dry with VFR/MVFR CIGS.\n\nSunday...VFR/MVFR with a chance of rain/snow showers.\n\nMonday through Tuesday...VFR/MVFR with a chance of rain/snow \nshowers, mainly in North-Central NY.\n\n&&\n\n.MARINE...\nSmall Craft Advisories and a Gale Warning remain in effect for\nour eastern Great Lakes waters.\n\nIn the wake of the frontal passage, winds have shifted to the \nsouthwest and are freshening to between 25 to 35 knots. Southwesterly\nto westerly winds as strong as 30 to about 45 knots should \naffect both lakes tonight through Friday evening as the potent \nlow drifts NE'ward to Hudson Bay, becomes nearly-stationary, and\nbegins to weaken, albeit slowly, and interacts with ridging \nbuilding from the southeastern United States. Waves as large as \n10 to 15 feet should persist on both lakes, but occasional 18 \nfooters are possible on Lake America.\n\nSouthwesterly to westerly winds should ease gradually to around 10 \nto 20 knots over the course of Saturday as the ridge exits eastward \nand a trough begins to overspread the eastern Great Lakes from the \nUpper Midwest. Waves should subside gradually to 6 feet or less by \nmidnight Saturday night. Winds should become variable in direction \nand around 5 to 15 knots on Sunday as the trough lingers over our \neastern Great Lakes waters. Waves subside further to 3 feet or less. \nOn Monday, NW'erly winds around 10 to 15 knots over Lake Erie and \nfreshening to around 15 to 25 knots over Lake America are expected \nas the trough lingers over the lakes and within this trough, a \npotent low develops northeastward from near the Delmarva Peninsula \nto near the Gulf of Maine. Waves should remain 3 feet or less on \nLake Erie, but build to as large as 4 to 6 feet on Lake America.\n\n&&\n\n.TIDES/COASTAL FLOODING...\nExpect a second rise on Lake Erie to arrive Christmas Day as \nsouthwesterly gales increase. The water level will again \napproach or exceed the 6 foot above low water datum advisory \nthreshold.\n\nThe chance of reaching the 8 foot warning threshold is very low\nwith this setup, so any impacts will be very minor.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...Winter Weather Advisory until 7 AM EST Saturday for NYZ001>003.\n     Lake Effect Snow Warning from 10 PM this evening to 7 AM EST \n     Saturday for NYZ006>008.\n     Lakeshore Flood Advisory until 7 AM EST Saturday for NYZ010-\n     085.\n     Lake Effect Snow Warning until 7 AM EST Saturday for \n     NYZ010>012-085.\nMARINE...Small Craft Advisory until 7 PM EST Saturday for LEZ020.\n         Gale Warning until 7 AM EST Saturday for LEZ040-041.\n         Small Craft Advisory until 7 PM EST Saturday for \n         LOZ030.\n         Gale Warning until 7 AM EST Saturday for LOZ042-062.\n         Small Craft Advisory until 1 AM EST Friday for LOZ043>045.\n         Gale Warning from 1 AM Friday to 7 AM EST Saturday for \n         LOZ043>045-063>065.\n\n&&\n\n$$\n\nDISCUSSION...EAL/Jaszka\nAVIATION...EAL/HSK\nMARINE...EAL/Jaszka\nTIDES/COASTAL FLOODING...Hitchcock\n"
  }
 }
