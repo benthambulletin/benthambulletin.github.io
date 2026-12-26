@@ -447,7 +447,7 @@ function applyLive(){
       if(pk===r.winner){p.correct++; g.hits.push(p.name);} else {p.missed++; g.misses.push(p.name);} });
   });
 }
-function inWindow(){var n=Date.now();return D.games.some(function(g){var k=Date.parse(g.kickoff);return n>=k-20*60000&&n<=k+5*3600000;});}
+function inWindow(){var n=Date.now();return D.games.some(function(g){var k=Date.parse(g.kickoff);return n>=k-20*60000&&(n<=k+5*3600000||(!g.winner||g.prov)&&n<=k+48*3600000);});}
 function pollLive(){
   if(D.archive||!window.fetch||!inWindow()) return;
   fetch(LIVE_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(J){

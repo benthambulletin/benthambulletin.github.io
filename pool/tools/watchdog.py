@@ -26,6 +26,8 @@ def main():
             ko = P(g["kickoff"])
             if now - ko > timedelta(minutes=45) and g.get("status") == "sealed":
                 probs.append(f"Week {n}: {g['away']} at {g['home']} kicked off at {et(ko):%a %-I:%M %p} ET but was never locked")
+            if timedelta(hours=5) < now - ko < timedelta(days=4) and not g.get("winner") and g is not games[0] and g is not games[-1]:
+                probs.append(f"Week {n}: {g['away']} at {g['home']} ended hours ago and the final never posted")
         if games:
             thu = games[0]; tko = P(thu["kickoff"])
             if now - tko > timedelta(hours=5) and not w.get("thuDone") and not thu.get("winner"):

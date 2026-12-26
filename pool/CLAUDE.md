@@ -167,6 +167,10 @@ Land as "Pool: Week N — Thursday final".
 **Message (paid weeks):** "Week N pot: $X · N paid — <names>. Filed but unpaid: <names or none>." plus one plain line
 per NEEDS GARRET row (as in the 8:07 digest), then mark_told those ids.
 
+## Run: LATE FINAL (one-off, 11:32 p.m. after a Wed/Fri/Sat night game) — task "late final (...)"
+If the named game has no winner, get it (S2); not final → wait 15 minutes and check again, up to 4 times. Then S1, S4, S5.
+Column (S6, under 80 words): who got it right and wrong, the standings now. Bills box if it's involved. Land as "Pool: Week N late final".
+
 ## Run: SUNDAY WINDOW (Sun 4:47, 7:47, 11:47 pm) — task "Sunday windows"
 S1, S2, S3, S4, S5. Column (S6, under 120 words): movement, who's out/clinched, which game under way the week turns on
 and who's on each side. The Sunday-night and Monday games stay sealed until they kick off.
@@ -217,6 +221,9 @@ game, just send the message.
 5. Odd kickoffs (not Thu 8:15, Sun 9:30/1:00/4:05/4:25/8:20, Mon 8:15): create a one-off kickoff-lock task at
    kickoff + 2 minutes per game (copy the kickoff-lock prompt from list_triggers), named "Sunday Tax — kickoff lock
    (Week N, <Away> at <Home>)".
+5b. **Night games on Wed, Fri or Sat** (kickoff 7 p.m. ET or later): also create a one-off "Sunday Tax — late final (Week N,
+   <Away> at <Home>)" at 11:32 p.m. that night running "Run: LATE FINAL". (Dec 25: Seahawks–Rams ended after the last
+   refresh, nothing was scheduled until 8:07 a.m., and Garret woke up to a board with no score.)
 6. If `season.pendingFace.forWeek` is this week, move its `face` into `weeks.N.face` and delete `pendingFace` (a mugshot
    Garret sent before the week existed — Nov 16), and name the person in the form's This week line. If the winner it
    credits (`by`) didn't actually win the week, keep the photo off and ask Garret.
