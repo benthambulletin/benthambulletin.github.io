@@ -28520,12 +28520,36 @@
           "kickoff": "2026-12-26T21:30:00Z",
           "when": "Sat 4:30 PM",
           "tv": "NFL Network",
-          "status": "sealed",
+          "status": "live",
           "fav": "Bengals",
-          "line": "Bengals −7.5",
+          "line": "Bengals −9.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Bengals": [
+              "Thom",
+              "Dan",
+              "Andy S",
+              "Nate V",
+              "Wendy",
+              "Leah",
+              "Ariel",
+              "Tom",
+              "Ryan Holovics",
+              "Devin",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Andy R",
+              "Arod",
+              "Walczyk",
+              "Claude"
+            ],
+            "Colts": [
+              "Mike Sombloski",
+              "Josh",
+              "Garret"
+            ]
+          }
         },
         {
           "away": "Commanders",
@@ -28685,7 +28709,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-23T21:32:36+00:00",
           "firstAt": "2026-12-23T21:32:36+00:00",
@@ -28715,7 +28740,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T17:12:45+00:00",
           "firstAt": "2026-12-24T17:12:45+00:00",
@@ -28745,7 +28771,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-22T09:01:22+00:00",
           "firstAt": "2026-12-22T09:01:22+00:00",
@@ -28775,7 +28802,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T17:41:40+00:00",
           "firstAt": "2026-12-24T17:41:40+00:00",
@@ -28805,7 +28833,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Colts"
           },
           "filedAt": "2026-12-24T17:05:04+00:00",
           "firstAt": "2026-12-24T17:05:04+00:00",
@@ -28835,7 +28864,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Colts"
           },
           "filedAt": "2026-12-24T16:33:59+00:00",
           "firstAt": "2026-12-24T16:33:59+00:00",
@@ -28865,7 +28895,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T17:46:18+00:00",
           "firstAt": "2026-12-24T17:46:18+00:00",
@@ -28895,7 +28926,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T13:27:44+00:00",
           "firstAt": "2026-12-24T13:27:44+00:00",
@@ -28925,7 +28957,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T17:18:11+00:00",
           "firstAt": "2026-12-24T17:18:11+00:00",
@@ -28955,7 +28988,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T15:50:21+00:00",
           "firstAt": "2026-12-24T15:50:21+00:00",
@@ -28985,7 +29019,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Broncos",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T18:54:50+00:00",
           "firstAt": "2026-12-24T18:54:50+00:00",
@@ -29015,7 +29050,8 @@
             "0": "Texans",
             "1": "Packers",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T19:31:37+00:00",
           "firstAt": "2026-12-24T19:31:37+00:00",
@@ -29045,7 +29081,8 @@
             "0": "Eagles",
             "1": "Bears",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T18:19:32+00:00",
           "firstAt": "2026-12-24T18:19:32+00:00",
@@ -29075,7 +29112,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Broncos",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T17:32:38+00:00",
           "firstAt": "2026-12-24T17:32:38+00:00",
@@ -29105,7 +29143,8 @@
             "0": "Texans",
             "1": "Bears",
             "2": "Broncos",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-23T02:34:40+00:00",
           "firstAt": "2026-12-23T02:34:40+00:00",
@@ -29135,7 +29174,8 @@
             "0": "Texans",
             "1": "Packers",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T20:59:03+00:00",
           "firstAt": "2026-12-24T20:59:03+00:00",
@@ -29165,7 +29205,8 @@
             "0": "Texans",
             "1": "Packers",
             "2": "Bills",
-            "3": "Rams"
+            "3": "Rams",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-23T16:35:34+00:00",
           "firstAt": "2026-12-23T16:35:34+00:00",
@@ -29199,7 +29240,8 @@
             "0": "Eagles",
             "1": "Bears",
             "2": "Bills",
-            "3": "Rams"
+            "3": "Rams",
+            "4": "Colts"
           },
           "filedAt": "2026-12-24T16:59:52+00:00",
           "firstAt": "2026-12-24T16:59:52+00:00",
@@ -29233,7 +29275,8 @@
             "0": "Eagles",
             "1": "Packers",
             "2": "Bills",
-            "3": "Seahawks"
+            "3": "Seahawks",
+            "4": "Bengals"
           },
           "filedAt": "2026-12-24T17:12:23+00:00",
           "firstAt": "2026-12-24T17:12:23+00:00",
@@ -29484,6 +29527,16 @@
             "upset": false,
             "roomUpset": false,
             "rightN": 16
+          },
+          "4": {
+            "away": 15,
+            "home": 3,
+            "minority": "Colts",
+            "minorityWho": [
+              "Mike Sombloski",
+              "Josh",
+              "Garret"
+            ]
           }
         },
         "upsets": 0,
@@ -29536,7 +29589,33 @@
         },
         "jets": null
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 4,
+          "away": [
+            "Thom",
+            "Dan",
+            "Andy S",
+            "Nate V",
+            "Wendy",
+            "Leah",
+            "Ariel",
+            "Tom",
+            "Ryan Holovics",
+            "Devin",
+            "Mrs. Sombloski",
+            "B-rad",
+            "Andy R",
+            "Arod",
+            "Walczyk"
+          ],
+          "home": [
+            "Mike Sombloski",
+            "Josh",
+            "Garret"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -29574,7 +29653,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-26T18:10:55.965860+00:00",
+  "updated": "2026-12-26T21:33:36.897095+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
