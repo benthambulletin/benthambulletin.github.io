@@ -1,17 +1,13 @@
 {
- "generated_utc": "2026-12-26T10:37Z",
+ "generated_utc": "2026-12-26T16:14Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-26T08:57:32+00:00",
+   "updated": "2026-12-26T14:57:39+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     0
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -61,33 +57,25 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-26T02:00:00+00:00/PT1H",
-     61.116
-    ],
-    [
-     "2026-12-26T03:00:00+00:00/PT1H",
-     62.968
-    ],
-    [
-     "2026-12-26T04:00:00+00:00/PT1H",
-     59.264
-    ],
-    [
-     "2026-12-26T05:00:00+00:00/PT1H",
-     55.56
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT1H",
-     51.856
-    ],
-    [
-     "2026-12-26T07:00:00+00:00/PT1H",
-     48.152
-    ],
     [
      "2026-12-26T08:00:00+00:00/PT1H",
      50.004
@@ -109,20 +97,24 @@
      57.412
     ],
     [
-     "2026-12-26T14:00:00+00:00/PT2H",
-     55.56
+     "2026-12-26T14:00:00+00:00/PT3H",
+     62.968
     ],
     [
-     "2026-12-26T16:00:00+00:00/PT1H",
-     57.412
+     "2026-12-26T17:00:00+00:00/PT1H",
+     64.82
     ],
     [
-     "2026-12-26T17:00:00+00:00/PT3H",
-     61.116
+     "2026-12-26T18:00:00+00:00/PT1H",
+     62.968
+    ],
+    [
+     "2026-12-26T19:00:00+00:00/PT1H",
+     59.264
     ],
     [
      "2026-12-26T20:00:00+00:00/PT1H",
-     57.412
+     55.56
     ],
     [
      "2026-12-26T21:00:00+00:00/PT1H",
@@ -130,19 +122,19 @@
     ],
     [
      "2026-12-26T22:00:00+00:00/PT1H",
-     50.004
+     48.152
     ],
     [
      "2026-12-26T23:00:00+00:00/PT1H",
-     42.596
+     46.3
     ],
     [
      "2026-12-27T00:00:00+00:00/PT1H",
-     31.484
+     44.448
     ],
     [
      "2026-12-27T01:00:00+00:00/PT1H",
-     29.632
+     37.04
     ],
     [
      "2026-12-27T02:00:00+00:00/PT1H",
@@ -463,11 +455,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     0
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -517,97 +505,77 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "hourly": [
     {
-     "start": "2026-12-26T05:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T06:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T07:00:00-05:00",
-     "temp": 35,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T08:00:00-05:00",
-     "temp": 36,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T09:00:00-05:00",
-     "temp": 37,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T10:00:00-05:00",
-     "temp": 38,
-     "short": "Mostly Cloudy",
-     "pop": 0
-    },
-    {
      "start": "2026-12-26T11:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
+     "temp": 38,
+     "short": "Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T12:00:00-05:00",
-     "temp": 41,
+     "temp": 39,
      "short": "Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-26T13:00:00-05:00",
-     "temp": 41,
+     "temp": 40,
      "short": "Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-26T14:00:00-05:00",
-     "temp": 42,
-     "short": "Mostly Cloudy",
+     "temp": 41,
+     "short": "Cloudy",
      "pop": 3
     },
     {
      "start": "2026-12-26T15:00:00-05:00",
-     "temp": 42,
+     "temp": 41,
      "short": "Mostly Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-26T16:00:00-05:00",
-     "temp": 42,
+     "temp": 41,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T17:00:00-05:00",
-     "temp": 41,
+     "temp": 40,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T18:00:00-05:00",
-     "temp": 41,
+     "temp": 39,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T19:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
+     "temp": 38,
+     "short": "Cloudy",
      "pop": 3
     },
     {
@@ -951,19 +919,51 @@
      "temp": 30,
      "short": "Mostly Cloudy",
      "pop": 6
+    },
+    {
+     "start": "2026-12-29T05:00:00-05:00",
+     "temp": 29,
+     "short": "Mostly Cloudy",
+     "pop": 6
+    },
+    {
+     "start": "2026-12-29T06:00:00-05:00",
+     "temp": 28,
+     "short": "Partly Sunny",
+     "pop": 6
+    },
+    {
+     "start": "2026-12-29T07:00:00-05:00",
+     "temp": 27,
+     "short": "Partly Sunny",
+     "pop": 3
+    },
+    {
+     "start": "2026-12-29T08:00:00-05:00",
+     "temp": 28,
+     "short": "Partly Sunny",
+     "pop": 3
+    },
+    {
+     "start": "2026-12-29T09:00:00-05:00",
+     "temp": 30,
+     "short": "Partly Sunny",
+     "pop": 3
+    },
+    {
+     "start": "2026-12-29T10:00:00-05:00",
+     "temp": 32,
+     "short": "Partly Sunny",
+     "pop": 3
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-26T08:57:32+00:00",
+   "updated": "2026-12-26T14:57:39+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     38.1
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1013,76 +1013,76 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-26T02:00:00+00:00/PT1H",
-     66.672
-    ],
-    [
-     "2026-12-26T03:00:00+00:00/PT1H",
-     64.82
-    ],
-    [
-     "2026-12-26T04:00:00+00:00/PT1H",
-     62.968
-    ],
-    [
-     "2026-12-26T05:00:00+00:00/PT1H",
-     57.412
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT1H",
-     51.856
-    ],
-    [
-     "2026-12-26T07:00:00+00:00/PT1H",
-     48.152
-    ],
     [
      "2026-12-26T08:00:00+00:00/PT5H",
      46.3
     ],
     [
-     "2026-12-26T13:00:00+00:00/PT2H",
+     "2026-12-26T13:00:00+00:00/PT1H",
      48.152
     ],
     [
-     "2026-12-26T15:00:00+00:00/PT2H",
-     46.3
+     "2026-12-26T14:00:00+00:00/PT1H",
+     51.856
+    ],
+    [
+     "2026-12-26T15:00:00+00:00/PT1H",
+     53.708
+    ],
+    [
+     "2026-12-26T16:00:00+00:00/PT1H",
+     55.56
     ],
     [
      "2026-12-26T17:00:00+00:00/PT1H",
-     48.152
+     51.856
     ],
     [
-     "2026-12-26T18:00:00+00:00/PT2H",
-     46.3
+     "2026-12-26T18:00:00+00:00/PT1H",
+     50.004
     ],
     [
-     "2026-12-26T20:00:00+00:00/PT1H",
-     44.448
+     "2026-12-26T19:00:00+00:00/PT2H",
+     51.856
     ],
     [
      "2026-12-26T21:00:00+00:00/PT1H",
-     42.596
+     48.152
     ],
     [
      "2026-12-26T22:00:00+00:00/PT1H",
-     40.744
+     44.448
     ],
     [
      "2026-12-26T23:00:00+00:00/PT1H",
-     35.188
+     42.596
     ],
     [
      "2026-12-27T00:00:00+00:00/PT1H",
-     27.78
+     40.744
     ],
     [
      "2026-12-27T01:00:00+00:00/PT1H",
-     25.928
+     35.188
     ],
     [
      "2026-12-27T02:00:00+00:00/PT1H",
@@ -1423,11 +1423,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     0
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1477,96 +1473,76 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "hourly": [
     {
-     "start": "2026-12-26T05:00:00-05:00",
-     "temp": 33,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T06:00:00-05:00",
-     "temp": 33,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T07:00:00-05:00",
-     "temp": 33,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T08:00:00-05:00",
-     "temp": 33,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T09:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T10:00:00-05:00",
-     "temp": 36,
-     "short": "Mostly Cloudy",
-     "pop": 0
-    },
-    {
      "start": "2026-12-26T11:00:00-05:00",
-     "temp": 38,
+     "temp": 37,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T12:00:00-05:00",
-     "temp": 40,
+     "temp": 39,
      "short": "Mostly Cloudy",
      "pop": 4
     },
     {
      "start": "2026-12-26T13:00:00-05:00",
      "temp": 40,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 4
     },
     {
      "start": "2026-12-26T14:00:00-05:00",
      "temp": 41,
-     "short": "Partly Sunny",
+     "short": "Mostly Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-26T15:00:00-05:00",
-     "temp": 41,
+     "temp": 40,
      "short": "Mostly Cloudy",
      "pop": 1
     },
     {
      "start": "2026-12-26T16:00:00-05:00",
      "temp": 41,
-     "short": "Partly Sunny",
+     "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T17:00:00-05:00",
-     "temp": 40,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T18:00:00-05:00",
      "temp": 39,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
-     "start": "2026-12-26T19:00:00-05:00",
+     "start": "2026-12-26T18:00:00-05:00",
      "temp": 38,
+     "short": "Mostly Cloudy",
+     "pop": 0
+    },
+    {
+     "start": "2026-12-26T19:00:00-05:00",
+     "temp": 37,
      "short": "Mostly Cloudy",
      "pop": 4
     },
@@ -1911,19 +1887,51 @@
      "temp": 29,
      "short": "Mostly Cloudy",
      "pop": 12
+    },
+    {
+     "start": "2026-12-29T05:00:00-05:00",
+     "temp": 28,
+     "short": "Mostly Cloudy",
+     "pop": 12
+    },
+    {
+     "start": "2026-12-29T06:00:00-05:00",
+     "temp": 27,
+     "short": "Partly Sunny",
+     "pop": 12
+    },
+    {
+     "start": "2026-12-29T07:00:00-05:00",
+     "temp": 27,
+     "short": "Partly Sunny",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T08:00:00-05:00",
+     "temp": 28,
+     "short": "Partly Sunny",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T09:00:00-05:00",
+     "temp": 30,
+     "short": "Partly Sunny",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T10:00:00-05:00",
+     "temp": 31,
+     "short": "Partly Sunny",
+     "pop": 5
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-26T08:57:32+00:00",
+   "updated": "2026-12-26T14:57:39+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     5.08
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1973,25 +1981,25 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-26T02:00:00+00:00/PT3H",
-     62.968
-    ],
-    [
-     "2026-12-26T05:00:00+00:00/PT1H",
-     61.116
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT1H",
-     57.412
-    ],
-    [
-     "2026-12-26T07:00:00+00:00/PT1H",
-     55.56
-    ],
     [
      "2026-12-26T08:00:00+00:00/PT1H",
      53.708
@@ -2009,32 +2017,40 @@
      55.56
     ],
     [
-     "2026-12-26T14:00:00+00:00/PT1H",
-     51.856
+     "2026-12-26T14:00:00+00:00/PT3H",
+     53.708
     ],
     [
-     "2026-12-26T15:00:00+00:00/PT5H",
-     50.004
+     "2026-12-26T17:00:00+00:00/PT2H",
+     55.56
+    ],
+    [
+     "2026-12-26T19:00:00+00:00/PT1H",
+     53.708
     ],
     [
      "2026-12-26T20:00:00+00:00/PT1H",
-     48.152
+     51.856
     ],
     [
      "2026-12-26T21:00:00+00:00/PT1H",
-     44.448
+     48.152
     ],
     [
      "2026-12-26T22:00:00+00:00/PT1H",
-     42.596
+     44.448
     ],
     [
      "2026-12-26T23:00:00+00:00/PT1H",
+     42.596
+    ],
+    [
+     "2026-12-27T00:00:00+00:00/PT1H",
      38.892
     ],
     [
-     "2026-12-27T00:00:00+00:00/PT2H",
-     33.336
+     "2026-12-27T01:00:00+00:00/PT1H",
+     35.188
     ],
     [
      "2026-12-27T02:00:00+00:00/PT2H",
@@ -2275,11 +2291,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     0
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2329,61 +2341,41 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "hourly": [
     {
-     "start": "2026-12-26T05:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T06:00:00-05:00",
-     "temp": 35,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T07:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T08:00:00-05:00",
-     "temp": 35,
-     "short": "Mostly Sunny",
-     "pop": 2
-    },
-    {
-     "start": "2026-12-26T09:00:00-05:00",
-     "temp": 36,
-     "short": "Mostly Sunny",
-     "pop": 3
-    },
-    {
-     "start": "2026-12-26T10:00:00-05:00",
-     "temp": 38,
-     "short": "Mostly Cloudy",
-     "pop": 1
-    },
-    {
      "start": "2026-12-26T11:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
+     "temp": 39,
+     "short": "Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-26T12:00:00-05:00",
-     "temp": 42,
-     "short": "Mostly Cloudy",
+     "temp": 40,
+     "short": "Cloudy",
      "pop": 6
     },
     {
      "start": "2026-12-26T13:00:00-05:00",
      "temp": 42,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 3
     },
     {
@@ -2406,13 +2398,13 @@
     },
     {
      "start": "2026-12-26T17:00:00-05:00",
-     "temp": 42,
+     "temp": 41,
      "short": "Partly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-26T18:00:00-05:00",
-     "temp": 41,
+     "temp": 40,
      "short": "Mostly Cloudy",
      "pop": 0
     },
@@ -2763,19 +2755,51 @@
      "temp": 32,
      "short": "Mostly Cloudy",
      "pop": 8
+    },
+    {
+     "start": "2026-12-29T05:00:00-05:00",
+     "temp": 31,
+     "short": "Mostly Cloudy",
+     "pop": 8
+    },
+    {
+     "start": "2026-12-29T06:00:00-05:00",
+     "temp": 30,
+     "short": "Partly Sunny",
+     "pop": 8
+    },
+    {
+     "start": "2026-12-29T07:00:00-05:00",
+     "temp": 30,
+     "short": "Partly Sunny",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T08:00:00-05:00",
+     "temp": 31,
+     "short": "Partly Sunny",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T09:00:00-05:00",
+     "temp": 32,
+     "short": "Partly Sunny",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T10:00:00-05:00",
+     "temp": 34,
+     "short": "Mostly Cloudy",
+     "pop": 5
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-26T08:57:32+00:00",
+   "updated": "2026-12-26T14:57:39+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     15.24
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2825,31 +2849,27 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      7.62
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "gust_kmh": [
     [
-     "2026-12-26T02:00:00+00:00/PT1H",
-     42.596
-    ],
-    [
-     "2026-12-26T03:00:00+00:00/PT1H",
-     40.744
-    ],
-    [
-     "2026-12-26T04:00:00+00:00/PT1H",
-     18.52
-    ],
-    [
-     "2026-12-26T05:00:00+00:00/PT1H",
-     25.928
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT1H",
-     33.336
-    ],
-    [
-     "2026-12-26T07:00:00+00:00/PT4H",
+     "2026-12-26T08:00:00+00:00/PT3H",
      40.744
     ],
     [
@@ -2857,15 +2877,23 @@
      42.596
     ],
     [
-     "2026-12-26T12:00:00+00:00/PT5H",
+     "2026-12-26T12:00:00+00:00/PT2H",
      44.448
     ],
     [
-     "2026-12-26T17:00:00+00:00/PT1H",
+     "2026-12-26T14:00:00+00:00/PT1H",
+     48.152
+    ],
+    [
+     "2026-12-26T15:00:00+00:00/PT3H",
      46.3
     ],
     [
-     "2026-12-26T18:00:00+00:00/PT2H",
+     "2026-12-26T18:00:00+00:00/PT1H",
+     48.152
+    ],
+    [
+     "2026-12-26T19:00:00+00:00/PT1H",
      44.448
     ],
     [
@@ -2881,16 +2909,12 @@
      33.336
     ],
     [
-     "2026-12-26T23:00:00+00:00/PT1H",
-     29.632
-    ],
-    [
-     "2026-12-27T00:00:00+00:00/PT1H",
-     25.928
+     "2026-12-26T23:00:00+00:00/PT2H",
+     31.484
     ],
     [
      "2026-12-27T01:00:00+00:00/PT1H",
-     24.076
+     27.78
     ],
     [
      "2026-12-27T02:00:00+00:00/PT1H",
@@ -3259,11 +3283,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     0
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3313,67 +3333,47 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "hourly": [
     {
-     "start": "2026-12-26T05:00:00-05:00",
-     "temp": 32,
-     "short": "Mostly Clear",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T06:00:00-05:00",
-     "temp": 32,
-     "short": "Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T07:00:00-05:00",
-     "temp": 32,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T08:00:00-05:00",
-     "temp": 33,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T09:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T10:00:00-05:00",
-     "temp": 37,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
      "start": "2026-12-26T11:00:00-05:00",
-     "temp": 39,
-     "short": "Mostly Cloudy",
+     "temp": 38,
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-26T12:00:00-05:00",
-     "temp": 41,
-     "short": "Cloudy",
+     "temp": 39,
+     "short": "Partly Sunny",
      "pop": 4
     },
     {
      "start": "2026-12-26T13:00:00-05:00",
-     "temp": 42,
+     "temp": 41,
      "short": "Cloudy",
      "pop": 4
     },
     {
      "start": "2026-12-26T14:00:00-05:00",
      "temp": 42,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 4
     },
     {
@@ -3384,26 +3384,26 @@
     },
     {
      "start": "2026-12-26T16:00:00-05:00",
-     "temp": 41,
-     "short": "Mostly Cloudy",
+     "temp": 42,
+     "short": "Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-26T17:00:00-05:00",
-     "temp": 41,
-     "short": "Partly Sunny",
+     "temp": 40,
+     "short": "Mostly Cloudy",
      "pop": 1
     },
     {
      "start": "2026-12-26T18:00:00-05:00",
-     "temp": 40,
+     "temp": 38,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T19:00:00-05:00",
-     "temp": 38,
-     "short": "Partly Cloudy",
+     "temp": 37,
+     "short": "Mostly Cloudy",
      "pop": 3
     },
     {
@@ -3747,19 +3747,51 @@
      "temp": 30,
      "short": "Mostly Cloudy",
      "pop": 14
+    },
+    {
+     "start": "2026-12-29T05:00:00-05:00",
+     "temp": 29,
+     "short": "Mostly Cloudy",
+     "pop": 14
+    },
+    {
+     "start": "2026-12-29T06:00:00-05:00",
+     "temp": 28,
+     "short": "Mostly Cloudy",
+     "pop": 14
+    },
+    {
+     "start": "2026-12-29T07:00:00-05:00",
+     "temp": 28,
+     "short": "Mostly Cloudy",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T08:00:00-05:00",
+     "temp": 29,
+     "short": "Mostly Cloudy",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T09:00:00-05:00",
+     "temp": 30,
+     "short": "Mostly Cloudy",
+     "pop": 5
+    },
+    {
+     "start": "2026-12-29T10:00:00-05:00",
+     "temp": 31,
+     "short": "Mostly Cloudy",
+     "pop": 5
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-26T08:57:32+00:00",
+   "updated": "2026-12-26T14:57:39+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     22.86
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3809,48 +3841,44 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-26T02:00:00+00:00/PT2H",
-     70.376
-    ],
-    [
-     "2026-12-26T04:00:00+00:00/PT1H",
-     72.228
-    ],
-    [
-     "2026-12-26T05:00:00+00:00/PT1H",
-     66.672
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT1H",
-     61.116
-    ],
-    [
-     "2026-12-26T07:00:00+00:00/PT1H",
-     57.412
-    ],
     [
      "2026-12-26T08:00:00+00:00/PT6H",
      55.56
     ],
     [
      "2026-12-26T14:00:00+00:00/PT1H",
-     53.708
+     61.116
     ],
     [
-     "2026-12-26T15:00:00+00:00/PT1H",
-     51.856
+     "2026-12-26T15:00:00+00:00/PT2H",
+     62.968
     ],
     [
-     "2026-12-26T16:00:00+00:00/PT1H",
-     55.56
+     "2026-12-26T17:00:00+00:00/PT2H",
+     64.82
     ],
     [
-     "2026-12-26T17:00:00+00:00/PT3H",
-     57.412
+     "2026-12-26T19:00:00+00:00/PT1H",
+     61.116
     ],
     [
      "2026-12-26T20:00:00+00:00/PT1H",
@@ -3866,15 +3894,15 @@
     ],
     [
      "2026-12-26T23:00:00+00:00/PT1H",
-     44.448
+     46.3
     ],
     [
      "2026-12-27T00:00:00+00:00/PT1H",
-     35.188
+     44.448
     ],
     [
      "2026-12-27T01:00:00+00:00/PT1H",
-     33.336
+     37.04
     ],
     [
      "2026-12-27T02:00:00+00:00/PT1H",
@@ -4179,11 +4207,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-26T02:00:00+00:00/PT4H",
-     0
-    ],
-    [
-     "2026-12-26T06:00:00+00:00/PT6H",
+     "2026-12-26T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -4233,55 +4257,35 @@
     [
      "2026-12-29T06:00:00+00:00/PT6H",
      0
+    ],
+    [
+     "2026-12-29T12:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-29T18:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T00:00:00+00:00/PT6H",
+     0
+    ],
+    [
+     "2026-12-30T06:00:00+00:00/PT6H",
+     0
     ]
    ],
    "hourly": [
     {
-     "start": "2026-12-26T05:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T06:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-26T07:00:00-05:00",
-     "temp": 34,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T08:00:00-05:00",
-     "temp": 34,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T09:00:00-05:00",
-     "temp": 36,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-26T10:00:00-05:00",
-     "temp": 38,
-     "short": "Mostly Cloudy",
-     "pop": 0
-    },
-    {
      "start": "2026-12-26T11:00:00-05:00",
-     "temp": 40,
-     "short": "Mostly Cloudy",
+     "temp": 38,
+     "short": "Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T12:00:00-05:00",
      "temp": 40,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 3
     },
     {
@@ -4293,7 +4297,7 @@
     {
      "start": "2026-12-26T14:00:00-05:00",
      "temp": 42,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 3
     },
     {
@@ -4310,19 +4314,19 @@
     },
     {
      "start": "2026-12-26T17:00:00-05:00",
-     "temp": 41,
+     "temp": 40,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T18:00:00-05:00",
-     "temp": 41,
+     "temp": 39,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-26T19:00:00-05:00",
-     "temp": 40,
+     "temp": 38,
      "short": "Mostly Cloudy",
      "pop": 3
     },
@@ -4667,6 +4671,42 @@
      "temp": 29,
      "short": "Mostly Cloudy",
      "pop": 8
+    },
+    {
+     "start": "2026-12-29T05:00:00-05:00",
+     "temp": 28,
+     "short": "Mostly Cloudy",
+     "pop": 8
+    },
+    {
+     "start": "2026-12-29T06:00:00-05:00",
+     "temp": 27,
+     "short": "Partly Sunny",
+     "pop": 8
+    },
+    {
+     "start": "2026-12-29T07:00:00-05:00",
+     "temp": 27,
+     "short": "Partly Sunny",
+     "pop": 3
+    },
+    {
+     "start": "2026-12-29T08:00:00-05:00",
+     "temp": 28,
+     "short": "Partly Sunny",
+     "pop": 3
+    },
+    {
+     "start": "2026-12-29T09:00:00-05:00",
+     "temp": 30,
+     "short": "Partly Sunny",
+     "pop": 3
+    },
+    {
+     "start": "2026-12-29T10:00:00-05:00",
+     "temp": 32,
+     "short": "Partly Sunny",
+     "pop": 3
     }
    ]
   }
@@ -4674,7 +4714,7 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Sat, 26 Dec 2026 10:36:10 GMT",
+   "last_modified": "Sat, 26 Dec 2026 16:12:34 GMT",
    "bytes": 34096
   },
   "wpc-day1-4in.gif": {
@@ -4694,6 +4734,11 @@
   "text": "\n000\nFXUS61 KBUF 260856\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n356 AM EST Sat Dec 26 2026\n\n.WHAT HAS CHANGED...\nMade minor adjustments to temps Monday and adjusted snowfall up \nacross the North Country.\n\n&&\n\n.KEY MESSAGES...\n1) Mainly dry weather today continued breezy with moderating \ntemperatures. \n\n2) Some accumulating snow possible for elevated terrain Monday \nthrough Monday night, especially for the higher terrain of the North \nCountry.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Mainly dry weather today continued breezy with \nmoderating temperatures. \n\nWinds will gradually weaken today but we still could see gusts\nup 35 mph northeast of the Lakes at times. Lighter wind gusts \nexpected elsewhere of 20 to 25 mph. Otherwise...a nearly \nvertically stack low found over the Hudson Bay will continue to \ndrift east and weaken. Meanwhile, a moisture starved front will \napproach the eastern Great Lakes and then stall-washout across \nthe region tonight. Anticipating little impacts from this front \nfor our area. With the airmass gradually modifying-warm over the\nregion, look daytime highs to peak in the upper 30s to low 40s.\nSomewhat cooler readings will be found across the higher \nterrain of the North Country with low to mid 30s. \n\n\n2) Some accumulating snow possible for elevated terrain Monday \nthrough Monday night, especially for the higher terrain of the North \nCountry. \n\nA rapidly developing and deepening coastal low (Nor'easter) will \ntrack up the eastern seaboard Sunday night, then into the Gulf of \nMaine by Tuesday. Moisture wrapping back westward around the parent \nlow across the region will 'likely' bring some mixture of rain or \nsnow to the region Monday through Monday night time frame. That \nbeing said...there remains a fair amount of uncertainty with regards \nto overall track, and of bigger concern marginal thermal profiles. \nEven so...there is still some suggestion that we could see \naccumulating snowfall for parts of the area. This will especially be \nthe case for the higher terrain of the Finger Lakes region and the \nNorth Country (above 500-800 feet), to include the Tug Hill region \nwhere NBM probabilities of 24 hour snowfall > 6\" inches show 50-80 \npercent. However...given the amount of uncertainty noted above, \nconfidence (low-medium) is 'not' quite there with this update to \nissue any kind of headline at this juncture.\n\nThe Nor'easer lifts northward quickly Tuesday steaming off into \nCanadian with some measure of upslope lake enhanced snows south of \nthe Lakes. It will also become quite breezy to windy Tuesday through \nWednesday behind the departed low. After that...surface high \npressure center over the deep south will nose in over the eastern \nGreat Lakes by late Wednesday, with a return of mainly dry weather \nthrough Thursday.\n\n&&\n\n.AVIATION /08Z SATURDAY THROUGH WEDNESDAY/...\nVFR conditions expected through the TAF period for all terminals.\nGusty SW winds will continue through today, with gusts 20 to 30 \nknots, but near 40 knots at KIAG and KBUF. \n\nOutlook... \n\nTonight through Sunday...Mainly VFR and dry.\n\nSunday night through Monday night...MVFR/IFR with rain/snow likely.\n\nTuesday through Wednesday...MVFR/VFR with a chance of snow showers.\n\n&&\n\n.MARINE...\nA potent low over the Hudson Bay will drift eastward into Quebec \nCanada today, all while slowly weakening. Southwesterly to westerly \nwinds should ease gradually over the course of today as the ridge \nexits eastward and a trough begins to overspread the eastern Great \nLakes from the Upper Midwest. Waves should subside gradually to 6 \nfeet or less by midnight Saturday night. \n\nWinds should become variable in direction and 10 knots or less on \nSunday on the lakes. On Monday, NW'erly winds pick up around 10 to \n15 knots over Lake Erie and freshening to around 15 to 25 knots over \nLake America. A developing and deepening coastal low moves up the \neastern seaboard Monday, and then into the Gulf of Maine by Tuesday \nwhich will bring a new round of Small Craft conditions to the Lakes.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...None.\nMARINE...Small Craft Advisory until 7 PM EST this evening for LEZ020.\n         Small Craft Advisory until 11 PM EST this evening for \n         LEZ040-041.\n         Small Craft Advisory until 7 PM EST this evening for \n         LOZ030.\n         Small Craft Advisory until 11 PM EST this evening for \n         LOZ042>044.\n         Small Craft Advisory until 1 AM EST Sunday for LOZ045.\n         Small Craft Advisory until 10 AM EST this morning for \n         SLZ022-024.\n\n&&\n\n$$\n\nDISCUSSION...AR\nAVIATION...TMA\nMARINE...AR\n"
  },
  "reports": [
+  {
+   "type": "PNS",
+   "issued": "2026-12-26T15:00:00+00:00",
+   "text": "\n000\nNOUS41 KBUF 261500\nPNSBUF\nNYZ001>008-010>014-019>021-085-270300-\n\nPublic Information Statement\nNational Weather Service Buffalo NY\n1000 AM EST Sat Dec 26 2026\n\nThe following are storm total snowfall reports from the lake effect \nsnow event that began Thursday night and continued through Friday \nevening.\n\n...STORM TOTAL SNOWFALL REPORTS...\n\nLocation                     Amount    Time/Date       Lat/Lon             \n\n...New York...\n\n...Allegany County...\n2 SE Friendship               0.1 Inch 0700 AM 12/26   42.18N/78.11W       \n\n...Cayuga County...\n2 NW Plainville               0.7 Inch 0830 AM 12/26   43.18N/76.48W       \n\n...Chautauqua County...\n1 S Dunkirk                   0.3 Inch 0700 AM 12/26   42.47N/79.33W       \n\n...Erie County...\n3 N Akron                    12.0 Inch 1120 AM 12/25   43.06N/78.51W       \n1 W Snyder                   11.9 Inch 0700 AM 12/26   42.96N/78.79W       \n3 N Amherst                  10.1 Inch 0800 AM 12/26   43.05N/78.76W       \nMillgrove                     9.0 Inch 0800 AM 12/26   42.94N/78.55W       \n3 S Akron                     9.0 Inch 0100 PM 12/25   42.98N/78.50W       \n2 N Williamsville             9.0 Inch 0400 PM 12/25   42.99N/78.74W       \nKenmore                       8.9 Inch 0620 AM 12/26   42.96N/78.87W       \n1 S East Amherst              8.8 Inch 1159 PM 12/25   43.01N/78.70W       \n1 SW Lancaster                8.8 Inch 0330 PM 12/25   42.89N/78.68W       \n1 NW Williamsville            8.8 Inch 0800 PM 12/25   42.97N/78.76W             \n2 S Kenmore                   8.0 Inch 0230 PM 12/25   42.94N/78.86W       \n1 W Snyder                    7.8 Inch 1130 AM 12/25   42.97N/78.80W       \n1 S Tonawanda                 7.6 Inch 0700 AM 12/26   42.97N/78.88W       \n1 SW Lancaster                7.5 Inch 0200 PM 12/25   42.89N/78.68W       \nBuffalo Airport               7.3 Inch 0700 AM 12/26   42.94N/78.72W       \n2 S Williamsville             7.3 Inch 0700 AM 12/26   42.94N/78.74W             \nAllentown                     7.0 Inch 0230 PM 12/25   42.90N/78.88W       \n2 SE Williamsville            7.0 Inch 0145 PM 12/25   42.94N/78.72W       \n1 SW East Amherst             6.5 Inch 1100 AM 12/25   43.01N/78.72W       \nKenmore                       6.0 Inch 0230 PM 12/25   42.96N/78.87W       \n2 S Snyder                    5.0 Inch 0700 AM 12/26   42.93N/78.78W       \n2 SW Amherst                  4.5 Inch 0230 PM 12/25   42.99N/78.79W       \n3 E West Seneca               4.0 Inch 0700 AM 12/26   42.85N/78.70W       \n2 N Hamburg                   4.0 Inch 0732 AM 12/26   42.75N/78.83W       \nClarence                      4.0 Inch 1200 PM 12/25   42.98N/78.58W       \n6 N Eden                      3.4 Inch 0800 AM 12/26   42.73N/78.92W       \n2 SE Elma Center              3.3 Inch 0700 AM 12/26   42.81N/78.61W       \nElma Center                   3.3 Inch 0450 PM 12/25   42.83N/78.64W       \n1 W Alden                     3.2 Inch 0800 AM 12/26   42.90N/78.51W       \n2 E West Seneca               3.0 Inch 0800 AM 12/26   42.84N/78.70W       \n1 N Lackawanna                2.5 Inch 0115 PM 12/25   42.82N/78.83W       \nHamburg                       1.0 Inch 0700 AM 12/26   42.72N/78.84W       \nOrchard Park                  1.0 Inch 1200 PM 12/25   42.76N/78.74W       \n3 S East Aurora               0.3 Inch 0700 AM 12/26   42.73N/78.61W       \n1 NW Colden                   0.2 Inch 0700 AM 12/26   42.65N/78.70W       \n2 N South Wales               0.2 Inch 0700 AM 12/26   42.74N/78.59W       \n1 SE Eden                     0.1 Inch 0700 AM 12/26   42.63N/78.89W       \n\n...Genesee County...\nOakfield                      8.0 Inch 0700 AM 12/26   43.07N/78.27W       \n1 E Batavia                   8.0 Inch 0700 PM 12/25   43.00N/78.15W       \n3 E East Pembroke             6.7 Inch 0800 AM 12/26   42.99N/78.25W       \nCorfu                         5.0 Inch 0530 PM 12/25   42.96N/78.40W       \nBatavia                       5.0 Inch 0620 PM 12/25   43.00N/78.19W       \n2 NE Stafford                 4.6 Inch 0600 AM 12/26   43.00N/78.05W       \n3 NW Alexander                4.0 Inch 0700 AM 12/26   42.92N/78.31W       \nBatavia                       4.0 Inch 0440 PM 12/25   43.00N/78.19W       \nCorfu                         3.5 Inch 0130 PM 12/25   42.96N/78.40W       \n2 E Darien Center             3.3 Inch 0620 PM 12/25   42.90N/78.35W       \n1 S South Byron               3.0 Inch 1242 PM 12/25   43.03N/78.06W       \n\n...Jefferson County...\n4 NW Copenhagen               7.0 Inch 0800 AM 12/26   43.93N/75.72W       \n1 NE Fort Drum                5.0 Inch 0700 AM 12/26   44.07N/75.77W       \n2 S Calcium                   4.0 Inch 1201 PM 12/25   44.00N/75.85W       \n1 SW Watertown                1.5 Inch 0700 AM 12/26   43.96N/75.92W       \n\n...Lewis County...\n2 SW Montague                10.0 Inch 0700 AM 12/26   43.74N/75.72W       \n4 E Barnes Corners            9.0 Inch 0700 AM 12/26   43.80N/75.75W       \n3 SW Harrisville              4.0 Inch 0700 AM 12/26   44.14N/75.38W       \n1 NW Constableville           2.0 Inch 0600 AM 12/26   43.58N/75.45W       \n7 NW Constableville           0.9 Inch 0600 AM 12/26   43.61N/75.55W       \n\n...Monroe County...\n1 SE Brockport                5.0 Inch 0700 AM 12/26   43.20N/77.93W       \n5 S North Gates               4.0 Inch 0715 PM 12/25   43.09N/77.71W       \n2 NW North Gates              3.4 Inch 0900 AM 12/26   43.18N/77.73W       \nRochester Airport             2.4 Inch 0700 AM 12/26   43.12N/77.68W       \n1 S Greece                    1.0 Inch 0700 AM 12/26   43.20N/77.70W       \n2 N East Rochester            0.6 Inch 0700 AM 12/26   43.14N/77.50W       \n1 NE Penfield                 0.4 Inch 0700 AM 12/26   43.14N/77.45W       \nIrondequoit                   0.4 Inch 0700 AM 12/26   43.21N/77.57W       \n1 W Fairport                  0.3 Inch 0700 AM 12/26   43.10N/77.46W       \n\n...Niagara County...\n1 SW Rapids                   8.0 Inch 0800 AM 12/26   43.09N/78.66W              \n1 SE North Tonawanda          6.5 Inch 0115 PM 12/25   43.03N/78.85W       \n1 N North Tonawanda           4.1 Inch 0700 AM 12/26   43.06N/78.86W              \n1 NW North Tonawanda          4.0 Inch 1140 AM 12/25   43.06N/78.88W       \n2 SE Lockport                 2.8 Inch 0700 AM 12/26   43.15N/78.65W       \n2 W Gasport                   2.8 Inch 0700 AM 12/26   43.19N/78.61W       \n1 NE Lockport                 1.0 Inch 0700 AM 12/26   43.18N/78.68W       \n\n...Ontario County...\n3 NW Ferguson Corners         1.0 Inch 0700 AM 12/26   42.79N/77.13W       \n\n...Orleans County...\nHolley                        5.0 Inch 0700 AM 12/26   43.23N/78.03W       \nMedina                        3.0 Inch 0700 AM 12/26   43.22N/78.39W       \n2 NW Albion                   3.0 Inch 0600 PM 12/25   43.26N/78.22W       \nMedina                        0.8 Inch 0800 AM 12/26   43.22N/78.40W       \n\n...Oswego County...\n2 SW Mexico                   1.4 Inch 0700 AM 12/26   43.44N/76.27W       \n1 E Central Square            1.2 Inch 0725 AM 12/26   43.28N/76.13W       \n1 S Oswego                    0.5 Inch 0700 AM 12/26   43.44N/76.51W       \n\n...Wayne County...\n2 NW Palmyra                  0.5 Inch 0820 AM 12/26   43.08N/77.25W\n\nObservations are collected from a variety of sources with varying\nequipment and exposures. We thank all volunteer weather observers \nfor their dedication. Not all data listed are considered official.\n\n$$\nJPH\n\n\n"
+  },
   {
    "type": "PNS",
    "issued": "2026-12-26T01:48:00+00:00",
@@ -4716,6 +4761,21 @@
   },
   {
    "type": "LSR",
+   "issued": "2026-12-26T15:41:00+00:00",
+   "text": "\n000\nNWUS51 KBUF 261541\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n1041 AM EST Sat Dec 26 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n1115 AM     Snow             2 NW Snyder             42.99N 78.81W\n12/25/2026  M8.6 inch        Erie               NY   Trained Spotter\n\n&&\n\n$$\nTL\n\n\n"
+  },
+  {
+   "type": "LSR",
+   "issued": "2026-12-26T14:51:00+00:00",
+   "text": "\n000\nNWUS51 KBUF 261451\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n951 AM EST Sat Dec 26 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n0700 AM     Snow             Holley                  43.23N 78.03W\n12/26/2026  E5.0 inch        Orleans            NY   Public\n\n            Social media report.\n\n0700 AM     Snow             Oakfield                43.07N 78.27W\n12/26/2026  E8.0 inch        Genesee            NY   Public\n\n            Social media report.\n\n0700 AM     Snow             Medina                  43.22N 78.39W\n12/26/2026  E3.0 inch        Orleans            NY   Public\n\n            Social media report.\n\n0800 AM     Snow             Millgrove               42.94N 78.55W\n12/26/2026  M9.0 inch        Erie               NY   Trained Spotter\n\n\n0700 AM     Snow             2 SW Montague           43.74N 75.72W\n12/26/2026  E10.0 inch       Lewis              NY   Trained Spotter\n\n            Social media report.\n\n0700 AM     Snow             4 E Barnes Corners      43.80N 75.75W\n12/26/2026  E9.0 inch        Lewis              NY   Public\n\n            Social media report.\n\n0700 AM     Snow             1 NE Fort Drum          44.07N 75.77W\n12/26/2026  E5.0 inch        Jefferson          NY   Public\n\n            Social media report.\n\n0700 AM     Snow             3 SW Harrisville        44.14N 75.38W\n12/26/2026  E4.0 inch        Lewis              NY   Public\n\n            Social media report.\n\n&&\n\n$$\nJPH\n\n\n"
+  },
+  {
+   "type": "LSR",
+   "issued": "2026-12-26T14:44:00+00:00",
+   "text": "\n000\nNWUS51 KBUF 261444\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n944 AM EST Sat Dec 26 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n0700 AM     Snow             1 W Snyder              42.96N 78.79W\n12/26/2026  M11.9 inch       Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER203\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             3 N Amherst             43.05N 78.76W\n12/26/2026  M10.1 inch       Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER98\n            Data Provider: CoCoRaHS\n\n0900 AM     Snow             Clarence Center         43.01N 78.63W\n12/25/2026  M10.0 inch       Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER151\n            Data Provider: CoCoRaHS\n\n0925 AM     Snow             1 W East Amherst        43.02N 78.72W\n12/25/2026  M9.1 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER54\n            Data Provider: CoCoRaHS\n\n0620 AM     Snow             Kenmore                 42.96N 78.87W\n12/26/2026  M8.9 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER59\n            Data Provider: CoCoRaHS\n\n0700 PM     Snow             1 E Batavia             43.00N 78.15W\n12/25/2026  M8.0 inch        Genesee            NY   CoCoRaHS\n\n            Observation Site ID: COCONYGN23\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             1 SW Rapids             43.09N 78.66W\n12/26/2026  M8.0 inch        Niagara            NY   CoCoRaHS\n\n            Observation Site ID: COCONYNG32\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 S Tonawanda           42.97N 78.88W\n12/26/2026  M7.6 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER57\n            Data Provider: CoCoRaHS\n\n0900 AM     Snow             2 E Tonawanda           42.98N 78.84W\n12/25/2026  M7.5 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER242\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 SE Williamsville      42.94N 78.72W\n12/26/2026  M7.3 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER102\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 S Williamsville       42.94N 78.74W\n12/26/2026  M7.3 inch        Erie               NY   Co-Op Observer\n\n            Observation Site ID: COOPBUF\n            Data Provider: Synoptic (COOP)\n\n0800 AM     Snow             4 NW Copenhagen         43.93N 75.72W\n12/26/2026  M7.0 inch        Jefferson          NY   CoCoRaHS\n\n            Observation Site ID: COCONYJF59\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             3 E East Pembroke       42.99N 78.25W\n12/26/2026  M6.7 inch        Genesee            NY   CoCoRaHS\n\n            Observation Site ID: COCONYGN13\n            Data Provider: CoCoRaHS\n\n1100 AM     Snow             1 SW East Amherst       43.01N 78.72W\n12/25/2026  M6.5 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER234\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 S Snyder              42.93N 78.78W\n12/26/2026  M5.0 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER122\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 N Clarence Center     43.02N 78.63W\n12/25/2026  M5.0 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER51\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 SE Brockport          43.20N 77.93W\n12/26/2026  M5.0 inch        Monroe             NY   CoCoRaHS\n\n            Observation Site ID: COCONYMR108\n            Data Provider: CoCoRaHS\n\n0600 AM     Snow             2 NE Stafford           43.00N 78.05W\n12/26/2026  M4.6 inch        Genesee            NY   CoCoRaHS\n\n            Observation Site ID: COCONYGN6\n            Data Provider: CoCoRaHS\n\n0957 AM     Snow             2 N Tonawanda           43.01N 78.87W\n12/25/2026  M4.5 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER86\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 N North Tonawanda     43.06N 78.86W\n12/26/2026  M4.1 inch        Niagara            NY   CoCoRaHS\n\n            Observation Site ID: COCONYNG2\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 N North Tonawanda     43.06N 78.86W\n12/26/2026  M4.1 inch        Niagara            NY   Co-Op Observer\n\n            Observation Site ID: COOPNTON6\n            Data Provider: Synoptic (COOP)\n\n0732 AM     Snow             2 N Hamburg             42.75N 78.83W\n12/26/2026  M4.0 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER189\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             3 E West Seneca         42.85N 78.70W\n12/26/2026  M4.0 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER219\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             3 NW Alexander          42.92N 78.31W\n12/26/2026  M4.0 inch        Genesee            NY   CoCoRaHS\n\n            Observation Site ID: COCONYGN28\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             6 N Eden                42.73N 78.92W\n12/26/2026  M3.4 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER282\n            Data Provider: CoCoRaHS\n\n0900 AM     Snow             2 NW Gates-North Gates  43.18N 77.73W\n12/26/2026  M3.4 inch        Monroe             NY   CoCoRaHS\n\n            Observation Site ID: COCONYMR89\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 SE Elma Center        42.81N 78.61W\n12/26/2026  M3.3 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER261\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             1 W Alden               42.90N 78.51W\n12/26/2026  M3.2 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER280\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             2 E West Seneca         42.84N 78.70W\n12/26/2026  M3.0 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER264\n            Data Provider: CoCoRaHS\n\n0600 PM     Snow             2 NW Albion             43.26N 78.22W\n12/25/2026  M3.0 inch        Orleans            NY   Co-Op Observer\n\n            Observation Site ID: COOPABNN6\n            Data Provider: Synoptic (COOP)\n\n0700 AM     Snow             2 SE Lockport           43.15N 78.65W\n12/26/2026  M2.8 inch        Niagara            NY   CoCoRaHS\n\n            Observation Site ID: COCONYNG30\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 W Gasport             43.19N 78.61W\n12/26/2026  M2.8 inch        Niagara            NY   Co-Op Observer\n\n            Observation Site ID: COOPLPTN6\n            Data Provider: Synoptic (COOP)\n\n0927 AM     Snow             West Carthage           43.97N 75.62W\n12/25/2026  M2.5 inch        Jefferson          NY   CoCoRaHS\n\n            Observation Site ID: COCONYJF30\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             3 S Gates-North Gates   43.12N 77.68W\n12/26/2026  M2.4 inch        Monroe             NY   Co-Op Observer\n\n            Observation Site ID: COOPROC\n            Data Provider: Synoptic (COOP)\n\n0600 AM     Snow             1 NW Constableville     43.58N 75.45W\n12/26/2026  M2.0 inch        Lewis              NY   CoCoRaHS\n\n            Observation Site ID: COCONYLW3\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 N Richland            43.60N 76.04W\n12/25/2026  M2.0 inch        Oswego             NY   CoCoRaHS\n\n            Observation Site ID: COCONYOS1\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 SW Watertown          43.96N 75.92W\n12/26/2026  M1.5 inch        Jefferson          NY   CoCoRaHS\n\n            Observation Site ID: COCONYJF47\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 SW Mexico             43.44N 76.27W\n12/26/2026  M1.4 inch        Oswego             NY   CoCoRaHS\n\n            Observation Site ID: COCONYOS38\n            Data Provider: CoCoRaHS\n\n0600 AM     Snow             4 N Brantingham         43.75N 75.31W\n12/25/2026  M1.2 inch        Lewis              NY   CoCoRaHS\n\n            Observation Site ID: COCONYLW12\n            Data Provider: CoCoRaHS\n\n0725 AM     Snow             1 E Central Square      43.28N 76.13W\n12/26/2026  M1.2 inch        Oswego             NY   CoCoRaHS\n\n            Observation Site ID: COCONYOS48\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             Minetto                 43.40N 76.48W\n12/25/2026  M1.1 inch        Oswego             NY   CoCoRaHS\n\n            Observation Site ID: COCONYOS15\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             3 W Geneva              42.88N 77.03W\n12/25/2026  M1.1 inch        Ontario            NY   Co-Op Observer\n\n            Observation Site ID: COOPGENN6\n            Data Provider: Synoptic (COOP)\n\n0700 AM     Snow             Hamburg                 42.72N 78.84W\n12/26/2026  M1.0 inch        Erie               NY   CoCoRaHS\n\n            Observation Site ID: COCONYER39\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 S Greece              43.20N 77.70W\n12/26/2026  M1.0 inch        Monroe             NY   CoCoRaHS\n\n            Observation Site ID: COCONYMR23\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 NE Lockport           43.18N 78.68W\n12/26/2026  M1.0 inch        Niagara            NY   CoCoRaHS\n\n            Observation Site ID: COCONYNG12\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             3 NW Ferguson Corners   42.79N 77.13W\n12/26/2026  M1.0 inch        Ontario            NY   CoCoRaHS\n\n            Observation Site ID: COCONYON11\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             3 W Geneva              42.88N 77.03W\n12/25/2026  M1.0 inch        Ontario            NY   CoCoRaHS\n\n            Observation Site ID: COCONYON15\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             1 NE Lowville           43.79N 75.48W\n12/25/2026  M1.0 inch        Lewis              NY   Co-Op Observer\n\n            Observation Site ID: COOPLOWN6\n            Data Provider: Synoptic (COOP)\n\n0600 AM     Snow             7 NW Constableville     43.61N 75.55W\n12/26/2026  M0.9 inch        Lewis              NY   Co-Op Observer\n\n            Observation Site ID: COOPHGHN6\n            Data Provider: Synoptic (COOP)\n\n0840 AM     Snow             1 NE Dansville          42.57N 77.68W\n12/25/2026  M0.8 inch        Livingston         NY   CoCoRaHS\n\n            Observation Site ID: COCONYLV5\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             Medina                  43.22N 78.40W\n12/26/2026  M0.8 inch        Orleans            NY   CoCoRaHS\n\n            Observation Site ID: COCONYOL5\n            Data Provider: CoCoRaHS\n\n0830 AM     Snow             2 NW Plainville         43.18N 76.48W\n12/26/2026  M0.7 inch        Cayuga             NY   CoCoRaHS\n\n            Observation Site ID: COCONYCY50\n            Data Provider: CoCoRaHS\n\n0900 AM     Snow             5 S Canandaigua         42.82N 77.29W\n12/25/2026  M0.7 inch        Ontario            NY   CoCoRaHS\n\n            Observation Site ID: COCONYON17\n            Data Provider: CoCoRaHS\n\n0700 AM     Snow             2 N East Rochester      43.14N 77.50W\n12/26/2026  M0.6 inch        Monroe             NY   CoCoRaHS\n\n            Observation Site ID: COCONYMR117\n            Data Provider: CoCoRaHS\n\n0800 AM     Snow             4 E South Butler        43.14N 76.69W\n12/25/2026  M0.5 inch        Cayuga             NY   CoCoRaHS\n\n            Observation Site ID: COCONYCY5\n            Data Provider: CoCoRaHS\n\n0700 AM   "
+  },
+  {
+   "type": "LSR",
    "issued": "2026-12-26T10:13:00+00:00",
    "text": "\n000\nNWUS51 KBUF 261013\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n512 AM EST Sat Dec 26 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n1159 PM     Snow             1 S East Amherst        43.01N 78.70W\n12/25/2026  M8.8 inch        Erie               NY   Trained Spotter\n\n            Reported Christmas Day snow total.\n\n&&\n\n$$\nTL\n\n\n"
   },
@@ -4733,21 +4793,6 @@
    "type": "LSR",
    "issued": "2026-12-25T22:19:00+00:00",
    "text": "\n000\nNWUS51 KBUF 252219\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n514 PM EST Fri Dec 25 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n0400 PM     Snow             2 SE Williamsville      42.94N 78.72W\n12/25/2026  M7.3 inch        Erie               NY   Official NWS Obs\n\n&&\n\n$$\nIO\n\n\n"
-  },
-  {
-   "type": "LSR",
-   "issued": "2026-12-25T22:09:00+00:00",
-   "text": "\n000\nNWUS51 KBUF 252209\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n505 PM EST Fri Dec 25 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n0330 PM     Snow             1 SW Lancaster          42.89N 78.68W\n12/25/2026  M8.8 inch        Erie               NY   Public\n\n\n0440 PM     Snow             Batavia                 43.00N 78.19W\n12/25/2026  M4.0 inch        Genesee            NY   Public\n\n\n0400 PM     Snow             2 N Williamsville       42.99N 78.74W\n12/25/2026  M9.0 inch        Erie               NY   NWS Employee\n\n\n0450 PM     Snow             Elma Center             42.83N 78.64W\n12/25/2026  M3.3 inch        Erie               NY   Public\n\n&&\n\n$$\nIO\n\n\n"
-  },
-  {
-   "type": "LSR",
-   "issued": "2026-12-25T20:20:00+00:00",
-   "text": "\n000\nNWUS51 KBUF 252020\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n320 PM EST Fri Dec 25 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n0130 PM     Snow             Corfu                   42.96N 78.40W\n12/25/2026  M3.5 inch        Genesee            NY   Trained Spotter\n\n\n0230 PM     Snow             2 SW Amherst            42.99N 78.79W\n12/25/2026  M4.5 inch        Erie               NY   Public\n\n\n0230 PM     Snow             Kenmore                 42.96N 78.87W\n12/25/2026  M6.0 inch        Erie               NY   Public\n\n\n0230 PM     Snow             Allentown               42.90N 78.88W\n12/25/2026  M7.0 inch        Erie               NY   Public\n\n\n0230 PM     Snow             2 S Kenmore             42.94N 78.86W\n12/25/2026  M8.0 inch        Erie               NY   Public\n\n\n0200 PM     Snow             1 SW Lancaster          42.89N 78.68W\n12/25/2026  M7.5 inch        Erie               NY   Public\n\n\n0200 PM     Snow             1 SW Rapids             43.09N 78.66W\n12/25/2026  M8.0 inch        Niagara            NY   NWS Employee\n\n&&\n\n$$\nHK\n\n\n"
-  },
-  {
-   "type": "LSR",
-   "issued": "2026-12-25T18:51:00+00:00",
-   "text": "\n000\nNWUS51 KBUF 251851\nLSRBUF\n\nPreliminary Local Storm Report\nNational Weather Service Buffalo NY\n150 PM EST Fri Dec 25 2026\n\n..TIME...   ...EVENT...      ...CITY LOCATION...     ...LAT.LON...\n..DATE...   ....MAG....      ..COUNTY LOCATION..ST.. ...SOURCE....\n            ..REMARKS..\n\n1032 AM     Snow             4 S Cambria Center      43.12N 78.83W\n12/25/2026  E1.5 inch        Niagara            NY   Public\n\n            1.5 Inches before the winds picked up and started blowing\n            the snow.\n\n1242 PM     Snow             1 S South Byron         43.03N 78.06W\n12/25/2026  E3.0 inch        Genesee            NY   Public\n\n            Snow is coming down pretty good here in Stafford, NY.\n\n&&\n\n$$\nTL\n\n\n"
   },
   {
    "type": "CLI",
