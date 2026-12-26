@@ -37,13 +37,17 @@ def look(with_live):
             pg.route("**/live.json*", lambda r: r.abort())
         pg.route("**/page.json*", lambda r: r.fulfill(path=pj, headers={"content-type": "application/json"}))
         pg.goto("file://" + page); pg.wait_for_timeout(2500)
-        out = {"errs": errs, "hero": pg.inner_text("#nowL"), "sub": pg.inner_text("#nowS"), "body": pg.inner_text("body"), "all": pg.text_content("body")}
+        out = {"errs": errs, "hero": pg.inner_text("#nowL"), "sub": pg.inner_text("#nowS"), "body": pg.inner_text("body"), "all": pg.text_content("body"), "h": pg.evaluate("document.body.scrollHeight"), "w": pg.evaluate("document.documentElement.scrollWidth"), "cut": pg.evaluate("[...document.querySelectorAll('.brow .nm')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&e.textContent.trim().length<12).map(e=>e.textContent.trim())")}
         b.close(); return out
 
 for mode in ([True, False] if L else [False]):
     o = look(mode); tag = "with live feed" if mode else "without live feed"
     if o["errs"]: problems.append(f"{tag}: script error {o['errs'][0]}")
     h = o["hero"]
+    # tidy (Garret, Dec 25): the board crept to 5,100px and buried the standings
+    if o["h"] > 4700: problems.append(f"{tag}: the board is {o['h']}px tall on a phone; keep it under 4700 (trim text or fold a section)")
+    if o["w"] > 390: problems.append(f"{tag}: the page scrolls sideways ({o['w']}px)")
+    if o["cut"]: problems.append(f"{tag}: names cut off in the standings: {', '.join(o['cut'])}")
     if "games live" in h:
         n = int(h.split()[0])
         if mode and espn_in is not None and n != espn_in:

@@ -44,6 +44,10 @@ https://benthambulletin.github.io/pool/ (rules at `/pool/about/`, receipt at `/p
 - **Finish:** publish with `python3 pool/tools/land.py "Pool: Week N <run name>"` from the repo root. It rebuilds,
   commits, rebases, pushes, retries three times and checks origin. Its last line is `LANDED <sha>` or `FAILED <why>`.
   Never hand-roll the git steps. Do not end a run until you have seen one of those lines.
+- **Tidy check (Garret, Dec 25: "Mess. Dont let that happen again").** land.py prints `TIDY:` lines for a stale column or text
+  that has outgrown its box (limits live in `tools/tidy.py`). It publishes anyway, so a lock is never held up, but the run
+  isn't done until you fix each line and land again with none. This includes kickoff locks: a stale column gets rewritten (S6)
+  even where a Run section says to leave it alone, Sundays excepted between 1 p.m. and the 4:47 run. check_board.py also fails a board over 4,700px tall or with names cut off.
 - **Board check** (game days, after landing): `pip install playwright --break-system-packages -q` if needed
   (Chromium is preinstalled; never `playwright install`), then `python3 pool/tools/check_board.py`. If it prints
   PROBLEMS caused by data you just wrote (a wrong winner/score), fix and land again; otherwise alert.
