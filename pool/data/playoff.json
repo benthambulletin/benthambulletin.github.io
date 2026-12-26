@@ -1,23 +1,23 @@
 {
   "week": 16,
   "title": "Bills watch · The bye",
-  "intro": "Bills beat Denver 24–20 on Christmas. Only the AFC's No. 1 seed gets the first week of the playoffs off, plus home field all the way. Buffalo is 13–2, Denver 11–4, Jacksonville 10–4.",
+  "intro": "Bills beat Denver 24–20 and are 13–2. The AFC's No. 1 seed gets the first week of the playoffs off and home field all the way.",
   "rows": [
     {
-      "if": "Jaguars lose or tie Sunday night at Dallas",
-      "then": "Clinched. Bye and home field, with two games to spare.",
+      "if": "Jaguars lose or tie",
+      "then": "clinched, with two games to spare.",
       "need": {
         "Jaguars": "LT"
       }
     },
     {
-      "if": "Jaguars win at Dallas",
-      "then": "Not yet. Buffalo goes into Week 17 two games up with two to play (at Miami, Jets at home).",
+      "if": "Jaguars win",
+      "then": "not yet. Two games up with two to play, at Miami and home to the Jets.",
       "need": {
         "Jaguars": "W"
       }
     }
   ],
-  "foot": "Per Pro Football Network and Yahoo Sports, Dec 25. Updates live during the games.",
+  "foot": "Pro Football Network, Yahoo Sports · Dec 25",
   "updatedAt": "2026-12-26T01:20:00Z"
 }
