@@ -374,6 +374,18 @@ def storm():
         out["afd"] = {"issued": d.get("issuanceTime"), "text": d.get("productText", "")[:14000]}
     except Exception as e:
         out["errors"].append("afd: " + str(e)[:150])
+    # what actually fell: NWS spotter snow reports (PNS, LSR) and the Buffalo airport daily climate report (CLI)
+    out["reports"] = []
+    for kind, keep in (("PNS", 6), ("LSR", 8), ("CLI", 4)):
+        try:
+            L = json.loads(get(f"https://api.weather.gov/products/types/{kind}/locations/BUF"))["@graph"][:keep]
+            for x in L:
+                d = json.loads(get(x["@id"])); txt = d.get("productText", "")
+                if kind == "CLI" and "BUFFALO" not in txt.upper(): continue
+                if kind != "CLI" and "snow" not in txt.lower(): continue
+                out["reports"].append({"type": kind, "issued": d.get("issuanceTime"), "text": txt[:12000]})
+        except Exception as e:
+            out["errors"].append(f"{kind}: {str(e)[:100]}")
     # weather.gov/images/buf/winter/StormTotalSnowWeb* are dead (last changed 2022 and 2024): never use them
     imgs = {"nws-alerts.png": "https://www.weather.gov/wwamap/png/buf.png",
             "wpc-day1-4in.gif": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
