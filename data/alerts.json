@@ -1,20 +1,7 @@
 {
- "generated_utc": "2026-12-25T21:30Z",
+ "generated_utc": "2026-12-26T01:31Z",
  "source": "National Weather Service",
  "alerts": {
-  "urn:oid:2.49.0.1.840.0.d563a2f8e18f8c9f73716196a5e3565523f3acf0.003.1": {
-   "event": "Winter Weather Advisory",
-   "headline": "Winter Weather Advisory issued December 25 at 2:51PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-   "severity": "Moderate",
-   "onset": "2026-12-25T14:51:00-05:00",
-   "ends": "2026-12-26T07:00:00-05:00",
-   "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Lake effect snow expected. Additional snow accumulations up\nto 2 inches in the most persistent lake snows. Winds gusting as\nhigh as 50 mph will produce blowing and drifting snow, especially\nin open areas.\n\n* WHERE...Niagara and Orleans Counties. The greatest accumulations\nwill be across far southern Niagara County and the southern half of\nOrleans County.\n\n* WHEN...Until 7 AM EST Saturday.\n\n* IMPACTS...Travel will be difficult with snow covered roads and poor\nvisibility in lake effect snow bands. Gusty winds will down tree\nbranches and cause isolated power outages.",
-   "instruction": "Lake effect snow will fall in relatively narrow bands. If traveling,\nbe prepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
-   "places": [
-    "North Tonawanda"
-   ]
-  },
   "urn:oid:2.49.0.1.840.0.f57f02d34045217bd44f55ddb4ebf57acd27ed8d.001.1": {
    "event": "Lakeshore Flood Advisory",
    "headline": "Lakeshore Flood Advisory issued December 25 at 2:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
@@ -26,32 +13,6 @@
    "instruction": "Residents on or near the shore should take appropriate action to\nprotect property from rising water levels.",
    "places": [
     "Orchard Park"
-   ]
-  },
-  "urn:oid:2.49.0.1.840.0.d563a2f8e18f8c9f73716196a5e3565523f3acf0.002.1": {
-   "event": "Lake Effect Snow Warning",
-   "headline": "Lake Effect Snow Warning issued December 25 at 2:51PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-   "severity": "Extreme",
-   "onset": "2026-12-25T14:51:00-05:00",
-   "ends": "2026-12-26T07:00:00-05:00",
-   "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Heavy lake effect snow expected. Additional snow\naccumulations 4 to 7 inches in the most persistent lake snows, with\nvery localized amounts of 6 to 10 inches. Winds gusting as high as\n45 to 50 mph will produce blowing and drifting snow and very poor\nvisibility, especially in open areas.\n\n* WHERE...Erie, Genesee, and Wyoming Counties. The greatest\naccumulations will be across northern Erie County including the\nBuffalo Metro area, and northwest Genesee County. Moderate\naccumulations are possible from the more distant southern suburbs\nof Buffalo to the northwest corner of Wyoming County.\n\n* WHEN...Until 7 AM EST Saturday.\n\n* IMPACTS...Travel will be very difficult within the band of lake\neffect snow with very poor visibility and deep snow cover on roads.\nGusty winds will down tree branches and cause isolated power\noutages.",
-   "instruction": "Heavy snow will fall in relatively narrow bands. If traveling, be\nprepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
-   "places": [
-    "Orchard Park"
-   ]
-  },
-  "urn:oid:2.49.0.1.840.0.d563a2f8e18f8c9f73716196a5e3565523f3acf0.004.1": {
-   "event": "Winter Weather Advisory",
-   "headline": "Winter Weather Advisory issued December 25 at 2:51PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-   "severity": "Moderate",
-   "onset": "2026-12-25T14:51:00-05:00",
-   "ends": "2026-12-26T07:00:00-05:00",
-   "sender": "NWS Buffalo NY",
-   "description": "* WHAT...Lake effect snow expected. Additional snow accumulations up\nto 2 inches in the most persistent lake snows. Winds gusting as\nhigh as 40 mph will produce some blowing and drifting snow.\n\n* WHERE...Monroe County. The greatest accumulations will be across\nwestern Monroe County, with minor accumulations possible east of\nRochester.\n\n* WHEN...Until 7 AM EST Saturday.\n\n* IMPACTS...Travel will be difficult at times with snow covered roads\nand reduced visibility in lake effect snow bands.",
-   "instruction": "Lake effect snow will fall in relatively narrow bands. If traveling,\nbe prepared for rapidly changing road conditions and visibilities.\n\nSubmit snow reports through our website or social media.",
-   "places": [
-    "Scottsville"
    ]
   }
  }
