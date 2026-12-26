@@ -28460,12 +28460,36 @@
           "kickoff": "2026-12-26T01:15:00Z",
           "when": "Fri 8:15 PM",
           "tv": "FOX",
-          "status": "sealed",
+          "status": "live",
           "fav": "Seahawks",
-          "line": "Seahawks −5",
+          "line": "Seahawks −3.5",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Rams": [
+              "Dan",
+              "Josh"
+            ],
+            "Seahawks": [
+              "Thom",
+              "Andy S",
+              "Nate V",
+              "Wendy",
+              "Mike Sombloski",
+              "Garret",
+              "Leah",
+              "Ariel",
+              "Tom",
+              "Ryan Holovics",
+              "Devin",
+              "Mrs. Sombloski",
+              "B-rad",
+              "Andy R",
+              "Arod",
+              "Walczyk",
+              "Claude"
+            ]
+          }
         },
         {
           "away": "Bengals",
@@ -28637,7 +28661,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-23T21:32:36+00:00",
           "firstAt": "2026-12-23T21:32:36+00:00",
@@ -28666,7 +28691,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:12:45+00:00",
           "firstAt": "2026-12-24T17:12:45+00:00",
@@ -28695,7 +28721,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-22T09:01:22+00:00",
           "firstAt": "2026-12-22T09:01:22+00:00",
@@ -28724,7 +28751,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:41:40+00:00",
           "firstAt": "2026-12-24T17:41:40+00:00",
@@ -28753,7 +28781,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:05:04+00:00",
           "firstAt": "2026-12-24T17:05:04+00:00",
@@ -28782,7 +28811,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T16:33:59+00:00",
           "firstAt": "2026-12-24T16:33:59+00:00",
@@ -28811,7 +28841,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:46:18+00:00",
           "firstAt": "2026-12-24T17:46:18+00:00",
@@ -28840,7 +28871,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T13:27:44+00:00",
           "firstAt": "2026-12-24T13:27:44+00:00",
@@ -28869,7 +28901,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:18:11+00:00",
           "firstAt": "2026-12-24T17:18:11+00:00",
@@ -28898,7 +28931,8 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T15:50:21+00:00",
           "firstAt": "2026-12-24T15:50:21+00:00",
@@ -28927,14 +28961,15 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Broncos"
+            "2": "Broncos",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T18:54:50+00:00",
           "firstAt": "2026-12-24T18:54:50+00:00",
           "free": false,
           "paypal": true,
           "rank": 11,
-          "delta": -10,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -28956,14 +28991,15 @@
           "sheet": {
             "0": "Texans",
             "1": "Packers",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T19:31:37+00:00",
           "firstAt": "2026-12-24T19:31:37+00:00",
           "free": false,
           "paypal": true,
           "rank": 11,
-          "delta": 3,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -28985,14 +29021,15 @@
           "sheet": {
             "0": "Eagles",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T18:19:32+00:00",
           "firstAt": "2026-12-24T18:19:32+00:00",
           "free": false,
           "paypal": false,
           "rank": 11,
-          "delta": 3,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -29014,14 +29051,15 @@
           "sheet": {
             "0": "Texans",
             "1": "Packers",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Rams"
           },
           "filedAt": "2026-12-23T16:35:34+00:00",
           "firstAt": "2026-12-23T16:35:34+00:00",
           "free": false,
           "paypal": false,
           "rank": 11,
-          "delta": 3,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -29043,14 +29081,15 @@
           "sheet": {
             "0": "Eagles",
             "1": "Bears",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Rams"
           },
           "filedAt": "2026-12-24T16:59:52+00:00",
           "firstAt": "2026-12-24T16:59:52+00:00",
           "free": false,
           "paypal": false,
           "rank": 11,
-          "delta": 3,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -29072,14 +29111,15 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Broncos"
+            "2": "Broncos",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:32:38+00:00",
           "firstAt": "2026-12-24T17:32:38+00:00",
           "free": false,
           "paypal": false,
           "rank": 11,
-          "delta": -10,
+          "delta": 0,
           "state": "alive",
           "paid": true,
           "badges": [
@@ -29101,14 +29141,15 @@
           "sheet": {
             "0": "Texans",
             "1": "Bears",
-            "2": "Broncos"
+            "2": "Broncos",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-23T02:34:40+00:00",
           "firstAt": "2026-12-23T02:34:40+00:00",
           "free": true,
           "paypal": false,
           "rank": 11,
-          "delta": -10,
+          "delta": 0,
           "state": "alive",
           "paid": false,
           "badges": [
@@ -29130,14 +29171,15 @@
           "sheet": {
             "0": "Texans",
             "1": "Packers",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T20:59:03+00:00",
           "firstAt": "2026-12-24T20:59:03+00:00",
           "free": false,
           "paypal": false,
           "rank": 11,
-          "delta": 3,
+          "delta": 0,
           "state": "alive",
           "paid": false,
           "badges": [
@@ -29159,7 +29201,8 @@
           "sheet": {
             "0": "Eagles",
             "1": "Packers",
-            "2": "Bills"
+            "2": "Bills",
+            "3": "Seahawks"
           },
           "filedAt": "2026-12-24T17:12:23+00:00",
           "firstAt": "2026-12-24T17:12:23+00:00",
@@ -29398,6 +29441,15 @@
             "upset": false,
             "roomUpset": false,
             "rightN": 15
+          },
+          "3": {
+            "away": 2,
+            "home": 16,
+            "minority": "Rams",
+            "minorityWho": [
+              "Dan",
+              "Josh"
+            ]
           }
         },
         "upsets": 0,
@@ -29450,7 +29502,33 @@
         },
         "jets": null
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 3,
+          "away": [
+            "Dan",
+            "Josh"
+          ],
+          "home": [
+            "Thom",
+            "Andy S",
+            "Nate V",
+            "Wendy",
+            "Mike Sombloski",
+            "Garret",
+            "Leah",
+            "Ariel",
+            "Tom",
+            "Ryan Holovics",
+            "Devin",
+            "Mrs. Sombloski",
+            "B-rad",
+            "Andy R",
+            "Arod",
+            "Walczyk"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -29484,7 +29562,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-26T01:11:12.891664+00:00",
+  "updated": "2026-12-26T01:18:47.706025+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
