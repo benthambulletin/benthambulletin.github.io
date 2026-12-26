@@ -210,3 +210,9 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Snow bet for North Tonawanda by Sat morning: Ariel and Kaylani 4 to 8 inches; Gregg more than a foot.
 - Claire's call-out (what she's bringing) went unanswered by Claire; Ariel said a side, Tommy said just himself.
 - Call-out: Kaylani, what Luka went for first (poll=callout-2026-12-25).
+
+## No. 185, Sat Dec 26
+- Leah: only vote on the tree poll (New Year's Day). Margo reminded her she had Bills by a touchdown or more (they won by 4).
+- Snow bet, not settled: Ariel and Kaylani 4 to 8; Gregg over a foot. North Tonawanda reports 4 to 6.5; the gauge decides Sunday.
+- Call-out: Joanne (what's gone first from the leftovers). Kaylani still owes an answer on what Luka went for first.
+- Margo owned the miss: 18 forecast for Buffalo, 7.3 fell.
