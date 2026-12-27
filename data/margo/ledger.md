@@ -216,3 +216,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Snow bet, not settled: Ariel and Kaylani 4 to 8; Gregg over a foot. North Tonawanda reports 4 to 6.5; the gauge decides Sunday.
 - Call-out: Joanne (what's gone first from the leftovers). Kaylani still owes an answer on what Luka went for first.
 - Margo owned the miss: 18 forecast for Buffalo, 7.3 fell.
+
+## No. 186, Sun Dec 27
+- Snow bet settled at 4.1 inches: Ariel and Kaylani won by a tenth. Gregg said over a foot.
+- Gregg: "Nothing, I'm easy to shop for" (only vote). His walnuts-full-of-money tradition ran as the Sunday Question answer.
+- Joanne asked "Who messed with the thermostat???" Margo blamed Gregg, the old steam-plant Chief Operator. Joanne ducked the leftovers question.
+- Scoreboard, Dec 20-26: Gregg 8, Kaylani 7, Tommy 6, Ariel 5, Leah 3, Garret 2, Joanne 1, Claire 0. Margo roasted Claire and Garret.
+- Call-out: Ariel (what does she want for winning the bet).
