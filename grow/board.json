@@ -2,12 +2,12 @@
  "tents": {
   "4x4": {
    "dayOffset": 0,
-   "doNow": "In the AC Infinity app: light port to Off, fan to Auto with the humidity trigger at 60% and the lowest speed at 2. Pole fans on low, aimed off the buds.",
-   "dryIn": "4x4",
-   "endDate": "2026-12-27",
-   "endLabel": "Jar from",
+   "doNow": "Fan back to Auto with the lowest speed at 2. Get the fan cord off the soil, then wet the bed slowly and mulch it.",
+   "endDate": "2027-01-01",
+   "endLabel": "Plant by",
    "grid": {
-    "from": "2027-01-01"
+    "from": "2027-01-01",
+    "up": "2026-12-27"
    },
    "light": {
     "date": "2026-12-12",
@@ -40,15 +40,16 @@
    ],
    "order": 1,
    "size": "The Hive",
-   "stage": "Drying",
-   "startDate": "2026-12-17",
-   "status": "Cut on Dec 17, day 81 of flower, and hung in this tent to dry. It stays dark and closed, with the bed covered. The jar window is days 10 to 14: Dec 27 to 31. 250 European nightcrawlers went into the bed on Dec 17. Next in this tent: two Stardawg seedlings around Jan 1, under the dowel grid.",
-   "strain": "Kushberry Moonrocks",
-   "updated": "2026-12-17",
+   "stage": "Soil resting",
+   "startDate": "2026-12-27",
+   "status": "The Moonrocks harvest came down on Dec 27, ten days after the cut. The crust on the bed is broken up and the wooden grid is hanging over the middle three feet. Next in this tent: two Stardawg seedlings around Jan 1.",
+   "strain": "Empty",
+   "updated": "2026-12-27",
    "watch": "",
    "dims": "4×4",
    "wname": "Hive",
-   "sqft": 16
+   "sqft": 16,
+   "tagline": ""
   },
   "2x3": {
    "wname": "Den",
@@ -173,11 +174,11 @@
  "events": {
   "e46": {
    "date": "2027-01-01",
-   "detail": "Plant the tall seedling deep.\nHang the grid from the top bars by its four corners, over the middle 3×3 feet, 10–12 inches above the soil. Tie each corner down and out.\nBefore it goes in: dowels at 40 inches, a screw eye in each corner, wood sealed.",
+   "detail": "Plant the tall seedling deep.\nThen drop the grid to 10–12 inches above the soil and tie each corner down and out.\nFan on Auto, lowest speed 2.",
    "done": false,
    "tent": "4x4",
-   "title": "Plant both Stardawg and hang the grid",
-   "plain": "Two Stardawg go into the Hive under a support grid"
+   "title": "Plant both Stardawg",
+   "plain": "Two Stardawg go into the Hive under the wooden grid"
   },
   "e47": {
    "date": "2026-12-27",
@@ -189,11 +190,11 @@
   },
   "e50": {
    "date": "2026-12-31",
-   "detail": "1. Weigh the harvest into jars, once the test jar has read 55–62% overnight.\n2. Cut the old stalks flush with the soil.\n3. Wipe the bed frame, poles and corners with alcohol, into the joints and screw holes.\n4. Break up the dry crust with your fingers. Do not till: the worms are in there.\n5. Wet the surface slowly until the top two inches are damp. Top-dress, then an inch or two of mulch.\n6. Center and level the light. Take the nine PPFD readings at 16, 18 and 20 inches. Keep the height that lights the 3×3 edges best with the center under 1,400.\n7. Turn the basement dehumidifier down about 5 points, and leave it there for the run.",
+   "detail": "1. Wipe the bed frame, poles and corners with alcohol, into the joints and screw holes.\n2. Lift the fan and cords off the soil. Wet the surface slowly until the top two inches are damp.\n3. Top-dress, then an inch or two of mulch. Do not till: the worms are in there.\n4. Glue and clamp the split at the front left corner of the grid.\n5. Center and level the light over the grid. Take the nine PPFD readings at 16, 18 and 20 inches. Keep the height that lights the 3×3 edges best with the center under 1,400.\n6. Turn the basement dehumidifier down about 5 points, and leave it there for the run.",
    "done": false,
    "tent": "4x4",
-   "title": "Jar the harvest and reset the Hive",
-   "plain": "The harvest goes into jars and the Hive gets reset"
+   "title": "Finish resetting the Hive",
+   "plain": "The Hive gets cleaned, watered and mulched for the next plants"
   },
   "e60": {
    "date": "2026-12-30",
@@ -206,7 +207,7 @@
   "e62": {
    "date": "2026-12-26",
    "detail": "Bent on Dec 24, so it needed more time. Bend a few small stems again. Still bending: try again Monday.\nIf they snap, seal a few buds from the thickest cola in a jar with a humidity sensor overnight.\n55–62% in the morning: jar everything. Over 65%: keep hanging.",
-   "done": false,
+   "done": true,
    "tent": "4x4",
    "title": "Snap test, second try",
    "plain": "The hanging harvest gets its first dryness check"
@@ -488,7 +489,7 @@
       {
        "from": "2026-12-17",
        "k": "dry",
-       "to": "2026-12-31",
+       "to": "2026-12-27",
        "what": "Dry"
       },
       {
@@ -590,7 +591,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-25a",
+  "build": "2026-12-27a",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-27",
@@ -1078,6 +1079,11 @@
    "tent": "seedlings",
    "src": "photos/seedlings-1222.jpg",
    "d": "2026-12-22"
+  },
+  "4x4-1227": {
+   "tent": "4x4",
+   "src": "photos/4x4-1227.jpg",
+   "d": "2026-12-27"
   }
  },
  "shelf": {
