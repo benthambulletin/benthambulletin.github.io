@@ -536,6 +536,7 @@ function PD(p){return D.buyIn>0&&p.paid?'<span class="pd" title="Paid">✓</span
 var WW=(D.status==="final"&&D.weekWinners)||[];
 var ps=D.players.slice().sort(function(a,b){return ((WW.indexOf(b.name)>=0)-(WW.indexOf(a.name)>=0))||(b.correct-a.correct)||(a.missed-b.missed)||a.name.localeCompare(b.name);});
 var realPs=ps.filter(function(p){return !p.house;});
+var rankPs=D.bot?ps:realPs;   /* bot weeks: Claude can win, so Claude counts in the ranks and the lead (Garret, Dec 27) */
 var top=realPs.length?realPs[0].correct:0;
 
 var finals=D.games.filter(function(g){return g.winner;}).length;
@@ -557,7 +558,7 @@ if(D.archive){$("cta").textContent="Back to this week’s board";$("cta").href="
   var inplay=D.games.filter(function(g,i){if(g.winner||g.liveFinal||Date.parse(g.kickoff)>now) return false;
     if(LV&&LV.games&&LV.week===D.week){var r=LV.games[String(i)]; return !!r&&r.state==="in";}
     return now-Date.parse(g.kickoff)<225*60000;});
-  var EP=D.buyIn>0?realPs.filter(function(p){return p.paid;}):realPs, etop=EP.length?Math.max.apply(null,EP.map(function(p){return p.correct;})):0;
+  var EP=rankPs.filter(function(p){return !(D.buyIn>0)||p.paid||(p.house&&D.bot);}), etop=EP.length?Math.max.apply(null,EP.map(function(p){return p.correct;})):0;
   var L=etop>0?EP.filter(function(p){return p.correct===etop;}):[];
   var leadTxt=!L.length?'':(L.length===1?'<b>'+esc(L[0].name)+'</b> leads at <b>'+L[0].correct+'–'+L[0].missed+'</b>':'<b>'+L.length+' tied</b> at the top, <b>'+etop+'</b> right');
   var left=D.games.filter(function(g){return !g.winner;}).length;
@@ -616,7 +617,7 @@ if(D.archive){$("cta").textContent="Back to this week’s board";$("cta").href="
     sub=(fam.length?fam.join(' · ')+'<br>':'')+(leadTxt?leadTxt+' · <b>'+left+'</b> to go':'<b>'+left+'</b> games to go');
   } else if(L.length&&left===1&&open.length===1&&Date.parse(open[0].kickoff)-now<=45*60000){
     /* 45 minutes before the last game: who's still alive (no picks, they're sealed) */
-    var o=open[0], al=EP.filter(function(p){return p.state!=="out";});
+    var o=open[0], al=EP.filter(function(p){return p.house?p.correct+left>=etop:p.state!=="out";});
     var byRec={}; al.forEach(function(p){(byRec[p.correct]=byRec[p.correct]||[]).push(p.name);});
     k='One game left · '+esc(o.away)+' at '+esc(o.home);
     v=al.length===1?esc(al[0].name):al.length+' still alive';
@@ -718,7 +719,7 @@ if(!ps.length){
   var W=(D.status==="final"&&D.weekWinners)||[], isW=function(p){return W.indexOf(p.name)>=0;};
   var beats=function(q,p){if(isW(q)!==isW(p)) return isW(q);   /* the week's winner ranks first on the final board */
     return q.correct>p.correct||(q.correct===p.correct&&(q.missed<p.missed||(q.missed===p.missed&&isW(q)&&!isW(p))));};
-  var dispRank=function(p){return 1+realPs.filter(function(q){return beats(q,p);}).length;};
+  var dispRank=function(p){return 1+rankPs.filter(function(q){return beats(q,p);}).length;};
   h+='<div class="hint">Tap a name for picks'+(D.buyIn>0?' · <span class="pd" style="margin:0">✓</span> paid':'')+(upd?' · '+upd:'')+'</div>';
   var TOPN=5;
   ps.forEach(function(p,pi){
@@ -726,7 +727,7 @@ if(!ps.length){
     var lead=!p.house&&p.correct>0&&dispRank(p)===1&&(!(D.buyIn>0)||p.paid);
     var mv=p.delta>0?'<span class="mv up">▲'+p.delta+'</span>':(p.delta<0?'<span class="mv dn">▼'+(-p.delta)+'</span>':'');
     var tag=p.house?'<span class="tag house">House</span>':D.status==="final"?'':(p.state==="clinched"?'<span class="tag clinched">Clinched</span>':(p.state==="out"?'<span class="tag out">Out</span>':''));
-    h+='<details class="brow'+(lead?' lead':'')+(p.house?' house':'')+'"><summary><span class="rk">'+(p.house?'–':(realPs.filter(function(q){return q!==p&&!beats(q,p)&&!beats(p,q);}).length?'T':'')+dispRank(p))+'</span>'+
+    h+='<details class="brow'+(lead?' lead':'')+(p.house?' house':'')+'"><summary><span class="rk">'+(p.house&&!D.bot?'–':(rankPs.filter(function(q){return q!==p&&!beats(q,p)&&!beats(p,q);}).length?'T':'')+dispRank(p))+'</span>'+
        '<span class="nm">'+DN(p.name)+PD(p)+mv+tag+badgeIcons(p)+'</span><span class="rec">'+p.correct+'–'+p.missed+'</span>'+dots(p)+'</summary><div class="sheet">';
     var earned=badgesFor(p);
     if(earned.length){
