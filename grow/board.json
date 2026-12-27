@@ -54,7 +54,7 @@
   "2x3": {
    "wname": "Den",
    "dayOffset": 0,
-   "doNow": "Leave it alone to recover from the topping. Water when the top inch is dry.",
+   "doNow": "Scope the curled top at the front right before the flip on Wednesday. No more topping.",
    "endDate": "2026-12-30",
    "endLabel": "Flip",
    "experiment": "13-hour flowering day",
@@ -66,7 +66,7 @@
    "status": "One Girl Scout Cookies planted in the bed on Dec 16, three days ahead of plan. Topped on Dec 20. Light runs 6 am to midnight, 18 hours. It flips Wednesday Dec 30, two weeks after planting, onto a 13-hour flowering day: that is this tent's test. The tent is 63 inches tall, so a short veg keeps it under the light.",
    "strain": "Girl Scout Cookies",
    "tagline": "Girl Scout Cookies",
-   "updated": "2026-12-21",
+   "updated": "2026-12-27",
    "watch": "",
    "msnl": [
     {
@@ -82,7 +82,7 @@
   },
   "aci632": {
    "wname": "Loft",
-   "doNow": "Water when the top inch is dry. Cuts come off Dec 26, the day before the flip.",
+   "doNow": "Cuts from the two low side branches, then the timer to 12 and 12. Trim the tall cover crop.",
    "endDate": "2026-12-27",
    "endLabel": "Flip",
    "lightsOff": 0,
@@ -103,7 +103,7 @@
    "status": "One Kushberry Moonrocks planted deep in the center of the bed on Dec 13, with the long bare stem buried. Topped on Dec 16. Light runs 6 am to midnight, 18 hours. It flips Sunday Dec 27, two weeks after planting: it went in tall, and a longer veg would outgrow the tent in the stretch.",
    "strain": "Kushberry Moonrocks",
    "tagline": "Kushberry Moonrocks",
-   "updated": "2026-12-21",
+   "updated": "2026-12-27",
    "watch": "",
    "dims": "2×3 AC Infinity"
   },
@@ -182,7 +182,7 @@
   },
   "e47": {
    "date": "2026-12-27",
-   "detail": "Timer to 12 on, 12 off. Strip the weak shoots off the lower stem the same day.",
+   "detail": "Timer to 12 on, 12 off. Snip the tall cover crop at the soil line and leave the short clover.",
    "done": false,
    "tent": "aci632",
    "title": "Flip the Loft to 12 hours",
@@ -214,7 +214,7 @@
   },
   "e64": {
    "date": "2026-12-26",
-   "detail": "From the tops, into the dome. The flip is tomorrow.",
+   "detail": "Use the two low side branches near the soil. They would only grow small buds down there, and taking them off cleans up the stem for the flip. Into the dome.",
    "done": false,
    "tent": "aci632",
    "title": "Take cuts from the Moonrocks before the flip",
@@ -223,7 +223,7 @@
   },
   "e65": {
    "date": "2026-12-29",
-   "detail": "Into the dome. The plant is young, so there may be only one or two worth taking. The flip is tomorrow.",
+   "detail": "First scope the curled top at the front right, both sides of the leaf. If it is clean, take one or two cuts from the low shoots, into the dome. If there are mites, spray before the flip, because spraying stops there.",
    "done": false,
    "tent": "2x3",
    "title": "Take cuts from the Girl Scout Cookies before the flip",
@@ -591,7 +591,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-27a",
+  "build": "2026-12-27b",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-27",
@@ -1083,6 +1083,16 @@
   "4x4-1227": {
    "tent": "4x4",
    "src": "photos/4x4-1227.jpg",
+   "d": "2026-12-27"
+  },
+  "aci632-1227": {
+   "tent": "aci632",
+   "src": "photos/aci632-1227.jpg",
+   "d": "2026-12-27"
+  },
+  "2x3-1227": {
+   "tent": "2x3",
+   "src": "photos/2x3-1227.jpg",
    "d": "2026-12-27"
   }
  },
