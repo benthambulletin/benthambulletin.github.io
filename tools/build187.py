@@ -20,14 +20,14 @@ def per(t,name):
     n={'Monday':('Monday','Today'),'Monday Night':('Monday Night','Tonight'),'Friday':('Friday',"New Year's Day")}.get(name,(name,))
     return [p for p in T[t]['periods'] if p['name'] in n][-1]
 g=lambda n:per('North Tonawanda',n)['temp']
-CHK={'mon':(g('Monday'),41),'mon night':(g('Monday Night'),31),'tue':(g('Tuesday'),38),'wed':(g('Wednesday'),40),'thu':(g('Thursday'),41),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
+CHK={'mon':(g('Monday'),41),'mon night':(g('Monday Night'),32),'tue':(g('Tuesday'),39),'wed':(g('Wednesday'),38),'thu':(g('Thursday'),41),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or OK, MOVED
 # SUNDAY NIGHT FOOTBALL: set (Jacksonville, Dallas) from Sportradar. None = not final, preview only.
-SNF=None
+SNF=(30,24)
 assert SNF or OK, 'set SNF, the Jaguars-Cowboys final'
 CLINCH=bool(SNF and SNF[0]<SNF[1])
-PLATE=S+'spool/backup/plate187.jpg'
+PLATE=S+'2026/12/28/plate.jpg'  # was spool/backup/plate187.jpg, removed after the build
 CAP='Christmas, candles, and a plate of cookies that didn&rsquo;t stand a chance. Sent in by Kaylani'
 pre=R(pre,'No. 186','No. 187')
 pre=R(pre,'Sunday &middot; December 27 &middot; 2026','Monday &middot; December 28 &middot; 2026')
@@ -44,16 +44,20 @@ AR='font-family:Archivo,Arial,sans-serif;font-weight:800;'
 SNOW=[('North Tonawanda','5"','under 1"'),('Buffalo','5"','under 1"'),('Orchard Park','7"','about 1"'),('Dunkirk','5"','almost none'),('Scottsville','3"','about 2"')]
 th=f'style="{AR}font-size:.6rem;color:#4c5661;text-align:right;padding:.25rem 0"'
 stab=f'<table class="snowback" style="width:100%;border-collapse:collapse;margin:.6rem 0 .3rem"><tr><th {th.replace("text-align:right","text-align:left")}>Snow through Wednesday morning</th><th {th}>Yesterday</th><th {th}>Now</th></tr>'+''.join(f'<tr><td style="{AR}font-size:.76rem;padding:.42rem 0;border-top:1px solid #c5ccd3">{t}</td><td style="text-align:right;padding:.42rem .3rem;border-top:1px solid #c5ccd3;color:#4c5661;text-decoration:line-through">{a}</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding:.42rem 0;border-top:1px solid #c5ccd3;color:#8f1d2c">{b}</td></tr>' for t,a,b in SNOW)+'</table><div style="font-size:.76rem;font-style:italic;color:#4c5661;line-height:1.4;margin-bottom:.7rem">National Weather Service forecasts, Monday through Wednesday morning, as of __ASOF__.</div>'
-ASOF='late Sunday'   # 5:35: 'early today'
+ASOF='early today'   # 5:35: 'early today'
 stab=stab.replace('__ASOF__',ASOF)
 lead="""<h2 class="sec">The National Wire</h2>
-<div class="wire lead"><div><span class="kick">The Lead &middot; Margo</span><h3>Never Mind About Tuesday</h3>
-<p>Remember that snow I told you not to do anything about? Good. You didn&rsquo;t, and now most of the damn stuff is gone. The Weather Service took most of it back by Sunday night.</p>
+<div class="wire lead"><div><span class="kick">The Lead</span><h3>The U.S. Strikes Cuba</h3>
+<p>American fighter jets struck a naval site in Havana&rsquo;s harbor at about 2 this morning. President Trump said the target was a place where Cuba builds and tests attack drones that could threaten the United States, and that the strike was &ldquo;completely successful.&rdquo;</p>
+<p><b>What was hit:</b> four warehouses that held Cuban military drones, U.S. officials told CBS News. Two of them said no more strikes are planned. Trump told the New York Times no ground troops were involved. Defense Secretary Pete Hegseth said any retaliation would meet &ldquo;overwhelming force.&rdquo;</p>
+<p><b>What Cuba says:</b> its communications ministry called the strike a violation of international law and demanded respect for the country&rsquo;s sovereignty. We found no word yet on anyone hurt or killed.</p>
+<p><b>What isn&rsquo;t settled:</b> the AP reports it isn&rsquo;t clear Cuba has the drone and missile program the president described. Hegseth says the U.S. knows Cuba has been &ldquo;covertly procuring, assembling, storing, and testing&rdquo; attack drones. No authorization was sought from Congress, said Sen. Mike Lee, a Utah Republican, who wants to be briefed on why the strike was necessary. Leading Democrats spent the weekend warning against one. The AP calls it the most direct clash between the two countries since the Bay of Pigs invasion in 1961.</p>
+<p><b>If you&rsquo;re flying:</b> U.S. airlines are barred from Cuban airspace until this afternoon.</p></div></div>
+"""
+snowback="""<div class="touch-head" style="margin-top:1.1rem">Never mind about Tuesday</div>
+<p>Remember that snow I told you not to do anything about? Good. You didn&rsquo;t, and now most of the damn stuff is gone. The air over Lake Erie stays too warm to make lake snow, and the storm&rsquo;s own snow stays mostly east of us.</p>
 """+stab+"""
-<p><b>What happened:</b> the air over Lake Erie looks too warm to make lake snow, and the storm&rsquo;s own snow stays mostly east of us.</p>
-<p><b>How sure?</b> Not very. The forecasters call this one low confidence and say a slushy 1 to 3 inches is still possible around here. I&rsquo;ve been burned once this week, so I&rsquo;m not carving a damn thing in stone.</p>
-<p><b>Scottsville, stay awake.</b> You&rsquo;ve got a coin-flip chance of rain this afternoon, then rain turning to snow tonight and more snow Tuesday, around 2 inches by Wednesday morning. Livingston County, just south of you, is under a winter weather advisory from late today.</p>
-<p><b>Anybody traveling east:</b> today&rsquo;s the bad day. The nor&rsquo;easter hits from North Carolina to Maine with heavy rain and winds up to 60 mph, the BBC says, and more than 5,250 flights in and out of the country were already running late by midday Sunday. Gov. Hochul told people to pack emergency supplies and, ideally, stay off the roads at the peak of it, the AP says. Check the flight before you put your shoes on.</p></div></div>
+<p><b>Scottsville, stay awake.</b> Rain is likely today, then rain and snow tonight, with 1 to 3 inches possible by morning and more snow Tuesday. Livingston County, just south of you, goes under a winter weather advisory at 4 this afternoon, until 7 a.m. Wednesday, and the forecasters say tonight could turn snowier than this at low elevations. I&rsquo;ve been burned once this week, so I&rsquo;m not carving a damn thing in stone.</p>
 """
 IM='width:100%;height:auto;display:block;border-radius:3px'
 fam=f"""<h2 class="sec">Family Today</h2>
@@ -63,12 +67,14 @@ fam=f"""<h2 class="sec">Family Today</h2>
 <p>And on the right, a man on a couch, staring down the tree, with a present the size of a dishwasher still sitting there in its bow. That&rsquo;s discipline. I wouldn&rsquo;t have lasted ten seconds.</p>
 <p>That&rsquo;s one family&rsquo;s Christmas. I know the rest of you own phones. <a href="https://tally.so/r/rjxDpl">Send me yours</a>.</p>
 """
-news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'Update: They Got It Loose With Vise Grips','Two astronauts spent six hours outside the International Space Station on Sunday swapping out a broken cooling pump, and got a stuck ammonia line loose with vise grips and a small wrench, CBS News reports. The old pump weighed 780 pounds. The new one is in place, and a spacewalk Tuesday is meant to hook up its lines and get the cooling running again.')\
+news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'Update: The Nor&rsquo;easter Arrives','New Jersey has been under a state of emergency since midnight, and its governor calls flooding the biggest concern because the ground is still soaked from Christmas Eve, CBS News reports. Hundreds of flights in and out of the Mid-Atlantic and Northeast were already canceled by Sunday night. Parts of the Catskills and Adirondacks could get up to 16 inches of snow, and the storm lasts through Tuesday.')\
++wire(2,'Update: They Got It Loose With Vise Grips','Two astronauts spent six hours outside the International Space Station on Sunday swapping out a broken cooling pump, and got a stuck ammonia line loose with vise grips and a small wrench, CBS News reports. The old pump weighed 780 pounds. The new one is in place, and a spacewalk Tuesday is meant to hook up its lines and get the cooling running again.')\
 +wire(3,'Update: Trump Won&rsquo;t Sign the Chip Bill','President Trump said Sunday he won&rsquo;t sign the bill Congress passed unanimously to limit sales of chip-making equipment to China and other rivals, the BBC reports, but he&rsquo;ll let it become law on Jan. 1 without his signature. Days ago he said he would sign it. He called it &ldquo;not necessary&rdquo; and said it would do &ldquo;serious damage&rdquo; to relations with China; lawmakers say it protects national security.')\
 +wire(4,'Serbia&rsquo;s Students Claim the Presidency','The student movement that pushed out Serbia&rsquo;s longtime leader, Aleksandar Vu&#269;i&#263;, says its candidate for president, Radomir Sai&#269;i&#263;, won Sunday with more than 80 percent of the vote, the BBC reports. An independent count put it at about 84 percent. Only about a third of voters turned out.')\
 +fam+'<h2 class="sec">The Home Wire</h2>\n'\
 +wire(5,'Niagara Gorge &middot; A Piece of the Trail Is Gone','A rockslide Saturday night took out a section of the upper Niagara Gorge rim trail near the Whirlpool Rapids, the Niagara Gazette reports. State parks officials are watching the area after a large piece of the gorge wall came down, so if a walk there was on the holiday list, pick another one.')\
 +wire(7,'Rochester &middot; Lux Lounge Is Back','Lux Lounge in the South Wedge has reopened nearly six months after an arson fire, Rochester First reports. Owner Karrie Laughton said getting the doors open again was a long and intensive process.')\
++wire(7,'Chautauqua Lake &middot; The Bridge Will Take Longer','Repairing the Veterans Memorial Bridge across Chautauqua Lake was supposed to take three years and will now take about five, an Observer editorial says, because engineers found more damaged steel once the old deck came off. The $78 million price is going up too, and the work runs toward 2028.')\
 +'<h2 class="sec">The Marquee</h2>\n'\
 +wire(8,'Update: Bing Crosby Has the No. 1 Album in America','&ldquo;Ultimate Christmas&rdquo; put Bing Crosby on top of the Billboard 200 for the first time since January 1958, nearly 69 years ago. Billboard says that&rsquo;s the longest gap between No. 1 albums on record. He died in 1977.')\
 +wire(9,'Emma Watson, Master of Arts','Hermione finished the homework: Emma Watson has graduated from Oxford with a master&rsquo;s in creative writing, Deadline reports, and started an online poetry newsletter to go with it.')\
@@ -98,7 +104,7 @@ for i,(n,t,r,tag,us,w_) in enumerate(seeds):
     rows.append(f'<rect x="0" y="{y_}" width="340" height="24" fill="#8f1d2c" opacity="{.09 if us else 0}"/><text x="10" y="{y_+16}" font-family="Archivo,Arial,sans-serif" font-size="12" font-weight="800" fill="#5b87a8">{n}</text><text x="30" y="{y_+16}" font-family="Lora,Georgia,serif" font-size="13" font-weight="{700 if us else 400}" fill="{c}">{t}</text><text x="104" y="{y_+16}" font-family="Archivo,Arial,sans-serif" font-size="8" fill="#1f4d3a" letter-spacing=".6">{tag}</text><rect x="172" y="{y_+7}" width="{w_*8.6:.1f}" height="11" rx="2" fill="{c}" opacity="{.85 if us else .35}"/><text x="334" y="{y_+16}" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="12" font-weight="700" fill="{c}">{r}</text>')
 svg='<svg viewBox="0 0 340 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AFC playoff seeds through Sunday: Bills first at 13-2" style="display:block;width:100%;height:auto;margin:.4rem 0 .2rem">'+''.join(rows)+'</svg>'
 SEED=(f'<b>The Bills have the top seed.</b> Dallas beat Jacksonville {SNF[1]}&ndash;{SNF[0]} Sunday night, so Buffalo gets a week off and home games in the AFC playoffs, for the first time since the 1993 season.' if CLINCH else
-      f'Jacksonville beat Dallas {SNF[0]}&ndash;{SNF[1]} Sunday night, so the top seed waits. One Bills win, or one more Jaguars loss, locks it up. Buffalo hasn&rsquo;t had the No. 1 seed since the 1993 season.' if SNF else 'JAGUARS-COWBOYS RESULT GOES HERE.')
+      f'Jacksonville beat Dallas {SNF[0]}&ndash;{SNF[1]} Sunday night, so the top seed waits. One Bills win, or one more Jaguars loss, locks it up, and the Jaguars play first, Saturday against Washington. Buffalo hasn&rsquo;t had the No. 1 seed since the 1993 season.' if SNF else 'JAGUARS-COWBOYS RESULT GOES HERE.')
 grid="""<h2 class="sec">The Gridiron &middot; Monday Morning Quarterback</h2>
 <div class="wire"><div><h3>Jets 34, Patriots 0</h3><p>That is not a typo. The Jets outgained New England 450 yards to 97, held the ball for 42 of the 60 minutes, and gave up five first downs all day. <b>Got right:</b> everything, and with the backup: rookie Cade Klubnik came in when Geno Smith hurt his knee in the first quarter and threw for 260 yards and two touchdowns, and Braelon Allen ran for 105. <b>Fix:</b> Breece Hall lost a fumble near the goal line. The Jets think Smith has a ligament injury in the knee, ProFootballTalk reports. That&rsquo;s four wins in five games, and the Vikings visit Sunday at 1:00.</p></div></div>
 <div class="wire"><div><h3>Bills 24, Broncos 20</h3><p>You know how it ended. <b>Got right:</b> Josh Allen when it counted, 26 for 39 with three touchdowns and no interceptions, and third downs, 8 for 13. <b>Fix:</b> two lost fumbles, a missed field goal, and kick coverage; Denver averaged 31 yards a kickoff return. Next: at Miami (1&ndash;14) Sunday at 1:00.</p></div></div>
@@ -137,14 +143,14 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <p class="wlede">Forty-one and gray, with a northeast wind that&rsquo;s got no business being here and knows it. Garret, it&rsquo;s your paper, so you tell me. What do you want out of me in 2027? <a href="{CO}&amp;pick=A">A) more weather</a>, <a href="{CO}&amp;pick=B">B) more insults</a>, or <a href="{CO}&amp;pick=C">C) insulting weather</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
-  <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Monday Night')}&deg;</div><div class="s">flurries late?</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">NE 8&ndash;13</div><div class="s">gusts to 24</div></div>
+  <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Monday Night')}&deg;</div><div class="s">rain or snow?</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">NE 9&ndash;14</div><div class="s">gusts to 24</div></div>
   <div class="wxc"><div class="k">Sky</div><div class="v">Gray</div><div class="s">dry all day</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">34&deg;</div><div class="s">for the date</div></div>
 </div>
 <div class="line"><span class="lbl t">Next 24 hours</span></div>"""+crv+f"""
 <div class="line"><span class="lbl t">Records</span> {rec}</div>
-<div class="touch-head" style="margin-top:1.1rem">This week</div>
+"""+snowback+f"""<div class="touch-head" style="margin-top:1.1rem">This week</div>
 <div class="strip5">{five}</div>
 <div class="line"><span class="lbl t">Outdoors</span> Thursday, New Year&rsquo;s Eve: mostly sunny and 41.</div>
 <div class="touch-head" style="margin-top:1.1rem">Around us &middot; at dawn</div>
@@ -172,7 +178,8 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="star"><span class="sgn">Scorpio</span> <span class="who">Ariel, Claire, Garret</span><br>Take the good blanket. You&rsquo;ve earned a Monday.</div>
 </div>
 <h2 class="sec">Coming Up</h2>
-<div class="calbox"><div class="calrow"><div class="cd">Thu 31</div><div>New Year&rsquo;s Eve</div></div>
+<div class="calbox"><div class="calrow"><div class="cd">Tonight</div><div>CBS runs a tribute to Clint Eastwood</div></div>
+<div class="calrow"><div class="cd">Thu 31</div><div>New Year&rsquo;s Eve</div></div>
 <div class="calrow"><div class="cd">Fri 1</div><div>New Year&rsquo;s Day</div></div>
 <div class="calrow"><div class="cd">Sun 3</div><div>Bills at Miami, 1:00 &middot; Vikings at Jets, 1:00</div></div>
 <div class="calrow"><div class="cd">Sunday&rsquo;s question</div><div>What was the best day you had in 2026? <a href="https://tally.so/r/rjxDpl">tally.so/r/rjxDpl</a></div></div>
@@ -183,12 +190,12 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">You&rsquo;ll make me Thursday night, break me by Sunday, and never once have to sweep me up. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> A New Year&rsquo;s resolution.</div>
-<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via the BBC, CBS News, PBS and the AP, the Niagara Gazette, WGRZ, Rochester First, Billboard, Deadline, E! News &middot; football via Sportradar, ProFootballTalk, Gang Green Nation, WIVB &middot; On This Day per History.com and AFP &middot; snow totals and records via ACIS</div>
+<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via the BBC, CBS News, PBS and the AP, the Niagara Gazette, the Dunkirk Observer, Rochester First, TVLine, Billboard, Deadline, E! News &middot; football via Sportradar, ProFootballTalk, Gang Green Nation, WIVB &middot; On This Day per History.com and AFP &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
 FI,FW='&#9729;','mostly cloudy'   # Friday icon and words: set from the feed
 for k,v in {'__FI__':FI,'__FW__':FW}.items(): alm=alm.replace(k,v)
-ed={'date':D,'no':187,'body_html':pre+news+alm,'plate_path':PLATE,'plate_caption':CAP,'headline':'Never mind about the Tuesday snow · Jets 34, Patriots 0 · Kaylani’s Christmas pictures'}
+ed={'date':D,'no':187,'body_html':pre+news+alm,'plate_path':PLATE,'plate_caption':CAP,'headline':'The U.S. strikes Cuba · The Tuesday snow mostly goes away · Kaylani’s Christmas pictures'}
 for p in ['/home/claude/edition-2026-12-28.json',S+'data/edition-2026-12-28.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
 assert OK or 'GOES HERE' not in ed['body_html']

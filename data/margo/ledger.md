@@ -223,3 +223,12 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Joanne asked "Who messed with the thermostat???" Margo blamed Gregg, the old steam-plant Chief Operator. Joanne ducked the leftovers question.
 - Scoreboard, Dec 20-26: Gregg 8, Kaylani 7, Tommy 6, Ariel 5, Leah 3, Garret 2, Joanne 1, Claire 0. Margo roasted Claire and Garret.
 - Call-out: Ariel (what does she want for winning the bet).
+
+## No. 187, Mon Dec 28
+- Kaylani sent Christmas photos (cover, monster truck, tree and couch). Margo settled Luka's first pick herself: the truck.
+- Kaylani on the thermostat: "Gregg would never put it down to 62 degrees... My guess is Derek." Margo took back her accusation of Gregg.
+- New Year's Eve bedtime: Kaylani and Tommy ten seconds after the ball drops; Gregg before 10.
+- Snow bet prize: Kaylani takes bragging rights until spring. Ariel still owes an answer.
+- Call-out: Garret (what he wants from Margo in 2027: weather, insults, or insulting weather).
+- New poll: who turned the thermostat down to 62; verdict Tuesday.
+- Margo owned the miss: Tuesday's 5 inches cut to under 1.
