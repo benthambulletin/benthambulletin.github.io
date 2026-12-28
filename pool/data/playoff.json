@@ -1,23 +1,8 @@
 {
   "week": 16,
   "title": "Bills watch · The bye",
-  "intro": "Bills beat Denver 24–20 and are 13–2. The AFC's No. 1 seed gets the first week of the playoffs off and home field all the way.",
-  "rows": [
-    {
-      "if": "Jaguars lose or tie",
-      "then": "clinched, with two games to spare.",
-      "need": {
-        "Jaguars": "LT"
-      }
-    },
-    {
-      "if": "Jaguars win",
-      "then": "not yet. Two games up with two to play, at Miami and home to the Jets.",
-      "need": {
-        "Jaguars": "W"
-      }
-    }
-  ],
-  "foot": "Pro Football Network, Yahoo Sports · Dec 25",
-  "updatedAt": "2026-12-26T01:20:00Z"
+  "intro": "Jaguars beat Dallas 30–24, so the Bills (13–2) wait a week on the bye. In Week 17 a Bills win or tie at Miami clinches it, and so does a Jaguars loss or tie against Washington.",
+  "rows": [],
+  "foot": "ClutchPoints, Dallas Sports Journal · Dec 28",
+  "updatedAt": "2026-12-28T13:30:00Z"
 }
