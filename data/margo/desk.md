@@ -113,3 +113,18 @@ Topic: AI audits catching fraud in published science (Blacklight Science and Met
 - STAT, Dec 17: Alexander Tsankov (Mount Sinai) says his flagged graph was an illustrative simulated supplement, asked for removal, still listed: "irresponsible clickbait science." Metascience Observatory (nonprofit) published its own list the week before; both flagged hundreds using random number generators.
 - From the NYT opinion piece Garret sent (attribute as an opinion piece if used): ~6,000 retractions a year; tenfold rise over two decades; Koshland 1987 "99.9999 percent"; 21+ Nobel winners with retractions.
 - Side: let the sleuths loose, but a list isn't a verdict; publish the method, check by hand, take people off when they're wrong. Margo discloses the tool was Claude ("my cousin, apparently"). Tuesday prep writes it; Wed sources linked.
+
+## Wed Dec 30 - topic: New York finally lets regular stores sell pepper spray (Margo's pick, Mon Dec 28)
+Side: about damn time; keep the ID check, and teach people how to use it.
+### Facts
+- Hochul signed A1838C/S4922C Dec 19, effective immediately (Chapter 486). Ends the rule that only licensed gun dealers, pharmacists and approved vendors could sell it, and the sworn form at the counter (clipandcarry.us Dec 23; secretnyc.co Dec 28; Patch Dec 24).
+- Still 18 and over, no felony or assault conviction; seller must check proof of age; two at a time; strength capped at 1.33 percent; insert must carry directions, first aid and a toll-free training number (usacarry.com Dec 28; CBS6 Albany Dec 24). Legal to carry in New York since 1996.
+- Online and shipped sales allowed (CBS6; Patch). Rochester First ran it Dec 28.
+### For
+- Sen. Jessica Scarcella-Spanton (D-Staten Island): "a very simple non-lethal safety measure"; sponsors in both parties (NY Post via nysenate.gov; billtrack50).
+- 48 other states already allowed ordinary retail sale (Silive via World Today Journal; recheck at a primary source before printing).
+### Against
+- Craig Serafini, Upstate Guns & Ammo: having a big-box clerk handle the requirements "is going to be impossible" (CBS6). He has a business interest; say so.
+- Nels Larson, jiu jitsu instructor: "a step in the right direction but it also has to come with some sort of training"; you need distance, and a sprayed person can fall (CBS6).
+- State standards on which sprays qualify aren't written yet (CBS6).
+### Tuesday: write it, four to six sentences, link CBS6 and Patch. Don't run a news item on it the same day.

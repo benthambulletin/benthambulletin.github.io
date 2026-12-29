@@ -90,6 +90,17 @@ When Garret asks for something in chat, add it here and push in the same turn.
   - **Kaylani's photos (form vX7bZx0):** cover plus two in Family Today. A fourth, three kids on chairs by a tree, is HELD: two of the children aren't on the family list, so it needs Garret's OK. Never identify them in print.
   - Add vX7bZx0 and PRMyqZe to seen.json (done Sunday night).
 - **Tue Dec 29, No. 188, carry-over:** thermostat poll verdict (poll=2026-12-28); Garret's call-out (callout-2026-12-28); Sunday Tax, week 16 results. Monday's prep picks the Dec 30 Desk topic and researches both sides.
+  - **BUILT Monday night, reviewed once as a draft (6 serious, 12 minor, all fixed). Build sheet for 5:35:** `tools/build188.py` needs the repo only (`spool/backup/plate188.jpg`). Run `python3 tools/build188.py`, then the generator, then qc.py.
+    1. Set LIONS (Giants, Lions), SABRES (Red Wings, Sabres; the item runs only if they won) and BEST (one sentence: who is best human in Week 16, from pool/data/season.json once `weeks.16.status` is final; the total-points tiebreaker is in each player's `tb`).
+    2. If the Sabres lost, change "football and hockey via Sportradar" to "football".
+    3. Cuba lead: recheck for anything overnight, the airspace ban's 9 a.m. end, and "one injured". It is an Update, so Cuba cannot be the lead or an item on Wednesday unless something new and major happens.
+    4. Recount the poll (poll=2026-12-28: Kaylani A, Gregg D at 8:30 p.m.) and look for Garret's call-out answer (callout-2026-12-28) and new Ask Margo questions.
+    5. Weather: CHK stops on moved numbers; hand-written words to check: Scottsville line and dawn cell, New Year's Eve line, Snow 20%, Wind N 7-10, Saturday icon, LKDAY.
+    6. Independent review, then push. `git rm` spool/backup in the same commit and repoint PLATE.
+  - Gregg's note "Thanks Kaylani fellow heat seeker" (form PRMqPOV) runs in the thermostat piece; id is already in seen.json.
+- **New Year's resolutions (new, announced Dec 29).** One per person through the family form (rjxDpl). Print them all under names on **Fri Jan 1 (No. 191)**; save them in `data/margo/resolutions.md`; grade them **Dec 31, 2027**. Nudge once Wed and once Thu in Coming Up. Skip anything about health, weight or money and tell Garret.
+- **Wed Dec 30, No. 189, carry-over:** poll "Do you believe Gregg?" (poll=2026-12-29); Tommy's call-out (callout-2026-12-29); From Margo's Desk (pepper spray, research in data/margo/desk.md, written Tuesday night); Wednesday form nudge; Sunday Tax Week 17.
+- **Thu Dec 31 and Fri Jan 1:** `assets/margo-newyear.jpg`; cover is New Year's (family photo if one comes); ball drop details per buffalony.gov (Electric Tower, 10 p.m., free, fireworks at midnight). New laws starting Jan 1 (AP, Dec 28, in news.json) is a good Thursday item.
 - **DONE (ran Fri Dec 25, No. 184). BUILD SHEET, Fri Dec 25, No. 184 (prep Thu 8:30 p.m.; whole paper built, rendered, read and reviewed Thursday night).** Builder: `tools/build184.py`. It needs `edition-2026-12-24.json` in /home/claude. At 5:35:
   1. Fresh morning.yml first. Run the builder. It prints MOVED and stops if any forecast number the words lean on has changed: rewrite that line, then update the number in CHK. Never run it with --ok to skip that.
   2. Family photo in `spool/next/`? Set PLATE, CAP, FAMILY=True and the alt text, and delete spool/next. Otherwise the cover is `spool/backup/`; after the build `git rm` it.
