@@ -1,8 +1,23 @@
 {
-  "week": 16,
+  "week": 17,
   "title": "Bills watch · The bye",
-  "intro": "Jaguars beat Dallas 30–24, so the Bills (13–2) wait a week on the bye. In Week 17 a Bills win or tie at Miami clinches it, and so does a Jaguars loss or tie against Washington.",
-  "rows": [],
+  "intro": "The Bills (13–2) can lock up the AFC's first-round bye this week. Either result below does it.",
+  "rows": [
+    {
+      "if": "Bills win or tie at Miami",
+      "then": "the bye is Buffalo's.",
+      "need": {
+        "Bills": "WT"
+      }
+    },
+    {
+      "if": "Jaguars lose or tie Saturday",
+      "then": "the bye is Buffalo's before kickoff Sunday.",
+      "need": {
+        "Jaguars": "LT"
+      }
+    }
+  ],
   "foot": "ClutchPoints, Dallas Sports Journal · Dec 28",
-  "updatedAt": "2026-12-28T13:30:00Z"
+  "updatedAt": "2026-12-29T09:20:00Z"
 }
