@@ -30910,6 +30910,26 @@
           "state": "house",
           "paid": false,
           "badges": []
+        },
+        {
+          "name": "Garret",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-29T23:06:53+00:00",
+          "firstAt": "2026-12-29T23:06:53+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
         }
       ],
       "trash": [
@@ -30930,8 +30950,8 @@
       ],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
-      "pot": 80.0,
-      "paidN": 0,
+      "pot": 85.0,
+      "paidN": 1,
       "opensAt": "2026-12-29T09:00:25Z",
       "housePicks": {
         "trash": "Fourteen and two, and I still have the $80. New year, same me. Bring your resolutions; I'll bring the spread.",
@@ -31007,7 +31027,7 @@
       }
     }
   },
-  "updated": "2026-12-29T18:11:11.451028+00:00",
+  "updated": "2026-12-29T23:11:33.043040+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
