@@ -20,15 +20,15 @@ def per(t,name):
     n={'Tuesday':('Tuesday','Today'),'Tuesday Night':('Tuesday Night','Tonight'),'Friday':('Friday',"New Year's Day")}.get(name,(name,))
     return [p for p in T[t]['periods'] if p['name'] in n][-1]
 g=lambda n:per('North Tonawanda',n)['temp']
-CHK={'tue':(g('Tuesday'),38),'tue night':(g('Tuesday Night'),29),'wed':(g('Wednesday'),35),'thu':(g('Thursday'),39),'fri':(g('Friday'),38),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
+CHK={'tue':(g('Tuesday'),38),'tue night':(g('Tuesday Night'),26),'wed':(g('Wednesday'),36),'thu':(g('Thursday'),39),'fri':(g('New Year\'s Day'),38),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or OK, MOVED
 # LATE RESULTS: set from Sportradar at 5:35. None = not final.
-LIONS=None    # (Giants, Lions)
-SABRES=None   # (Red Wings, Sabres)
-BEST=None     # who is best human in the Sunday Tax, from pool/data/season.json (lets the pool do its own scoring)
+LIONS=(10,17)    # (Giants, Lions)
+SABRES=(6,2)   # (Red Wings, Sabres)
+BEST='Eight of you tied at 12&ndash;4, two games back: Ariel, Arod, Devin, Garret, Mike Sombloski, Nate V, Tom and Walczyk. Ariel came closest on the tiebreaker.'     # who is best human in the Sunday Tax, from pool/data/season.json (lets the pool do its own scoring)
 assert (LIONS and SABRES and BEST) or OK, 'set LIONS, SABRES, BEST'
-PLATE=S+'spool/backup/plate188.jpg'
+PLATE=S+'2026/12/29/plate.jpg'  # was spool/backup/plate188.jpg, removed after the build
 CAP='The Niagara Whirlpool, near where the trail fell. File photo, 2020: The Cosmonaut, CC BY-SA 2.5 CA'
 pre=R(pre,'No. 187','No. 188')
 pre=R(pre,'Monday &middot; December 28 &middot; 2026','Tuesday &middot; December 29 &middot; 2026')
@@ -46,8 +46,9 @@ lead="""<h2 class="sec">The National Wire</h2>
 <p>Cuba is cutting diplomatic ties with the United States and has set a deadline for American diplomats to leave, after U.S. jets bombed four warehouses in Havana before dawn Monday. Its foreign minister said one person was injured.</p>
 <p><b>What the president says:</b> the site was a &ldquo;direct threat to our homeland,&rdquo; holding drones and missiles. He also told reporters that U.S. intelligence didn&rsquo;t show an attack was coming soon, but that &ldquo;something would have happened at some point.&rdquo; Two U.S. officials told CBS News no more strikes are planned, but the president called this one &ldquo;phase one&rdquo; and said the U.S. &ldquo;may go all the way&rdquo; in ending Cuba&rsquo;s communist government. PBS reports he offered little evidence of the threat.</p>
 <p><b>What Cuba says:</b> its president called that a &ldquo;deceitful pretext,&rdquo; and said Cuba has never had weapons meant to attack the United States. The government says it will answer any further attack with force, and that it doesn&rsquo;t want the fight to grow.</p>
+<p><b>What Britain says:</b> it can&rsquo;t support the strikes, its foreign secretary said this morning, and he called for talks.</p>
 <p><b>Our own delegation is split.</b> Republicans Nick Langworthy and Claudia Tenney back the strikes; Langworthy said the country can&rsquo;t tolerate weapons like these 90 miles offshore. Democrats Tim Kennedy, Kirsten Gillibrand and Chuck Schumer condemn them, and Schumer says Senate Democrats will file a resolution to pull U.S. forces out.</p>
-<p><b>What it means here:</b> not much yet. Stocks barely moved Monday. Flights to and through Miami were the mess, and U.S. airlines are barred from Cuban airspace until 9 this morning.</p></div></div>
+<p><b>What it means here:</b> not much yet. Stocks slipped Monday, though CBS News calls the reaction muted next to the start of the Iran war. Flights through Miami ran late, U.S. airlines are barred from Cuban airspace until 9 this morning, and American has called off its Cuba flights through New Year&rsquo;s Day.</p></div></div>
 """
 IM='width:100%;height:auto;display:block;border-radius:3px'
 fam=f"""<h2 class="sec">Family Today</h2>
@@ -68,7 +69,7 @@ news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'More Pay for
 +wire(7,'Rochester &middot; Gas Slips to $3.63','Regular gas in Rochester dropped 6 cents in a week to an average of $3.63 a gallon, GasBuddy reports. That&rsquo;s still more than 50 cents higher than a year ago. AAA says the national price is the lowest since March.')\
 +'<h2 class="sec">The Marquee</h2>\n'\
 +wire(8,'Harry Potter Breaks the HBO Record','The new &ldquo;Harry Potter&rdquo; series drew 46.8 million viewers worldwide for its first episode in three days, HBO says, the biggest premiere it has ever had. The old record belonged to &ldquo;House of the Dragon,&rdquo; with 28.8 million.')\
-+wire(10,'Zac Brown and Kendra Scott Split','The country singer and the jewelry designer are separating seven months after their wedding in Greece. Their spokesperson told People that living in two different states made it too hard.')\
++wire(10,'Zac Brown and Kendra Scott Split','The country singer and the jewelry designer are separating nearly seven months after their wedding in Greece. Their spokesperson told Us Weekly that busy lives in two different states made it too hard.')\
 +wire(11,'The Mouse Queen Was 101','Eve Brenner, who voiced the Mouse Queen in Disney&rsquo;s &ldquo;The Great Mouse Detective,&rdquo; died Dec. 13 at 101, Variety reports. She also turned up on &ldquo;Star Trek: Voyager&rdquo; and the FX comedy &ldquo;Baskets.&rdquo;')
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Who turned the thermostat down to 62?</b> Derek, 1 (Kaylani); &ldquo;It was me, and I&rsquo;d do it again,&rdquo; 1 (Gregg).</p>
@@ -85,10 +86,10 @@ LG=''
 if LIONS: LG=f'The Lions {"beat" if LIONS[1]>LIONS[0] else "lost to"} the Giants {max(LIONS)}&ndash;{min(LIONS)} Monday night. '
 grid="""<h2 class="sec">The Gridiron</h2>
 <div class="wire"><div><h3>Bills: One More Gets It Done</h3><p>A win or a tie in Miami on Sunday gives Buffalo the top seed and a week off. The Dolphins won&rsquo;t have their starting quarterback: Malik Willis is hurt and done for the season, Buffalo Rumblings reports, so it&rsquo;s Kyle McCord again. The Bills held him to 12 completions in 33 throws in November. They also signed an old friend, tight end Zach Davidson, who was on the practice squad from 2022 to 2024 and played in two games.</p></div></div>
-<div class="wire"><div><h3>Jets: Even the Other Guy Was Impressed</h3><p>The Patriots&rsquo; coach, Mike Vrabel, said Monday that New England &ldquo;played like dog sh&#8209;t&rdquo; and credited the Jets&rsquo; two running backs. The 353 yards between the teams was the worst margin in Patriots history, ProFootballTalk reports. It was also the Jets&rsquo; first shutout since 2009. One cost: guard Jordan Meredith, who was filling in for Dylan Parham, hurt his knee and went on injured reserve. Rookie Anez Cooper, out all season with a bad shoulder, takes his place on the roster.</p></div></div>
-<div class="wire"><div><h3>The Sunday Tax &middot; Week 16</h3><p>The house won it, so nobody gets paid. Claude&rsquo;s sheet clinched at 13&ndash;2 with a game to spare, and the $80 pot rolls into Week 17. """+LG+(BEST or 'BEST HUMAN GOES HERE.')+""" Next sheets lock at 8:15 Thursday night, New Year&rsquo;s Eve, Ravens at Bengals. <a href="https://tally.so/r/RGOakJ">Make your picks</a> &middot; <a href="https://benthambulletin.github.io/pool/">Standings</a></p></div></div>
+<div class="wire"><div><h3>Jets: Even the Other Guy Was Impressed</h3><p>The Patriots&rsquo; coach, Mike Vrabel, said Monday that New England &ldquo;played like dog sh&#8209;t&rdquo; and credited the Jets&rsquo; two running backs. The 353 yards between the teams was the worst margin in Patriots history, ProFootballTalk reports. It was also the Jets&rsquo; first shutout since 2009. One cost: guard Jordan Meredith, who was filling in for Dylan Parham, hurt his knee and went on injured reserve. Rookie Anez Cooper, out all season with a bad shoulder, takes his place on the roster. Quarterback Geno Smith has a mild knee sprain and hasn&rsquo;t been ruled out for Sunday, ProFootballTalk reports.</p></div></div>
+<div class="wire"><div><h3>The Sunday Tax &middot; Week 16</h3><p>The house won it, so nobody gets paid. Claude&rsquo;s sheet finished 14&ndash;2, and the $80 pot rolls into Week 17. """+LG+(BEST or 'BEST HUMAN GOES HERE.')+""" Next sheets lock at 8:15 Thursday night, New Year&rsquo;s Eve, Ravens at Bengals. <a href="https://tally.so/r/RGOakJ">Make your picks</a> &middot; <a href="https://benthambulletin.github.io/pool/">Standings</a></p></div></div>
 """
-if SABRES and SABRES[1]>SABRES[0]: grid+=f'<div class="wire"><div><h3>And on the Ice: Eight Straight</h3><p>The Sabres beat Detroit {SABRES[1]}&ndash;{SABRES[0]} Monday night for their eighth win in a row. They play in Florida on Wednesday.</p></div></div>\n'
+grid+='<div class="wire"><div><h3>On the Ice: The Streak Stops at Seven</h3><p>Detroit beat the Sabres 6&ndash;2 in Buffalo on Monday night, ending the seven-game winning streak. Detroit&rsquo;s last two goals went into an empty net. The Sabres play again Wednesday in Florida.</p></div></div>\n'
 news=news+poll+ask+grid
 crv=curve(NT['hourly'],7*60+46,16*60+49)
 LK=f['lakes']['readings']; le=[v for k,v in LK.items() if 'Erie' in k][0]; lo=[v for k,v in LK.items() if 'Ontario' in k][0]
@@ -101,17 +102,17 @@ alerts=''   # any alert in alerts.json stops the build in CHK; write one pale bo
 def dawn(t):
     o=T[t]['observation']; hi=per(t,'Tuesday')['temp']
     if o.get('temp_f') is None: return f'<div class="t">{T[t]["periods"][0]["temp"]}<sup>&deg;</sup></div><div class="d">forecast low<br>high {hi}&deg;</div>'
-    return f'<div class="t">{round(o["temp_f"])}<sup>&deg;</sup></div><div class="d">{'snow showers' if t=='Scottsville' else 'cloudy today'}<br>high {hi}&deg;</div>'
+    return f'<div class="t">{round(o["temp_f"])}<sup>&deg;</sup></div><div class="d">{'snow, then cloudy' if t=='Scottsville' else 'cloudy today'}<br>high {hi}&deg;</div>'
 towns=''.join(f'<div class="town"><div class="n">{t}</div>{dawn(t)}</div>' for t in ('North Tonawanda','Dunkirk','Scottsville'))
 sp=snow['places']; last=max(v['last_date'] for v in sp.values()); wd=lambda d: dt.date.fromisoformat(d).strftime('%A')
 sn=''.join(f'<div class="town"><div class="n">{t}</div><div class="t">{sp[t]["season_in"]:.1f}<sup>"</sup></div><div class="d">normal {sp[t]["normal_in"]}"{"" if sp[t]["last_date"]==last else " &middot; thru "+wd(sp[t]["last_date"])[:3]}</div></div>' for t in ('North Tonawanda','Orchard Park','Dunkirk','Scottsville'))
 
 
-for n in ('Tuesday','Tuesday Night','Wednesday','Wednesday Night','Thursday','Thursday Night','Friday'):
+for n in ('Tuesday','Tuesday Night','Wednesday','Wednesday Night','Thursday','Thursday Night','New Year\'s Day'):
     try: print(n,g(n),per('North Tonawanda',n)['wind'],per('North Tonawanda',n)['detail'][:230])
     except IndexError: print(n,'not in feed')
 for n in ('Tuesday','Tuesday Night','Wednesday'): print('SCOTTSVILLE',n,per('Scottsville',n)['detail'][-200:])
-IC=[('Tue','Tuesday','&#9729;','cloudy'),('Wed','Wednesday','&#9925;','partly sunny'),('Thu','Thursday','&#9728;&#65039;','mostly sunny'),('Fri','Friday','__FI__','__FW__')]
+IC=[('Tue','Tuesday','&#9729;','cloudy'),('Wed','Wednesday','&#9925;','partly sunny'),('Thu','Thursday','&#9728;&#65039;','mostly sunny'),('Fri','New Year\'s Day','__FI__','__FW__')]
 try: IC.append(('Sat',[p for p in NT['periods'] if p['name']=='Saturday'][0]['name'],'__SI__','__SW__'))
 except IndexError: assert OK,'no Saturday'
 five=''.join(f'<div><div class="d">{d}</div><div class="i">{i}</div><div class="h">{g(n)}</div><div class="w">{w}</div></div>' for d,n,i,w in IC)
@@ -121,17 +122,17 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <p class="wlede">Thirty-eight and cloudy. The sky has the personality of a dishrag. Tommy, your Jets just won by thirty-four, so tell me the truth. Vikings on Sunday: <a href="{CO}&amp;pick=A">A) win it</a>, <a href="{CO}&amp;pick=B">B) lose it, I want the draft pick</a>, or <a href="{CO}&amp;pick=C">C) I&rsquo;m still watching the replay</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
-  <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Tuesday Night')}&deg;</div><div class="s">cloudy</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">N 7&ndash;10</div><div class="s">and that&rsquo;s it</div></div>
-  <div class="wxc"><div class="k">Snow</div><div class="v">20%</div><div class="s">a few flakes</div></div>
+  <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Tuesday Night')}&deg;</div><div class="s">mostly cloudy</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">N 6&ndash;9</div><div class="s">and that&rsquo;s it</div></div>
+  <div class="wxc"><div class="k">Snow</div><div class="v">20%</div><div class="s">early, then done</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">34&deg;</div><div class="s">for the date</div></div>
 </div>
 <div class="line"><span class="lbl t">Next 24 hours</span></div>"""+crv+f"""
 <div class="line"><span class="lbl t">Records</span> {rec}</div>
 <div class="touch-head" style="margin-top:1.1rem">This week</div>
 <div class="strip5">{five}</div>
-<div class="line"><span class="lbl t">Scottsville</span> Another 1 to 2 inches possible today, mostly this morning, with a chance of snow showers into tonight.</div>
-<div class="line"><span class="lbl t">New Year&rsquo;s Eve</span> Mostly sunny, then a slight chance of snow showers after 7. The low is about 31. Wear the ugly hat.</div>
+<div class="line"><span class="lbl t">Scottsville</span> Snow likely until about 10 this morning, around another inch, then just cloudy.</div>
+<div class="line"><span class="lbl t">New Year&rsquo;s Eve</span> Sun by day, clouds by night, and no snow in the forecast. The low is about 29. Wear the ugly hat.</div>
 <div class="touch-head" style="margin-top:1.1rem">Around us &middot; at dawn</div>
 <div class="towns">{towns}</div>
 <div class="towns lakes">
@@ -170,7 +171,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">Half the country will stay up Thursday just to meet me. They&rsquo;ll count backwards, holler when I get there, and forget me a minute later. I come every night, and the rest of the year nobody claps. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> Midnight.</div>
-<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via CBS News, PBS and the AP, WKBW, BTPM, the Dunkirk Observer, WXXI, Chautauqua Today, TVLine, Variety, Billboard &middot; ball drop per the City of Buffalo and Buffalo PAL &middot; football and hockey via Sportradar, Buffalo Rumblings, ProFootballTalk, Gang Green Nation &middot; On This Day per the YMCA, the University at Buffalo and History.com &middot; snow totals and records via ACIS</div>
+<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via CBS News, PBS and the AP, WKBW, BTPM, the Dunkirk Observer, WXXI, Chautauqua Today, Rochester First, TVLine, Us Weekly, Variety, Billboard &middot; ball drop per the City of Buffalo and Buffalo PAL &middot; football and hockey via Sportradar, Buffalo Rumblings, ProFootballTalk, Gang Green Nation &middot; On This Day per the YMCA, the University at Buffalo and History.com &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
 FI,FW='&#9729;','mostly cloudy'

@@ -232,3 +232,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Call-out: Garret (what he wants from Margo in 2027: weather, insults, or insulting weather).
 - New poll: who turned the thermostat down to 62; verdict Tuesday.
 - Margo owned the miss: Tuesday's 5 inches cut to under 1.
+
+## No. 188, Tue Dec 29
+- Gregg voted "It was me, and I'd do it again" on the 62-degree thermostat (3:25 p.m. Monday), then nine minutes later: "Thanks Kaylani fellow heat seeker." Margo took back her apology.
+- Kaylani voted Derek, after vouching for Gregg.
+- Call-out: Tommy (Jets-Vikings: win it, lose it for the pick, or still watching the replay). Garret never answered Monday's.
+- New: one New Year's resolution each, printed Jan 1, graded Dec 31, 2027.
+- New poll: Do you believe Gregg?
+- Sunday Tax Week 16: Ariel, Garret and Tom among eight tied at 12-4; Leah 11.
