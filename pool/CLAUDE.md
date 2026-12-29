@@ -224,6 +224,9 @@ game, just send the message.
 5b. **Night games on Wed, Fri or Sat** (kickoff 7 p.m. ET or later): also create a one-off "Sunday Tax — late final (Week N,
    <Away> at <Home>)" at 11:32 p.m. that night running "Run: LATE FINAL". (Dec 25: Seahawks–Rams ended after the last
    refresh, nothing was scheduled until 8:07 a.m., and Garret woke up to a board with no score.)
+5c. **Prove the tasks exist (missed in Weeks 16 and 17).** After 5 and 5b, call list_triggers (recurring false, enabled true) and check
+   there is one task per odd kickoff and per night game. If any is missing or couldn't be created, say so in this run's message to
+   Garret: "No lock is scheduled for <games>." Never finish silently without them.
 6. If `season.pendingFace.forWeek` is this week, move its `face` into `weeks.N.face` and delete `pendingFace` (a mugshot
    Garret sent before the week existed — Nov 16), and name the person in the form's This week line. If the winner it
    credits (`by`) didn't actually win the week, keep the photo off and ask Garret.

@@ -151,7 +151,12 @@ def _champ(k):
     return {"week": k, "winners": W, "record": f"{wp['correct']}–{wp['missed']}" if wp else None,
             "tbUsed": w.get("tbUsed", False), "payout": w.get("weekPayout", 0) if w.get("buyIn", 0) else 0,
             "tb": [p.get("tb") for p in w.get("players", []) if p["name"] in W], "tbTotal": w.get("tiebreakTotal"),
-            "repeat": _repeat(k, W)}
+            "repeat": _repeat(k, W), "human": _human(w, W)}
+def _human(w, W):   # Claude won alone: the best human (record, then tiebreaker) picks the mugshot
+    if not W or any(not p.get("house") for p in w["players"] if p["name"] in W): return None
+    t = w.get("tiebreakTotal"); R = [p for p in w["players"] if not p.get("house")]
+    key = lambda p: (-p["correct"], abs(p["tb"] - t) if p.get("tb") is not None and t is not None else 999)
+    b = min(map(key, R)); return " and ".join(p["name"] for p in R if key(p) == b)
 def _repeat(k, W):   # same winner(s) as the previous final week
     prev = [int(j) for j, x in season["weeks"].items() if x.get("status") == "final" and int(j) < k]
     return bool(W) and bool(prev) and set(season["weeks"][str(max(prev))].get("weekWinners", [])) == set(W)
