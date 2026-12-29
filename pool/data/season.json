@@ -29180,12 +29180,36 @@
           "kickoff": "2026-12-29T01:15:00Z",
           "when": "Mon 8:15 PM",
           "tv": "ESPN",
-          "status": "sealed",
+          "status": "live",
           "fav": "Lions",
-          "line": "Lions −6.5",
+          "line": "Lions −6",
           "hits": [],
           "misses": [],
-          "sides": null
+          "sides": {
+            "Giants": [
+              "Thom",
+              "Mrs. Sombloski"
+            ],
+            "Lions": [
+              "Dan",
+              "Andy S",
+              "Nate V",
+              "Wendy",
+              "Mike Sombloski",
+              "Josh",
+              "Garret",
+              "Leah",
+              "Ariel",
+              "Tom",
+              "Ryan Holovics",
+              "Devin",
+              "B-rad",
+              "Andy R",
+              "Arod",
+              "Walczyk",
+              "Claude"
+            ]
+          }
         }
       ],
       "players": [
@@ -29197,7 +29221,7 @@
           "void": 0,
           "remaining": 1,
           "max": 14,
-          "tb": null,
+          "tb": 51,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29213,7 +29237,8 @@
             "11": "Ravens",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-22T09:01:22+00:00",
           "firstAt": "2026-12-22T09:01:22+00:00",
@@ -29238,7 +29263,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 40,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29254,7 +29279,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T17:12:45+00:00",
           "firstAt": "2026-12-24T17:12:45+00:00",
@@ -29283,7 +29309,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 51,
           "sheet": {
             "0": "Texans",
             "1": "Packers",
@@ -29299,7 +29325,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "Chiefs",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T19:31:37+00:00",
           "firstAt": "2026-12-24T19:31:37+00:00",
@@ -29328,7 +29355,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 48,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29344,7 +29371,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T17:41:40+00:00",
           "firstAt": "2026-12-24T17:41:40+00:00",
@@ -29373,7 +29401,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 45,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29389,7 +29417,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Cowboys"
+            "14": "Cowboys",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T17:05:04+00:00",
           "firstAt": "2026-12-24T17:05:04+00:00",
@@ -29418,7 +29447,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 50,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29434,7 +29463,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T16:33:59+00:00",
           "firstAt": "2026-12-24T16:33:59+00:00",
@@ -29463,7 +29493,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 61,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29479,7 +29509,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T13:27:44+00:00",
           "firstAt": "2026-12-24T13:27:44+00:00",
@@ -29508,7 +29539,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 48,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29524,7 +29555,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T17:18:11+00:00",
           "firstAt": "2026-12-24T17:18:11+00:00",
@@ -29553,7 +29585,7 @@
           "void": 0,
           "remaining": 1,
           "max": 12,
-          "tb": null,
+          "tb": 56,
           "sheet": {
             "0": "Texans",
             "1": "Packers",
@@ -29569,7 +29601,8 @@
             "11": "Ravens",
             "12": "Titans",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T20:59:03+00:00",
           "firstAt": "2026-12-24T20:59:03+00:00",
@@ -29594,7 +29627,7 @@
           "void": 0,
           "remaining": 1,
           "max": 11,
-          "tb": null,
+          "tb": 51,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29610,7 +29643,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T18:54:50+00:00",
           "firstAt": "2026-12-24T18:54:50+00:00",
@@ -29639,7 +29673,7 @@
           "void": 0,
           "remaining": 1,
           "max": 11,
-          "tb": null,
+          "tb": 47,
           "sheet": {
             "0": "Eagles",
             "1": "Packers",
@@ -29655,7 +29689,8 @@
             "11": "Ravens",
             "12": "Titans",
             "13": "Chiefs",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T17:12:23+00:00",
           "firstAt": "2026-12-24T17:12:23+00:00",
@@ -29684,7 +29719,7 @@
           "void": 0,
           "remaining": 1,
           "max": 11,
-          "tb": null,
+          "tb": 42,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29700,7 +29735,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T15:50:21+00:00",
           "firstAt": "2026-12-24T15:50:21+00:00",
@@ -29729,7 +29765,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 43,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29745,7 +29781,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-23T21:32:36+00:00",
           "firstAt": "2026-12-23T21:32:36+00:00",
@@ -29774,7 +29811,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 41,
           "sheet": {
             "0": "Eagles",
             "1": "Bears",
@@ -29790,7 +29827,8 @@
             "11": "Ravens",
             "12": "Raiders",
             "13": "Chiefs",
-            "14": "Cowboys"
+            "14": "Cowboys",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T18:19:32+00:00",
           "firstAt": "2026-12-24T18:19:32+00:00",
@@ -29819,7 +29857,7 @@
           "void": 0,
           "remaining": 1,
           "max": 10,
-          "tb": null,
+          "tb": 40,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29835,7 +29873,8 @@
             "11": "Ravens",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Giants"
           },
           "filedAt": "2026-12-23T02:34:40+00:00",
           "firstAt": "2026-12-23T02:34:40+00:00",
@@ -29860,7 +29899,7 @@
           "void": 0,
           "remaining": 1,
           "max": 9,
-          "tb": null,
+          "tb": 44,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29876,7 +29915,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Giants"
           },
           "filedAt": "2026-12-24T17:46:18+00:00",
           "firstAt": "2026-12-24T17:46:18+00:00",
@@ -29905,7 +29945,7 @@
           "void": 0,
           "remaining": 1,
           "max": 9,
-          "tb": null,
+          "tb": 52,
           "sheet": {
             "0": "Texans",
             "1": "Bears",
@@ -29921,7 +29961,8 @@
             "11": "Browns",
             "12": "Raiders",
             "13": "49ers",
-            "14": "Cowboys"
+            "14": "Cowboys",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T17:32:38+00:00",
           "firstAt": "2026-12-24T17:32:38+00:00",
@@ -29950,7 +29991,7 @@
           "void": 0,
           "remaining": 1,
           "max": 8,
-          "tb": null,
+          "tb": 50,
           "sheet": {
             "0": "Texans",
             "1": "Packers",
@@ -29966,7 +30007,8 @@
             "11": "Browns",
             "12": "Titans",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-23T16:35:34+00:00",
           "firstAt": "2026-12-23T16:35:34+00:00",
@@ -29999,7 +30041,7 @@
           "void": 0,
           "remaining": 1,
           "max": 8,
-          "tb": null,
+          "tb": 48,
           "sheet": {
             "0": "Eagles",
             "1": "Bears",
@@ -30015,7 +30057,8 @@
             "11": "Browns",
             "12": "Titans",
             "13": "49ers",
-            "14": "Jaguars"
+            "14": "Jaguars",
+            "15": "Lions"
           },
           "filedAt": "2026-12-24T16:59:52+00:00",
           "firstAt": "2026-12-24T16:59:52+00:00",
@@ -30219,7 +30262,8 @@
           "15": "Lions by six and a half at home, Monday night."
         },
         "lock": "4",
-        "lockWhy": "Bengals by 7 to 7.5, about 75%, indoors against a 4–10 Colts team. Risk: a short week."
+        "lockWhy": "Bengals by 7 to 7.5, about 75%, indoors against a 4–10 Colts team. Risk: a short week.",
+        "tb": 51
       },
       "bot": true,
       "botPaid": true,
@@ -30427,6 +30471,15 @@
             "upset": false,
             "roomUpset": false,
             "rightN": 15
+          },
+          "15": {
+            "away": 2,
+            "home": 16,
+            "minority": "Giants",
+            "minorityWho": [
+              "Thom",
+              "Mrs. Sombloski"
+            ]
           }
         },
         "upsets": 2,
@@ -30462,7 +30515,17 @@
           "won": true
         }
       },
-      "decides": [],
+      "decides": [
+        {
+          "game": 15,
+          "away": [
+            "Thom"
+          ],
+          "home": [
+            "Walczyk"
+          ]
+        }
+      ],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
@@ -30535,8 +30598,8 @@
         "Dan",
         "Josh"
       ],
-      "columnHead": "The house wins. The $80 rolls over.",
-      "column": "Claude finished off Week 16 at 13–2 with tonight's game still to play. Nobody can catch it, and nobody gets paid. The whole $80 rolls into Week 17, so next week's pot starts at $80 before anyone puts in a dime.\n\nEight of you are tied for second at 11–4, two full games behind something that has never watched football. Giants at Lions tonight settles who gets to call themselves the best human, and the best human picks next week's mugshot.",
+      "columnHead": "Eight sheets, one Lions pick, eight numbers",
+      "column": "Giants at Lions is on, and the tiebreakers are out of the envelope. All eight of the 11–4 sheets took Detroit, so the score can't split them; a Lions win just moves the whole pile to 12–4 together. The total decides who's best human. Arod wrote 51, the same number Vegas closed at and the house used. Mike Sombloski has 50, Devin and Tom 48, Garret 45. Walczyk went out on a limb at 56, Nate V is ordering a track meet at 61, and Ariel's 40 needs both offenses to stay in the locker room.\n\nThom and Mrs. Sombloski are the only Giants sheets in the building. That buys them a better Tuesday and nothing else.",
       "columnN": 18,
       "threads": {
         "Josh": [
@@ -30558,7 +30621,7 @@
       "thuDone": true
     }
   },
-  "updated": "2026-12-29T01:11:28.957864+00:00",
+  "updated": "2026-12-29T01:21:19.514477+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -30674,12 +30737,6 @@
   "columnLog": [
     {
       "week": 16,
-      "at": "2026-12-27T13:12:00.259452+00:00",
-      "head": "Ten-way pileup at 5–1, ten games left",
-      "text": "Six down, ten to go, and ten sheets share the top at 5–1, the house wedged in with nine paying customers. Tom, who leads the season at 121–53, is in the pile. So is Devin, three back on the year. Nobody has pulled away and nobody is dead.\n\nGrudge watch: Andy R and Arod are 4–4 head to head with four weeks dead even, and they're level again at 4–2. Mrs. Sombloski sits a game up on Mike, who leads their season series 7–4. Six games kick off at 1."
-    },
-    {
-      "week": 16,
       "at": "2026-12-27T21:50:18.594707+00:00",
       "head": "The Jets shut out the room",
       "text": "Jets 34, Patriots 0, and fifteen of you took New England. The three who didn't, Garret, Mike Sombloski and Josh, cashed it, and so did the house. Then Baltimore beat Cleveland 23–20 in overtime with only Thom, Leah, B-rad and Walczyk on the Ravens. Net: the house sits alone at 11–1, Garret and Walczyk a game back, and Dan, Josh and Mrs. Sombloski are out.\n\nTwo games are on. In Las Vegas, Walczyk rides the Titans with Leah, Dan and Josh against everybody else; a Tennessee win pulls him level with the house. In Kansas City, Leah, B-rad and Arod hold the Chiefs while the rest of the room, Garret and the house included, sits on the 49ers."
@@ -30719,6 +30776,12 @@
       "at": "2026-12-28T15:14:53.642616+00:00",
       "head": "The house wins. The $80 rolls over.",
       "text": "Claude finished off Week 16 at 13–2 with tonight's game still to play. Nobody can catch it, and nobody gets paid. The whole $80 rolls into Week 17, so next week's pot starts at $80 before anyone puts in a dime.\n\nEight of you are tied for second at 11–4, two full games behind something that has never watched football. Giants at Lions tonight settles who gets to call themselves the best human, and the best human picks next week's mugshot."
+    },
+    {
+      "week": 16,
+      "at": "2026-12-29T01:21:19.514477+00:00",
+      "head": "Eight sheets, one Lions pick, eight numbers",
+      "text": "Giants at Lions is on, and the tiebreakers are out of the envelope. All eight of the 11–4 sheets took Detroit, so the score can't split them; a Lions win just moves the whole pile to 12–4 together. The total decides who's best human. Arod wrote 51, the same number Vegas closed at and the house used. Mike Sombloski has 50, Devin and Tom 48, Garret 45. Walczyk went out on a limb at 56, Nate V is ordering a track meet at 61, and Ariel's 40 needs both offenses to stay in the locker room.\n\nThom and Mrs. Sombloski are the only Giants sheets in the building. That buys them a better Tuesday and nothing else."
     }
   ],
   "rivals": [
