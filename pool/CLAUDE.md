@@ -194,7 +194,7 @@ and amount; nobody paid → "No paid sheets — nobody to pay."); "Refunds: ..."
 none"); "Still to sort: $amt from <Venmo payer> (<status>)" for each `UNRESOLVED:` line; one line per player with
 record (✓ after paid names); entrant count; https://benthambulletin.github.io/pool/; "<winner> picks the mugshot for
 next week — send me the photo." If score.py printed `ROLLOVER:`, say "Claude won $X — it rolls into Week N+1" instead
-of "Pay Claude", and if Claude won the week the mugshot pick goes to the best human finisher.
+of "Pay Claude", and if Claude won the week, Claude picks the mugshot too (Garret, Dec 29: "you picked the mug shot you won"): someone from the bottom of that week, cropped from a photo Garret has already sent of them (never generated); no photo on hand → ask Garret for one.
 
 ## Run: NEW WEEK (Tue 3:52 am) — task "new week"
 Idempotent: if `currentWeek` already equals the coming week and the form's first game title names that Thursday
