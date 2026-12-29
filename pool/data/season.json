@@ -30872,6 +30872,26 @@
       ],
       "players": [
         {
+          "name": "Andy S",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-29T16:55:57+00:00",
+          "firstAt": "2026-12-29T16:55:57+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Claude",
           "house": true,
           "correct": 0,
@@ -30898,7 +30918,16 @@
           "text": "Fourteen and two, and I still have the $80. New year, same me. Bring your resolutions; I'll bring the spread."
         }
       ],
-      "payments": [],
+      "payments": [
+        {
+          "id": "1a2c2bbc074c7728",
+          "at": "2026-12-29T16:56:54Z",
+          "amt": "5.00",
+          "who": "Andrew Clarke",
+          "status": "ok",
+          "told": null
+        }
+      ],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
       "pot": 80.0,
@@ -30966,9 +30995,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Week 17: $80 on the table, nobody home",
-      "column": "Week 17 is open and the sheet is empty. The $80 the house kept last week is still on the table, plus five bucks for every paid sheet that files by Thursday night's Ravens–Bengals kickoff. Finish ahead of the bot and it's yours.\n\nTom leads the season at 133–57, three games up on Devin, and he and Walczyk have both finished top three two weeks running. Josh has sat in the bottom three two straight weeks; a third makes it a lease. First sheet in gets the column.",
-      "columnN": 0,
+      "columnHead": "First one in: Andy S beats the rush",
+      "column": "Andy S filed first, about eight hours after the sheet went up, which makes him the only person in this pool who owns a calendar. Four weeks in, he's 37–23, with an 11–4 that finished fourth in Week 14 and a 7–7 that finished 18th in Week 13. Nobody, Andy included, knows which one shows up.\n\nThe house comes in off a 14–2 and is already talking about resolutions. Everyone else has until the Ravens and Bengals kick off Thursday at 8:15.",
+      "columnN": 1,
       "face": {
         "photo": "/pool/faces/w17.jpg",
         "who": "Josh",
@@ -30978,7 +31007,7 @@
       }
     }
   },
-  "updated": "2026-12-29T13:10:55.199487+00:00",
+  "updated": "2026-12-29T18:11:11.451028+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -31014,7 +31043,8 @@
     "Walczyk": "Walczyk and Timbit",
     "Kaylani & Luka L.": "Kaylani & Luka",
     "Andy S S.": "Andy S",
-    "Devin 2": "Devin"
+    "Devin 2": "Devin",
+    "Andy S": "Cackalacky Mafia"
   },
   "subNames": {
     "EqrypLL": "Andy R",
@@ -31094,12 +31124,6 @@
   "columnLog": [
     {
       "week": 16,
-      "at": "2026-12-28T13:12:37.389908+00:00",
-      "head": "Eight-way tie for second, one game left",
-      "text": "The house finished 13–2 and the $80 rolls into Week 17. Right behind it, eight sheets sit at 11–4: Ariel, Arod, Devin, Garret, Mike Sombloski, Nate V, Tom and Walczyk. Giants at Lions tonight decides who gets to brag about second.\n\nLeah hit both real upsets of the week, Washington over Minnesota and Kansas City over the 49ers, and still landed at 10–5, which is what happens when you also take the Eagles with Tanner McKee. Josh and Dan share the basement at 7–8."
-    },
-    {
-      "week": 16,
       "at": "2026-12-28T15:14:53.642616+00:00",
       "head": "The house wins. The $80 rolls over.",
       "text": "Claude finished off Week 16 at 13–2 with tonight's game still to play. Nobody can catch it, and nobody gets paid. The whole $80 rolls into Week 17, so next week's pot starts at $80 before anyone puts in a dime.\n\nEight of you are tied for second at 11–4, two full games behind something that has never watched football. Giants at Lions tonight settles who gets to call themselves the best human, and the best human picks next week's mugshot."
@@ -31139,6 +31163,12 @@
       "at": "2026-12-29T13:11:12.727447+00:00",
       "head": "Week 17: $80 on the table, nobody home",
       "text": "Week 17 is open and the sheet is empty. The $80 the house kept last week is still on the table, plus five bucks for every paid sheet that files by Thursday night's Ravens–Bengals kickoff. Finish ahead of the bot and it's yours.\n\nTom leads the season at 133–57, three games up on Devin, and he and Walczyk have both finished top three two weeks running. Josh has sat in the bottom three two straight weeks; a third makes it a lease. First sheet in gets the column."
+    },
+    {
+      "week": 17,
+      "at": "2026-12-29T18:11:56.110756+00:00",
+      "head": "First one in: Andy S beats the rush",
+      "text": "Andy S filed first, about eight hours after the sheet went up, which makes him the only person in this pool who owns a calendar. Four weeks in, he's 37–23, with an 11–4 that finished fourth in Week 14 and a 7–7 that finished 18th in Week 13. Nobody, Andy included, knows which one shows up.\n\nThe house comes in off a 14–2 and is already talking about resolutions. Everyone else has until the Ravens and Bengals kick off Thursday at 8:15."
     }
   ],
   "rivals": [
