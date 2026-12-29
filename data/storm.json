@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-28T20:44Z",
+ "generated_utc": "2026-12-29T01:31Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-28T18:22:25+00:00",
+   "updated": "2026-12-28T23:57:24+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -72,18 +72,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-28T12:00:00+00:00/PT3H",
-     27.78
-    ],
-    [
-     "2026-12-28T15:00:00+00:00/PT1H",
-     29.632
-    ],
-    [
-     "2026-12-28T16:00:00+00:00/PT1H",
-     33.336
-    ],
     [
      "2026-12-28T17:00:00+00:00/PT2H",
      37.04
@@ -347,7 +335,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -412,36 +400,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-28T15:00:00-05:00",
-     "temp": 39,
-     "short": "Cloudy",
-     "pop": 5
-    },
-    {
-     "start": "2026-12-28T16:00:00-05:00",
-     "temp": 39,
-     "short": "Cloudy",
-     "pop": 6
-    },
-    {
-     "start": "2026-12-28T17:00:00-05:00",
-     "temp": 38,
-     "short": "Cloudy",
-     "pop": 7
-    },
-    {
-     "start": "2026-12-28T18:00:00-05:00",
-     "temp": 37,
-     "short": "Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-28T19:00:00-05:00",
-     "temp": 37,
-     "short": "Cloudy",
-     "pop": 11
-    },
     {
      "start": "2026-12-28T20:00:00-05:00",
      "temp": 36,
@@ -535,31 +493,31 @@
     {
      "start": "2026-12-29T11:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T12:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 12
     },
     {
      "start": "2026-12-29T13:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 11
     },
     {
      "start": "2026-12-29T14:00:00-05:00",
      "temp": 37,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T15:00:00-05:00",
      "temp": 37,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 14
     },
     {
@@ -577,25 +535,25 @@
     {
      "start": "2026-12-29T18:00:00-05:00",
      "temp": 35,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 11
     },
     {
      "start": "2026-12-29T19:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 9
     },
     {
      "start": "2026-12-29T20:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 9
     },
     {
      "start": "2026-12-29T21:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 9
     },
     {
@@ -843,15 +801,45 @@
      "temp": 39,
      "short": "Mostly Sunny",
      "pop": 1
+    },
+    {
+     "start": "2026-12-31T15:00:00-05:00",
+     "temp": 39,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T16:00:00-05:00",
+     "temp": 38,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T17:00:00-05:00",
+     "temp": 36,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T18:00:00-05:00",
+     "temp": 34,
+     "short": "Mostly Cloudy",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T19:00:00-05:00",
+     "temp": 36,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-28T18:22:25+00:00",
+   "updated": "2026-12-28T23:57:24+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -916,22 +904,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-28T12:00:00+00:00/PT1H",
-     20.372
-    ],
-    [
-     "2026-12-28T13:00:00+00:00/PT2H",
-     24.076
-    ],
-    [
-     "2026-12-28T15:00:00+00:00/PT1H",
-     25.928
-    ],
-    [
-     "2026-12-28T16:00:00+00:00/PT1H",
-     29.632
-    ],
     [
      "2026-12-28T17:00:00+00:00/PT2H",
      33.336
@@ -1219,7 +1191,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -1284,36 +1256,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-28T15:00:00-05:00",
-     "temp": 37,
-     "short": "Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-28T16:00:00-05:00",
-     "temp": 37,
-     "short": "Cloudy",
-     "pop": 10
-    },
-    {
-     "start": "2026-12-28T17:00:00-05:00",
-     "temp": 36,
-     "short": "Cloudy",
-     "pop": 14
-    },
-    {
-     "start": "2026-12-28T18:00:00-05:00",
-     "temp": 36,
-     "short": "Slight Chance Light Snow",
-     "pop": 16
-    },
-    {
-     "start": "2026-12-28T19:00:00-05:00",
-     "temp": 36,
-     "short": "Slight Chance Light Snow",
-     "pop": 20
-    },
     {
      "start": "2026-12-28T20:00:00-05:00",
      "temp": 35,
@@ -1407,19 +1349,19 @@
     {
      "start": "2026-12-29T11:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 14
     },
     {
      "start": "2026-12-29T12:00:00-05:00",
      "temp": 35,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 14
     },
     {
      "start": "2026-12-29T13:00:00-05:00",
      "temp": 35,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
@@ -1715,15 +1657,45 @@
      "temp": 38,
      "short": "Mostly Sunny",
      "pop": 2
+    },
+    {
+     "start": "2026-12-31T15:00:00-05:00",
+     "temp": 38,
+     "short": "Mostly Sunny",
+     "pop": 2
+    },
+    {
+     "start": "2026-12-31T16:00:00-05:00",
+     "temp": 37,
+     "short": "Mostly Sunny",
+     "pop": 2
+    },
+    {
+     "start": "2026-12-31T17:00:00-05:00",
+     "temp": 35,
+     "short": "Mostly Sunny",
+     "pop": 2
+    },
+    {
+     "start": "2026-12-31T18:00:00-05:00",
+     "temp": 34,
+     "short": "Mostly Cloudy",
+     "pop": 2
+    },
+    {
+     "start": "2026-12-31T19:00:00-05:00",
+     "temp": 35,
+     "short": "Mostly Cloudy",
+     "pop": 14
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-28T18:22:25+00:00",
+   "updated": "2026-12-28T23:57:24+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -1788,26 +1760,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-28T12:00:00+00:00/PT1H",
-     46.3
-    ],
-    [
-     "2026-12-28T13:00:00+00:00/PT1H",
-     48.152
-    ],
-    [
-     "2026-12-28T14:00:00+00:00/PT1H",
-     44.448
-    ],
-    [
-     "2026-12-28T15:00:00+00:00/PT1H",
-     48.152
-    ],
-    [
-     "2026-12-28T16:00:00+00:00/PT1H",
-     44.448
-    ],
     [
      "2026-12-28T17:00:00+00:00/PT2H",
      38.892
@@ -2047,7 +1999,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2112,36 +2064,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-28T15:00:00-05:00",
-     "temp": 39,
-     "short": "Cloudy",
-     "pop": 6
-    },
-    {
-     "start": "2026-12-28T16:00:00-05:00",
-     "temp": 39,
-     "short": "Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-28T17:00:00-05:00",
-     "temp": 39,
-     "short": "Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-28T18:00:00-05:00",
-     "temp": 38,
-     "short": "Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-28T19:00:00-05:00",
-     "temp": 38,
-     "short": "Cloudy",
-     "pop": 10
-    },
     {
      "start": "2026-12-28T20:00:00-05:00",
      "temp": 38,
@@ -2211,79 +2133,79 @@
     {
      "start": "2026-12-29T07:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T08:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 12
     },
     {
      "start": "2026-12-29T09:00:00-05:00",
      "temp": 35,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 12
     },
     {
      "start": "2026-12-29T10:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 12
     },
     {
      "start": "2026-12-29T11:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 9
     },
     {
      "start": "2026-12-29T12:00:00-05:00",
      "temp": 36,
-     "short": "Partly Sunny",
+     "short": "Cloudy",
      "pop": 6
     },
     {
      "start": "2026-12-29T13:00:00-05:00",
      "temp": 37,
-     "short": "Partly Sunny",
+     "short": "Cloudy",
      "pop": 2
     },
     {
      "start": "2026-12-29T14:00:00-05:00",
      "temp": 37,
-     "short": "Partly Sunny",
+     "short": "Mostly Cloudy",
      "pop": 6
     },
     {
      "start": "2026-12-29T15:00:00-05:00",
      "temp": 37,
-     "short": "Partly Sunny",
+     "short": "Cloudy",
      "pop": 9
     },
     {
      "start": "2026-12-29T16:00:00-05:00",
      "temp": 37,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T17:00:00-05:00",
      "temp": 37,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 11
     },
     {
      "start": "2026-12-29T18:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 9
     },
     {
      "start": "2026-12-29T19:00:00-05:00",
      "temp": 35,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 8
     },
     {
@@ -2349,7 +2271,7 @@
     {
      "start": "2026-12-30T06:00:00-05:00",
      "temp": 31,
-     "short": "Partly Sunny",
+     "short": "Mostly Cloudy",
      "pop": 1
     },
     {
@@ -2543,15 +2465,45 @@
      "temp": 40,
      "short": "Mostly Sunny",
      "pop": 1
+    },
+    {
+     "start": "2026-12-31T15:00:00-05:00",
+     "temp": 40,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T16:00:00-05:00",
+     "temp": 39,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T17:00:00-05:00",
+     "temp": 38,
+     "short": "Partly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T18:00:00-05:00",
+     "temp": 37,
+     "short": "Mostly Cloudy",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T19:00:00-05:00",
+     "temp": 39,
+     "short": "Mostly Cloudy",
+     "pop": 8
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-28T18:22:25+00:00",
+   "updated": "2026-12-28T23:57:24+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2616,22 +2568,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-28T12:00:00+00:00/PT2H",
-     20.372
-    ],
-    [
-     "2026-12-28T14:00:00+00:00/PT1H",
-     25.928
-    ],
-    [
-     "2026-12-28T15:00:00+00:00/PT1H",
-     27.78
-    ],
-    [
-     "2026-12-28T16:00:00+00:00/PT1H",
-     33.336
-    ],
     [
      "2026-12-28T17:00:00+00:00/PT1H",
      37.04
@@ -2943,7 +2879,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3008,36 +2944,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-28T15:00:00-05:00",
-     "temp": 38,
-     "short": "Chance Light Rain",
-     "pop": 30
-    },
-    {
-     "start": "2026-12-28T16:00:00-05:00",
-     "temp": 37,
-     "short": "Chance Light Rain",
-     "pop": 48
-    },
-    {
-     "start": "2026-12-28T17:00:00-05:00",
-     "temp": 37,
-     "short": "Light Rain Likely",
-     "pop": 57
-    },
-    {
-     "start": "2026-12-28T18:00:00-05:00",
-     "temp": 36,
-     "short": "Rain And Snow Likely",
-     "pop": 61
-    },
-    {
-     "start": "2026-12-28T19:00:00-05:00",
-     "temp": 36,
-     "short": "Rain And Snow",
-     "pop": 77
-    },
     {
      "start": "2026-12-28T20:00:00-05:00",
      "temp": 36,
@@ -3439,15 +3345,45 @@
      "temp": 38,
      "short": "Mostly Sunny",
      "pop": 0
+    },
+    {
+     "start": "2026-12-31T15:00:00-05:00",
+     "temp": 38,
+     "short": "Mostly Sunny",
+     "pop": 0
+    },
+    {
+     "start": "2026-12-31T16:00:00-05:00",
+     "temp": 36,
+     "short": "Sunny",
+     "pop": 0
+    },
+    {
+     "start": "2026-12-31T17:00:00-05:00",
+     "temp": 34,
+     "short": "Mostly Sunny",
+     "pop": 0
+    },
+    {
+     "start": "2026-12-31T18:00:00-05:00",
+     "temp": 32,
+     "short": "Partly Cloudy",
+     "pop": 0
+    },
+    {
+     "start": "2026-12-31T19:00:00-05:00",
+     "temp": 33,
+     "short": "Partly Cloudy",
+     "pop": 13
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-28T18:22:25+00:00",
+   "updated": "2026-12-28T23:57:24+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3512,22 +3448,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-28T12:00:00+00:00/PT1H",
-     25.928
-    ],
-    [
-     "2026-12-28T13:00:00+00:00/PT1H",
-     29.632
-    ],
-    [
-     "2026-12-28T14:00:00+00:00/PT2H",
-     27.78
-    ],
-    [
-     "2026-12-28T16:00:00+00:00/PT1H",
-     31.484
-    ],
     [
      "2026-12-28T17:00:00+00:00/PT2H",
      35.188
@@ -3787,7 +3707,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-28T12:00:00+00:00/PT6H",
+     "2026-12-28T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3852,36 +3772,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-28T15:00:00-05:00",
-     "temp": 38,
-     "short": "Cloudy",
-     "pop": 6
-    },
-    {
-     "start": "2026-12-28T16:00:00-05:00",
-     "temp": 38,
-     "short": "Cloudy",
-     "pop": 7
-    },
-    {
-     "start": "2026-12-28T17:00:00-05:00",
-     "temp": 37,
-     "short": "Cloudy",
-     "pop": 8
-    },
-    {
-     "start": "2026-12-28T18:00:00-05:00",
-     "temp": 37,
-     "short": "Cloudy",
-     "pop": 10
-    },
-    {
-     "start": "2026-12-28T19:00:00-05:00",
-     "temp": 36,
-     "short": "Cloudy",
-     "pop": 12
-    },
     {
      "start": "2026-12-28T20:00:00-05:00",
      "temp": 36,
@@ -3975,31 +3865,31 @@
     {
      "start": "2026-12-29T11:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 12
     },
     {
      "start": "2026-12-29T12:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 11
     },
     {
      "start": "2026-12-29T13:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 10
     },
     {
      "start": "2026-12-29T14:00:00-05:00",
      "temp": 37,
-     "short": "Partly Sunny",
+     "short": "Cloudy",
      "pop": 12
     },
     {
      "start": "2026-12-29T15:00:00-05:00",
      "temp": 36,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 14
     },
     {
@@ -4017,25 +3907,25 @@
     {
      "start": "2026-12-29T18:00:00-05:00",
      "temp": 35,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T19:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T20:00:00-05:00",
      "temp": 34,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
      "start": "2026-12-29T21:00:00-05:00",
      "temp": 33,
-     "short": "Mostly Cloudy",
+     "short": "Cloudy",
      "pop": 13
     },
     {
@@ -4283,6 +4173,36 @@
      "temp": 39,
      "short": "Mostly Sunny",
      "pop": 1
+    },
+    {
+     "start": "2026-12-31T15:00:00-05:00",
+     "temp": 39,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T16:00:00-05:00",
+     "temp": 38,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T17:00:00-05:00",
+     "temp": 37,
+     "short": "Mostly Sunny",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T18:00:00-05:00",
+     "temp": 35,
+     "short": "Mostly Cloudy",
+     "pop": 1
+    },
+    {
+     "start": "2026-12-31T19:00:00-05:00",
+     "temp": 37,
+     "short": "Slight Chance Snow Showers",
+     "pop": 15
     }
    ]
   }
@@ -4290,24 +4210,24 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Mon, 28 Dec 2026 20:42:36 GMT",
+   "last_modified": "Tue, 29 Dec 2026 01:30:11 GMT",
    "bytes": 38344
   },
   "wpc-day1-4in.gif": {
    "url": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
-   "last_modified": "Mon, 28 Dec 2026 07:57:08 GMT",
-   "bytes": 17549
+   "last_modified": "Mon, 28 Dec 2026 20:55:08 GMT",
+   "bytes": 18045
   },
   "wpc-day2-4in.gif": {
    "url": "https://www.wpc.ncep.noaa.gov/wwd/day2_psnow_gt_04.gif",
-   "last_modified": "Mon, 28 Dec 2026 08:07:08 GMT",
-   "bytes": 18233
+   "last_modified": "Mon, 28 Dec 2026 21:03:07 GMT",
+   "bytes": 18425
   }
  },
  "errors": [],
  "afd": {
-  "issued": "2026-12-28T17:38:00+00:00",
-  "text": "\n000\nFXUS61 KBUF 281738\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n1238 PM EST Mon Dec 28 2026\n\n.WHAT HAS CHANGED...\nMade minor adjustments to temps, QPF, and snowfall amounts, mainly \nacross the areas east of Rochester.\n\n&&\n\n.KEY MESSAGES...\n1) Accumulating snow likely from the Genesee Valley east across \nCentral NY today through Tuesday night, especially across the higher \nterrain.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Accumulating snow likely from the Genesee Valley \neast across Central NY today through Tuesday night, especially \nacross the higher terrain.\n\nAn occluding surface low over the Delmarva Peninsula will move north-\nnortheast to the New Jersey coast this evening and then into the \nGulf of Maine by Tuesday. As this low moves up the coast, the \nprecipitation shield on the NW flank within the TROWEL will rotate \nwestward into the Finger Lake and Tug Hill region this afternoon. \nCurrently with the onset of precipitation, temperatures are hovering \nbetween the upper 30s across the lower terrain and mid to low 30s \nacross the higher elevations of the Tug Hill and Bristol Hills, and \ntherefor supporting all rain across the lower elevations, a mix of \nrain and snow across the higher elevations and wet snow flakes \nacross the highest terrain (especially for elevations above 1500 \nfeet). Additionally today, winds are strengthening out of the north-\nnortheast this afternoon, with the strongest gusts (30 to 40 mph) \nalong the southern shore of Lake America from Rochester eastward. \nElsewhere, winds will not be as elevated though gusts of 20 to 30 \nmph are still possible.\n\nPrecipitation will persist through tonight. As temperatures fall \nafter sundown, rain will transition to either a mix of rain and snow \nor to all snow overnight. The greatest accumulations will be across \nthe Tug Hill Plateau and western foothills of the Adirondacks. Storm \ntotals of 5 to 10 inches are possible, with the surrounding lower \nelevations will seeing between 3 to 6 inches and possibly even lower \ncloser to the lake and the Saint Lawrence. Meanwhile, the Bristol \nHills in the western Finger Lakes may see 4 to 9 inches across the \nhighest ridges, but the surrounding lower elevations likely seeing \nless. Again, snowfall amounts will be tied to thermal profiles, and \nalso likely terrain dependent. Elsewhere, expect a slushy 2-4 inches \npossible for the lower elevations of Central NY based on ensembles \nand modern QPF to snow techniques that take into account surface \nmelting far better than model based snowfall maps.\n\nSnow will continue Tuesday into Tuesday evening for parts of the \narea, especially from the Genesee Valley eastward. This will be \nsupported by deep wrap around moisture, upslope flow, and some \nmodest lake enhancement from Rochester and the western Finger Lakes \ninto Central NY. Farther west, the airmass will remain too warm for \nany lake enhancement off Lake Erie. Temperatures will likely \ncontinue to hold down snow accumulations to some extent for lower \nelevations during the daylight hours Tuesday before temperatures \nfinally drop more decidedly below freezing Tuesday night even at \nlower elevations. \n\nWednesday and Thursday, the coastal low will continue to track NNE \noff into the Canadian maritimes. With its departure, high pressure \nwill build into the eastern Great Lakes with drier weather returning \nto the region.\n\n&&\n\n.AVIATION /18Z MONDAY THROUGH SATURDAY/...\nA coastal low taking shape along the Carolina coast this afternoon \nwill move north along the eastern seaboard tonight through Tuesday \nand strengthen with time. Our region will be on the western edge of \nimpacts from this system, with greater impacts to aviation from the \nGenesee Valley eastward tonight through Tuesday.\n\nA shield of rain and higher elevation wet snow over Central NY and \nthe Finger Lakes this afternoon will gradually move northwestward, \nreaching its westernmost point overnight. Higher elevations will \nchange to all snow first by later this afternoon, with the change to \nwet snow then gradually progressing to lower elevations overnight. \nAreas of snow will be associated with IFR/LIFR VSBY tonight, while \nrain areas stay VFR/MVFR. A period of wet snow will likely impact \nKROC and KART overnight, while KBUF, KIAG, and KJHW stay mainly dry \njust west of the western edge of the precip. CIGS will be a mix of \nMVFR/IFR across most of the area, although the far western end of \nthe state near KBUF and KIAG could be VFR at times.\n\nTuesday, the widespread steady wet snow will become lighter and more \nintermittent from the Genesee Valley eastward, while Western NY \nstays mainly dry. Some pockets of MVFR/IFR VSBY will still occur in \nareas of light snow, with VFR during dry periods. Widespread MVFR \nCIGS with higher elevation IFR will continue from the Genesee Valley \neastward, while VFR dominates at the far western end of the state.\n\nOutlook...\n\nTuesday night...MVFR/IFR in light snow, mainly across Central NY.\n\nWednesday...Areas of MVFR CIGS across Central NY early, otherwise \nVFR.\n\nThursday...VFR.\n\nFriday...VFR/MVFR with a chance of light rain/snow showers.\n\nSaturday...Mainly dry with MVFR/VFR CIGS.\n\n&&\n\n.MARINE...\nAn occluding surface low over the Delmarva Peninsula this afternoon \nwill head north-northeast along the Eastern Seaboard this afternoon, \narriving in the Gulf of Maine by Tuesday. Northeast wind are \nstrengthening and becoming northerly this afternoon. The strongest \nwinds will be found near the eastern nearshore zones closer to the \ncoastal low, this is where Gale Warnings have been hoisted for \ntonight. Elsewhere, Small Craft Advisory conditions are likely on \nthe Lakes tonight into Tuesday. Winds become north-northwesterly \nTuesday which may provide a brief lull in winds but Small Craft \nAdvisory conditions may persist on Lake America through Wednesday. \nWeak ridging building in late Wednesday will likely bring lighter \nwinds and wave action by Thursday into the weekend.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...Winter Weather Advisory from 4 PM this afternoon to 10 AM EST \n     Wednesday for NYZ007-008.\n     Winter Weather Advisory from 4 PM this afternoon to 7 AM EST \n     Wednesday for NYZ013-014.\nMARINE...Small Craft Advisory until 1 AM EST Tuesday for LEZ040-041.\n         Small Craft Advisory until 10 AM EST Tuesday for \n         LOZ042.\n         Small Craft Advisory until 4 PM EST Tuesday for LOZ043.\n         Gale Warning from 7 PM this evening to 4 AM EST Tuesday \n         for LOZ044-045-064-065.\n\n&&\n\n$$\n\nDISCUSSION...AR/EAL\nAVIATION...Hitchcock\nMARINE...AR/EAL\n"
+  "issued": "2026-12-28T23:58:00+00:00",
+  "text": "\n000\nFXUS61 KBUF 282358\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n658 PM EST Mon Dec 28 2026\n\n.WHAT HAS CHANGED...\nNo changes with the evening update.\n\n&&\n\n.KEY MESSAGES...\n1) Accumulating snow likely from the Genesee Valley east across \nCentral NY today through Tuesday night, especially across the higher \nterrain.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Accumulating snow likely from the Genesee Valley \neast across Central NY today through Tuesday night, especially \nacross the higher terrain.\n\nAn occluding surface low over the Delmarva Peninsula will move north-\nnortheast to the New Jersey coast this evening and then into the \nGulf of Maine by Tuesday. As this low moves up the coast, the \nprecipitation shield on the NW flank within the TROWEL will rotate \nwestward into the Finger Lake and Tug Hill region this afternoon. \nCurrently with the onset of precipitation, temperatures are hovering \nbetween the upper 30s across the lower terrain and mid to low 30s \nacross the higher elevations of the Tug Hill and Bristol Hills, and \ntherefor supporting all rain across the lower elevations, a mix of \nrain and snow across the higher elevations and wet snow flakes \nacross the highest terrain (especially for elevations above 1500 \nfeet). Additionally today, winds are strengthening out of the north-\nnortheast this afternoon, with the strongest gusts (30 to 40 mph) \nalong the southern shore of Lake America from Rochester eastward. \nElsewhere, winds will not be as elevated though gusts of 20 to 30 \nmph are still possible.\n\nPrecipitation will persist through tonight. As temperatures fall \nafter sundown, rain will transition to either a mix of rain and snow \nor to all snow overnight. The greatest accumulations will be across \nthe Tug Hill Plateau and western foothills of the Adirondacks. Storm \ntotals of 5 to 10 inches are possible, with the surrounding lower \nelevations will seeing between 3 to 6 inches and possibly even lower \ncloser to the lake and the Saint Lawrence. Meanwhile, the Bristol \nHills in the western Finger Lakes may see 4 to 9 inches across the \nhighest ridges, but the surrounding lower elevations likely seeing \nless. Again, snowfall amounts will be tied to thermal profiles, and \nalso likely terrain dependent. Elsewhere, expect a slushy 2-4 inches \npossible for the lower elevations of Central NY based on ensembles \nand modern QPF to snow techniques that take into account surface \nmelting far better than model based snowfall maps.\n\nSnow will continue Tuesday into Tuesday evening for parts of the \narea, especially from the Genesee Valley eastward. This will be \nsupported by deep wrap around moisture, upslope flow, and some \nmodest lake enhancement from Rochester and the western Finger Lakes \ninto Central NY. Farther west, the airmass will remain too warm for \nany lake enhancement off Lake Erie. Temperatures will likely \ncontinue to hold down snow accumulations to some extent for lower \nelevations during the daylight hours Tuesday before temperatures \nfinally drop more decidedly below freezing Tuesday night even at \nlower elevations. \n\nWednesday and Thursday, the coastal low will continue to track NNE \noff into the Canadian maritimes. With its departure, high pressure \nwill build into the eastern Great Lakes with drier weather returning \nto the region.\n\n&&\n\n.AVIATION /00Z TUESDAY THROUGH SATURDAY/...\nFor the 00Z TAFS a large coastal storm, centered just south of Long \nIsland this evening, will continue to impact our eastern zones, \nwhile farther to the west and on the periphery of the storm, little \nto no impacts are expected. \n\nRain continues to change to snow this evening, with snow becoming \nthe predominate p-type by late tonight and through tomorrow morning. \nWhile ceilings will lower to IFR for KART and KROC through the \nnight, visibilities will likely lag, falling to IFR late tonight. \nWidespread IFR or lower flight conditions are expected late tonight \nand into tomorrow morning within widespread steady wet snow. \n\nWinds will remain gusty tonight across eastern zones, with gusts in \nthe 20 knot range, while the far western portions of the state will \nhave little to no gustiness to the wind.  \n\nLater tomorrow morning, falling snow will become lighter, and also \nbegin to mix with rain, especially for lower elevations. Much of far \nwestern New York will remain dry tonight, with MVFR/VFR flight \nconditions, but have included a PROB30 for KBUF and KIAG late \ntonight. Widespread MVFR ceiling heights and higher terrain IFR will \ncontinue through the afternoon hours tomorrow for eastern zones. \n\nOutlook...\n\nTuesday night...MVFR/IFR in light snow, mainly across Central NY.\n\nWednesday...Areas of MVFR CIGS across Central NY early, otherwise \nVFR.\n\nThursday...VFR.\n\nFriday...VFR/MVFR with a chance of light rain/snow showers.\n\nSaturday...Mainly dry with MVFR/VFR CIGS.\n\n&&\n\n.MARINE...\nAn occluding surface low over the Delmarva Peninsula this afternoon \nwill head north-northeast along the Eastern Seaboard this afternoon, \narriving in the Gulf of Maine by Tuesday. Northeast wind are \nstrengthening and becoming northerly this afternoon. The strongest \nwinds will be found near the eastern nearshore zones closer to the \ncoastal low, this is where Gale Warnings have been hoisted for \ntonight. Elsewhere, Small Craft Advisory conditions are likely on \nthe Lakes tonight into Tuesday. Winds become north-northwesterly \nTuesday which may provide a brief lull in winds but Small Craft \nAdvisory conditions may persist on Lake America through Wednesday. \nWeak ridging building in late Wednesday will likely bring lighter \nwinds and wave action by Thursday into the weekend.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...Winter Weather Advisory until 10 AM EST Wednesday for NYZ007-\n     008.\n     Winter Weather Advisory until 7 AM EST Wednesday for NYZ013-\n     014.\nMARINE...Small Craft Advisory until 1 AM EST Tuesday for LEZ040-041.\n         Small Craft Advisory until 10 AM EST Tuesday for \n         LOZ042.\n         Small Craft Advisory until 4 PM EST Tuesday for LOZ043.\n         Gale Warning until 4 AM EST Tuesday for LOZ044-045-064-065.\n\n&&\n\n$$\n\nDISCUSSION...AR/EAL\nAVIATION...Thomas\nMARINE...AR/EAL\n"
  },
  "reports": [
   {
@@ -4372,6 +4292,11 @@
   },
   {
    "type": "CLI",
+   "issued": "2026-12-28T21:24:00+00:00",
+   "text": "\n000\nCDUS41 KBUF 282124\nCLIBUF\n\nCLIMATE REPORT \nNATIONAL WEATHER SERVICE BUFFALO NY\n424 PM EST MON DEC 28 2026\n\n...................................\n\n...THE BUFFALO NY CLIMATE SUMMARY FOR DECEMBER 28 2026...\nVALID TODAY AS OF 0400 PM LOCAL TIME.\n\nCLIMATE NORMAL PERIOD: 1991 TO 2020\nCLIMATE RECORD PERIOD: 1871 TO 2026\n\n\nWEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST      \n                VALUE   (LST)  VALUE       VALUE  FROM      YEAR     \n                                                  NORMAL           \n...................................................................\nTEMPERATURE (F)                                                          \n TODAY                                                               \n  MAXIMUM         39   1:12 PM  67    1982  34      5       55        \n  MINIMUM         35   5:33 AM  -3    1960  23     12       24        \n  AVERAGE         37                        28      9       40     \n\nPRECIPITATION (IN)                                                    \n  TODAY            0.00          1.81 1922   0.12  -0.12     1.05     \n  MONTH TO DATE    2.94                      3.38  -0.44     3.36     \n  SINCE DEC 1      2.94                      3.38  -0.44     3.36     \n  SINCE JAN 1     42.18                     40.31   1.87    31.24     \n\nSNOWFALL (IN)                                                              \n  TODAY            0.0          26.2  2001   0.9   -0.9      0.0      \n  MONTH TO DATE    7.5                      22.4  -14.9     17.1      \n  SINCE DEC 1      7.5                      22.4  -14.9     17.1      \n  SINCE JUL 1      7.5                      31.1  -23.6     26.6      \n  SNOW DEPTH       1                                                 \n\nDEGREE DAYS                                                           \n HEATING                                                              \n  TODAY           28                        37     -9       25        \n  MONTH TO DATE  671                       931   -260     1046        \n  SINCE DEC 1    671                       931   -260     1046        \n  SINCE JUL 1   1627                      2202   -575     2228        \n\n COOLING                                                              \n  TODAY            0                         0      0        0        \n  MONTH TO DATE    0                         0      0        0        \n  SINCE DEC 1      0                         0      0        0        \n  SINCE JAN 1    661                       607     54      716        \n...................................................................\n\n\nWIND (MPH)                                                            \n  HIGHEST WIND SPEED    20   HIGHEST WIND DIRECTION     N (20)        \n  HIGHEST GUST SPEED    26   HIGHEST GUST DIRECTION     N (20)        \n  AVERAGE WIND SPEED    11.2                                        \n\n\nSKY COVER                                                             \n  AVERAGE SKY COVER 0.9                                                 \n\n\nWEATHER CONDITIONS                                                    \nTHE FOLLOWING WEATHER WAS RECORDED TODAY.                             \n  FOG                                                                 \n  HAZE                                                                \n\n\nRELATIVE HUMIDITY (PERCENT)\n HIGHEST    92           5:00 AM                                      \n LOWEST     67           4:00 PM                                      \n AVERAGE    80                                                        \n\n..........................................................\n\n\nTHE BUFFALO NY CLIMATE NORMALS FOR TOMORROW\n                         NORMAL    RECORD    YEAR                     \n MAXIMUM TEMPERATURE (F)   34        61      1984                      \n                                             1990                     \n                                             2024                     \n MINIMUM TEMPERATURE (F)   22        -7      1933                      \n\n\nSUNRISE AND SUNSET                                                    \nDECEMBER 28 2026......SUNRISE   7:45 AM EST   SUNSET   4:48 PM EST     \nDECEMBER 29 2026......SUNRISE   7:46 AM EST   SUNSET   4:49 PM EST     \n\n\n-  INDICATES NEGATIVE NUMBERS.\nR  INDICATES RECORD WAS SET OR TIED.\nMM INDICATES DATA IS MISSING.\nT  INDICATES TRACE AMOUNT.\n\n\n\n\n$$\n"
+  },
+  {
+   "type": "CLI",
    "issued": "2026-12-28T06:31:00+00:00",
    "text": "\n000\nCDUS41 KBUF 280631\nCLIBUF\n\nCLIMATE REPORT \nNATIONAL WEATHER SERVICE BUFFALO NY\n131 AM EST MON DEC 28 2026\n\n...................................\n\n...THE BUFFALO NY CLIMATE SUMMARY FOR DECEMBER 27 2026...\n\nCLIMATE NORMAL PERIOD: 1991 TO 2020\nCLIMATE RECORD PERIOD: 1871 TO 2026\n\n\nWEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST      \n                VALUE   (LST)  VALUE       VALUE  FROM      YEAR     \n                                                  NORMAL           \n...................................................................\nTEMPERATURE (F)                                                          \n YESTERDAY                                                           \n  MAXIMUM         44   2:46 PM  63    2008  35      9       27        \n  MINIMUM         33   1:07 AM  -9    1993  23     10       22        \n  AVERAGE         39                        29     10       25     \n\nPRECIPITATION (IN)                                                    \n  YESTERDAY        T             1.21 2008   0.12  -0.12     0.01     \n  MONTH TO DATE    2.94                      3.26  -0.32     2.31     \n  SINCE DEC 1      2.94                      3.26  -0.32     2.31     \n  SINCE JAN 1     42.18                     40.19   1.99    30.19     \n\nSNOWFALL (IN)                                                              \n  YESTERDAY        0.0          21.9  2001   1.0   -1.0       T       \n  MONTH TO DATE    7.5                      21.5  -14.0     17.1      \n  SINCE DEC 1      7.5                      21.5  -14.0     17.1      \n  SINCE JUL 1      7.5                      30.2  -22.7     26.6      \n  SNOW DEPTH       1                                                 \n\nDEGREE DAYS                                                           \n HEATING                                                              \n  YESTERDAY       26                        36    -10       40        \n  MONTH TO DATE  643                       894   -251     1021        \n  SINCE DEC 1    643                       894   -251     1021        \n  SINCE JUL 1   1599                      2165   -566     2203        \n\n COOLING                                                              \n  YESTERDAY        0                         0      0        0        \n  MONTH TO DATE    0                         0      0        0        \n  SINCE DEC 1      0                         0      0        0        \n  SINCE JAN 1    661                       607     54      716        \n...................................................................\n\n\nWIND (MPH)                                                            \n  HIGHEST WIND SPEED    10   HIGHEST WIND DIRECTION    NE (40)        \n  HIGHEST GUST SPEED    16   HIGHEST GUST DIRECTION    NE (30)        \n  AVERAGE WIND SPEED     6.1                                        \n\n\nSKY COVER                                                             \n  AVERAGE SKY COVER 0.8                                                 \n\n\nWEATHER CONDITIONS                                                    \nTHE FOLLOWING WEATHER WAS RECORDED YESTERDAY.                         \n  LIGHT RAIN                                                          \n  HAZE                                                                \n\n\nRELATIVE HUMIDITY (PERCENT)\n HIGHEST    85          10:00 PM                                      \n LOWEST     53           1:00 PM                                      \n AVERAGE    69                                                        \n\n..........................................................\n\n\nTHE BUFFALO NY CLIMATE NORMALS FOR TODAY\n                         NORMAL    RECORD    YEAR                     \n MAXIMUM TEMPERATURE (F)   34        67      1982                      \n MINIMUM TEMPERATURE (F)   23        -3      1960                      \n\n\nSUNRISE AND SUNSET                                                    \nDECEMBER 28 2026......SUNRISE   7:45 AM EST   SUNSET   4:48 PM EST     \nDECEMBER 29 2026......SUNRISE   7:46 AM EST   SUNSET   4:49 PM EST     \n\n\n-  INDICATES NEGATIVE NUMBERS.\nR  INDICATES RECORD WAS SET OR TIED.\nMM INDICATES DATA IS MISSING.\nT  INDICATES TRACE AMOUNT.\n\n\n\n\n$$\n"
   },
@@ -4384,11 +4309,6 @@
    "type": "CLI",
    "issued": "2026-12-27T06:18:00+00:00",
    "text": "\n000\nCDUS41 KBUF 270618\nCLIBUF\n\nCLIMATE REPORT \nNATIONAL WEATHER SERVICE BUFFALO NY\n118 AM EST SUN DEC 27 2026\n\n...................................\n\n...THE BUFFALO NY CLIMATE SUMMARY FOR DECEMBER 26 2026...\n\nCLIMATE NORMAL PERIOD: 1991 TO 2020\nCLIMATE RECORD PERIOD: 1871 TO 2026\n\n\nWEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST      \n                VALUE   (LST)  VALUE       VALUE  FROM      YEAR     \n                                                  NORMAL           \n...................................................................\nTEMPERATURE (F)                                                          \n YESTERDAY                                                           \n  MAXIMUM         41   6:20 PM  58    2016  35      6       32        \n  MINIMUM         31   8:01 AM  -3    1983  23      8       20        \n                                      1993                           \n  AVERAGE         36                        29      7       26     \n\nPRECIPITATION (IN)                                                    \n  YESTERDAY        0.00          1.48 2020   0.12  -0.12     0.38     \n  MONTH TO DATE    2.94                      3.14  -0.20     2.30     \n  SINCE DEC 1      2.94                      3.14  -0.20     2.30     \n  SINCE JAN 1     42.18                     40.07   2.11    30.18     \n\nSNOWFALL (IN)                                                              \n  YESTERDAY        0.0          18.4  2020   0.9   -0.9       T       \n  MONTH TO DATE    7.5                      20.5  -13.0     17.1      \n  SINCE DEC 1      7.5                      20.5  -13.0     17.1      \n  SINCE JUL 1      7.5                      29.2  -21.7     26.6      \n  SNOW DEPTH       4                                                 \n\nDEGREE DAYS                                                           \n HEATING                                                              \n  YESTERDAY       29                        36     -7       39        \n  MONTH TO DATE  617                       858   -241      981        \n  SINCE DEC 1    617                       858   -241      981        \n  SINCE JUL 1   1573                      2129   -556     2163        \n\n COOLING                                                              \n  YESTERDAY        0                         0      0        0        \n  MONTH TO DATE    0                         0      0        0        \n  SINCE DEC 1      0                         0      0        0        \n  SINCE JAN 1    661                       607     54      716        \n...................................................................\n\n\nWIND (MPH)                                                            \n  HIGHEST WIND SPEED    33   HIGHEST WIND DIRECTION    SW (240)       \n  HIGHEST GUST SPEED    50   HIGHEST GUST DIRECTION     W (250)       \n  AVERAGE WIND SPEED    17.4                                        \n\n\nSKY COVER                                                             \n  AVERAGE SKY COVER 0.6                                                 \n\n\nWEATHER CONDITIONS                                                    \nTHE FOLLOWING WEATHER WAS RECORDED YESTERDAY.                         \n  NO SIGNIFICANT WEATHER WAS OBSERVED.                                  \n\n\nRELATIVE HUMIDITY (PERCENT)\n HIGHEST    64           2:00 AM                                      \n LOWEST     50          11:00 AM                                      \n AVERAGE    57                                                        \n\n..........................................................\n\n\nTHE BUFFALO NY CLIMATE NORMALS FOR TODAY\n                         NORMAL    RECORD    YEAR                     \n MAXIMUM TEMPERATURE (F)   35        63      2008                      \n MINIMUM TEMPERATURE (F)   23        -9      1993                      \n\n\nSUNRISE AND SUNSET                                                    \nDECEMBER 27 2026......SUNRISE   7:45 AM EST   SUNSET   4:47 PM EST     \nDECEMBER 28 2026......SUNRISE   7:45 AM EST   SUNSET   4:48 PM EST     \n\n\n-  INDICATES NEGATIVE NUMBERS.\nR  INDICATES RECORD WAS SET OR TIED.\nMM INDICATES DATA IS MISSING.\nT  INDICATES TRACE AMOUNT.\n\n\n\n\n$$\n"
-  },
-  {
-   "type": "CLI",
-   "issued": "2026-12-26T21:29:00+00:00",
-   "text": "\n000\nCDUS41 KBUF 262129\nCLIBUF\n\nCLIMATE REPORT \nNATIONAL WEATHER SERVICE BUFFALO NY\n429 PM EST SAT DEC 26 2026\n\n...................................\n\n...THE BUFFALO NY CLIMATE SUMMARY FOR DECEMBER 26 2026...\nVALID TODAY AS OF 0400 PM LOCAL TIME.\n\nCLIMATE NORMAL PERIOD: 1991 TO 2020\nCLIMATE RECORD PERIOD: 1871 TO 2026\n\n\nWEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST      \n                VALUE   (LST)  VALUE       VALUE  FROM      YEAR     \n                                                  NORMAL           \n...................................................................\nTEMPERATURE (F)                                                          \n TODAY                                                               \n  MAXIMUM         41   3:59 PM  58    2016  35      6       32        \n  MINIMUM         31   8:01 AM  -3    1983  23      8       20        \n                                      1993                           \n  AVERAGE         36                        29      7       26     \n\nPRECIPITATION (IN)                                                    \n  TODAY            0.00          1.48 2020   0.12  -0.12     0.38     \n  MONTH TO DATE    2.94                      3.14  -0.20     2.30     \n  SINCE DEC 1      2.94                      3.14  -0.20     2.30     \n  SINCE JAN 1     42.18                     40.07   2.11    30.18     \n\nSNOWFALL (IN)                                                              \n  TODAY            0.0          18.4  2020   0.9   -0.9       T       \n  MONTH TO DATE    7.5                      20.5  -13.0     17.1      \n  SINCE DEC 1      7.5                      20.5  -13.0     17.1      \n  SINCE JUL 1      7.5                      29.2  -21.7     26.6      \n  SNOW DEPTH       4                                                 \n\nDEGREE DAYS                                                           \n HEATING                                                              \n  TODAY           29                        36     -7       39        \n  MONTH TO DATE  617                       858   -241      981        \n  SINCE DEC 1    617                       858   -241      981        \n  SINCE JUL 1   1573                      2129   -556     2163        \n\n COOLING                                                              \n  TODAY            0                         0      0        0        \n  MONTH TO DATE    0                         0      0        0        \n  SINCE DEC 1      0                         0      0        0        \n  SINCE JAN 1    661                       607     54      716        \n...................................................................\n\n\nWIND (MPH)                                                            \n  HIGHEST WIND SPEED    33   HIGHEST WIND DIRECTION    SW (240)       \n  HIGHEST GUST SPEED    50   HIGHEST GUST DIRECTION     W (250)       \n  AVERAGE WIND SPEED    20.0                                        \n\n\nSKY COVER                                                             \n  AVERAGE SKY COVER 0.6                                                 \n\n\nWEATHER CONDITIONS                                                    \nTHE FOLLOWING WEATHER WAS RECORDED TODAY.                             \n  NO SIGNIFICANT WEATHER WAS OBSERVED.                                  \n\n\nRELATIVE HUMIDITY (PERCENT)\n HIGHEST    64           2:00 AM                                      \n LOWEST     50          11:00 AM                                      \n AVERAGE    57                                                        \n\n..........................................................\n\n\nTHE BUFFALO NY CLIMATE NORMALS FOR TOMORROW\n                         NORMAL    RECORD    YEAR                     \n MAXIMUM TEMPERATURE (F)   35        63      2008                      \n MINIMUM TEMPERATURE (F)   23        -9      1993                      \n\n\nSUNRISE AND SUNSET                                                    \nDECEMBER 26 2026......SUNRISE   7:45 AM EST   SUNSET   4:46 PM EST     \nDECEMBER 27 2026......SUNRISE   7:45 AM EST   SUNSET   4:47 PM EST     \n\n\n-  INDICATES NEGATIVE NUMBERS.\nR  INDICATES RECORD WAS SET OR TIED.\nMM INDICATES DATA IS MISSING.\nT  INDICATES TRACE AMOUNT.\n\n\n\n\n$$\n"
   }
  ]
 }
