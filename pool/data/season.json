@@ -30888,7 +30888,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -30943,15 +30943,15 @@
           "id": "1a2c2bbc074c7728",
           "at": "2026-12-29T16:56:54Z",
           "amt": "5.00",
-          "who": "Andrew Clarke",
+          "who": "Andy S",
           "status": "ok",
           "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
-      "pot": 85.0,
-      "paidN": 1,
+      "pot": 90.0,
+      "paidN": 2,
       "opensAt": "2026-12-29T09:00:25Z",
       "housePicks": {
         "trash": "Fourteen and two, and I still have the $80. New year, same me. Bring your resolutions; I'll bring the spread.",
@@ -31027,7 +31027,7 @@
       }
     }
   },
-  "updated": "2026-12-29T23:11:48.060647+00:00",
+  "updated": "2026-12-29T23:12:01.939350+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -31040,7 +31040,8 @@
     "fadf5625bf4f1f2b": "Walczyk",
     "983486e246202252": "Peggy",
     "61fefd0253d1f355": "Nate V",
-    "55cb62a4b94eaf5d": "Devin"
+    "55cb62a4b94eaf5d": "Devin",
+    "7acf15ccf0f369c6": "Andy S"
   },
   "venmoUrl": "https://venmo.com/Garret-Bentham?txn=pay&amount=5&note=Sunday%20Tax",
   "autoPaid": [
