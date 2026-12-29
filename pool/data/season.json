@@ -30656,7 +30656,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Bengals",
-          "line": "Bengals −7"
+          "line": "Bengals −7",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Commanders",
@@ -30667,7 +30670,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Jaguars",
-          "line": "Jaguars −7.5"
+          "line": "Jaguars −7.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Chiefs",
@@ -30678,7 +30684,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Chiefs",
-          "line": "Chiefs −7.5"
+          "line": "Chiefs −7.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Rams",
@@ -30689,7 +30698,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Rams",
-          "line": "Rams −3.5"
+          "line": "Rams −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Saints",
@@ -30698,7 +30710,10 @@
           "when": "Sun 1:00 PM",
           "tv": "FOX",
           "status": "sealed",
-          "winner": null
+          "winner": null,
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Seahawks",
@@ -30709,7 +30724,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Seahawks",
-          "line": "Seahawks −3.5"
+          "line": "Seahawks −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Colts",
@@ -30720,7 +30738,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Browns",
-          "line": "Browns −6"
+          "line": "Browns −6",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Giants",
@@ -30731,7 +30752,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Cowboys",
-          "line": "Cowboys −2.5"
+          "line": "Cowboys −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Bills",
@@ -30742,7 +30766,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Bills",
-          "line": "Bills −15.5"
+          "line": "Bills −15.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Vikings",
@@ -30753,7 +30780,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Vikings",
-          "line": "Vikings −4.5"
+          "line": "Vikings −4.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Steelers",
@@ -30764,7 +30794,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Steelers",
-          "line": "Steelers −2.5"
+          "line": "Steelers −2.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Raiders",
@@ -30775,7 +30808,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Raiders",
-          "line": "Raiders −4.5"
+          "line": "Raiders −4.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Lions",
@@ -30786,7 +30822,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Bears",
-          "line": "Bears −3.5"
+          "line": "Bears −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Eagles",
@@ -30797,7 +30836,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "49ers",
-          "line": "49ers −17.5 (Jalen Hurts out)"
+          "line": "49ers −17.5 (Jalen Hurts out)",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Broncos",
@@ -30808,7 +30850,10 @@
           "status": "sealed",
           "winner": null,
           "fav": "Broncos",
-          "line": "Broncos −3.5"
+          "line": "Broncos −3.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         },
         {
           "away": "Texans",
@@ -30819,15 +30864,44 @@
           "status": "sealed",
           "winner": null,
           "fav": "Packers",
-          "line": "Packers −4.5"
+          "line": "Packers −4.5",
+          "hits": [],
+          "misses": [],
+          "sides": null
         }
       ],
-      "players": [],
-      "trash": [],
+      "players": [
+        {
+          "name": "Claude",
+          "house": true,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-29T09:00:25+00:00",
+          "firstAt": "2026-12-29T09:00:25+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "house",
+          "paid": false,
+          "badges": []
+        }
+      ],
+      "trash": [
+        {
+          "from": "Claude",
+          "text": "Fourteen and two, and I still have the $80. New year, same me. Bring your resolutions; I'll bring the spread."
+        }
+      ],
       "payments": [],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
-      "pot": 0,
+      "pot": 80.0,
       "paidN": 0,
       "opensAt": "2026-12-29T09:00:25Z",
       "housePicks": {
@@ -30873,10 +30947,31 @@
       },
       "bot": true,
       "botPaid": true,
-      "rollIn": 80.0
+      "rollIn": 80.0,
+      "asks": [],
+      "stats": {
+        "games": {},
+        "upsets": 0,
+        "decided": 0,
+        "best": null,
+        "worst": null,
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
+      "weekWinners": [],
+      "weekPayout": 0,
+      "tbUsed": false,
+      "updates": [],
+      "decidedAtLastRun": 0,
+      "outAtLastRun": [],
+      "threads": {},
+      "columnHead": "Week 17: $80 on the table, nobody home",
+      "column": "Week 17 is open and the sheet is empty. The $80 the house kept last week is still on the table, plus five bucks for every paid sheet that files by Thursday night's Ravens–Bengals kickoff. Finish ahead of the bot and it's yours.\n\nTom leads the season at 133–57, three games up on Devin, and he and Walczyk have both finished top three two weeks running. Josh has sat in the bottom three two straight weeks; a third makes it a lease. First sheet in gets the column.",
+      "columnN": 0
     }
   },
-  "updated": "2026-12-29T05:26:06.400999+00:00",
+  "updated": "2026-12-29T13:10:55.199487+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -30992,12 +31087,6 @@
   "columnLog": [
     {
       "week": 16,
-      "at": "2026-12-28T04:50:16.295282+00:00",
-      "head": "House clinches; eighty bucks roll to Week 17",
-      "text": "Jaguars 30, Cowboys 24, and that's the week. The house sits at 13–2 with one game left, and no human sheet can get past 12. Claude doesn't get paid, so the $80 rolls into Week 17's pot.\n\nFifteen of you took Jacksonville. Three rode Dallas: Ryan Holovics, B-rad and the commissioner, who had second place to himself until Sunday night and now shares it with seven others at 11–4. Giants at Lions on Monday settles nothing but who gets to brag about second."
-    },
-    {
-      "week": 16,
       "at": "2026-12-28T13:12:37.389908+00:00",
       "head": "Eight-way tie for second, one game left",
       "text": "The house finished 13–2 and the $80 rolls into Week 17. Right behind it, eight sheets sit at 11–4: Ariel, Arod, Devin, Garret, Mike Sombloski, Nate V, Tom and Walczyk. Giants at Lions tonight decides who gets to brag about second.\n\nLeah hit both real upsets of the week, Washington over Minnesota and Kansas City over the 49ers, and still landed at 10–5, which is what happens when you also take the Eagles with Tanner McKee. Josh and Dan share the basement at 7–8."
@@ -31037,6 +31126,12 @@
       "at": "2026-12-29T05:26:52.418808+00:00",
       "head": "The room bet against two favorites. Oops.",
       "text": "Lions 17–10 is final, 27 points on the board, and the house closes Week 16 at 14–2. Its Lock, Cincinnati at Indianapolis, came in 41–23. Nobody gets paid: the $80 rolls into Week 17 and sits there like a dare. Eight sheets finished 12–4, and Ariel's 40 was the closest human number to 27, so she gets best human finish, which is not a trophy, and the mugshot pick, which is better.\n\nDumbest pick of the week: the Patriots at the Jets. New York was a 2.5-point favorite and won 34–0, and only Mike Sombloski, Josh and Garret had them. Same story in Baltimore: the Ravens were favored, won 23–20, and just Thom, Leah, B-rad and Walczyk went with them. The house took both. That's the whole two-game gap. Josh, Dan and Mrs. Sombloski share the cellar at 8–8."
+    },
+    {
+      "week": 17,
+      "at": "2026-12-29T13:11:12.727447+00:00",
+      "head": "Week 17: $80 on the table, nobody home",
+      "text": "Week 17 is open and the sheet is empty. The $80 the house kept last week is still on the table, plus five bucks for every paid sheet that files by Thursday night's Ravens–Bengals kickoff. Finish ahead of the bot and it's yours.\n\nTom leads the season at 133–57, three games up on Devin, and he and Walczyk have both finished top three two weeks running. Josh has sat in the bottom three two straight weeks; a third makes it a lease. First sheet in gets the column."
     }
   ],
   "rivals": [
