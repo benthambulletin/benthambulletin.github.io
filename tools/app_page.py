@@ -407,7 +407,7 @@ def margoask():
     for n,b in enumerate(bs):
         if b.startswith('<p'):
             t=re.sub(r'^<b>Margo:</b>\s*','',inner(b)); m=re.match(r'<b>(\w+) (?:writes|asks):</b>\s*(.*)$',t,re.S)
-            o+=f'<div class="qq"><b>{m.group(1)} asks</b><p>{m.group(2)}</p></div>' if m else f'<p class="{"lp" if n==0 and not qa else "aa"}">{t}</p>'
+            o+=f'<div class="qq"><b>{m.group(1)} {"asks" if "?" in m.group(2) else "says"}</b><p>{m.group(2)}</p></div>' if m else f'<p class="{"lp" if n==0 and not qa else "mans"}">{t}</p>'
         else: o+=b
     return f'<div class="letter{" qa" if qa else ""}">{o}</div>'
 ASKON=os.path.exists('data/ask-on.txt')   # set once the vote box can hold a written question

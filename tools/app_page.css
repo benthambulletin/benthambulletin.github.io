@@ -370,3 +370,4 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .ystk{display:block;width:calc(100% + .7rem);margin:.6rem -.35rem .5rem;border-radius:var(--r);box-shadow:var(--soft-shadow)}.ystk .yn{font:700 11.5px 'LO',Georgia,serif;fill:#14213d;text-anchor:end}.ystk .yv{font:800 24px 'PF',Georgia,serif;fill:#fff;text-anchor:middle;font-variant-numeric:lining-nums}.ystk .yt{font:700 15px 'PF',Georgia,serif;fill:#14213d;text-anchor:middle}.ystk .yc{font:italic 400 13px 'LOI',Georgia,serif;fill:#4c5661;text-anchor:middle}
 .ystk .pile{transform:scaleY(.02);transform-origin:0 262px;transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}.ystk.lit .pile{transform:none}
 @media (prefers-reduced-motion:reduce){.wxart *,.strk path{animation:none!important}.ystk .pile{transform:none;transition:none}}
+.letter .mans{margin:.75rem 0;font-size:1.12rem;line-height:1.5}.letter .qq+.qq{margin-top:-.4rem}.letter .mans+.qq{margin-top:1.6rem}
