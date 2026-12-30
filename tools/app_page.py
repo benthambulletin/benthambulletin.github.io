@@ -145,6 +145,8 @@ def callout():
     if not hits: return ' '.join(parts),'',''
     h=hits[-1] if len(hits)==1 or len(pre)-hits[-1].start()>40 else hits[-2]; who=h.group(1); ask1=cap1(pre[h.end():].strip()); links=re.findall(r'<a href="[^"]*pick=([A-H])">[A-H]\) (.*?)</a>',w)
     body=w[:h.start()].strip(); tail=''.join(f'<p>{t}</p>' for t in more)
+    end=re.sub(r'^[\s?.!)]+','',w[w.rfind('</a>')+4:]) if links else ''; end=re.sub(r'^(?:Tap one|Tap your answer|One tap)[.!]\s*','',end).strip()   # anything she says after the choices
+    if end: ask1+=f'</p><p>{end}'
     if links: x=f'<p>{ask1}</p>'+poll1('callout-'+D,[(k,cap1(t)) for k,t in links],{},[])
     else: x=f'<p>{ask1}</p><a class="btn askbtn" href="https://tally.so/r/rjxDpl">Answer her</a>'
     return body,who,x+tail+(NOTE.replace('Practice poll. ','Practice. ') if links else '')
