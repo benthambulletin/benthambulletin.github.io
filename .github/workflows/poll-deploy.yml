@@ -1,0 +1,43 @@
+name: Poll vote box
+# Puts tools/poll-worker on Garret's free Cloudflare account and writes its address to data/poll-endpoint.txt.
+# Needs one repository secret, CLOUDFLARE_API_TOKEN (Cloudflare's "Edit Cloudflare Workers" template), entered by Garret.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the account and its address
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::The CLOUDFLARE_API_TOKEN secret is missing"; exit 1; }
+          A=https://api.cloudflare.com/client/v4
+          cf() { curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' "$@"; }
+          cf "$A/accounts" > a.json; ID=$(jq -r '.result[0].id // empty' a.json)
+          [ -n "$ID" ] || { echo "::error::The key works for no account"; jq -c '.errors' a.json; exit 1; }
+          echo "::add-mask::$ID"; echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
+          SUB=$(cf "$A/accounts/$ID/workers/subdomain" | jq -r '.result.subdomain // empty')
+          for s in benthambulletin bentham-bulletin thebenthambulletin; do
+            [ -n "$SUB" ] && break
+            SUB=$(cf -X PUT "$A/accounts/$ID/workers/subdomain" -d "{\"subdomain\":\"$s\"}" | tee s.json | jq -r '.result.subdomain // empty')
+          done
+          [ -n "$SUB" ] || { echo "::error::Could not get a workers.dev address"; jq -c '.errors' s.json; exit 1; }
+          echo "URL=https://bulletin-poll.$SUB.workers.dev" >> "$GITHUB_ENV"; rm -f a.json s.json
+      - name: Deploy
+        run: cd tools/poll-worker && npx --yes wrangler@4 deploy
+      - name: Try it
+        run: |
+          for i in $(seq 1 20); do curl -fsS "$URL/votes?ids=test-2026-01-01" && break; sleep 10; done
+          curl -fsS -X POST "$URL/vote" -d '{"id":"test-2026-01-01","name":"Tom","pick":"A"}' | jq -e '."test-2026-01-01".Tom=="A"'
+      - name: Save the address
+        run: |
+          echo "$URL" > data/poll-endpoint.txt
+          git config user.name "Poll vote box"; git config user.email "noreply@anthropic.com"; git add data/poll-endpoint.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Poll vote box address"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1
