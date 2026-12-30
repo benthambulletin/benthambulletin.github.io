@@ -46,8 +46,8 @@
   "2x3": {
    "wname": "Den",
    "dayOffset": 0,
-   "doNow": "Scope the curled top at the front right before the flip on Wednesday. No more topping.",
-   "endDate": "2026-12-30",
+   "doNow": "Saturday: scope the curled top at the front right, take the cuts, then the timer to 13 hours. No more topping.",
+   "endDate": "2027-01-02",
    "endLabel": "Flip",
    "experiment": "13-hour flowering day",
    "order": 3,
@@ -55,10 +55,10 @@
    "sqft": 5,
    "stage": "Veg",
    "startDate": "2026-12-16",
-   "status": "One Girl Scout Cookies planted in the bed on Dec 16, three days ahead of plan. Topped on Dec 20. Light runs 6 am to midnight, 18 hours. It flips Wednesday Dec 30, two weeks after planting, onto a 13-hour flowering day: that is this tent's test. The tent is 63 inches tall, so a short veg keeps it under the light.",
+   "status": "One Girl Scout Cookies planted in the bed on Dec 16, three days ahead of plan. Topped on Dec 20. Light runs 6 am to midnight, 18 hours. It flips Saturday Jan 2, onto a 13-hour flowering day: that is this tent's test. The tent is 63 inches tall, so a short veg keeps it under the light.",
    "strain": "Girl Scout Cookies",
    "tagline": "Girl Scout Cookies",
-   "updated": "2026-12-27",
+   "updated": "2026-12-30",
    "watch": "",
    "msnl": [
     {
@@ -74,8 +74,8 @@
   },
   "aci632": {
    "wname": "Loft",
-   "doNow": "Cuts from the two low side branches, then the timer to 12 and 12. Trim the tall cover crop.",
-   "endDate": "2026-12-27",
+   "doNow": "Saturday: cuts from the two low side branches, then the timer to 12 and 12. Trim the tall cover crop.",
+   "endDate": "2027-01-02",
    "endLabel": "Flip",
    "lightsOff": 0,
    "lightsOn": 6,
@@ -92,10 +92,10 @@
    "sqft": 5.8,
    "stage": "Veg",
    "startDate": "2026-12-13",
-   "status": "One Kushberry Moonrocks planted deep in the center of the bed on Dec 13, with the long bare stem buried. Topped on Dec 16. Light runs 6 am to midnight, 18 hours. It flips Sunday Dec 27, two weeks after planting: it went in tall, and a longer veg would outgrow the tent in the stretch.",
+   "status": "One Kushberry Moonrocks planted deep in the center of the bed on Dec 13, with the long bare stem buried. Topped on Dec 16. Light runs 6 am to midnight, 18 hours. It flips Saturday Jan 2, once the cuts are taken.",
    "strain": "Kushberry Moonrocks",
    "tagline": "Kushberry Moonrocks",
-   "updated": "2026-12-27",
+   "updated": "2026-12-30",
    "watch": "",
    "dims": "2×3 AC Infinity"
   },
@@ -196,7 +196,7 @@
    "plain": "Two Stardawg go into the Hive under the wooden grid"
   },
   "e47": {
-   "date": "2026-12-27",
+   "date": "2027-01-02",
    "detail": "Timer to 12 on, 12 off. Snip the tall cover crop at the soil line and leave the short clover.",
    "done": false,
    "tent": "aci632",
@@ -212,7 +212,7 @@
    "plain": "The wooden grid comes down over the two Stardawg"
   },
   "e60": {
-   "date": "2026-12-30",
+   "date": "2027-01-02",
    "detail": "Timer to 13 on, 11 off, not 12 and 12. This is the 13-hour test.",
    "done": false,
    "tent": "2x3",
@@ -228,7 +228,7 @@
    "plain": "The hanging harvest gets its first dryness check"
   },
   "e64": {
-   "date": "2026-12-26",
+   "date": "2027-01-02",
    "detail": "Use the two low side branches near the soil. They would only grow small buds down there, and taking them off cleans up the stem for the flip. Into the dome.",
    "done": false,
    "tent": "aci632",
@@ -237,7 +237,7 @@
    "plain": "Cuttings come off the Loft plant before it flowers"
   },
   "e65": {
-   "date": "2026-12-29",
+   "date": "2027-01-02",
    "detail": "First scope the curled top at the front right, both sides of the leaf. If it is clean, take one or two cuts from the low shoots, into the dome. If there are mites, spray before the flip, because spraying stops there.",
    "done": false,
    "tent": "2x3",
@@ -275,17 +275,17 @@
  },
  "plants": {
   "gsc": {
-   "date": "2026-12-30",
+   "date": "2027-01-02",
    "name": "Girl Scout Cookies",
-   "next": "Flip to 13 hours Dec 30",
+   "next": "Flip to 13 hours Jan 2",
    "note": "planted in the bed Dec 16, topped Dec 20",
    "order": 4,
    "tent": "2x3"
   },
   "moonrocks-a": {
-   "date": "2026-12-27",
+   "date": "2027-01-02",
    "name": "Moonrocks A",
-   "next": "Flip Dec 27",
+   "next": "Flip Jan 2",
    "note": "planted in the bed Dec 13, topped Dec 16",
    "order": 2,
    "tent": "aci632"
@@ -543,20 +543,20 @@
        "from": "2026-12-13",
        "k": "veg",
        "short": "Moonrocks",
-       "to": "2026-12-27",
+       "to": "2027-01-02",
        "what": "Moonrocks"
       },
       {
-       "from": "2026-12-27",
+       "from": "2027-01-02",
        "k": "flower",
        "short": "Moonrocks",
-       "to": "2027-03-06",
+       "to": "2027-03-12",
        "what": "Moonrocks"
       },
       {
-       "from": "2027-03-06",
+       "from": "2027-03-12",
        "k": "dry",
-       "to": "2027-03-20",
+       "to": "2027-03-26",
        "what": "Dry"
       }
      ],
@@ -574,20 +574,20 @@
        "from": "2026-12-16",
        "k": "veg",
        "short": "GSC",
-       "to": "2026-12-30",
+       "to": "2027-01-02",
        "what": "Girl Scout Cookies"
       },
       {
-       "from": "2026-12-30",
+       "from": "2027-01-02",
        "k": "flower",
        "short": "GSC",
-       "to": "2027-03-10",
+       "to": "2027-03-13",
        "what": "Girl Scout Cookies"
       },
       {
-       "from": "2027-03-10",
+       "from": "2027-03-13",
        "k": "dry",
-       "to": "2027-03-24",
+       "to": "2027-03-27",
        "what": "Dry"
       }
      ],
@@ -599,7 +599,7 @@
       {
        "from": "2026-11-15",
        "k": "veg",
-       "to": "2027-01-01",
+       "to": "2027-01-23",
        "what": "Seedlings"
       }
      ],
@@ -613,7 +613,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-30b",
+  "build": "2026-12-30c",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-27",
@@ -655,7 +655,7 @@
       {
        "name": "A 13-hour day",
        "short": "The Den. Does one more hour of light mean more flower?",
-       "big": "Dec 30",
+       "big": "Jan 2",
        "added": "2026-12-24",
        "more": [
         "Flowering plants get 12 hours of light because that is how it has always been done. In one study, two strains gave 35% and 50% more at 13 hours, and were just as strong.",
@@ -663,7 +663,7 @@
        ],
        "steps": [
         [
-         "2026-12-30",
+         "2027-01-02",
          "Flip to 13 hours on, 11 off."
         ],
         [
@@ -671,7 +671,7 @@
          "White hairs should be showing. If not, go back to 12."
         ],
         [
-         "2027-03-10",
+         "2027-03-13",
          "Harvest window opens. It may run a week late."
         ]
        ],
@@ -680,14 +680,14 @@
       {
        "name": "Only the bright middle",
        "short": "The Hive. Can less plant give the same harvest?",
-       "big": "Jan 1",
+       "big": "Dec 27",
        "added": "2026-12-24",
        "more": [
         "The corners of the Hive get less than half the light of the center. The next run holds two plants to the middle three feet under a stiff wood grid. Nothing grows out to the dim corners."
        ],
        "steps": [
         [
-         "2027-01-01",
+         "2026-12-27",
          "Both plants in, grid hung."
         ],
         [
@@ -964,7 +964,7 @@
    "terps": "Caryophyllene, myrcene, limonene",
    "src": "From MSNL's seed listing, read Dec 15, 2026.",
    "here": [
-    "It has not flowered here yet. The first one flowers from Dec 30, on a 13-hour day against the usual 12."
+    "It has not flowered here yet. The first one flowers from Jan 2, on a 13-hour day against the usual 12."
    ],
    "bank": "MSNL"
   },

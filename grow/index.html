@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-30b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-30c';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -918,7 +918,8 @@ function todoHTML(){const td=today(),from=addDays(td,-7),E=events.filter(e=>!e.d
     if(kw&&E.some(e=>e.tent===r.tent&&Math.abs(dd(e.date,m.d))<=1&&kw[1].test(e.title||'')))return;
     if(/flip/i.test(m.x)&&E.some(e=>e.tent===r.tent&&e.date<=td&&/^flip/i.test(e.title||'')))return;   /* a late flip is already on the list */
     const t=tById(r.tent);E.push({id:'rot-'+r.tent+'-'+m.d,date:m.d,title:/^harvest$/i.test(m.x)&&m.w?'Harvest window opens':m.x.replace(/^(.*) planted$/,'Plant: $1'),detail:/flip/i.test(m.x)&&t&&t.experiment?'This tent runs the test: '+t.experiment+'.':'',tent:r.tent})}));
-  E.sort(cmpDate);if(!E.length)return'';
+  /* same day: cuts come before the flip */
+  E.sort((x,y)=>cmpDate(x,y)||(x.date===y.date?/^take cuts/i.test(y.title||'')-/^take cuts/i.test(x.title||''):0));if(!E.length)return'';
   /* a weekly to-do shows once, at its next date */
   {const seen=new Set();for(let i=0;i<E.length;i++){const k=(E[i].tent||'')+'|'+E[i].title;if(seen.has(k)){E.splice(i,1);i--}else seen.add(k)}}
   const row=e=>{const n=dd(td,e.date),when=n===0?'Today':n===1?'Tomorrow':fd(e.date,{weekday:'short',month:'short',day:'numeric'}),tn=e.tent&&tById(e.tent)?tName(e.tent):'',body=`<b${n<0?' class="past"':''}>${esc(when)}</b><span>${esc(e.title)}${tn?`<small>${esc(tn)}</small>`:''}</span>`;
