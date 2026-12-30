@@ -339,8 +339,8 @@ HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello
 RID='test-callout-'+(D if LIVE else '2099'+D[4:])   # the vote box takes three kinds of id; replies to Margo use this one
 def hellohtml():
     if not HELLO: return ''
-    c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2>{n},</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\">{t}</button>" for k,t in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
-    return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden><img src="/assets/margo-cut.webp" alt="Margo"><div class="hb">{c}<div class="hw"><p>Margo&rsquo;s got something to say to you. Who are you?</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
+    c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2><span class="gr">Hello</span>, {n}.</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\">{t}</button>" for k,t in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
+    return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden><img src="/assets/margo-cut.webp" alt="Margo"><div class="hb">{c}<div class="hw"><p>Who&rsquo;s this? I&rsquo;ve got something to say to you.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
 remember=f'<h2 class="hd">I remember everything</h2><ul class="rec">{"".join(f"<li><b>{a}</b><p>{t}</p></li>" for a,t in REM)}</ul>' if REM else ''
 sunday=f'<h2 class="hd">The Sunday question</h2><div class="sq">{sunq}</div>' if sunq else ''
 left=''.join(f'<h2 class="hd">{k}</h2>{v}' for k,v in SEC.items() if text(v))   # a section this page has never heard of still runs
@@ -361,10 +361,11 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <main class="page">
 <section class="tab" id="t-today">
 <div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span><button type="button" class="aa" aria-label="Bigger print">Aa</button></div></div>
+<div class="hellow">{hellohtml()}</div>
 {band()}
 <div class="alert livealert" hidden></div>{alertbox}
 {f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''}
-{hellohtml()}{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
+{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {pollblock()}
 <h2 class="hd">In the news</h2>{newslist()}{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
@@ -430,7 +431,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}}});draw();load()}});
 (function(){{var H=document.querySelector('.hello');if(!H)return;var id=H.getAttribute('data-id'),box=H.getAttribute('data-box'),key='bb-hello-'+id,mem=null;
  function got(v){{try{{if(v!==undefined)localStorage.setItem(key,JSON.stringify(v));return JSON.parse(localStorage.getItem(key))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
- function draw(err){{var m=me(),v=got(),hit=null;[].forEach.call(H.querySelectorAll('.hc1'),function(c){{var y=c.getAttribute('data-for')===m;c.hidden=!y;if(y)hit=c}});H.querySelector('.hw').hidden=!!m;H.hidden=!!(m&&!hit);
+ function draw(err){{var m=me(),v=got(),hit=null;[].forEach.call(H.querySelectorAll('.hc1'),function(c){{var y=c.getAttribute('data-for')===m;c.hidden=!y;if(y)hit=c}});var hr=new Date().getHours();[].forEach.call(H.querySelectorAll('.gr'),function(g){{g.textContent=hr<4?'Go to bed':hr<12?'Morning':hr<17?'Afternoon':'Evening'}});H.querySelector('.hw').hidden=!!m;H.hidden=!!(m&&!hit);
   if(hit){{var k=v&&v.n===m?v.k:null;[].forEach.call(hit.querySelectorAll('.ha button'),function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-k')===k)}});var s=hit.querySelector('.hs');if(s)s.textContent=err?'That one didn\u2019t go through. Tap it again.':k?'On the record. Margo answers in the morning.':''}}}}
  H.redraw=draw;H.addEventListener('click',function(e){{var n=e.target.closest('[data-n]'),a=e.target.closest('.ha button');
   if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}
