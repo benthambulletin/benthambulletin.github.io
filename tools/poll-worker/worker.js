@@ -3,7 +3,7 @@
 // POST /vote  {"id":"2027-01-01","name":"Ariel","pick":"D"}  -> that poll's votes
 // GET  /all?since=2027-01-01 -> [{id,name,pick,at}]  (what the morning build reads)
 import { DurableObject } from 'cloudflare:workers';
-const NAMES = ['Ariel','Claire','Derek','Garret','Gregg','Joanne','Kaylani','Leah','Tom','Tommy'];
+const NAME = /^[A-Z][a-z]{1,14}$/;   // the page shows only family names; a poll holds 40 voters at most
 const ID = /^(test-)?(callout-)?(20\d\d-\d\d-\d\d)$/;
 const SITE = 'https://benthambulletin.github.io';
 function open(id, now = new Date()) {            // a poll takes votes on its own day and until 5:30 the next morning, Eastern
@@ -14,7 +14,7 @@ function open(id, now = new Date()) {            // a poll takes votes on its ow
 export class Box extends DurableObject {
   constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; this.sql.exec('CREATE TABLE IF NOT EXISTS votes (id TEXT, name TEXT, pick TEXT, at TEXT, PRIMARY KEY (id, name))'); }
   votes(ids) { const o = {}; for (const id of ids) { o[id] = {}; for (const r of this.sql.exec('SELECT name, pick FROM votes WHERE id = ?', id)) o[id][r.name] = r.pick; } return o; }
-  vote(id, name, pick) { this.sql.exec('INSERT INTO votes VALUES (?,?,?,?) ON CONFLICT(id, name) DO UPDATE SET pick = excluded.pick, at = excluded.at', id, name, pick, new Date().toISOString()); return this.votes([id]); }
+  vote(id, name, pick) { if (this.sql.exec('SELECT count(*) AS n FROM votes WHERE id = ? AND name <> ?', id, name).one().n >= 40) return null; this.sql.exec('INSERT INTO votes VALUES (?,?,?,?) ON CONFLICT(id, name) DO UPDATE SET pick = excluded.pick, at = excluded.at', id, name, pick, new Date().toISOString()); return this.votes([id]); }
   all(since) { return [...this.sql.exec("SELECT id, name, pick, at FROM votes WHERE id NOT LIKE 'test-%' AND at >= ? ORDER BY at LIMIT 2000", since)]; }
 }
 export default {
@@ -29,9 +29,9 @@ export default {
       const o = req.headers.get('origin'); if (o && o !== SITE) return out({ error: 'not here' }, 403);
       const t = await req.text(); if (t.length > 300) return out({ error: 'too long' }, 413);
       let b; try { b = JSON.parse(t); } catch { return out({ error: 'bad vote' }, 400); }
-      if (!NAMES.includes(b?.name) || !/^[A-D]$/.test(b?.pick) || !ID.test(b?.id)) return out({ error: 'bad vote' }, 400);
+      if (!NAME.test(b?.name) || !/^[A-H]$/.test(b?.pick) || !ID.test(b?.id)) return out({ error: 'bad vote' }, 400);
       if (!open(b.id)) return out({ error: 'closed' }, 409);
-      return out(await box.vote(b.id, b.name, b.pick));
+      const r = await box.vote(b.id, b.name, b.pick); return r ? out(r) : out({ error: 'full' }, 409);
     }
     return out({ error: 'nothing here' }, 404);
   }
