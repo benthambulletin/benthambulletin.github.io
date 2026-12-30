@@ -240,3 +240,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - New: one New Year's resolution each, printed Jan 1, graded Dec 31, 2027.
 - New poll: Do you believe Gregg?
 - Sunday Tax Week 16: Ariel, Garret and Tom among eight tied at 12-4; Leah 11.
+
+## No. 189, Wed Dec 30
+- Gregg, 5:17 a.m., sent a correction: "I would never turn a thermostat down. I didn't pick a confession." Margo apologized (second time this week). The Monday vote under his name stands as a mystery: his thumb, or somebody confessed for him.
+- Ariel accused Garret of turning down the thermostat. Garret: "You work for me, woman. A man answers when he is good and ready." He has still not said yes or no, and never answered Monday's call-out. Keep it going until he does.
+- Kaylani: "I'm really confused as to why Gregg confessed I just don't believe it." She was right.
+- Do you believe Gregg?: Ariel and Kaylani, he likes seeing his name in the paper; Tommy switched that night to covering for Joanne. Nobody said yes. Tommy skipped his own call-out (Jets-Vikings).
+- Call-out: Leah (what happens to her resolution). No resolutions in yet.
+- New poll: Final verdict, who set it to 62? Garret, Derek, Joanne, or whoever confessed as Gregg.

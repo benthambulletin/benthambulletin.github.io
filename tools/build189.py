@@ -20,12 +20,12 @@ def per(t,name):
     n={'Wednesday':('Wednesday','Today'),'Wednesday Night':('Wednesday Night','Tonight'),'Friday':('Friday',"New Year's Day")}.get(name,(name,))
     return [p for p in T[t]['periods'] if p['name'] in n][-1]
 g=lambda n:per('North Tonawanda',n)['temp']
-CHK={'wed':(g('Wednesday'),36),'wed night':(g('Wednesday Night'),26),'thu':(g('Thursday'),40),'thu night':(g('Thursday Night'),30),'fri':(g('New Year\'s Day'),40),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
+CHK={'wed':(g('Wednesday'),36),'wed night':(g('Wednesday Night'),25),'thu':(g('Thursday'),40),'thu night':(g('Thursday Night'),30),'fri':(g('New Year\'s Day'),40),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or OK, MOVED
-POT=None   # Sunday Tax pot this morning, from pool/data/season.json weeks.17.pot
+POT=95   # Sunday Tax pot this morning, from pool/data/season.json weeks.17.pot
 assert POT or OK,'set POT'
-PLATE=S+'spool/backup/plate189.jpg'
+PLATE=S+'2026/12/30/plate.jpg'
 CAP='Donner Pass in the Sierra Nevada, dug out in March 1980. Those mountains could get up to 12 feet this week. File photo: Roger Puta, public domain'
 pre=R(pre,'No. 188','No. 189')
 pre=R(pre,'Tuesday &middot; December 29 &middot; 2026','Wednesday &middot; December 30 &middot; 2026')
@@ -38,17 +38,19 @@ def wire(n,h,p): return f'<div class="wire"><div><span class="num">{n}</span><h3
 AR='font-family:Archivo,Arial,sans-serif;font-weight:800;'
 lead="""<h2 class="sec">The National Wire</h2>
 <div class="wire lead"><div><span class="kick">The Lead</span><h3>Up to 12 Feet of Snow for California</h3>
-<p>Another line of storms off the Pacific is headed into California, and parts of the Sierra Nevada mountains could get 6 to 12 feet of snow by the end of the week, the National Weather Service says. At its worst it could come down 3 inches an hour.</p>
+<p>A massive storm has come ashore in California, and parts of the Sierra Nevada mountains could get 6 to 12 feet of snow by the end of the week, the National Weather Service says. At its worst it could come down 3 inches an hour.</p>
 <p>Some mountain towns &ldquo;will be effectively cut off for a week after the storm,&rdquo; Weather Service meteorologist Zack Taylor told the AP. Lower down it falls as rain, 3 to 7 inches in places, with a considerable flood risk along the coast and in Southern California.</p>
 <p><b>Update, back East:</b> Monday&rsquo;s nor&rsquo;easter has moved into Canada. At least five people were killed, and nearly 400,000 customers were still without power Tuesday evening, PBS reports. Virginia&rsquo;s governor declared a state of emergency.</p>
+<p>Even the Rose Parade is in doubt. It&rsquo;s set for Friday at 8 a.m. in Pasadena, and organizers said Tuesday that heavy rain, strong wind and possible lightning could force them to postpone it, CBS News reports. A final decision is expected today.</p>
 <p><b>What it means here:</b> nothing on the ground; our own forecast is dry through New Year&rsquo;s Eve. But if you know someone flying to or from California this week, have them check the flight before they leave the house.</p></div></div>
 """
 IM='width:100%;height:auto;display:block;border-radius:3px'
 fam=f"""<h2 class="sec">Family Today</h2>
-<div class="wire"><div><h3>The Thermostat: Ariel Has a New Suspect</h3>
-<p style="margin:0 0 .7rem">I thought this was over. Gregg confessed. Then Tuesday&rsquo;s poll came in, and nobody who voted believes him.</p>
-<p style="margin:0 0 .7rem">Gregg, your own daughter says you just like seeing your name in the paper. So does Kaylani, and on Sunday she was your character witness. Tommy said it too, Tuesday morning, then came back that night and changed his mind: now he thinks you&rsquo;re covering for Joanne.</p>
-<p style="margin:0">So I&rsquo;ve got a confession and no takers. Then Ariel wrote in with a new suspect, and last night the suspect wrote back. It&rsquo;s all in Ask Margo. He should&rsquo;ve kept his mouth shut.</p></div></div>
+<div class="wire"><div><h3>The Thermostat: Gregg Says It Wasn&rsquo;t Him</h3>
+<p style="margin:0 0 .7rem">Hold everything. At 5:17 this morning Gregg wrote in: &ldquo;I would never turn a thermostat down. I didn&rsquo;t pick a confession.&rdquo;</p>
+<p style="margin:0 0 .7rem">Well, somebody did. On Monday a vote came in under Gregg&rsquo;s name for &ldquo;It was me, and I&rsquo;d do it again,&rdquo; and I convicted the man in print. Either his thumb slipped or one of you confessed for him. I&rsquo;m sorry, Gregg. That&rsquo;s twice this week. Don&rsquo;t get used to it.</p>
+<p style="margin:0 0 .7rem">Nobody who voted Tuesday bought it anyway. Ariel and Kaylani figured he just likes seeing his name in the paper. Tommy said the same, then came back that night and decided he was covering for Joanne.</p>
+<p style="margin:0">So the case is wide open. Lucky for me, Ariel wrote in with a new suspect, and last night the suspect wrote back. It&rsquo;s all in Ask Margo. He should&rsquo;ve kept his mouth shut.</p></div></div>
 <div class="wire"><div><h3>Resolutions: The Box Is Empty</h3>
 <p>I asked for one New Year&rsquo;s resolution each. So far I have none. Either you&rsquo;re all perfect or you&rsquo;re all cowards. They run Friday, under your names. <a href="https://tally.so/r/rjxDpl">Put yours on the record &rarr;</a></p></div></div>
 """
@@ -65,28 +67,28 @@ news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'You Have Mor
 +wire(11,'Philomena Lee, 93','Philomena Lee, whose 50-year search for the son she was forced to give up became the movie &ldquo;Philomena,&rdquo; died Tuesday in England. Judi Dench played her. Her family said her story &ldquo;touched the hearts of millions.&rdquo;')
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Do you believe Gregg?</b> &ldquo;No, he just likes seeing his name in the paper,&rdquo; 2 (Ariel, Kaylani). &ldquo;No, he&rsquo;s covering for Joanne,&rdquo; 1 (Tommy). Nobody said yes.</p>
-<p style="font-size:.9rem;font-style:italic;margin:.1rem 0 .7rem">Margo: A confession nobody will accept. In fifty years I&rsquo;ve never seen a man try that hard to get arrested and fail.</p>
+<p style="font-size:.9rem;font-style:italic;margin:.1rem 0 .7rem">Margo: Not one of you believed it, and now he says he never said it. Best jury I ever had.</p>
 <p style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;margin:.2rem 0 .4rem">Final verdict: who set it to 62?</p>
-<p style="margin:.2rem 0"><b>A</b> &nbsp;Gregg. He said so<br><b>B</b> &nbsp;Garret. Look at him<br><b>C</b> &nbsp;Derek, still<br><b>D</b> &nbsp;Joanne did it and let the rest of you take the fall</p>
+<p style="margin:.2rem 0"><b>A</b> &nbsp;Garret. Look at him<br><b>B</b> &nbsp;Derek, still<br><b>C</b> &nbsp;Joanne did it and let the rest of you take the fall<br><b>D</b> &nbsp;Whoever confessed as Gregg</p>
 <div class="tally-live" data-title="Today&rsquo;s Poll" data-src="https://tally.so/embed/gbGYaN?poll={D}&amp;{EMB}"><div class="tally-fallback"><a href="https://tally.so/r/gbGYaN?poll={D}">Vote &rarr;</a></div></div>
 """
 ask=f"""<h2 class="sec">Ask Margo</h2>
 <p><b>Ariel writes:</b> &ldquo;Margo, didn&rsquo;t Garret turn down the thermostat?&rdquo;</p>
 <p><b>Garret writes:</b> &ldquo;You work for me, woman. A man answers when he is good and ready.&rdquo;</p>
 <p>Well, well. The man who owns the f&#8209;&#8209;&#8209;ing paper found a pen.</p>
-<p>Ariel, notice what&rsquo;s missing. You asked him a yes or no question and he didn&rsquo;t say no. Innocent people say no. It&rsquo;s the first thing out of their mouths. This one says he&rsquo;ll answer when he&rsquo;s &ldquo;good and ready.&rdquo; That&rsquo;s not a denial. That&rsquo;s a man stalling until his lawyer picks up.</p>
+<p>Ariel, notice what&rsquo;s missing. You asked him a yes or no question and he didn&rsquo;t say no. Innocent people say no. Gregg said it at 5:17 this morning. This one says he&rsquo;ll answer when he&rsquo;s &ldquo;good and ready.&rdquo; That&rsquo;s not a denial. That&rsquo;s a man stalling until his lawyer picks up.</p>
 <p>Now. Garret. &ldquo;Woman&rdquo;? I told all of Buffalo to get the f&#8209;&#8209;&#8209; off the roads on live television, lit a cigarette and got fired before the news was over. You think I&rsquo;m going to pipe down for a man who types that with his thumbs?</p>
 <p>And &ldquo;good and ready,&rdquo; my ass. I asked you a question in this paper on Monday. Still waiting. But at 7:31 on Christmas Eve morning you were wide awake and ready to ask me what happens if Santa eats too many cookies and shits his pants. That one couldn&rsquo;t wait. The thermostat, he needs a minute.</p>
 <p>Yes, I work for you. A smoke alarm works for you too. It still goes off when you&rsquo;ve done something stupid, and you still can&rsquo;t make it shut the f&#8209;&#8209;&#8209; up.</p>
 <p><b>Kaylani writes:</b> &ldquo;I&rsquo;m really confused as to why Gregg confessed I just don&rsquo;t believe it.&rdquo;</p>
-<p>Honey, I&rsquo;m not confused at all. Gregg&rsquo;s a father. Fathers take the fall. Now look over at the other end of your couch and ask yourself who he&rsquo;d take it for.</p>
+<p>You were right, honey. He says he didn&rsquo;t. So quit asking why Gregg confessed and start asking who&rsquo;d want it to look like he did. Now look over at the other end of your couch.</p>
 <p>Yes or no, Garret. It&rsquo;s one word. A three-year-old could do it, and you&rsquo;ve got one in the house if you need help.</p>
 <div class="tally-live" data-title="Ask Margo" data-src="https://tally.so/embed/EqxJpo?{EMB}"><div class="tally-fallback"><div style="text-align:center;margin:.7rem 0 .3rem"><a href="https://tally.so/r/EqxJpo" style="display:inline-block;font-family:Archivo,Arial,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.4rem;border:2px solid var(--red,#9c3216);color:var(--red,#9c3216);text-decoration:none;border-radius:4px">Ask Margo anything &rarr;</a></div></div></div>
 """
 grid="""<h2 class="sec">The Gridiron</h2>
 <div class="wire"><div><h3>Bills: The Jackets Took 300 Hours</h3><p>Those giant red Santa jackets the Bills wore after beating Denver on Christmas took more than 300 hours to make, WGRZ reports. Old friend Matt Milano, a linebacker who spent his whole career in Buffalo, is signing with the Chicago Bears&rsquo; practice squad, ESPN reports. And here&rsquo;s one to chew on before Miami: both of Buffalo&rsquo;s losses this year were to New England, the team the Jets just beat 34&ndash;0.</p></div></div>
 <div class="wire"><div><h3>Jets: Smith if He&rsquo;s Healthy, Klubnik if He Isn&rsquo;t</h3><p>Coach Aaron Glenn says Geno Smith starts Sunday against Minnesota if his knee lets him, and rookie Cade Klubnik gets the job if it doesn&rsquo;t. There&rsquo;s more help coming, too: the Jets have three picks in the first round of April&rsquo;s draft.</p></div></div>
-<div class="wire"><div><h3>The Sunday Tax &middot; Week 17</h3><p>The pot is up to $"""+f'{POT or 95:.0f}'+""", because the house won last week and $85 rolled over. It grows with every sheet that comes in. Garret is in already. He was 13th three weeks ago, then fourth, then tied for second, so somebody stop him. Sheets lock at 8:15 Thursday night, when Baltimore plays at Cincinnati. <a href="https://tally.so/r/RGOakJ">Make your picks</a> &middot; <a href="https://benthambulletin.github.io/pool/">Standings</a></p></div></div>
+<div class="wire"><div><h3>The Sunday Tax &middot; Week 17</h3><p>The pot is up to $"""+f'{POT or 95:.0f}'+""", because the house won last week and that money rolled over. It grows with every sheet that comes in. Garret is in already. He was 13th three weeks ago, then fourth, then tied for second, so somebody stop him. Sheets lock at 8:15 Thursday night, when Baltimore plays at Cincinnati. <a href="https://tally.so/r/RGOakJ">Make your picks</a> &middot; <a href="https://benthambulletin.github.io/pool/">Standings</a></p></div></div>
 """
 desk="""<h2 class="sec">From Margo&rsquo;s Desk</h2>
 <p><b>Sell the pepper spray.</b> New York just decided a grown woman can buy a can of it at an ordinary store. <a href="https://dnyuz.com/2026/12/26/new-law-makes-it-easier-for-new-yorkers-to-buy-pepper-spray/">We&rsquo;re the 49th state</a> to work that out. The governor signed it Dec. 19. Before that you went to a pharmacy or a gun dealer and filled out a sworn form, for something that fits on a keychain.</p>
@@ -107,7 +109,7 @@ alerts=''   # any alert in alerts.json stops the build in CHK; write one pale bo
 def dawn(t):
     o=T[t]['observation']; hi=per(t,'Wednesday')['temp']
     if o.get('temp_f') is None: return f'<div class="t">{T[t]["periods"][0]["temp"]}<sup>&deg;</sup></div><div class="d">forecast low<br>high {hi}&deg;</div>'
-    return f'<div class="t">{round(o["temp_f"])}<sup>&deg;</sup></div><div class="d">partly sunny<br>high {hi}&deg;</div>'
+    return f'<div class="t">{round(o["temp_f"])}<sup>&deg;</sup></div><div class="d">{o["text"].lower()}<br>high {hi}&deg;</div>'
 towns=''.join(f'<div class="town"><div class="n">{t}</div>{dawn(t)}</div>' for t in ('North Tonawanda','Dunkirk','Scottsville'))
 sp=snow['places']; last=max(v['last_date'] for v in sp.values()); wd=lambda d: dt.date.fromisoformat(d).strftime('%A')
 sn=''.join(f'<div class="town"><div class="n">{t}</div><div class="t">{sp[t]["season_in"]:.1f}<sup>"</sup></div><div class="d">normal {sp[t]["normal_in"]}"{"" if sp[t]["last_date"]==last else " &middot; thru "+wd(sp[t]["last_date"])[:3]}</div></div>' for t in ('North Tonawanda','Orchard Park','Dunkirk','Scottsville'))
@@ -122,11 +124,11 @@ five=''.join(f'<div><div class="d">{d}</div><div class="i">{i}</div><div class="
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """+alerts+BYLINE+f"""
-<p class="wlede">Thirty-six with some actual sun. I&rsquo;m not going to make a speech about it. Go stand in it. Leah, you haven&rsquo;t been called on in a week, so: what happens to your resolution? <a href="{CO}&amp;pick=A">A) I keep it all year</a>, <a href="{CO}&amp;pick=B">B) it&rsquo;s dead by Groundhog Day</a>, or <a href="{CO}&amp;pick=C">C) I don&rsquo;t make them, Margo</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Thirty-six with some actual sun. I&rsquo;m not going to make a speech about it. Go stand in it. Leah, you haven&rsquo;t been called on in a week, so: what happens to your resolution? <a href="{CO}&amp;pick=A">A) I keep it all year</a>, <a href="{CO}&amp;pick=B">B) it&rsquo;s dead by Groundhog Day</a>, or <a href="{CO}&amp;pick=C">C) I don&rsquo;t make them, Margo</a>. And Tommy, I&rsquo;m still waiting on Vikings-Jets.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Wednesday Night')}&deg;</div><div class="s">mostly cloudy</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">NW 5&ndash;8</div><div class="s">barely</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">NW 5&ndash;9</div><div class="s">barely</div></div>
   <div class="wxc"><div class="k">Rain, snow</div><div class="v">None</div><div class="s">dry all day</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">34&deg;</div><div class="s">for the date</div></div>
 </div>
@@ -135,7 +137,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="touch-head" style="margin-top:1.1rem">This week</div>
 <div class="strip5">{five}</div>
 <div class="line"><span class="lbl t">New Year&rsquo;s Eve</span> Dry, some sun, 40. About 30 for the ball drop, and still dry. You have no excuse.</div>
-<div class="line"><span class="lbl t">New Year&rsquo;s Day</span> Forty, with a slight chance of a shower after 1. Dunkirk has a 40 percent chance, and it could be rain or snow. Nothing that stops anybody.</div>
+<div class="line"><span class="lbl t">New Year&rsquo;s Day</span> Forty, with a slight chance of a shower after 1. The better chance comes Friday night, rain and then maybe some snow, especially in Dunkirk. Nothing that stops anybody during the day.</div>
 <div class="touch-head" style="margin-top:1.1rem">Around us &middot; at dawn</div>
 <div class="towns">{towns}</div>
 <div class="towns lakes">
@@ -155,7 +157,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="touch-head">The Stars &middot; for fun</div>
 <div class="stars slim">
 <div class="star"><span class="sgn">Aries</span> <span class="who">Kaylani, Luka</span><br>The moon is staring right at you. Somebody in your house is about to have some explaining to do. Bring a snack.</div>
-<div class="star"><span class="sgn">Cancer</span> <span class="who">Gregg</span><br>A rough day to be believed. Try lying and see if that works better.</div>
+<div class="star"><span class="sgn">Cancer</span> <span class="who">Gregg</span><br>You&rsquo;re in the clear. Enjoy it, and keep your phone where you can see it.</div>
 <div class="star"><span class="sgn">Leo</span> <span class="who">Leah, Tommy</span><br>Easy skies. Say yes to the first good offer, especially if it comes with dip.</div>
 <div class="star"><span class="sgn">Virgo</span> <span class="who">Derek, Joanne</span><br>The moon has moved along and so has the investigation. Enjoy it. It could circle back.</div>
 <div class="star"><span class="sgn">Scorpio</span> <span class="who">Ariel, Claire, Garret</span><br>One of you just told on another one of you. Dinner should be fun.</div>
@@ -172,15 +174,15 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">I&rsquo;m made by ruining something useful. I get thrown exactly once, everybody cheers, and then I live in your carpet until March. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> Confetti.</div>
-<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; cover via Wikimedia Commons &middot; headlines via PBS and the AP, CBS News, the BBC, WGRZ, the Dunkirk Observer, the Niagara Gazette, Rochester First, Variety, the Hollywood Reporter &middot; ball drop per the City of Buffalo &middot; football via Sportradar, WGRZ, ProFootballTalk, Gang Green Nation &middot; pepper spray per The New York Times, Law Commentary, ABC7 New York and CBS6 Albany &middot; On This Day per History.com and CBS Detroit &middot; snow totals and records via ACIS</div>
+<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; cover via Wikimedia Commons &middot; headlines via NPR, PBS and the AP, CBS News, the BBC, WGRZ, the Dunkirk Observer, the Niagara Gazette, Rochester First, Variety, the Hollywood Reporter &middot; ball drop per the City of Buffalo &middot; football via Sportradar, WGRZ, ProFootballTalk, Gang Green Nation &middot; pepper spray per The New York Times, Law Commentary, ABC7 New York and CBS6 Albany &middot; On This Day per History.com and CBS Detroit &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
 FI,FW='&#9729;','mostly cloudy'
-SI,SW='&#9729;','mostly cloudy'
+SI,SW='&#127784;&#65039;','rain or snow?'
 UI,UW='&#9728;&#65039;','mostly sunny'   # Fri, Sat, Sun icons and words: set from the feed
 for k,v in {'__FI__':FI,'__FW__':FW,'__SI__':SI,'__SW__':SW,'__UI__':UI,'__UW__':UW}.items(): alm=alm.replace(k,v)
 ed={'date':D,'no':189,'body_html':pre+news+alm,'plate_path':PLATE,'plate_caption':CAP,'headline':'Up to 12 feet of snow for California · Garret writes back · Broadway’s best week in eight years'}
 for p in ['/home/claude/edition-2026-12-30.json',S+'data/edition-2026-12-30.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
-assert '__' not in ed['body_html']+CAP or OK
+assert '__' not in ed['body_html'].replace('__PLATE__','')+CAP or OK
 print("ok",bool(erie))
