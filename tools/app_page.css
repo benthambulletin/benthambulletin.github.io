@@ -229,3 +229,41 @@ html:has(.app){background:#14213d}
 .sq .qotd{margin:.4rem 0 1rem}.notes:empty{display:none}.ahead{margin-top:.6rem}.app .rest table,.app .st table{width:100%}
 
 .callout .askbtn{border:1px solid var(--gold2);border-bottom-width:4px;margin-top:.3rem}
+
+/* the smoothing (Garret, Dec 29, 9:47: "The design itself is blocky. Smooth it out"): curves where dark meets light, soft cards instead of full-width slabs, no heavy rules */
+.app{--r:22px;--soft-shadow:0 10px 30px -14px rgba(20,33,61,.45)}
+/* dark headers end in a curve, the page rises over them */
+.flag{border-top:0;padding-bottom:0}.flag:before{display:none}
+.app .flag .folio{border-bottom:0;border-top:1px solid rgba(220,189,128,.4)}
+.band{padding-bottom:3.4rem;background:linear-gradient(#14213d,#27407a)}
+.cover{margin:-2.4rem 0 0;position:relative}.cover img{border-radius:var(--r);box-shadow:var(--soft-shadow)}.cover figcaption{padding:.6rem .3rem 0}
+.band+.livealert[hidden]+.fam1{margin-top:0}
+.lh,.wxhero{border-bottom:0;padding-bottom:2.9rem}
+.lh:after,.wxhero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--paper);border-radius:28px 28px 0 0}
+.lh{position:relative}.wxhero blockquote{border-top:0;padding-top:.2rem}.app .twn{border-bottom:0;gap:.5rem}
+.app .twn button{border:0;border-radius:99px;padding:.5rem .85rem;min-height:2.6rem;margin:0;background:rgba(255,255,255,.1);font-size:1rem;white-space:nowrap}.app .twn button[aria-pressed=true]{background:var(--gold2);color:#14213d}
+.lbody{padding-top:.2rem}
+/* cards */
+.ballot2,.callout,.moonp,.num1{margin-left:-.35rem;margin-right:-.35rem;border-radius:var(--r);border-top:0;box-shadow:var(--soft-shadow)}
+.ballot2,.callout{background:linear-gradient(165deg,#1b2c52,#14213d);padding:1.4rem 1.1rem 1.2rem}.ballot2{margin-top:1.4rem}.moonp{margin-top:2.4rem}
+.num1{box-shadow:none;padding:1.4rem 1.2rem}
+.pv{border:0;border-radius:16px;background:rgba(255,255,255,.09);min-height:3.4rem;padding:.55rem 1rem}.pv .fill{background:#4663a3;border-radius:16px}.pv.pend,.pv[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold2)}
+.tap .who{border:0;border-radius:18px;padding:1rem}.tap .who button{border:0;border-radius:99px;background:#e6e1d2}
+.btn,.app .askbtn{border-radius:99px;border-bottom:0}.app .callout .askbtn{border:0;background:var(--gold2);color:#14213d}
+.app .alert:not(.livealert){border:0;border-radius:16px;font-family:'LO',Georgia,serif}.app .livealert{border-radius:16px}
+/* dates, lists, links */
+.dn{background:#e6e1d2;color:var(--navy);border-radius:16px;padding:.5rem 0 .55rem}.dn span{color:#7a5a17}
+.foot{border-top:0;margin-top:1.8rem}.foot p{gap:.55rem}.foot a,.foot button{border:0;background:#ebe6d8;border-radius:16px;padding:.75rem 1rem}
+.app .towns,.app .town,.app .wxrow,.app .wxc{border:0}.column{border-bottom:0}
+.qq{border-left:0;background:#ebe6d8;border-radius:18px;padding:.8rem 1rem}
+.rec li{padding:.55rem 0}.app .radar img{border-radius:var(--r)}.app .radar{margin:0 -.35rem}.app .radar .rc{padding:.4rem .4rem 0}
+.app .stormtab,.app .storm{border-radius:12px;overflow:hidden}
+/* Margo fades into the page */
+.mhead{border-bottom:0}.mhead img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}.mhead h1{bottom:.1rem}.letter p.lp{margin-top:.9rem}
+/* the bar floats */
+.bar{border-top:0;left:.7rem;right:.7rem;bottom:calc(.6rem + env(safe-area-inset-bottom));padding:.3rem;border-radius:26px;background:rgba(250,248,242,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px -8px rgba(20,33,61,.45),0 0 0 1px rgba(20,33,61,.06)}
+.bar:before{display:none}.bar a{border-radius:20px;padding:.5rem 0 .45rem}.bar a[aria-current]{background:#e3dcc8}
+.app .page{padding-bottom:calc(7.4rem + env(safe-area-inset-bottom))}
+.band{position:relative}.band:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--paper);border-radius:28px 28px 0 0}
+.mhead h1{padding:0 .05em .16em 0;line-height:1.1;bottom:-.1rem}.app .twn{gap:.4rem}.app .twn button{padding:.5rem .75rem;font-size:.97rem}
+.app .hd{margin-top:2.1rem!important}.lh+.lbody+.hd{margin-top:1.4rem!important}

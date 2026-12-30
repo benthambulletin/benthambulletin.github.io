@@ -185,7 +185,12 @@ def hours():
     X=lambda i:L+i*(W-2*L)/(len(T)-1); Y=lambda t:base-(t-lo)*(base-top)/sp; st=dt.datetime.fromisoformat(h[0]['start']).hour
     pts=' '.join(f'{X(i):.1f},{Y(t):.1f}' for i,t in enumerate(T)); o=f'<svg class="hours" viewBox="0 0 {W} {H-22}" data-start="{st}" role="img" aria-label="Hourly temperatures for North Tonawanda, high {hi}, low {lo}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcbd80" stop-opacity=".75"/><stop offset="1" stop-color="#dcbd80" stop-opacity="0"/></linearGradient></defs><polygon points="{X(0):.1f},{base+14} {pts} {X(len(T)-1):.1f},{base+14}" fill="url(#hg)"/>'
     if lo<32<hi: o+=f'<line x1="{L}" x2="{W-L}" y1="{Y(32):.1f}" y2="{Y(32):.1f}" stroke="#3d78a0" stroke-dasharray="1 5" stroke-width="1.6" stroke-linecap="round"/>'
-    o+=f'<polyline points="{pts}" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+    P2=[(X(i),Y(t)) for i,t in enumerate(T)]; sm=f'M{P2[0][0]:.1f} {P2[0][1]:.1f}'
+    for i in range(len(P2)-1):   # a smooth line through every reading (it never overshoots them)
+        (x1,y1),(x2,y2)=P2[i],P2[i+1]; dx=(x2-x1)/2; s1=0 if i==0 or (y2-y1)*(y1-P2[i-1][1])<=0 else (y2-P2[i-1][1])/4; s2=0 if i+2>=len(P2) or (P2[i+2][1]-y2)*(y2-y1)<=0 else (P2[i+2][1]-y1)/4
+        sm+=f'C{x1+dx:.1f} {y1+s1:.1f} {x2-dx:.1f} {y2-s2:.1f} {x2:.1f} {y2:.1f}'
+    o=re.sub(r'<polygon points="[^"]*"',f'<path d="{sm}L{P2[-1][0]:.1f} {base+14}L{P2[0][0]:.1f} {base+14}Z"',o)
+    o+=f'<path d="{sm}" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline points="{pts}" fill="none" stroke="none"/>\'
     for i in range(0,24,4):
         c=(st+i)%24; cl='noon' if c==12 else '12 a.m.' if c==0 else f'{c%12 or 12} {"a.m." if c<12 else "p.m."}'; an='start' if i==0 else 'middle'; xx=X(i)-(8 if i==0 else 0)
         o+=f'<text x="{xx:.1f}" y="{min(Y(v) for v in T[max(0,i-1):i+2])-13:.1f}" text-anchor="{an}" class="ht">{T[i]}&deg;</text><text x="{xx:.1f}" y="{base+34}" text-anchor="{an}" class="hc">{cl}</text>'
