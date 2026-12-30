@@ -128,3 +128,13 @@ Side: about damn time; keep the ID check, and teach people how to use it.
 - Nels Larson, jiu jitsu instructor: "a step in the right direction but it also has to come with some sort of training"; you need distance, and a sprayed person can fall (CBS6).
 - State standards on which sprays qualify aren't written yet (CBS6).
 ### Tuesday: write it, four to six sentences, link CBS6 and Patch. Don't run a news item on it the same day.
+
+### Text for Wed Dec 30 (reviewed Tuesday night; in tools/build189.py)
+<h2 class="sec">From Margo&rsquo;s Desk</h2>
+<p><b>Sell the pepper spray.</b> New York just decided a grown woman can buy a can of it at an ordinary store. <a href="https://dnyuz.com/2026/12/26/new-law-makes-it-easier-for-new-yorkers-to-buy-pepper-spray/">We&rsquo;re the 49th state</a> to work that out. The governor signed it Dec. 19. Before that you went to a pharmacy or a gun dealer and filled out a sworn form, for something that fits on a keychain.</p>
+<p>Who do you think that rule stopped? Not the son of a bitch in the parking lot. It stopped the nurse walking out to her car at midnight. You still have to be 18, prove it, and have no felony or assault conviction. Good. Keep all of that.</p>
+<p>Even people who like the change have worries, and I&rsquo;ll give them that. A gun shop owner told <a href="https://cbs6albany.com/news/local/now-easier-to-buy-pepper-spray-in-new-york-after-new-law">CBS6 in Albany</a> he&rsquo;s happy to see it sold more widely, but expecting a big-box clerk to handle the rules is &ldquo;going to be impossible.&rdquo; He also sells the stuff, so weigh that. A jiu jitsu teacher calls it a step in the right direction but wants training to come with it, and he&rsquo;s right. Read the damn insert. And check the wind, which is what I tell you people every day of your lives.</p>
+<p>One more thing. Albany wrote the bill so badly that the governor&rsquo;s own memo says it <a href="https://www.lawcommentary.com/articles/new-york-pepper-spray-law-sales-restrictions">could make every sale a crime</a>. She signed it anyway, with a deal to fix the wording. Thirty years to get here and they f&#8209;&#8209;&#8209;ed up the paperwork. The big stores are aiming for mid-January.</p>
+<div class="sig">&mdash; Margo</div>
+
+Also sourced: New York Times, Dec 26 (dnyuz.com copy): 49th state to broadly permit sale. Law Commentary: the governor's memo says the wording "could inadvertently make all sales of self-defense sprays a criminal offense"; deal to correct it. ABC7: big retailers by mid-January.
