@@ -141,6 +141,34 @@ RECORD=[('Gregg','&ldquo;It was me, and I&rsquo;d do it again.&rdquo; Monday, 3:
 ('Leah','Took the Bills by a touchdown or more in Denver. They won by four.'),
 ('Ariel','Won the snow bet. Still hasn&rsquo;t told me what she wants for it.'),
 ('Garret','I asked him a question on Monday. He owns the paper and he can&rsquo;t find a pen.')]
+def split1(w):
+    """Headline, first sentence, everything after it."""
+    ps=re.findall(r'<p[^>]*>(.*?)</p>',w,re.S); a=first(ps[0]); rest=[ps[0][len(a):].strip()]+ps[1:]; return h3(w),a,[r for r in rest if r]
+def headline(t):
+    t=t.replace('Update: ',''); k=t.split(' &middot; ',1); return ('',t.replace(' &middot; ',', ')) if 'Tax' in t else (k[0],k[1]) if len(k)==2 and len(k[0])<22 else ('',t)
+def stories(ws):
+    o=''
+    for w in ws:
+        t,a,r=split1(w); pl,hl=headline(t); up='Update: ' in t
+        o+=f'<article class="st"><h3 data-h="{html.escape(html.unescape(t))}">{hl}</h3>'+(f'<p class="pl">{pl}{", update" if up and pl else "Update" if up else ""}</p>' if pl or up else '')+f'<p>{a}</p>'+(f'<div class="rest" hidden>{"".join(f"<p>{q}</p>" for q in r)}</div><button type="button" class="more">Read more</button>' if r else '')+'</article>'
+    return o
+def leadhero():
+    t=h3(lead).replace('Update: ',''); ps=lp; a=ps[0]
+    return f'<header class="lh"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div><h2>{t}</h2><p>{a}</p></header><article class="lbody"><div class="rest" hidden>{"".join(f"<p>{q}</p>" for q in ps[1:-1])}<p>{ps[-1]}&nbsp;{END}</p></div><button type="button" class="more big1">Read the whole story</button></article>'
+def ledhtml():
+    b=re.search(r'class="big">(.*?)</div>',led).group(1); c=re.search(r'class="cap">(.*?)</div>',led).group(1); t=re.search(r'class="txt">(.*?)</div>',led,re.S).group(1)
+    return f'<div class="num1"><strong>{b}</strong><b>{c}</b><p>{t}</p></div>'
+def otdhtml():
+    m=re.search(r'<p><b>(\d+)\.</b>\s*(.*?)</p>',otd,re.S); return f'<div class="otd1"><h2>On this day in</h2><strong>{m.group(1)}</strong><p>{m.group(2)}</p></div>'
+def calhtml():
+    o=''
+    for d,t in re.findall(r'<div class="cd">(.*?)</div><div>(.*?)</div></div>',cal,re.S):
+        k=re.match(r'([A-Z][a-z]{2}) (\d+)$',d); o+=f'<div class="dt"><div class="dn">{f"<b>{k.group(2)}</b><span>{k.group(1)}</span>" if k else "<b>?</b><span>Sun</span>"}</div><div>{"".join(f"<p>{q[0].upper()+q[1:]}</p>" for q in (t.split(" &middot; ") if k else ["<b>Sunday&rsquo;s question.</b> "+t]))}</div></div>'
+    return o
+def band():
+    o=NT['observation']; rows=seq('North Tonawanda'); nm,q,hi,lo=rows[0]; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
+    line=f'Tonight {deg(lo)}. {rows[1][0]} {deg(rows[1][2])}, {words(rows[1][1])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}. {rows[1][0]} {deg(rows[1][2])}, {words(rows[1][1])}.'
+    return f'<div class="band" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong><div><span>{o["text"].lower()}</span><em>{clock(o["time"])}</em></div></a><a href="#weather" data-to="sky" class="mo">{moon}<small>{lit.split(",")[0]}</small></a><p>{line}</p></div>'
 stale=dt.datetime.fromisoformat(FC['fetched_utc'].replace('Z','+00:00') if 'fetched_utc' in FC else NT['observation']['time']).astimezone(__import__('zoneinfo').ZoneInfo('America/New_York')).hour>=12
 notes=''.join(l for l in re.findall(r'<div class="line">.*?</div>',week,re.S) if not (stale and 'this morning' in l))
 TN=re.findall(r'<div class="n">(.*?)</div><div class="t">(.*?)<sup>&deg;</sup></div><div class="d">(.*?)</div></div>',around,re.S); T5={a:(b,c) for a,b,c in TN}
@@ -151,7 +179,11 @@ END='<span class="endb" aria-hidden="true"></span>'
 def end(s):
     k=s.rindex('</p>'); return s[:k]+'&nbsp;'+END+s[k:]
 def news(s): return '\n'.join(end(w) if 'class="wire lead"' in w else w for w in wires(s))
-def first(p): return re.match(r'.*?(?<!\b[A-Z])(?<!\.[A-Z])[.!?](?=\s|$)',p,re.S).group(0)
+def first(p):
+    """First sentence; not fooled by "U.S.", "Aug. 2" or "St."."""
+    for m in re.finditer(r'[.!?](?:&rdquo;|&rsquo;|</b>)*(?=\s|$)',p):
+        if not re.search(r'(?:\b[A-Z]|\.[A-Z]|\b(?:Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec|St|Mr|Mrs|Ms|Dr|Gov|Sen|Rep|Jr|Sr|vs|No))\.$',p[:m.end()]) and p[:m.end()].count('&ldquo;')<=p[:m.end()].count('&rdquo;'): return p[:m.end()]
+    return p
 fw=wires(fam); fp=re.findall(r'<p[^>]*>(.*?)</p>',fw[0],re.S)
 famhtml=f'<article class="fam1"><h2>{h3(fw[0])}</h2>'+''.join(f'<p>{t}</p>' for t in fp[:2])+'<div class="rest" hidden>'+''.join(f'<p>{t}{"&nbsp;"+END if t is fp[-1] else ""}</p>' for t in fp[2:])+'</div><button type="button" class="more">Read the rest</button></article>'
 cal=cal.replace('your resolutions, in print','your resolutions, in print. <a href="https://tally.so/r/rjxDpl">Send yours</a>').replace('>tally.so/r/rjxDpl</a>','>Answer</a>')
@@ -172,22 +204,22 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <main class="page">
 <section class="tab" id="t-today">
 <div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
-{now('t',False)}
-{strip2}
+{band()}
 <div class="alert livealert" hidden></div>
 <figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>
 {famhtml}
 {pollhtml}
 <h2 class="hd">In the news</h2>
-<ul class="also"><li class="first"><a href="#news"><span>{h3(lead)}</span><small>{first(lp[0])}</small></a></li>{''.join(f'<li><a href="#news" data-to="{o}"><span>{o.replace("Update: ","")}</span></a></li>' for o in (h3(wires(home)[0]),h3(wires(nat)[1])))}<li><a href="#news" data-to="grid"><span>{h3(wires(grid)[0])}</span></a></li></ul>
-<h2 class="hd">Coming up</h2>{cal}
+<ul class="also"><li class="first"><a href="#news"><span>{h3(lead).replace("Update: ","")}</span><small>{first(lp[0])}</small></a></li>{''.join(f'<li><a href="#news" data-to="{o}"><span>{o.replace("Update: ","")}</span></a></li>' for o in (h3(wires(home)[0]),h3(wires(nat)[1])))}<li><a href="#news" data-to="grid"><span>{h3(wires(grid)[0])}</span></a></li></ul>
+<h2 class="hd">Coming up</h2>{calhtml()}
 <div class="foot"><p><a href="https://tally.so/r/rjxDpl">Send something</a> <a href="https://tally.so/r/obWNYP">Log a migraine</a> <a href="/album/">Family Album</a> <a href="/archive/">Past papers</a> <a href="/{Y}/{M}/{DD}/">One long page</a> <button type="button" id="big">Bigger print</button></p></div>
 </section>
-<section class="tab" id="t-news">{head('The News',date)}
-<nav class="jump"><a href="#news" data-to="nat">Nation</a><a href="#news" data-to="home">Local</a><a href="#news" data-to="marq">Marquee</a><a href="#news" data-to="grid">Football</a></nav>
-<div id="nat">{news(nat)}</div><h2 class="hd" id="home">Local news</h2>{news(home)}
-<h2 class="hd" id="marq">The Marquee</h2>{news(marq)}<h2 class="hd" id="grid">The Gridiron</h2>{news(grid)}
-<h2 class="hd">The Ledger</h2>{led}<h2 class="hd">On this day</h2>{end(otd)}<p class="src">{colo}</p></section>
+<section class="tab" id="t-news">{leadhero()}
+<h2 class="hd" id="nat">Around the country</h2>{stories(wires(nat)[1:])}
+<h2 class="hd" id="home">Close to home</h2>{stories(wires(home))}
+<h2 class="hd" id="grid">Football and the rest</h2>{stories(wires(grid))}
+<h2 class="hd" id="marq">The Marquee</h2>{stories(wires(marq))}
+{ledhtml()}{otdhtml()}<p class="src">{colo}</p></section>
 <section class="tab" id="t-weather">{hero()}
 <h2 class="hd">The next 24 hours</h2><p class="key">North Tonawanda</p>{hours()}
 <h2 class="hd" id="week">The week</h2>{weekhtml()}{notes}
@@ -207,8 +239,9 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 </main>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js');
+function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
 function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
- var el=null;if(to){{el=document.getElementById(to);if(!el)[].forEach.call(document.querySelectorAll('#t-'+k+' h3'),function(h){{if(h.innerHTML===to||h.textContent===to)el=h}})}}
+ var el=null;if(to){{el=document.getElementById(to);if(!el)[].forEach.call(document.querySelectorAll('#t-'+k+' h3'),function(h){{if(h.innerHTML===to||h.textContent===to||h.getAttribute('data-h')===to||h.getAttribute('data-h')===plain(to))el=h}})}}
  if(el)el.scrollIntoView();else scrollTo(0,0);if(window.bbTick)bbTick()}}
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){{e.preventDefault();var k=a.getAttribute('href').slice(1);if(location.hash!=='#'+k)history.pushState(null,'','#'+k);show(k,a.getAttribute('data-to'));return}}
  a=e.target.closest&&e.target.closest('[data-form] .opt,[data-form] .btn');if(a){{e.preventDefault();var b=a.closest('[data-form]'),p=a.getAttribute('data-pick');[].forEach.call(b.querySelectorAll('.opt'),function(o){{o.classList.toggle('on',o===a)}});
@@ -216,7 +249,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.twn button');if(b)town(b.getAttribute('data-town'),1)}});
 function town(n,s){{[].forEach.call(document.querySelectorAll('.twn button'),function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-town')===n)}});[].forEach.call(document.querySelectorAll('.wk'),function(w){{w.hidden=w.getAttribute('data-town')!==n}});[].forEach.call(document.querySelectorAll('.pane'),function(w){{w.hidden=w.getAttribute('data-town')!==n}});if(window.mood2)mood2();if(s)try{{localStorage.setItem('bb-town',n)}}catch(e){{}}}}
 try{{var tn=localStorage.getItem('bb-town');if(/^[012]$/.test(tn))town(tn)}}catch(e){{}}
-document.addEventListener('click',function(e){{if(e.target.className==='more'){{e.target.previousElementSibling.hidden=false;e.target.remove()}}}});
+document.addEventListener('click',function(e){{if(e.target.classList.contains('more')){{e.target.previousElementSibling.hidden=false;e.target.remove()}}}});
 function ck(t){{return new Intl.DateTimeFormat('en-US',{{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}}).format(t).replace('AM','a.m.').replace('PM','p.m.')}}
 function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.weather.gov/stations/'+s+'/observations/latest',{{headers:{{Accept:'application/geo+json'}}}}).then(function(r){{return r.ok?r.json():null}}).catch(function(){{return null}}).then(function(j){{
  var p=j&&j.properties,v=p&&p.temperature&&p.temperature.value,t=p&&Date.parse(p.timestamp),ok=typeof v==='number'&&Date.now()-t<6e6;
