@@ -91,3 +91,29 @@ html:has(.app){background:#14213d}
 .beeb{display:block;width:2.4rem;height:1.9rem;background:currentColor;-webkit-mask:url(/assets/bee-solid.webp) center/contain no-repeat;mask:url(/assets/bee-solid.webp) center/contain no-repeat}
 .ballot2{border-top:4px solid var(--gold2)}.opt{border-color:var(--gold2)}.ballot2 .opt b{color:var(--gold2)}.ballot2 .opt.on b{color:var(--navy)}
 #t-margo .endb{background:var(--red)}
+
+/* second pass (Garret: "The today tab is a mess"; current temps on top of Weather) */
+.crest{margin:0 auto;width:8.6rem}
+.now{display:block;color:var(--ink);text-decoration:none;margin:0 -1.1rem;padding:.8rem 1.1rem .7rem;background:#e9e4d5}
+.now .main{display:flex;align-items:center;gap:.9rem}
+.now .main>strong{font-family:'PF';font-weight:800;font-size:3.5rem;line-height:1;letter-spacing:-.03em;color:var(--navy)}
+.now b{font-family:'PF';font-weight:700;display:block;line-height:1.25}
+.now span,.now em{font-family:'LOI';font-style:italic;color:var(--soft);font-size:1rem;line-height:1.3}
+.now em:before{content:", "}
+.next,.near{display:flex;margin-top:.65rem;border-top:1px solid #c9c2ad;padding-top:.55rem}
+.next>div,.near>div{flex:1;padding-right:.4rem}
+.next strong,.near strong{font-family:'PF';font-weight:700;font-size:1.5rem;line-height:1.15;color:var(--navy)}
+.next b,.near b{font-size:.98rem}.next span,.near span{display:block;font-size:.88rem}
+.now.full{background:none;padding-top:.2rem}.now.full .main>strong{font-size:5.4rem}.now.full .main b{font-size:1.15rem}
+.now.full+.wlede{border-top:1px solid var(--rule);padding-top:.7rem}
+.fam1{padding:1.2rem 0 .2rem}.fam1 h2{font-family:'PF';font-weight:800;font-size:2rem;line-height:1.08;margin:0 0 .6rem;text-wrap:balance}
+.fam1 p{margin:0 0 .7rem}
+.more{font:600 1.05rem 'LO',Georgia,serif;color:var(--red);background:none;border:0;padding:.3rem 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.ballot2{margin-top:.8rem;margin-bottom:0;padding-bottom:1.2rem}.ballot2 .opt{min-height:2.8rem}.yest{margin-top:.6rem}
+#t-today .hd{margin-top:1.6rem}
+.also span{display:block}.also small{display:block;font-family:'LO';font-weight:480;font-size:1rem;line-height:1.45;margin-top:.25rem}.also .first span{font-size:1.5rem;line-height:1.15}
+.also li:last-child{border-bottom:0}
+.foot{margin-top:.8rem;text-align:left;border-top:4px solid var(--navy)}.foot p{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;margin:.2rem 0 0}
+.foot a,.foot button{font:480 1rem 'LO',Georgia,serif;background:none;color:var(--ink);padding:.55rem 0;border:0;border-bottom:1px solid var(--rule);text-align:left;text-decoration:none;line-height:1.4}
+.near em{display:block;font-size:.88rem}.near em:before{content:""}
+.now .main>strong{white-space:nowrap}.app .now .main>div{min-width:0}

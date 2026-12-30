@@ -20,7 +20,7 @@ plate=re.search(r'<img src="([^"]*plate[^"]*)" alt="([^"]*)"',src); cap=between(
 res=re.findall(r'<p style="font-size:\.9rem[^>]*>(.*?)</p>',poll,re.S); ques=re.search(r'font-size:1\.15rem[^>]*>(.*?)</p>',poll,re.S).group(1)
 opts=re.findall(r'<b>([A-D])</b> &nbsp;(.*?)(?=<br>|</p>)',poll,re.S)
 EMB='alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1'
-pollhtml=f'<div class="ballot2" data-form="https://tally.so/embed/gbGYaN?poll={D}&amp;{EMB}"><h3>{ques}</h3>'+''.join(f'<a class="opt" data-pick="{k}" href="https://tally.so/r/gbGYaN?poll={D}&amp;pick={k}"><b>{k}</b><span>{t}</span></a>' for k,t in opts)+f'<div class="slot"></div><div class="yest"><b>Yesterday:</b> {res[0]}<br><i>{res[1]}</i></div></div>'
+pollhtml=f'<div class="ballot2" data-form="https://tally.so/embed/gbGYaN?poll={D}&amp;{EMB}"><h3>{ques}</h3>'+''.join(f'<a class="opt" data-pick="{k}" href="https://tally.so/r/gbGYaN?poll={D}&amp;pick={k}"><b>{k}</b><span>{t}</span></a>' for k,t in opts)+f'<div class="slot"></div><div class="yest"><i>{res[1]}</i></div></div>'
 # weather
 wl=re.search(r'<p class="wlede">(.*?)</p>',wx,re.S).group(1); body,rest=wl.split('Tommy,',1); call='Tommy,'+rest.split('<br>')[0]
 cq=re.split(r'\s*<a href="[^"]*pick=A">',call)[0].rstrip(' :')+'. Pick one.'; cq=cq.replace('Vikings on Sunday. Pick one.','The Vikings come Sunday. What do you want?')
@@ -28,6 +28,7 @@ copts=re.findall(r'<a href="[^"]*pick=([ABC])">[ABC]\) (.*?)</a>',call)
 callhtml=f'<p>{cq}</p><div data-form="https://tally.so/embed/gbGYaN?poll=callout-{D}&amp;{EMB}">'+''.join(f'<a class="opt" data-pick="{k}" href="https://tally.so/r/gbGYaN?poll=callout-{D}&amp;pick={k}"><b>{k}</b><span>{t[0].upper()+t[1:]}</span></a>' for k,t in copts)+'<div class="slot"></div></div>'
 nowline=re.search(r'<div class="nowline".*?</div>',wx,re.S).group(0)
 cells=re.search(r'<div class="wxrow">.*?</div>\n</div>',wx,re.S).group(0)
+cells=re.sub(r'<div class="wxc"><div class="k">Tonight</div>.*?</div></div>\s*','',cells,count=1,flags=re.S)
 curve=wx[wx.index('<svg viewBox="0 0 340 150"'):wx.index('</svg>',wx.index('<svg viewBox="0 0 340 150"'))+6]
 rec=re.search(r'<div class="line"><span class="lbl t">Records</span>.*?</div>',wx,re.S).group(0)
 i=wx.index('<div class="strip5">'); j=wx.index('<div class="touch-head"',i); week=wx[i:j]; strip=week[:week.index('<div class="line">')]
@@ -37,11 +38,27 @@ lead=re.search(r'<div class="wire lead">.*?</div></div>',nat,re.S).group(0); lp=
 colo=between('<div class="colo"><div class="s">','</div>'); js=re.search(r"<script>(\(function\(\)\{\nvar D=.*?)</script>",src,re.S).group(1)
 js=js.replace("if(!s._drawn&&pl.getTotalLength)","if(!s._drawn&&pl.getTotalLength&&pl.getBoundingClientRect().width)").replace("'#f8eedb'","'#f4f1e8'").replace("tick();obs()","window.bbTick=tick;tick();obs()")
 curve=curve.replace('#6b5a48','#4c5661')
-ears=[f'<b>{tiles[0][0]}</b><span>{tiles[0][1]}</span>',f'<b>{tiles[2][0]}</b><span>{tiles[2][1]}</span>']
+import json,datetime as dt
+FC=json.load(open('data/forecast.json')); TW=FC['towns']; NT=TW['North Tonawanda']; ST={'North Tonawanda':'KIAG','Dunkirk':'KDKK','Scottsville':'KROC'}
+def clock(iso):
+    t=dt.datetime.fromisoformat(iso).astimezone(__import__('zoneinfo').ZoneInfo('America/New_York')); return t.strftime('%-I:%M ')+('a.m.' if t.hour<12 else 'p.m.')
+def deg(v): return '&ndash;' if v is None else f'{v}&deg;'
+def now(k,full):
+    """Right now: the last reading in the feed, replaced by the live one on the reader's phone."""
+    o=NT['observation']; hr=[[h['start'],h['temp'],h['short']] for h in NT['hourly']]
+    P=[p for p in NT['periods'] if p['name']!='Overnight'][:3]; P=P if P[0]['name'] not in ('Tonight',) else [P[0],P[1]]+[q for q in NT['periods'][2:] if 'ight' not in q['name']][:1]
+    cells=''.join(f'<div><b>{p["name"].replace("This Afternoon","Today").replace("day Night","day night")}</b><strong>{p["temp"]}&deg;</strong><span>{p["short"].split(" then ")[0].lower()}</span></div>' for p in P)
+    others=''.join(f'<div class="ob" data-st="{ST[t]}"><b>{t}</b><strong>{deg(TW[t]["observation"]["temp_f"])}</strong><span>{TW[t]["observation"]["text"].lower()}</span><em>{clock(TW[t]["observation"]["time"])}</em></div>' for t in ('Dunkirk','Scottsville')) if full else ''
+    tag='a href="#weather"' if not full else 'div'
+    return f'''<{tag} class="now{" full" if full else ""}" data-hr="{html.escape(json.dumps(hr))}"><div class="ob main" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong><div><b>{"Right now" if not full else "North Tonawanda"}</b><span>{o["text"].lower()}</span><em>as of {clock(o["time"])}</em></div></div>{f'<div class="near">{others}</div>' if full else ''}<div class="next">{cells}</div></{tag.split()[0]}>'''
 END='<span class="endb" aria-hidden="true"></span>'
 def end(s):
     k=s.rindex('</p>'); return s[:k]+'&nbsp;'+END+s[k:]
 def news(s): return '\n'.join(end(w) if 'class="wire lead"' in w else w for w in wires(s))
+def first(p): return re.match(r'.*?(?<!\b[A-Z])(?<!\.[A-Z])[.!?](?=\s|$)',p,re.S).group(0)
+fw=wires(fam); fp=re.findall(r'<p[^>]*>(.*?)</p>',fw[0],re.S)
+famhtml=f'<article class="fam1"><h2>{h3(fw[0])}</h2>'+''.join(f'<p>{t}</p>' for t in fp[:2])+'<div class="rest" hidden>'+''.join(f'<p>{t}{"&nbsp;"+END if t is fp[-1] else ""}</p>' for t in fp[2:])+'</div><button type="button" class="more">Read the rest</button></article>'
+cal=cal.replace('your resolutions, in print','your resolutions, in print. <a href="https://tally.so/r/rjxDpl">Send yours</a>').replace('>tally.so/r/rjxDpl</a>','>Answer</a>')
 def head(t,sub): return f'<header class="top"><img class="tm" src="/assets/bee-gold.webp" alt=""><div><h1>{t}</h1><p>{sub}</p></div></header>'
 others=[h3(w) for w in wires(nat)[1:]]+[h3(w) for w in wires(home)]
 css=open('tools/app_preview.css').read()
@@ -58,30 +75,24 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#14213d"><style>{css}</style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
-<div class="flag"><div class="ears"><div class="ear">{ears[0]}</div>{crest}<div class="ear">{ears[1]}</div></div>
-<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
-<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>
+<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
+{now('t',False)}
 <div class="alert livealert" hidden></div>
-<h2 class="hd">The family</h2>
-{end(wires(fam)[0])}
+<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>
+{famhtml}
 {pollhtml}
-{wires(fam)[1]}
-<h2 class="hd">The news</h2>
-<div class="wire lead"><div><h3>{h3(lead)}</h3><p>{lp[0]}</p><p><a class="go" href="#news">Read the whole story</a></p></div></div>
-<ul class="also">{''.join(f'<li><a href="#news" data-to="{o}">{o}</a></li>' for o in others)}<li><a href="#news" data-to="grid">Bills, Jets, Sabres and the Sunday Tax</a></li></ul>
-<h2 class="hd">The weather</h2>
-{strip}
-<p class="wlede">{body.strip()}</p><p><a class="go" href="#weather">Radar, the lake, snow totals and the sky</a></p>
+<h2 class="hd">In the news</h2>
+<ul class="also"><li class="first"><a href="#news"><span>{h3(lead)}</span><small>{first(lp[0])}</small></a></li>{''.join(f'<li><a href="#news" data-to="{o}"><span>{o.replace("Update: ","")}</span></a></li>' for o in (h3(wires(home)[0]),h3(wires(nat)[1])))}<li><a href="#news" data-to="grid"><span>{h3(wires(grid)[0])}</span></a></li></ul>
 <h2 class="hd">Coming up</h2>{cal}
-<div class="foot"><div class="sig">&mdash; Margo</div><p><a href="https://tally.so/r/rjxDpl">Send something to the paper</a><br><a href="https://tally.so/r/obWNYP">Log a migraine</a><br><a href="/{Y}/{M}/{DD}/">Read it all on one page</a><br><a href="/album/">The Family Album</a> and <a href="/archive/">past papers</a></p><button type="button" id="big">Bigger print</button></div>
+<div class="foot"><p><a href="https://tally.so/r/rjxDpl">Send something</a> <a href="https://tally.so/r/obWNYP">Log a migraine</a> <a href="/album/">Family Album</a> <a href="/archive/">Past papers</a> <a href="/{Y}/{M}/{DD}/">One long page</a> <button type="button" id="big">Bigger print</button></p></div>
 </section>
 <section class="tab" id="t-news">{head('The News',date)}
-<nav class="jump"><a href="#news" data-to="nat">Nation</a><a href="#news" data-to="home">Home</a><a href="#news" data-to="marq">Marquee</a><a href="#news" data-to="grid">Football</a></nav>
-<div id="nat">{news(nat)}</div><h2 class="hd" id="home">The Home Wire</h2>{news(home)}
+<nav class="jump"><a href="#news" data-to="nat">Nation</a><a href="#news" data-to="home">Local</a><a href="#news" data-to="marq">Marquee</a><a href="#news" data-to="grid">Football</a></nav>
+<div id="nat">{news(nat)}</div><h2 class="hd" id="home">Local news</h2>{news(home)}
 <h2 class="hd" id="marq">The Marquee</h2>{news(marq)}<h2 class="hd" id="grid">The Gridiron</h2>{news(grid)}
 <h2 class="hd">The Ledger</h2>{led}<h2 class="hd">On this day</h2>{end(otd)}<p class="src">{colo}</p></section>
 <section class="tab" id="t-weather">{head('The Weather','Margo Bentham, lead meteorologist')}
-{nowline}<p class="wlede">{body.strip()}</p>{cells}{curve}
+{now('w',True)}<p class="wlede">{body.strip()}</p>{cells}{curve}
 <h2 class="hd">Radar</h2>{radar}
 <h2 class="hd">This week</h2>{week}
 <h2 class="hd">Around us at dawn</h2>{around}
@@ -102,6 +113,14 @@ function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){{e.preventDefault();var k=a.getAttribute('href').slice(1);if(location.hash!=='#'+k)history.pushState(null,'','#'+k);show(k,a.getAttribute('data-to'));return}}
  a=e.target.closest&&e.target.closest('[data-form] .opt,[data-form] .btn');if(a){{e.preventDefault();var b=a.closest('[data-form]'),p=a.getAttribute('data-pick');[].forEach.call(b.querySelectorAll('.opt'),function(o){{o.classList.toggle('on',o===a)}});
   b.querySelector('.slot').innerHTML='';var f=document.createElement('iframe');f.title='Form';f.src=b.getAttribute('data-form')+(p?'&pick='+p:'');f.height=p?420:460;b.querySelector('.slot').appendChild(f);if(!p)a.style.display='none'}}}});
+document.addEventListener('click',function(e){{if(e.target.className==='more'){{e.target.previousElementSibling.hidden=false;e.target.remove()}}}});
+function ck(t){{return new Intl.DateTimeFormat('en-US',{{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}}).format(t).replace('AM','a.m.').replace('PM','p.m.')}}
+function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.weather.gov/stations/'+s+'/observations/latest',{{headers:{{Accept:'application/geo+json'}}}}).then(function(r){{return r.ok?r.json():null}}).catch(function(){{return null}}).then(function(j){{
+ var p=j&&j.properties,v=p&&p.temperature&&p.temperature.value,t=p&&Date.parse(p.timestamp),ok=typeof v==='number'&&Date.now()-t<6e6;
+ [].forEach.call(document.querySelectorAll('.ob[data-st='+s+']'),function(o){{var em=o.querySelector('em');
+  if(ok){{o.querySelector('strong').innerHTML=Math.round(v*9/5+32)+'&deg;';o.querySelector('span').textContent=(p.textDescription||'').toLowerCase();if(em)em.textContent='as of '+ck(t);return}}
+  if(s!=='KIAG'||Date.now()-Date.parse(o.getAttribute('data-t'))<6e6)return;var H=JSON.parse(o.closest('.now').getAttribute('data-hr')),h=H.filter(function(q){{var d=Date.now()-Date.parse(q[0]);return d>=0&&d<36e5}})[0];
+  if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='forecast for this hour'}}}})}})}})}}live();setInterval(live,6e5);
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
