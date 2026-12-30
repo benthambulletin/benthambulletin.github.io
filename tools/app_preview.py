@@ -30,12 +30,13 @@ opts=re.findall(r'<b>([A-D])</b> &nbsp;(.*?)(?=<br>|</p>)',poll,re.S)
 EMB='alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1'
 # one-tap poll, practice version (Garret, Dec 29, 9:05: "1!"): name asked once and remembered on the phone; votes kept on the phone only until there is somewhere to store them
 NAMES=['Ariel','Claire','Derek','Garret','Gregg','Joanne','Kaylani','Leah','Tom','Tommy']; WAIT=[n for n in NAMES if n!='Derek']
+BOX=open('data/poll-endpoint.txt').read().strip()   # the vote box; 'test-' polls never reach the paper
 def poll1(pid,opts,seed,wait):
     import json as J
     b=''.join(f'<button type="button" class="pv" data-k="{k}" aria-pressed="false"><i class="fill"></i><b>{k}</b><span>{t}<em></em></span><strong></strong></button>' for k,t in opts)
-    return f'<div class="tap" data-id="{pid}" data-seed="{html.escape(J.dumps(seed))}" data-wait="{html.escape(J.dumps(wait))}">{b}<div class="who" hidden><p>Who&rsquo;s this? Your phone will remember.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES)}</div></div><p class="st8" role="status"></p></div>'
-SEED={'Ariel':'D','Tommy':'D'} if D=='2026-12-29' else {}   # the real votes from Tuesday's form, for the practice poll
-pollhtml=f'<div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,SEED,WAIT)+f'<div class="yest"><i>{res[1]}</i></div><p class="prac">Practice poll. Votes stay on your phone and don&rsquo;t count yet.</p></div>'
+    return f'<div class="tap" data-id="test-{pid}" data-box="{BOX}" data-seed="{html.escape(J.dumps(seed))}" data-wait="{html.escape(J.dumps(wait))}">{b}<div class="who" hidden><p>Who&rsquo;s this? Your phone will remember.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES)}</div></div><p class="st8" role="status"></p></div>'
+SEED={}
+pollhtml=f'<div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,SEED,WAIT)+f'<div class="yest"><i>{res[1]}</i></div><p class="prac">Practice poll. Votes are saved and shared, but don&rsquo;t count yet.</p></div>'
 # weather
 wl=re.search(r'<p class="wlede">(.*?)</p>',wx,re.S).group(1); body,rest=wl.split('Tommy,',1); call='Tommy,'+rest.split('<br>')[0]
 cq=re.split(r'\s*<a href="[^"]*pick=A">',call)[0].rstrip(' :')+'. Pick one.'; cq=cq.replace('Vikings on Sunday. Pick one.','The Vikings come Sunday. What do you want?')
@@ -249,7 +250,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
 function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
  var el=null;if(to){{el=document.getElementById(to);if(!el)[].forEach.call(document.querySelectorAll('#t-'+k+' h3'),function(h){{if(h.innerHTML===to||h.textContent===to||h.getAttribute('data-h')===to||h.getAttribute('data-h')===plain(to))el=h}})}}
- if(el)el.scrollIntoView();else scrollTo(0,0);if(window.bbTick)bbTick()}}
+ if(el)el.scrollIntoView();else scrollTo(0,0);if(window.bbTick)bbTick();[].forEach.call(document.querySelectorAll('.tap'),function(t){{if(t.load)t.load()}})}}
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){{e.preventDefault();var k=a.getAttribute('href').slice(1);if(location.hash!=='#'+k)history.pushState(null,'','#'+k);show(k,a.getAttribute('data-to'));return}}
  a=e.target.closest&&e.target.closest('[data-form] .opt,[data-form] .btn');if(a){{e.preventDefault();var b=a.closest('[data-form]'),p=a.getAttribute('data-pick');[].forEach.call(b.querySelectorAll('.opt'),function(o){{o.classList.toggle('on',o===a)}});
   b.querySelector('.slot').innerHTML='';var f=document.createElement('iframe');f.title='Form';f.src=b.getAttribute('data-form')+(p?'&pick='+p:'');f.height=p?420:460;b.querySelector('.slot').appendChild(f);if(!p)a.style.display='none'}}}});
@@ -267,18 +268,23 @@ function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.
 function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];
  h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
 function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);else localStorage.removeItem('bb-me')}}return localStorage.getItem('bb-me')||me.v||''}}catch(e){{if(n!==undefined)me.v=n;return me.v||''}}}}
-[].forEach.call(document.querySelectorAll('.tap'),function(B){{var id='bb-vote-'+B.getAttribute('data-id'),seed=JSON.parse(B.getAttribute('data-seed')),wait=JSON.parse(B.getAttribute('data-wait')),W=B.querySelector('.who'),S=B.querySelector('.st8'),mem=null,pend=null;
+[].forEach.call(document.querySelectorAll('.tap'),function(B){{var pid=B.getAttribute('data-id'),box=B.getAttribute('data-box'),id='bb-vote-'+pid,known={{}},err='',busy=0,seed=JSON.parse(B.getAttribute('data-seed')),wait=JSON.parse(B.getAttribute('data-wait')),W=B.querySelector('.who'),S=B.querySelector('.st8'),mem=null,pend=null;
  function saved(v){{try{{if(v!==undefined)localStorage.setItem(id,JSON.stringify(v));return JSON.parse(localStorage.getItem(id))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
  function list(a){{return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}}
- function draw(){{var m=me(),v=saved(),all={{}},k;for(k in seed)all[k]=seed[k];if(v&&v.n===m)all[v.n]=v.k;var mine=m&&all[m],names=Object.keys(all).sort(),n=names.length;B.classList.toggle('done',!!mine);
+ function draw(){{var m=me(),v=saved(),all={{}},k;for(k in seed)if(known[k])all[k]=seed[k];if(v&&v.n===m)all[v.n]=v.k;var mine=m&&all[m],names=Object.keys(all).sort(),n=names.length;B.classList.toggle('done',!!mine);
   [].forEach.call(B.querySelectorAll('.pv'),function(o){{var q=o.getAttribute('data-k'),who=names.filter(function(z){{return all[z]===q}});o.setAttribute('aria-pressed',mine===q);o.classList.toggle('pend',!mine&&pend===q);
    o.querySelector('.fill').style.width=mine&&n?who.length/n*100+'%':'0';o.querySelector('em').textContent=mine?list((who.indexOf(m)<0?[]:['You']).concat(who.filter(function(z){{return z!==m}}))):'';o.querySelector('strong').textContent=mine&&who.length?who.length:''}});
-  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(w.length?'Still waiting on '+list(w)+'.<br>':'')+'You&rsquo;re '+m+'. Tap another answer to change it. <button type="button" class="notme">Not '+m+'?</button>'}}else S.textContent=m?'Voting as '+m+'. One tap and you’re done.':''}}
+  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(w.length?'Still waiting on '+list(w)+'.<br>':'')+'You&rsquo;re '+m+'. Tap another answer to change it. <button type="button" class="notme">Not '+m+'?</button>'}}else S.textContent=err?'':m?'Voting as '+m+'. One tap and you’re done.':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
  B.redraw=draw;
- function vote(k){{saved({{n:me(),k:k}});pend=null;W.hidden=true;draw()}}
+ [].forEach.call(B.querySelectorAll('[data-n]'),function(o){{known[o.getAttribute('data-n')]=1}});
+ function take(r){{return r.json().then(function(j){{if(!r.ok||!j[pid])throw 0;seed=j[pid]}})}}
+ function load(){{if(busy||document.hidden||!B.offsetParent)return;fetch(box+'/votes?ids='+pid,{{cache:'no-store'}}).then(take).then(function(){{if(!busy)draw()}}).catch(function(){{}})}}
+ function vote(k){{var was=saved(),n=me();saved({{n:n,k:k}});pend=null;W.hidden=true;err='';busy++;draw();
+  fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:pid,name:n,pick:k}})}}).then(take).catch(function(){{saved(was);err='That one didn\u2019t go through. Tap it again.'}}).then(function(){{busy--;draw()}})}}
+ B.load=load;setInterval(load,20000);document.addEventListener('visibilitychange',load);
  B.addEventListener('click',function(e){{var o=e.target.closest('.pv'),n=e.target.closest('[data-n]');if(o){{var k=o.getAttribute('data-k');if(me())vote(k);else{{pend=k;W.hidden=false;draw();W.scrollIntoView({{block:'nearest',behavior:'smooth'}})}}}}
   else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}
-  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}}});draw()}});
+  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}}});draw();load()}});
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
