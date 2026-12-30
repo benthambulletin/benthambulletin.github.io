@@ -320,3 +320,10 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .wd{opacity:0;animation:wd .35s ease-out forwards}.hc1 .ha{opacity:0;animation:wd .5s ease-out .6s forwards}@keyframes wd{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.smk path,.emb,.lid,.wd,.hc1 .ha{animation:none}.wd,.hc1 .ha{opacity:1}.smk path:first-child{opacity:.45;stroke-dasharray:none}}
 .big .mbust{width:5.6rem}.big .hellow .hello{gap:.3rem}
+/* her line leads, the weather follows; she answers back (Dec 29) */
+.hellow .hc1 h2{font-size:1.12rem;margin:0 0 .2rem}.hellow .hc1>p:not(.hs),.hellow .hw>p{font-family:'PF',Georgia,serif;font-weight:700;font-size:1.36rem;line-height:1.22;letter-spacing:-.005em;color:#fff}
+.hellow .hello .hs{margin:.45rem 0 0}.hellow .hello .hs:empty{margin:0}.hellow .hello .undo{padding:0 .2rem;min-height:2.75rem;margin:-.8rem 0;color:#e3c27a;text-decoration:underline;text-underline-offset:.2em;font:inherit}.hellow .hello .undo::before{display:none}.ha[hidden]{display:none!important}
+.mbust.react img,.mbust.react .lid{transform-origin:45% 100%;animation:nod .8s ease-in-out}.mbust.react .lid{animation:nod .8s ease-in-out,wink .8s linear}@keyframes nod{0%,100%{transform:none}35%{transform:rotate(-3.5deg) translateY(1.5%)}70%{transform:rotate(1.2deg)}}@keyframes wink{0%,20%{opacity:0}21%,48%{opacity:1}49%,100%{opacity:0}}
+.app .band strong{font-size:2.7rem}.app .band .ob{gap:.65rem}.app .band .ob span{font-size:1.15rem}.app .band .ob em{font-size:.88rem}.app .band .moonmini{width:2.1rem;height:2.1rem;margin-bottom:.05rem}.app .band small{font-size:.84rem}.app .band p{font-size:1rem;margin-top:.1rem}.app .band{padding-top:.55rem}
+.big .app .band strong{font-size:2.8rem}.big .hellow .hc1>p:not(.hs),.big .hellow .hw>p{font-size:1.4rem}
+@media (prefers-reduced-motion:reduce){.mbust.react img,.mbust.react .lid{animation:none}}

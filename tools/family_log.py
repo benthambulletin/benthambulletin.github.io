@@ -44,7 +44,7 @@ if __name__=='__main__':
         for d,who in (V.get('replies') or {}).items():
             for nm,k in who.items():
                 h=hello(d).get(nm); 
-                if h and nm in FAMILY: put(rows,date=d,kind='Reply to Margo',name=nm,asked=text(h['line']),said=text(dict(h.get('answers',[])).get(k,'')),pick=k)
+                if h and nm in FAMILY: put(rows,date=d,kind='Reply to Margo',name=nm,asked=text(h['line']),said=text({a[0]:a[1] for a in h.get('answers',[])}.get(k,'')),pick=k)
     elif a[0]=='lines': lines(rows,a[1])
     elif a[0]=='add': put(rows,date=a[1],kind=a[2],name=a[3],asked=a[4],said=a[5])
     save(rows); print(f'family log: {len(rows)} rows ({len(rows)-n} new)')
