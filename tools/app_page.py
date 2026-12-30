@@ -238,8 +238,15 @@ def weekhtml():
     return out
 
 def snowbars():
-    S=re.findall(r'<div class="n">(.*?)</div><div class="t">(.*?)<sup>"</sup></div><div class="d">normal ([\d.]+)"',snow); mx=max(float(c) for _,_,c in S); thru=re.search(r'through (\w+)',snow).group(1)
-    return '<div class="sb">'+''.join(f'<div><b>{a}</b><span>{b}" <em>of a normal {c}"</em></span><div class="tr" style="width:{float(c)/mx*100:.0f}%"><u style="width:{min(100,float(b)/float(c)*100):.0f}%"></u></div></div>' for a,b,c in S)+f'</div><p class="key">Since July 1, through {thru}.</p>'
+    """One bar per town. A gauge that hasn't reported ("n/a") gets its words and no bar; it must never stop the page."""
+    S=[]
+    for a,v,d in re.findall(r'<div class="n">(.*?)</div>\s*<div class="t">(.*?)</div>\s*<div class="d">(.*?)</div>',snow,re.S):
+        v=html.unescape(text(v)).replace('"','').strip(); d=html.unescape(text(d)); m=re.search(r'normal ([\d.]+)"?',d); x=re.sub(r'^[\s·,;]+|[\s·,;]+$','',d.replace(m.group(0),'') if m else d)
+        S.append((a,v,float(v) if re.fullmatch(r'\d+(?:\.\d+)?',v) else None,float(m.group(1)) if m else None,m.group(1) if m else '',x))
+    mx=max([c for *_,c,_,_ in S if c] or [1]); t=re.search(r'through (\w+)',snow); o=''
+    for a,v,b,c,cs,x in S:
+        o+=f'<div><b>{a}</b><span>{v}{chr(34) if b is not None else ""}'+(f' <em>of a normal {cs}"</em>' if c else '')+(f' <em>{x}</em>' if x else '')+'</span>'+(f'<div class="tr" style="width:{c/mx*100:.0f}%"><u style="width:{min(100,b/c*100):.0f}%"></u></div>' if b is not None and c else '')+'</div>'
+    return f'<div class="sb">{o}</div>'+(f'<p class="key">Since July 1, through {t.group(1)}.</p>' if t else '')
 
 def band():
     o=NT['observation']; rows=seq('North Tonawanda'); nm,q,hi,lo=rows[0]; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
