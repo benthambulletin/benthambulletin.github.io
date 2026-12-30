@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-30a';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-30b';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -752,8 +752,10 @@ function attention(t){const R=[],Y=[],td=today(),g=guideOf(t),r=latest(t.id),age
   if(t.endDate&&dd(td,t.endDate)<0&&(fl||dry))R.push(fl?'Past the harvest window':'Past the dry date: try the snap test');
   
   if(fl){const TL=triLogs(t.id),z=TL[TL.length-1];if(z&&(z.tri.clear===0||z.tri.amber>=AMBER_GOAL))Y.push('Ready to cut: '+triShort(z.tri))}
-  /* a missed spray is red, because the spacing rule depends on it; no other chore ever colours a card */
+  /* a missed spray is red, because the spacing rule depends on it; no other chore but a late flip colours a card */
   const ev=events.filter(e=>e.tent===t.id&&!e.done&&e.date&&e.date<td);
+  /* a flip that is a day late is yellow: the plant keeps growing, and the tent does not */
+  if(k==='veg'){const fe=ev.find(e=>/^flip/i.test(e.title||''));if(fe)Y.unshift('Flip is late, planned '+md(fe.date))}
   ev.filter(e=>e.product).forEach(e=>R.push('Spray overdue: '+(e.short||e.product)));
   
   const qt=!R.length&&Y.length?quiet(t,Y):'';if(qt)Y.length=0;
@@ -1230,7 +1232,7 @@ function runPage(k){const r=scored().find(x=>x.id===k),t=tById(r.tent),td=today(
   const N=[['Result',r.g?`${r.g.toFixed(1)} g per sq ft. ${r.dryG} g dry from ${r.sq} sq ft of tent.`:inJars(r)?'In jars. Not weighed.':r.harvest?'Cut and drying. Not weighed yet.':'Still growing. Not weighed yet.'],
     !(Array.isArray(r.story)&&r.story.length)&&days!=null&&days>0?['Days of flower',r.harvest?String(days):days+' so far']:null,r.harvest&&!Array.isArray(r.story)?['Cut',mo(r.harvest)]:null,isD(r.jarred)&&!Array.isArray(r.story)?['Into jars',mo(r.jarred)]:null,dryLine(r)&&!Array.isArray(r.story)?[inJars(r)?'The dry':'The dry so far',dryLine(r)]:null,
     r.hours?['Flowering day',r.hours+' hours of light']:null,r.experiment?['Tested',r.experiment]:null,r.note?['Note',String(r.note)]:null].filter(Boolean).map(x=>[esc(x[0]),esc(x[1])]);
-  const PH=(cur||r.harvest?phs(r.tent).filter(p=>p.d>=from&&p.d<=end):[]).reverse(),nb=cur&&t.lightsOn!=null?nightBars(t):'',tc=cur?triChart(r.tent):'';
+  const PH=(cur||r.harvest?phs(r.tent).filter(p=>p.d>=from&&p.d<=(r.harvest||end)&&!/\/seedlings-/.test(p.src)):[]).reverse(),nb=cur&&t.lightsOn!=null?nightBars(t):'',tc=cur?triChart(r.tent):'';
   const nights=r.n60!=null?`<p>${r.n60} of ${r.nRec} recorded nights went over 60% humidity.${r.nNote?' '+esc(String(r.nNote).replace(/\.?$/,'.')):''}</p>`:'';
   if(Array.isArray(r.story)&&r.story.length){$('view').innerHTML=storyHTML(r,t,PH,kv(N),days);return}
   $('view').innerHTML=`<div class="res" style="margin-top:16px">
@@ -1317,6 +1319,7 @@ function counsel(t,AT){AT=AT||attention(t);if(AT.lvl==='green')return null;const
   if(C&&C.at&&N-C.at<36*H&&C.at<=N)return{what:C.what||'',why:[].concat(C.why||[]),act:C.act||'',next:C.next||''};
   const w0=AT.why[0]||'';if(/^Past the dry date/.test(w0))return{what:'D',why:['It has hung longer than planned. That is a date, not a problem in the tent.'],act:'Bend a few small stems. If they snap, it is time for jars. If they bend, give it another day.',next:''};
   if(/^Past the harvest/.test(w0))return{what:'D',why:['The harvest window has closed on the calendar. The resin heads decide, not the date.'],act:'Scope a top bud and a middle one, and send the picture.',next:''};
+  if(/^Flip is late/.test(w0))return{what:'D',why:['The light is still on its long day, so no buds have started.','Every extra day makes the plant taller, and it doubles again after the flip.'],act:'Take the cuts, then set the timer. This clears by itself once the readings show the longer nights.',next:''};
   const r=latest(t.id),FL=flagged(AT),what=FL.h&&stageKey(t)==='drying'?'h':FL.t?'f':FL.h||FL.n?'h':null,g=guideOf(t);if(!what||!r||N-r.t>4*H||r.f==null||r.h==null)return null;
   const goal=what==='f'?tempGoal(t,r.t):g&&g.rh;if(!goal)return null;const k=stageKey(t),dry=k==='drying',seed=/seed/i.test(t.stage||''),fl=isFlower(t),z=r.t,v=r[what],hi=what==='h'&&FL.n&&!FL.h?true:v>(goal[0]+goal[1])/2,W=window.__outside?window.__outside():{out:[],next:[]};
   const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,val={f:x=>x.f,h:x=>x.h,d:x=>dewF(x.f,x.h)},med=a=>{const s=a.slice().sort((x,y)=>x-y);return s.length?s[s.length>>1]:null};

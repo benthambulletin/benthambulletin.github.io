@@ -158,6 +158,32 @@
      70
     ]
    }
+  },
+  "jar-moonrocks": {
+   "clockNote": "in jars",
+   "clockPrefix": "Cure",
+   "dayOffset": 0,
+   "doNow": "Dark and cool, jars ¾ full. Aim for 55–62% inside the jar, and leave it shut while it holds there.",
+   "endDate": "2027-01-24",
+   "endLabel": "Ready",
+   "group": "jar",
+   "msnl": [
+    {
+     "gsq": "46–56",
+     "height": "100–180 cm",
+     "strain": "Kushberry Moonrocks",
+     "weeks": "8–10"
+    }
+   ],
+   "order": 9,
+   "size": "Jars",
+   "stage": "Curing",
+   "startDate": "2026-12-27",
+   "status": "Jarred Dec 27, after ten days hanging. Usable about Jan 10, best from Jan 24.",
+   "strain": "Kushberry Moonrocks",
+   "updated": "2026-12-30",
+   "watch": "If it smells like hay or ammonia, feels damp or reads over 65%, leave the lid off for an hour or two. If it turns crispy, add a 62% Boveda pack.",
+   "windowStart": "2027-01-10"
   }
  },
  "events": {
@@ -327,6 +353,12 @@
      "d": "2026-12-17",
      "t": "Cut",
      "x": "Under the scope: about 93% cloudy, 5% clear, 2% amber. It all went up to dry in the same tent that evening."
+    },
+    {
+     "d": "2026-12-27",
+     "when": "Dec 27",
+     "t": "Into jars",
+     "x": "Ten days hanging in the same tent, then down. Four weeks to a full cure, on Jan 24."
     }
    ],
    "next": [
@@ -342,7 +374,8 @@
      "t": "No nights over 60%",
      "x": "The target goes from 23 to zero. The duct is straight, and the basement air gets drier before the next run flowers."
     }
-   ]
+   ],
+   "jarred": "2026-12-27"
   },
   "may26-pineapple": {
    "dryG": 200,
@@ -580,7 +613,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-30a",
+  "build": "2026-12-30b",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-27",
