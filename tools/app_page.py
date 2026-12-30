@@ -5,7 +5,7 @@ Every section of the edition lands somewhere; tools/app_check.py fails the build
 Edition JSON may carry: "remember": [["Gregg","..."], ...] for Margo's "I remember everything"."""
 import re,sys,os,html,json,datetime as dt
 from zoneinfo import ZoneInfo
-D=sys.argv[1]; LIVE='--live' in sys.argv; OUT=sys.argv[sys.argv.index('--live')+1] if LIVE else 'preview/app/index.html'
+D=sys.argv[1]; LIVE='--live' in sys.argv; OUT=sys.argv[sys.argv.index('--live')+1] if LIVE else sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else 'preview/app/index.html'   # --out: a practice page at another address
 Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read(); NY=ZoneInfo('America/New_York')
 ED=json.load(open(f'data/edition-{D}.json')) if os.path.exists(f'data/edition-{D}.json') else {}
 VOID={'br','img','hr','input','meta','link','circle','rect','path','line','polyline','polygon','stop','animate','use'}
