@@ -117,3 +117,9 @@ html:has(.app){background:#14213d}
 .foot a,.foot button{font:480 1rem 'LO',Georgia,serif;background:none;color:var(--ink);padding:.55rem 0;border:0;border-bottom:1px solid var(--rule);text-align:left;text-decoration:none;line-height:1.4}
 .near em{display:block;font-size:.88rem}.near em:before{content:""}
 .now .main>strong{white-space:nowrap}.app .now .main>div{min-width:0}
+
+.night,.moonrow{background:#14213d;color:#f4f1e8;margin:0 -1.1rem;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:center;text-decoration:none}
+.night .moonmini{width:112px;height:112px;flex:none;margin:0}.night h3{color:#f4f1e8;font-family:'PF';font-size:1.35rem;line-height:1.15;margin:0 0 .35rem}
+.night p{color:#dfe3ee;margin:0;font-size:1.02rem;line-height:1.45}.night .nx{font-family:'LOI';font-style:italic;color:#e5cf8a;margin-top:.4rem}
+.moonrow{padding:.65rem 1.1rem}.moonrow .moonmini{width:44px;height:44px;flex:none;margin:0}.moonrow b{display:block;font-family:'PF';font-weight:700;line-height:1.25;color:#f4f1e8}.moonrow span{font-family:'LOI';font-style:italic;color:#dfe3ee;font-size:1rem;line-height:1.3}
+#t-weather .jump{margin-bottom:.6rem}.night+.wxrow{margin-top:0;grid-template-columns:1fr 1fr}

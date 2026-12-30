@@ -13,6 +13,14 @@ def wires(s): return re.findall(r'<div class="wire(?: lead)?"><div>.*?</div></di
 def h3(w): return re.search(r'<h3>(.*?)</h3>',w,re.S).group(1)
 nat,fam,home,marq,poll,ask,grid,wx,sky,cal,led,otd,q=[sec(n) for n in ('The National Wire','Family Today','The Home Wire','The Marquee','Today&rsquo;s Poll','Ask Margo','The Gridiron','The Weather Glass','The Almanac Sky','Coming Up','The Ledger','On This Day','Question of the Day')]
 stars=sky[sky.index('<div class="stars slim">'):]; sky=sky[:sky.index('<div class="touch-head">')]
+# the night sky (Garret, Dec 29: "What about the moon stuff"): a night panel in Weather with the stars under it, and a moon strip on Today
+moon=re.search(r'<svg class="moonmini".*?</svg>',sky,re.S).group(0).replace('#1c2128','#4a5d86').replace('opacity=".25"','opacity=".55"').replace('#e9eef2','#f3e7bd')
+lit=re.search(r'</svg><div class="s">(.*?)</div>',sky,re.S).group(1); note=re.search(r'<p class="skynote"><b>Tonight:</b> (.*?)</p>',sky,re.S).group(1)
+nxt=re.search(r'Next new moon[^,]*, next full one [A-Z][a-z]+\.? \d+\.',note).group(0); note=note.replace(nxt,'').strip()
+suncells=re.findall(r'<div class="wxc"><div class="k">(Sunrise|Daylight)</div><div class="v">(.*?)</div><div class="s">(.*?)</div></div>',sky)
+arc=sky[sky.index('<svg class="sunarc"'):sky.index('<p class="skynote">')]
+night=f'<div class="night">{moon}<div><h3>The moon is {lit}</h3><p>{note}</p><p class="nx">{nxt}</p></div></div>'
+strip2=f'<a class="moonrow" href="#weather" data-to="sky">{moon}<div><b>Tonight&rsquo;s moon</b><span>{lit}. New one {re.search(r"new moon ([A-Z][a-z]+[.]? [0-9]+)",nxt).group(1).replace(" ","&nbsp;")}.</span></div></a>'
 no=re.search(r'No\. (\d+)',src).group(1); date=re.sub(r'\s*&middot;\s*',', ',between('<div class="dateline">','</div>'),count=1).replace(' &middot; ',', ')
 tiles=re.findall(r'<div class="v">(.*?)</div><div class="k">(.*?)</div>',between('<div class="tiles">','<div class="plate-wrap">'))
 plate=re.search(r'<img src="([^"]*plate[^"]*)" alt="([^"]*)"',src); cap=between('<div class="plate-sub">','</div>')
@@ -77,6 +85,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <section class="tab" id="t-today">
 <div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
 {now('t',False)}
+{strip2}
 <div class="alert livealert" hidden></div>
 <figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>
 {famhtml}
@@ -92,17 +101,18 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <h2 class="hd" id="marq">The Marquee</h2>{news(marq)}<h2 class="hd" id="grid">The Gridiron</h2>{news(grid)}
 <h2 class="hd">The Ledger</h2>{led}<h2 class="hd">On this day</h2>{end(otd)}<p class="src">{colo}</p></section>
 <section class="tab" id="t-weather">{head('The Weather','Margo Bentham, lead meteorologist')}
+<nav class="jump"><a href="#weather" data-to="radar">Radar</a><a href="#weather" data-to="week">Week</a><a href="#weather" data-to="sky">Moon</a><a href="#weather" data-to="lake">Lake</a></nav>
 {now('w',True)}<p class="wlede">{body.strip()}</p>{cells}{curve}
-<h2 class="hd">Radar</h2>{radar}
-<h2 class="hd">This week</h2>{week}
+<h2 class="hd" id="radar">Radar</h2>{radar}
+<h2 class="hd" id="week">This week</h2>{week}
+<h2 class="hd" id="sky">The moon and stars</h2>{night}<div class="wxrow">{''.join(f'<div class="wxc"><div class="k">{a}</div><div class="v">{b}</div><div class="s">{c}</div></div>' for a,b,c in suncells)}</div>{arc}
+{stars}
 <h2 class="hd">Around us at dawn</h2>{around}
-<h2 class="hd">The lake</h2>{lake}
-<h2 class="hd">Snow and records</h2>{snow}{rec}
-<h2 class="hd">The sky</h2>{sky}</section>
+<h2 class="hd" id="lake">The lake</h2>{lake}
+<h2 class="hd">Snow and records</h2>{snow}{rec}</section>
 <section class="tab" id="t-margo"><header class="mg"><img src="/assets/margo.jpg" alt="Margo Bentham, in ink"><div><h1>Margo</h1><p>Editor-in-chief. Has never once been seen at the office.</p></div></header>
 <div class="desk"><h2>Ask me something</h2>{re.search(r'<p>.*?</p>',ask,re.S).group(0)}<div class="askbox" data-form="https://tally.so/embed/EqxJpo?{EMB}"><a class="btn" href="https://tally.so/r/EqxJpo">Ask Margo</a><div class="slot"></div></div></div>
 <div class="desk"><h2>I&rsquo;m calling you out</h2>{callhtml}</div>
-<h2 class="hd">The stars, for fun</h2>{stars}
 <h2 class="hd">Question of the day</h2>{q}</section>
 </main>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Margo')}</nav>
