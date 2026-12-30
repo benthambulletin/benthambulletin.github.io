@@ -8,7 +8,7 @@ keeps landscape images at least 1000px wide, and writes up to 8 into spool/cover
 with spool/cover/candidates.json: [{file, source, title, credit, license, page, query, w, h}].
 The build looks at them, picks one or none, crops it to the plate, credits it in the caption and deletes spool/cover/.
 """
-import io, json, os, re, sys, urllib.parse, urllib.request
+import io, json, os, re, sys, time, urllib.parse, urllib.request
 from PIL import Image
 UA = {'User-Agent': 'BenthamBulletin/1.0 (family newspaper; https://benthambulletin.github.io)'}
 OUT = 'spool/cover'; os.makedirs(OUT, exist_ok=True)
@@ -44,7 +44,11 @@ def commons(q, n=4):
     u = ('https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20'
          '&gsrsearch=' + urllib.parse.quote('filetype:bitmap ' + q) + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600')
     try:
-        resp = get(u); pages = sorted(resp.get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
+        for wait in (0, 10, 20, 40, 60):   # Commons answers "too busy" now and then (Dec 29 and 30); wait and ask again
+            time.sleep(wait); resp = get(u)
+            if 'error' not in resp: break
+            print('commons busy', repr(q), str(resp['error'].get('code')))
+        pages = sorted(resp.get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
         print('commons', repr(q), 'pages', len(pages), 'keys', list(resp.keys()), str(resp.get('error') or resp.get('warnings') or '')[:300])
     except Exception as e:
         print('commons search failed', q, e); return out
