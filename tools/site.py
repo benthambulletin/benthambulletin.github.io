@@ -411,6 +411,7 @@ def shell(title, body, og_image=None, desc="A daily almanac for the family", too
 {place_tools(body, (TOOLS.replace('id="bb-read"', f'id="bb-read" data-audio="{audio}"') if audio else TOOLS)) if tools else body}
 </div>{TOOLS_JS if tools else ""}</body></html>"""
 
+APP_FROM = '2027-01-01'
 SHORT = {'Family Today': 'Family', 'The Weather Glass': 'Weather', 'The Almanac Sky': 'Sky', 'The Ledger': 'Ledger',
          'The National Wire': 'Nation', 'The Home Wire': 'Home', 'The Marquee': 'Marquee', 'The Gridiron': 'Gridiron',
          'The Chase': 'Chase', 'On This Day': 'On This Day', 'Question of the Day': 'Riddle', 'The Sunday Spotlight': 'Spotlight',
@@ -645,6 +646,17 @@ def build(edition):
     newest = issues[0]
     if newest['date'] == edition['date']:
         open(os.path.join(SITE,'index.html'),'w').write(html)
+        # Jan 1, 2027 (Garret, Dec 29: "Hook it up"): the front page is the app-style page, made from this one.
+        # The dated page stays the full long page. If the app page can't be made, the front page is the long one and qc.py blocks the push.
+        if edition['date'] >= APP_FROM:
+            import subprocess
+            _p = subprocess.run([sys.executable, 'tools/app_page.py', edition['date'], '--live', 'index.html'], cwd=SITE, capture_output=True, text=True)
+            print((_p.stdout.strip() or 'APP PAGE FAILED, front page is the long page') + ('\n' + _p.stderr[-600:] if _p.returncode else ''))
+            if _p.returncode == 0:   # one place to vote: the long page points to the front page's poll and call-out
+                html = re.sub(r'<div class="tally-live" data-title="Today&rsquo;s Poll".*?</div></div>', '<p><a href="/#today">Vote on the front page &rarr;</a></p>', html, flags=re.S)
+                html = re.sub(r'https://tally\.so/r/gbGYaN\?poll=callout-[^"]*', '/#margo', html)
+                html = re.sub(r'https://tally\.so/r/gbGYaN[^"]*', '/#today', html)
+                open(os.path.join(outdir,'index.html'),'w').write(html)
         # status files for the automatic 6 a.m. text (Garret's iPhone Shortcut reads these; Nov 15)
         open(os.path.join(SITE,'today.txt'),'w').write(edition['date'])
         _pic = _txt if (_txt and os.path.exists(_txt)) else edition.get('plate_path')

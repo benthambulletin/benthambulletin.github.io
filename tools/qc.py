@@ -210,6 +210,20 @@ with sync_playwright() as p:
 srv.terminate()
 im=Image.open('shot.png'); w,h=im.size
 for i in range(5): im.crop((0,i*h//5,w,(i+1)*h//5)).resize((w//2,h//10)).save(f'r{i}.png')
+# the app-style front page (from Jan 1, 2027): it exists, nothing is missing from it, and all four tabs draw
+if TODAY and TODAY >= '2027-01-01':
+    _r = next(d for d in ('/home/claude/site', '/home/claude/benthambulletin.github.io') if os.path.exists(os.path.join(d, 'link.txt')))
+    _h = open(os.path.join(_r, 'index.html')).read()
+    if 'id="t-weather"' not in _h: fails.append('APP PAGE: the front page is not the app page (run tools/app_page.py and read the error)')
+    else:
+        if f'data-id="{TODAY}"' not in _h: fails.append("APP PAGE: today's one-tap poll is missing")
+        if 'data-id="test-' in _h or 'Practice' in _h: fails.append('APP PAGE: practice poll on the live page')
+        _c = subprocess.run([sys.executable, 'tools/app_check.py', TODAY, 'index.html'], cwd=_r, capture_output=True, text=True); print(_c.stdout.strip())
+        if _c.returncode: fails.append('APP PAGE: something in the edition is missing from the front page')
+        _s = subprocess.run([sys.executable, 'tools/app_shot.py'], cwd=_r, capture_output=True, text=True); print(_s.stdout.strip())
+        if _s.returncode: fails.append('APP PAGE: ' + (_s.stdout.strip().split('\n')[-1] or _s.stderr[-200:]))
+        _v = json.load(open(os.path.join(_r, 'data/votes.json'))) if os.path.exists(os.path.join(_r, 'data/votes.json')) else {}
+        if TODAY > '2027-01-01' and _v.get('fetched_utc', '')[:10] < TODAY: warns.append('VOTES: data/votes.json is not from this morning; dispatch votes.yml')
 print('\n--- WARNINGS ---'); [print(' ?',x) for x in warns] or print(' none')
 print('--- FAILURES ---'); [print(' X',x) for x in fails] or print(' none')
 # the picture for the morning text and the link card (Garret, Dec 24)
