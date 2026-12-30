@@ -230,7 +230,7 @@ def weekhtml():
     for n,t in enumerate(TOWNS):
         h=''
         for name,q,hi,lo in seq(t):
-            nm=name.replace("'","&rsquo;"); bar=f'<u style="left:{pc(lo):.0f}%;right:{100-pc(hi):.0f}%"></u>' if hi is not None and lo is not None else f'<u class="dot" style="left:{pc(lo if hi is None else hi):.0f}%"></u>'
+            nm=name.replace("'","&rsquo;"); bar=f'<u style="left:{pc(lo):.0f}%;right:{100-pc(hi):.0f}%"></u>' if hi is not None and lo is not None else f'<u class="pdot" style="left:{pc(lo if hi is None else hi):.0f}%"></u>'
             h+=f'<div class="dr">{icon(q["short"])}<div><b>{nm}</b><span>{words(q)}</span></div><i>{lo if lo is not None else ""}</i><div class="rg">{bar}</div><strong>{hi if hi is not None else ""}</strong></div>'
         out+=f'<div class="wk" data-town="{n}"{"" if n==0 else " hidden"}><p class="key">Low to high, {t}</p>{h}</div>'
     return out
@@ -276,10 +276,57 @@ def nphoto(t):
 NB=blocks(nat); lead=next((b for b in NB if 'lead' in cls(b)),None) or NB[0]; NB.remove(lead)
 lt,la,lr=item(lead); lp1=(la+' '+(inner(blocks(lr)[0]) if lr and lr.startswith('<p>') and la!=inner([b for b in blocks(inner(blocks(inner(lead))[0])) if b.startswith('<p')][0]) else '')).strip(); lrest=lr[len(blocks(lr)[0]):] if lp1!=la else lr
 STORM='stormtab' in lead or '<table' in lead
+def extra(k): return ED.get(k[0]) or (json.load(open('data/margo/remember.json')).get(k[1]+D) if os.path.exists('data/margo/remember.json') else None)
+def vsrc(p): return f'/{p}?v={__import__("hashlib").md5(open(p,"rb").read()).hexdigest()[:8]}'
+LP=extra(('lead_photo','lead-')); BOARD=extra(('board','board-'))
+def rowhtml(w,n=0,opened=False):
+    t,a,r=item(w); pl,hl=headline(t); up='Update: ' in t; q=f'<small>{pl}{", update" if up and pl else "Update" if up else ""}</small>' if pl or up else ''
+    return f'<details class="row{" nr" if n else ""}"{" open" if opened else ""}{f" data-pin={chr(34)}{n}{chr(34)}" if n else ""}><summary>{f"<b class={chr(34)}pn{chr(34)}>{n}</b>" if n else ""}<h3 data-h="{html.escape(html.unescape(t))}">{hl}{q}</h3></summary><div>{f"<p>{a}</p>" if a else ""}{r}</div></details>'
+# ---- Close to home: a real map of the counties (tools/wny_map.json, Census county lines), a pin for each story's town
+PINS_AT={'north tonawanda':(43.039,-78.864),'tonawanda':(43.02,-78.88),'lockport':(43.171,-78.69),'niagara falls':(43.095,-79.05),'niagara gorge':(43.12,-79.06),'niagara county':(43.2,-78.77),'lewiston':(43.172,-79.036),'wheatfield':(43.1,-78.9),'dunkirk':(42.479,-79.334),'fredonia':(42.44,-79.332),'jamestown':(42.097,-79.235),'chautauqua county':(42.3,-79.4),'westfield':(42.322,-79.578),'rochester':(43.157,-77.615),'scottsville':(43.026,-77.753),'monroe county':(43.2,-77.7),'henrietta':(43.05,-77.62),'greece':(43.21,-77.69),'webster':(43.21,-77.43),'buffalo':(42.886,-78.878),'orchard park':(42.767,-78.744),'hamburg':(42.716,-78.829),'amherst':(42.978,-78.8),'cheektowaga':(42.903,-78.754),'grand island':(43.02,-78.96),'erie county':(42.75,-78.7),'batavia':(42.998,-78.187),'orleans county':(43.25,-78.2),'genesee county':(43,-78.2),'western new york':(42.8,-78.6)}
+def homehtml():
+    ws=[b for b in blocks(home) if 'wire' in cls(b)]
+    if not ws: return nsec('home','Close to home',home)
+    M=json.load(open('tools/wny_map.json')); pins=lab=''; rows=''; n=0; used=[]; boxes=[]
+    for w in ws:
+        pl=text(headline(item(w)[0])[0] or '').lower().strip(); c=PINS_AT.get(pl)
+        if c:
+            n+=1; x=(c[1]-M['W'])*M['kx']; y=(M['N']-c[0])*M['ky']
+            while any(abs(x-a)<58 and abs(y-b)<58 for a,b in used): x+=60
+            used.append((x,y)); nm=headline(item(w)[0])[0]; L=len(text(nm))*21
+            for lx,ly,an,bx in ((x+46,y+13,'start',(x+40,y-28,x+46+L,y+28)),(x,y+76,'middle',(x-L/2,y+40,x+L/2,y+90)),(x,y-50,'middle',(x-L/2,y-90,x+L/2,y-40)),(x-46,y+13,'end',(x-46-L,y-28,x-40,y+28))):
+                if bx[0]>8 and bx[2]<992 and bx[1]>76 and bx[3]<634 and not any(bx[0]<q[2] and bx[2]>q[0] and bx[1]<q[3] and bx[3]>q[1] for q in boxes): break
+            boxes+=[bx,(x-32,y-32,x+32,y+32)]
+            pins+=f'<g class="pin{" on" if n==1 else ""}" data-pin="{n}" role="button" tabindex="0" aria-label="{text(nm)}"><circle class="hit" cx="{x:.0f}" cy="{y:.0f}" r="75"/><circle class="ring" cx="{x:.0f}" cy="{y:.0f}" r="30"/><circle class="pdot" cx="{x:.0f}" cy="{y:.0f}" r="30"/><text class="pno" x="{x:.0f}" y="{y+13:.0f}">{n}</text><text class="tn" x="{lx:.0f}" y="{ly:.0f}" text-anchor="{an}">{nm}</text></g>'
+            rows+=rowhtml(w,n)
+        else: rows+=rowhtml(w,0,False)
+    m=f'<svg class="wmap" viewBox="0 70 1000 570" role="group" aria-label="Map of western New York with today&rsquo;s local stories"><path class="ca" d="{M["ca"]}"/><path class="us" d="{M["us"]}"/><path class="cty" d="{M["cty"]}"/><text class="wt" x="640" y="118">Lake Ontario</text><text class="wt" transform="translate(58 598) rotate(-31)">Lake Erie</text>{pins}</svg>' if n else ''
+    return f'<h2 class="hd" id="home">Close to home</h2>{m}<div class="rows">{rows}</div>'
+# ---- Football: the scoreboard. Edition JSON "board": {"games": [["Friday","Bills",24,"Denver",20], ...], "rec": [["Bills","13–2"],["Jets","6–9"]], "next": "..."} from fetch_sports_data
+def boardhtml():
+    if not BOARD: return nsec('grid','Football and the rest',grid,2)
+    g=''.join(f'<div class="gm"><p>Final, {d}</p><div class="{"win" if x>y else ""}"><span>{a}</span><b class="led">{x}</b></div><div class="{"win" if y>x else ""}"><span>{h}</span><b class="led">{y}</b></div></div>' for d,a,x,h,y in BOARD['games'])
+    rc=''.join(f'<span>{t} <b class="led">{r}</b></span>' for t,r in BOARD.get('rec',[]))
+    rows=''.join(rowhtml(w) for w in blocks(grid) if 'wire' in cls(w))
+    return f'<h2 class="hd" id="grid">Football and the rest</h2><div class="sbd"><div class="gms">{g}</div><div class="rc">{rc}</div><p class="nx">{BOARD.get("next","")}</p></div><div class="rows">{rows}</div>'
+# ---- The Marquee: a theater sign, bulbs chasing round it
+def marqhtml():
+    ws=[b for b in blocks(marq) if 'wire' in cls(b)]
+    if not ws: return nsec('marq','The Marquee',marq)
+    t,a,r=item(ws[0])
+    return f'<section class="mq" id="marq"><div class="mtop"><h2>The Marquee</h2></div><div class="msign"><i class="b1"></i><i class="b2"></i><h3 data-h="{html.escape(html.unescape(t))}">{headline(t)[1]}</h3></div></section><p class="mlead">{a}</p>{r}<div class="rows">{"".join(rowhtml(w) for w in ws[1:])}</div>'
+def nathtml():
+    """The story with the picture runs big, headline on the photo; the rest are rows."""
+    ws=[b for b in NB if 'wire' in cls(b)]; pw=next((w for w in ws if nphoto(item(w)[0])),None)
+    if not pw or len(ws)!=len(NB): return nsec('nat','Around the country',''.join(NB))
+    t,a,r=item(pw)
+    o=f'<article class="ph"><figure><img src="{vsrc(NP["path"])}" alt="{NP["alt"]}" loading="lazy"><h3 data-h="{html.escape(html.unescape(t))}">{headline(t)[1]}</h3></figure><p class="phc">{NP["caption"]}</p><p>{a}</p>'+(f'<div class="rest" hidden>{r}</div><button type="button" class="more">Read more</button>' if r else '')+'</article>'
+    return f'<h2 class="hd" id="nat">Around the country</h2>{o}<div class="rows">{"".join(rowhtml(w) for w in ws if w is not pw)}</div>'
 def leadhero():
     k=re.search(r'<span class="kick">(.*?)</span>',lead); k=re.sub(r'^The Lead(?: &middot; )?','',k.group(1)) if k else ''; k=k or ('Update' if lt.startswith('Update: ') else ''); up=f'<p class="lup">{k}</p>' if k else ''; r=lrest
     if r.rstrip().endswith('</p>'): k=r.rindex('</p>'); r=r[:k]+'&nbsp;'+END+r[k:]
     b=f'<article class="lbody">{r}</article>' if STORM else f'<article class="lbody"><div class="rest" hidden>{r}</div><button type="button" class="more big1">Read the whole story</button></article>' if r else ''
+    if LP: return f'<header class="lh lp1" style="background-image:url({vsrc(LP["path"])})"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2></header><p class="phc">{LP["caption"]}</p><p class="ldp">{lp1}</p>{b}'
     return f'<header class="lh"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2><p>{lp1}</p></header>{b}'
 def spotlight():
     if not spot: return ''
@@ -383,7 +430,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="foot"><p><a href="https://tally.so/r/rjxDpl">Send a photo or news</a> <a href="https://tally.so/r/obWNYP">Log a migraine</a> <a href="/album/">Family Album</a> <a href="/archive/">Past papers</a> <a href="/{Y}/{M}/{DD}/">One long page</a> <button type="button" id="big">Bigger print</button></p></div>
 </section>
 <section class="tab" id="t-news">{leadhero()}
-{nsec('nat','Around the country',''.join(NB))}{spotlight()}{nsec('home','Close to home',home)}{nsec('grid','Football and the rest',grid,2)}{nsec('marq','The Marquee',marq)}
+{nathtml()}{spotlight()}{homehtml()}{boardhtml()}{marqhtml()}
 {ledhtml()}{otdhtml()}<details class="src"><summary>Sources</summary><p>{colo}</p></details></section>
 <section class="tab" id="t-weather">{hero()}{alertbox}{gtop}
 <h2 class="hd">The next 24 hours</h2><p class="key">North Tonawanda</p>{hours()}{gtoday}{special}
@@ -451,6 +498,12 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}
   else if(e.target.closest('.undo')){{got(null);draw()}}
   else if(a){{var B=H.querySelector('.mbust');B.classList.remove('react');void B.offsetWidth;B.classList.add('react');var was=got(),b={{n:me(),k:a.getAttribute('data-k')}};got(b);draw();fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:id,name:b.n,pick:b.k}})}}).then(function(r){{if(!r.ok)throw 0}}).catch(function(){{got(was);draw(1)}})}}}});draw()}})();
+(function(){{var M=document.querySelector('.wmap');if(!M)return;var P=[].slice.call(M.querySelectorAll('.pin')),W=[].slice.call(document.querySelectorAll('.row[data-pin]'));
+ function on(n){{P.forEach(function(p){{p.classList.toggle('on',p.getAttribute('data-pin')===n)}})}}
+ function pick(e){{var p=e.target.closest('.pin');if(!p)return;var n=p.getAttribute('data-pin');W.forEach(function(d){{d.open=d.getAttribute('data-pin')===n}});on(n)}}
+ M.addEventListener('click',pick);M.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();pick(e)}}}});
+ W.forEach(function(d){{d.addEventListener('toggle',function(){{if(d.open)on(d.getAttribute('data-pin'))}})}})}})();
+(function(){{var S=document.querySelectorAll('.sbd,.msign');if(!('IntersectionObserver' in window)){{[].forEach.call(S,function(x){{x.classList.add('lit')}});return}}var o=new IntersectionObserver(function(E){{E.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('lit');o.unobserve(e.target)}}}})}},{{threshold:.4}});[].forEach.call(S,function(x){{o.observe(x)}})}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
