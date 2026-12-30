@@ -79,7 +79,20 @@ def seq(t):
     return rows
 
 STARS=''.join(f'<circle cx="{a}" cy="{b}" r="{c}" fill="#f4f1e8" opacity="{d}"/>' for a,b,c,d in ((28,60,1,.7),(70,118,.8,.5),(112,46,.9,.6),(150,92,.7,.5),(196,34,1,.6),(228,120,.8,.45),(258,64,.7,.5),(348,150,.9,.5),(366,46,.8,.6),(48,190,.7,.4),(176,170,.7,.35),(312,196,.8,.4)))
+import random as _r; _r.seed(7)
+STARS=re.sub(r'<circle ',lambda m:f'<circle style="animation-delay:-{_r.uniform(0,6):.1f}s" ',STARS)
+RAIN=''.join(f'<path d="M{x:.0f} {y:.0f}l-7 24" style="animation-delay:-{_r.uniform(0,1):.2f}s;animation-duration:{_r.uniform(.75,1.05):.2f}s"/>' for x,y in ((_r.uniform(0,410),_r.uniform(-60,60)) for _ in range(34)))
+FLAKES=''.join(f'<circle cx="{_r.uniform(-10,400):.0f}" cy="-12" r="{_r.uniform(1.3,3.2):.1f}" style="animation-delay:-{_r.uniform(0,12):.1f}s;animation-duration:{_r.uniform(7,13):.1f}s"/>' for _ in range(46))
 CL='<path d="M-20 0a46 46 0 0 1 70-52 66 66 0 0 1 118-18 52 52 0 0 1 84 26 40 40 0 0 1 58 44z"/>'
+def gusts(w,v):
+    """Streaks across the lake, blowing the way the wind is, faster when it is faster."""
+    import math
+    m=re.search(r'\d+',v or ''); sp=float(m.group()) if m else 0
+    if sp<3: return ''
+    dx,dy=w[2]-w[0],w[3]-w[1]; d=math.hypot(dx,dy) or 1; dx,dy=dx/d,dy/d; nx,ny=-dy,dx; o=''
+    for i in range(-9,10):
+        cx,cy=190+nx*i*17,143+ny*i*17; o+=f'<path d="M{cx-dx*190:.0f} {cy-dy*190:.0f}L{cx+dx*190:.0f} {cy+dy*190:.0f}" style="animation-delay:-{(i*37)%50/10:.1f}s"/>'
+    return f'<g class="strk" clip-path="url(#lkc)" style="--t:{max(1.6,60/sp):.1f}s">{o}</g>'
 def first(p):
     """First sentence; not fooled by "U.S.", "Aug. 2", "6 p.m. and" or "E! News"."""
     for m in re.finditer(r'[.!?](?:&rdquo;|&rsquo;|</b>|</i>)*(?=\s|$)',p):
@@ -170,7 +183,7 @@ def lakeart(s):
         st=''.join(f'<div><b>{html.escape(a)}</b><span>{b}</span><em>{html.escape(c)}</em></div>' for a,b,c in ((v[0],'water off Buffalo',u[0]),(v[1],'ice cover',u[1]),(v[2],'mph wind at Buffalo',wc)))
         cx,cy=(w[0]+w[2])/2,(w[1]+w[3])/2; k=.62; w=[cx+(w[0]-cx)*k,cy+(w[1]-cy)*k,cx+(w[2]-cx)*k,cy+(w[3]-cy)*k]
         town=''.join(f'<circle cx="{a}" cy="{b}" r="3.2" fill="#14213d"/><text x="{a+dx}" y="{b+dy}" text-anchor="{an}" class="lt">{n}</text>' for n,a,b,dx,dy,an in (('Toledo',29.9,177.3,-6,22,'start'),('Cleveland',152.7,192,0,21,'middle'),('Erie, Pa.',263.2,148.5,6,19,'middle'),('Dunkirk',315.6,124.5,2,20,'start'),('Buffalo',346.7,95,4,-10,'end')))
-        m=f'<svg class="lakemap" viewBox="8 68 366 152" role="img" aria-label="Lake Erie from Toledo to Buffalo, with the wind direction"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a9c3d3"/><stop offset="1" stop-color="#7fa5bd"/></linearGradient><marker id="ew2" markerWidth="9" markerHeight="9" refX="6" refY="4.500" orient="auto"><path d="M1 1L7 4.500L1 8" fill="none" stroke="#14213d" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="{spline(pts,True)}" fill="url(#lg)"/><line x1="{w[0]:.1f}" y1="{w[1]:.1f}" x2="{w[2]:.1f}" y2="{w[3]:.1f}" stroke="#14213d" stroke-width="1.800" stroke-linecap="round" marker-end="url(#ew2)"/>{town}</svg>'
+        m=f'<svg class="lakemap" viewBox="8 68 366 152" role="img" aria-label="Lake Erie from Toledo to Buffalo, with the wind direction"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a9c3d3"/><stop offset="1" stop-color="#7fa5bd"/></linearGradient><marker id="ew2" markerWidth="9" markerHeight="9" refX="6" refY="4.500" orient="auto"><path d="M1 1L7 4.500L1 8" fill="none" stroke="#14213d" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="lkc"><path d="{spline(pts,True)}"/></clipPath></defs><path d="{spline(pts,True)}" fill="url(#lg)"/>{gusts(w,v[2])}<line x1="{w[0]:.1f}" y1="{w[1]:.1f}" x2="{w[2]:.1f}" y2="{w[3]:.1f}" stroke="#14213d" stroke-width="1.800" stroke-linecap="round" marker-end="url(#ew2)"/>{town}</svg>'
         d=spline(pth); z=f'<svg class="slosh" viewBox="8 262 366 128" role="img" aria-label="{html.escape(say)}"><path d="{d}L364 319L44 319Z" fill="#a9c3d3" opacity=".55"/><line x1="44" y1="319" x2="364" y2="319" stroke="#8b95a8" stroke-width="1"/><path d="{d}" fill="none" stroke="#14213d" stroke-width="2.600" stroke-linecap="round"/><circle cx="{pth[-1][0]}" cy="{pth[-1][1]}" r="4.500" fill="#b07f2a"/><text x="44" y="282" class="lt">Buffalo higher</text><text x="364" y="363" text-anchor="end" class="lt">Toledo higher</text>'+''.join(f'<text x="{a}" y="385" text-anchor="{"start" if a<60 else "end" if a>350 else "middle"}" class="lt lq">{c}</text>' for a,c in ax)+'</svg>'
         return f'<div class="lstat">{st}</div>{m}<h3 class="sh">The slosh</h3><p class="say">{html.escape(say)} It&rsquo;s called a seiche: a southwest wind piles water up at Buffalo, a northeast wind pushes it to Toledo, and when the wind quits it sloshes back for hours.</p>{z}'
     except Exception as e: print('lake: kept the original drawing,',repr(e)); return s
@@ -179,6 +192,24 @@ if 'class="slosh"' not in lake: lake=re.sub(r'font-size="([\d.]+)"',lambda m:f'f
 snow=''.join(pull(lambda b:'line' in cls(b) and '>Snow so far<' in b)+pull(lambda b:'snow' in cls(b))); snowmore=re.sub(r'^.*?through \w+\.\s*','',inner(blocks(snow)[0])) if snow else ''
 towns=''.join(pull(lambda b:'towns' in cls(b)))
 TN=re.findall(r'<div class="n">(.*?)</div>\s*<div class="t">(.*?)(?:<sup>.*?</sup>)?</div>\s*<div class="d">(.*?)</div>',towns,re.S); T5={a:(b,c) for a,b,c in TN}
+def snowbars():
+    """Four yardsticks, one per town: snow stacked to what has fallen, a gold line at normal. A gauge with no number says so and never stops the page."""
+    S=[]
+    for a,v,d in re.findall(r'<div class="n">(.*?)</div>\s*<div class="t">(.*?)</div>\s*<div class="d">(.*?)</div>',snow,re.S):
+        v=html.unescape(text(v)).replace('"','').strip(); d=html.unescape(text(d)); m=re.search(r'normal ([\d.]+)"?',d); x=re.sub(r'^[\s·,;]+|[\s·,;]+$','',d.replace(m.group(0),'') if m else d)
+        S.append((a,v,float(v) if re.fullmatch(r'\d+(?:\.\d+)?',v) else None,float(m.group(1)) if m else None,x))
+    if not S: return ''
+    t=re.search(r'through (\w+)',snow); top=max([12]+[max(b or 0,c or 0) for _,_,b,c,_ in S])*1.06; B,H=262,196; n=len(S); cw=358/n; Y=lambda q:B-q/top*H; step=6 if top<=48 else 12 if top<=110 else 24; o=''
+    for k,(a,v,b,c,x) in enumerate(S):
+        cx=cw*(k+.5); L,W=cx-19,38; q=step/2; tk=''
+        while q<top: big=abs(q/step-round(q/step))<1e-6; tk+=f'<path d="M{L:.1f} {Y(q):.1f}h{12 if big else 7}" stroke="#14213d" stroke-width="{1.6 if big else 1}"/>'+(f'<text class="yn" x="{L+W-4:.1f}" y="{Y(q)+4:.1f}">{q:.0f}</text>' if big and Y(q)>B-H+8 else ''); q+=step/2
+        o+=f'<rect x="{L:.1f}" y="{B-H:.1f}" width="{W}" height="{H}" rx="3" fill="#ead9ae"/>{tk}'
+        if c: o+=f'<path d="M{L-6:.1f} {Y(c):.1f}h{W+12}" stroke="#b3261e" stroke-width="2.500"/>'
+        if b: y=Y(b); o+=f'<g class="pile"><path d="M{cx-cw/2+3:.1f} {B+1}C{cx-30:.1f} {B-1} {cx-26:.1f} {y:.1f} {cx-4:.1f} {y:.1f}S{cx+28:.1f} {B-2} {cx+cw/2-3:.1f} {B+1}Z" fill="#fff"/></g>'
+        w1=a.split(' ') if len(a)>10 else [a]
+        o+=f'<text class="yv" x="{cx:.1f}" y="30">{v}{chr(34) if b is not None else ""}</text>'+''.join(f'<text class="yt" x="{cx:.1f}" y="{B+24+18*z}">{w}</text>' for z,w in enumerate(w1))+(f'<text class="yc" x="{cx:.1f}" y="{B+26+18*len(w1)}">normal {c:g}"</text>' if c else '')
+    lab=', '.join(f'{a} {v}'+(' inches' if b is not None else '')+(f' of a normal {c:g}' if c else '') for a,v,b,c,_ in S); ex=[f'{a}: {x}' for a,_,_,_,x in S if x]
+    return f'<svg class="ystk" viewBox="0 0 358 340" role="img" aria-label="Snow since July 1. {html.escape(lab)}."><rect width="358" height="340" fill="#1d3260"/><path d="M0 {B}h358v80H0z" fill="#fff"/>{o}</svg><p class="key">Everything that has fallen since July 1{f", through {t.group(1)}" if t else ""}. The red line is normal for today.</p>'+(f'<p class="say">{html.escape(". ".join(ex))}.</p>' if ex else '')
 def lakes():
     if 'class="slosh"' in lake and 'Lake Ontario' in T5: o=T5['Lake Ontario']; return f'<p class="say">Lake Ontario is {o[0]}&deg; off Rochester.</p>'
     e,o=T5.get('Lake Erie'),T5.get('Lake Ontario'); d=(o or e or ('',''))[1].split('&middot;')[-1].strip(); w=[f'Erie {e[0]}&deg; off Buffalo'] if e else []
@@ -200,7 +231,7 @@ def hero():
         line=f'Tonight&rsquo;s low {deg(lo)}. {rows[1][0]}&rsquo;s high {deg(rows[1][2])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}.'
         tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
         panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
-    return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></svg>
+    return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g class="c1"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g></g><g class="c2"><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></g><g class="rainy">{RAIN}</g><g class="snowy">{FLAKES}</g></svg>
 <div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div><div class="twn" role="group" aria-label="Pick a town">{tabs}</div>{panes}<blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
 
 def hours():
@@ -236,17 +267,6 @@ def weekhtml():
             h+=f'<div class="dr">{icon(q["short"])}<div><b>{nm}</b><span>{words(q)}</span></div><i>{lo if lo is not None else ""}</i><div class="rg">{bar}</div><strong>{hi if hi is not None else ""}</strong></div>'
         out+=f'<div class="wk" data-town="{n}"{"" if n==0 else " hidden"}><p class="key">Low to high, {t}</p>{h}</div>'
     return out
-
-def snowbars():
-    """One bar per town. A gauge that hasn't reported ("n/a") gets its words and no bar; it must never stop the page."""
-    S=[]
-    for a,v,d in re.findall(r'<div class="n">(.*?)</div>\s*<div class="t">(.*?)</div>\s*<div class="d">(.*?)</div>',snow,re.S):
-        v=html.unescape(text(v)).replace('"','').strip(); d=html.unescape(text(d)); m=re.search(r'normal ([\d.]+)"?',d); x=re.sub(r'^[\s·,;]+|[\s·,;]+$','',d.replace(m.group(0),'') if m else d)
-        S.append((a,v,float(v) if re.fullmatch(r'\d+(?:\.\d+)?',v) else None,float(m.group(1)) if m else None,m.group(1) if m else '',x))
-    mx=max([c for *_,c,_,_ in S if c] or [1]); t=re.search(r'through (\w+)',snow); o=''
-    for a,v,b,c,cs,x in S:
-        o+=f'<div><b>{a}</b><span>{v}{chr(34) if b is not None else ""}'+(f' <em>of a normal {cs}"</em>' if c else '')+(f' <em>{x}</em>' if x else '')+'</span>'+(f'<div class="tr" style="width:{c/mx*100:.0f}%"><u style="width:{min(100,b/c*100):.0f}%"></u></div>' if b is not None and c else '')+'</div>'
-    return f'<div class="sb">{o}</div>'+(f'<p class="key">Since July 1, through {t.group(1)}.</p>' if t else '')
 
 def band():
     o=NT['observation']; rows=seq('North Tonawanda'); nm,q,hi,lo=rows[0]; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
@@ -485,7 +505,7 @@ function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.
   if(s!=='KIAG'||Date.now()-Date.parse(o.getAttribute('data-t'))<6e6)return;var H=JSON.parse(o.closest('[data-hr]').getAttribute('data-hr')),h=H.filter(function(q){{var d=Date.now()-Date.parse(q[0]);return d>=0&&d<36e5}})[0];
   if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='expected right now'}}}});mood()}})}})}}
 function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];
- h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
+ h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w));h.classList.toggle('issnow',/snow|flurr|wintry/.test(w)&&!/chance/.test(w));h.classList.toggle('israin',/rain|drizzle|shower|storm/.test(w)&&!/chance/.test(w)&&!/snow showers/.test(w));h.classList.toggle('isclear',/clear|sunny|fair/.test(w)&&!/partly|mostly/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
 function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);else localStorage.removeItem('bb-me')}}return localStorage.getItem('bb-me')||me.v||''}}catch(e){{if(n!==undefined)me.v=n;return me.v||''}}}}
 [].forEach.call(document.querySelectorAll('.tap'),function(B){{var pid=B.getAttribute('data-id'),box=B.getAttribute('data-box'),id='bb-vote-'+pid,known={{}},err='',busy=0,seed=JSON.parse(B.getAttribute('data-seed')),wait=JSON.parse(B.getAttribute('data-wait')),W=B.querySelector('.who'),S=B.querySelector('.st8'),mem=null,pend=null;
  function saved(v){{try{{if(v!==undefined)localStorage.setItem(id,JSON.stringify(v));return JSON.parse(localStorage.getItem(id))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
@@ -520,7 +540,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
  function pick(e){{var p=e.target.closest('.pin');if(!p)return;var n=p.getAttribute('data-pin');W.forEach(function(d){{d.open=d.getAttribute('data-pin')===n}});on(n)}}
  M.addEventListener('click',pick);M.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();pick(e)}}}});
  W.forEach(function(d){{d.addEventListener('toggle',function(){{if(d.open)on(d.getAttribute('data-pin'))}})}})}})();
-(function(){{var S=document.querySelectorAll('.sbd,.msign');if(!('IntersectionObserver' in window)){{[].forEach.call(S,function(x){{x.classList.add('lit')}});return}}var o=new IntersectionObserver(function(E){{E.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('lit');o.unobserve(e.target)}}}})}},{{threshold:.4}});[].forEach.call(S,function(x){{o.observe(x)}})}})();
+(function(){{var S=document.querySelectorAll('.sbd,.msign,.ystk');if(!('IntersectionObserver' in window)){{[].forEach.call(S,function(x){{x.classList.add('lit')}});return}}var o=new IntersectionObserver(function(E){{E.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('lit');o.unobserve(e.target)}}}})}},{{threshold:.4}});[].forEach.call(S,function(x){{o.observe(x)}})}})();
 (function(){{var F=document.querySelector('.askm');if(!F)return;var T=F.querySelector('textarea'),Q=document.querySelector('.askr'),N=F.querySelector('.nm'),B=F.querySelector('.send'),need=0;
  var RP=['Fine. I\u2019ll deal with you in the morning.','That\u2019s what you came here with? All right. See you at six.','Oh, I\u2019ve got an answer. You won\u2019t like it.','Noted. Bring coffee.','I heard you. Now go do something useful.','Good question. I hate that. Tomorrow.'];
  function draw(){{var m=me();F.querySelector('.me1').textContent=m?'\u2014 '+m:'';F.querySelector('.sw').hidden=!m;N.hidden=!!m||!need}}F.redraw=draw;
