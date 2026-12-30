@@ -1,0 +1,23 @@
+name: Poll votes
+# Reads the family's one-tap votes from the vote box (tools/poll-worker) into data/votes.json for the build (Garret, Dec 29, 2026).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  votes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the votes
+        run: |
+          U=$(cat data/poll-endpoint.txt); S=$(date -u -d '4 days ago' +%F)
+          curl -fsS --retry 5 --retry-all-errors "$U/all?since=$S" > /tmp/v.json
+          curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=test-2026-01-01" > /tmp/t.json; cat /tmp/t.json
+          jq -n --arg at "$(date -u +%FT%H:%MZ)" --slurpfile v /tmp/v.json '{fetched_utc:$at, votes:$v[0]}' > data/votes.json
+      - name: Save
+        run: |
+          git config user.name "Poll votes"; git config user.email "noreply@anthropic.com"; git add data/votes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Poll votes: $(date -u +'%Y-%m-%d %H:%MZ')"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1
