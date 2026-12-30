@@ -259,14 +259,20 @@ def stories(sec,full=99):
     o='';n=0
     for w in (blocks(sec) if isinstance(sec,str) else sec):
         if 'wire' not in cls(w): o+=w if text(w) or '<svg' in w or '<img' in w else ''; continue
-        t,a,r=item(w); pl,hl=headline(t); up='Update: ' in t; n+=1
-        if n>full:
+        t,a,r=item(w); pl,hl=headline(t); up='Update: ' in t; ph=nphoto(t); n+=0 if ph else 1
+        if n>full and not ph:
             q=f'<small>{pl}{", update" if up and pl else "Update" if up else ""}</small>' if pl or up else ''; o+=f'<details class="row"><summary><h3 data-h="{html.escape(html.unescape(t))}">{hl}{q}</h3></summary><div>{f"<p>{a}</p>" if a else ""}{r}</div></details>'; continue
-        o+=f'<article class="st"><h3 data-h="{html.escape(html.unescape(t))}">{hl}</h3>'+(f'<p class="pl">{pl}{", update" if up and pl else "Update" if up else ""}</p>' if pl or up else '')
+        o+=f'<article class="st{" pic" if ph else ""}">{ph}<h3 data-h="{html.escape(html.unescape(t))}">{hl}</h3>'+(f'<p class="pl">{pl}{", update" if up and pl else "Update" if up else ""}</p>' if pl or up else '')
         if a: o+=f'<p>{a}</p>'+(f'<div class="rest" hidden>{r}</div><button type="button" class="more">Read more</button>' if r else '')
         else: o+=r
         o+='</article>'
     return o
+# One picture on the News page: edition JSON "news_photo": {"path": "assets/news/DATE.jpg", "story": "its headline, exactly", "alt": "...", "caption": "what it is + credit"}
+NP=ED.get('news_photo') or (json.load(open('data/margo/remember.json')).get('photo-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
+def nphoto(t):
+    if not NP or text(t)!=text(NP['story']): return ''
+    v=__import__('hashlib').md5(open(NP['path'],'rb').read()).hexdigest()[:8]
+    return f'<figure class="npic"><img src="/{NP["path"]}?v={v}" alt="{NP["alt"]}" loading="lazy"><figcaption>{NP["caption"]}</figcaption></figure>'
 NB=blocks(nat); lead=next((b for b in NB if 'lead' in cls(b)),None) or NB[0]; NB.remove(lead)
 lt,la,lr=item(lead); lp1=(la+' '+(inner(blocks(lr)[0]) if lr and lr.startswith('<p>') and la!=inner([b for b in blocks(inner(blocks(inner(lead))[0])) if b.startswith('<p')][0]) else '')).strip(); lrest=lr[len(blocks(lr)[0]):] if lp1!=la else lr
 STORM='stormtab' in lead or '<table' in lead

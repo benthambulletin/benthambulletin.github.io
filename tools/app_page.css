@@ -304,3 +304,8 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .hellow .ha,.hellow .hw>div{gap:0 .4rem;margin-top:.1rem}.hellow .hello button{position:relative;background:none;color:#f4f1e8;font-size:.92rem;font-weight:500;padding:0 .75rem;min-height:2.75rem;z-index:0}
 .hellow .hello button::before{content:'';position:absolute;inset:.4rem 0;border:1px solid rgba(227,194,122,.6);border-radius:99px;z-index:-1}.hellow .hello button[aria-pressed=true]{color:#14213d}.hellow .hello button[aria-pressed=true]::before{background:#e3c27a}
 .big .hellow .hello p{font-size:1.15rem}.big .hellow .hello button{font-size:1.05rem}
+/* slimmer top (Dec 29) */
+.app .flag{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:center;text-align:left;padding-top:calc(.65rem + env(safe-area-inset-top))}
+.app .crest{width:4rem;margin:0}.app .name{font-size:clamp(1.8rem,9vw,3.2rem);margin:0;white-space:nowrap}.app .name i{font-size:.42em;margin-bottom:.02em}.app .flag .folio{grid-column:1/-1;margin-top:.55rem}
+.big .app .crest{width:3rem}.big .app .flag{column-gap:.6rem}.big .app .name{font-size:clamp(1.5rem,8.1vw,3.2rem)}.big .app .flag .folio{font-size:.82rem}
+.npic{margin:1.3rem 0 .8rem}.npic img{display:block;width:100%;height:auto;aspect-ratio:1200/744;border-radius:var(--r);box-shadow:var(--soft-shadow)}.npic figcaption{font:italic 400 .92rem/1.35 'LOI',Georgia,serif;color:var(--soft);padding:.5rem .3rem 0}.st.pic{padding-top:0}
