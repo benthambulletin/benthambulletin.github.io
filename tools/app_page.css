@@ -290,3 +290,10 @@ body.app:after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(6.4
 .hf{font:italic 480 14px 'LOI',Georgia,serif;fill:#2f6485;paint-order:stroke;stroke:#f4f1e8;stroke-width:4px}.hc{font-size:14.5px}
 .sunarc text{font-family:'LO',Georgia,serif!important;font-size:13px;letter-spacing:0!important}
 body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 70%)}
+
+/* Margo says hello */
+.hello{display:flex;gap:.2rem;align-items:flex-end;margin:1.2rem -.35rem .3rem;background:#ebe4d0;border-radius:24px;padding:1rem 1.1rem 0 .3rem;overflow:hidden}.hello[hidden]{display:none}
+.hello img{width:6.4rem;height:auto;flex:none;margin-left:-.5rem;align-self:flex-end;display:block}.hb{flex:1;min-width:0;padding-bottom:1rem}
+.hc1 h2{font-family:'PFI';font-style:italic;font-weight:800;font-size:1.9rem;line-height:1;margin:0 0 .3rem;color:var(--navy)}.hello p{margin:0;font-size:1.1rem;line-height:1.4}
+.ha,.hw>div{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.hello button{border:0;border-radius:99px;background:var(--navy);color:#fff;font:600 1.02rem 'LO',Georgia,serif;padding:.6rem 1rem;min-height:2.8rem;text-align:left;cursor:pointer}
+.hw button{background:#fff;color:var(--navy);font-family:'PF';font-weight:700}.ha button[aria-pressed=true]{background:var(--gold2);color:#14213d}.app .hs{font-family:'LOI';font-style:italic;font-size:1rem;margin-top:.5rem}.hs:empty{display:none}

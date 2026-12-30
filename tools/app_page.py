@@ -334,6 +334,13 @@ def deskhtml():
     t,bs=(m.group(1),[f'<p>{m.group(2)}</p>']+bs[1:]) if m and len(text(m.group(1)))<70 else ('From my desk',bs)
     return f'<article class="column"><h2>{t}</h2>{"".join(bs)}</article>'
 REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if os.path.exists('data/margo/remember.json') else None) or []
+# Margo says hello (Garret, Dec 29: "Yes" to a line for whoever's phone it is). Edition JSON: "hello": {"Leah": {"line": "...", "answers": [["A","..."],["B","..."]]}, ...}
+HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
+RID='test-callout-'+(D if LIVE else '2099'+D[4:])   # the vote box takes three kinds of id; replies to Margo use this one
+def hellohtml():
+    if not HELLO: return ''
+    c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2>{n},</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\">{t}</button>" for k,t in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
+    return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden><img src="/assets/margo-cut.webp" alt="Margo"><div class="hb">{c}<div class="hw"><p>Margo&rsquo;s got something to say to you. Who are you?</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
 remember=f'<h2 class="hd">I remember everything</h2><ul class="rec">{"".join(f"<li><b>{a}</b><p>{t}</p></li>" for a,t in REM)}</ul>' if REM else ''
 sunday=f'<h2 class="hd">The Sunday question</h2><div class="sq">{sunq}</div>' if sunq else ''
 left=''.join(f'<h2 class="hd">{k}</h2>{v}' for k,v in SEC.items() if text(v))   # a section this page has never heard of still runs
@@ -357,7 +364,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {band()}
 <div class="alert livealert" hidden></div>{alertbox}
 {f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''}
-{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
+{hellohtml()}{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {pollblock()}
 <h2 class="hd">In the news</h2>{newslist()}{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
@@ -419,8 +426,15 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:pid,name:n,pick:k}})}}).then(take).catch(function(e){{saved(was);err=e===409?'This poll is closed. Look for the new one in the morning.':'That one didn\u2019t go through. Tap it again.'}}).then(function(){{busy--;draw()}})}}
  B.load=load;setInterval(load,20000);document.addEventListener('visibilitychange',load);
  B.addEventListener('click',function(e){{var o=e.target.closest('.pv'),n=e.target.closest('[data-n]');if(o){{var k=o.getAttribute('data-k');if(me())vote(k);else{{pend=k;W.hidden=false;draw();W.scrollIntoView({{block:'nearest',behavior:'smooth'}})}}}}
-  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}
-  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}}});draw();load()}});
+  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}
+  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}}});draw();load()}});
+(function(){{var H=document.querySelector('.hello');if(!H)return;var id=H.getAttribute('data-id'),box=H.getAttribute('data-box'),key='bb-hello-'+id,mem=null;
+ function got(v){{try{{if(v!==undefined)localStorage.setItem(key,JSON.stringify(v));return JSON.parse(localStorage.getItem(key))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
+ function draw(err){{var m=me(),v=got(),hit=null;[].forEach.call(H.querySelectorAll('.hc1'),function(c){{var y=c.getAttribute('data-for')===m;c.hidden=!y;if(y)hit=c}});H.querySelector('.hw').hidden=!!m;H.hidden=!!(m&&!hit);
+  if(hit){{var k=v&&v.n===m?v.k:null;[].forEach.call(hit.querySelectorAll('.ha button'),function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-k')===k)}});var s=hit.querySelector('.hs');if(s)s.textContent=err?'That one didn\u2019t go through. Tap it again.':k?'On the record. Margo answers in the morning.':''}}}}
+ H.redraw=draw;H.addEventListener('click',function(e){{var n=e.target.closest('[data-n]'),a=e.target.closest('.ha button');
+  if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}
+  else if(a){{var was=got(),b={{n:me(),k:a.getAttribute('data-k')}};got(b);draw();fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:id,name:b.n,pick:b.k}})}}).then(function(r){{if(!r.ok)throw 0}}).catch(function(){{got(was);draw(1)}})}}}});draw()}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''

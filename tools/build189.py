@@ -47,8 +47,8 @@ IM='width:100%;height:auto;display:block;border-radius:3px'
 fam=f"""<h2 class="sec">Family Today</h2>
 <div class="wire"><div><h3>The Thermostat: Ariel Has a New Suspect</h3>
 <p style="margin:0 0 .7rem">I thought this was over. Gregg confessed. Then Tuesday&rsquo;s poll came in, and nobody who voted believes him.</p>
-<p style="margin:0 0 .7rem">Gregg, your own daughter and your own nephew called you an attention hog before 10 in the morning. The count is down in Today&rsquo;s Poll.</p>
-<p style="margin:0 0 .7rem">Sixteen seconds after Ariel voted, she sent me a question. It&rsquo;s in Ask Margo, and it points at somebody new. He&rsquo;d better read it sitting down.</p></div></div>
+<p style="margin:0 0 .7rem">Gregg, your own daughter says you just like seeing your name in the paper. So does Kaylani, and on Sunday she was your character witness. Tommy said it too, Tuesday morning, then came back that night and changed his mind: now he thinks you&rsquo;re covering for Joanne.</p>
+<p style="margin:0">So I&rsquo;ve got a confession and no takers. Then Ariel wrote in with a new suspect, and last night the suspect wrote back. It&rsquo;s all in Ask Margo. He should&rsquo;ve kept his mouth shut.</p></div></div>
 <div class="wire"><div><h3>Resolutions: The Box Is Empty</h3>
 <p>I asked for one New Year&rsquo;s resolution each. So far I have none. Either you&rsquo;re all perfect or you&rsquo;re all cowards. They run Friday, under your names. <a href="https://tally.so/r/rjxDpl">Put yours on the record &rarr;</a></p></div></div>
 """
@@ -64,7 +64,7 @@ news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'You Have Mor
 +wire(10,'Broadway&rsquo;s Best Week in Eight Years','Broadway shows took in $56.3 million over Christmas week, the most since 2018, the Hollywood Reporter says. &ldquo;Hamilton&rdquo; led with $4.2 million, at an average of $390 a ticket.')\
 +wire(11,'Philomena Lee, 93','Philomena Lee, whose 50-year search for the son she was forced to give up became the movie &ldquo;Philomena,&rdquo; died Tuesday in England. Judi Dench played her. Her family said her story &ldquo;touched the hearts of millions.&rdquo;')
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
-<p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Do you believe Gregg?</b> &ldquo;No, he just likes seeing his name in the paper,&rdquo; 2 (Ariel, Tommy). Nobody picked anything else.</p>
+<p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>Do you believe Gregg?</b> &ldquo;No, he just likes seeing his name in the paper,&rdquo; 2 (Ariel, Kaylani). &ldquo;No, he&rsquo;s covering for Joanne,&rdquo; 1 (Tommy). Nobody said yes.</p>
 <p style="font-size:.9rem;font-style:italic;margin:.1rem 0 .7rem">Margo: A confession nobody will accept. In fifty years I&rsquo;ve never seen a man try that hard to get arrested and fail.</p>
 <p style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;margin:.2rem 0 .4rem">Final verdict: who set it to 62?</p>
 <p style="margin:.2rem 0"><b>A</b> &nbsp;Gregg. He said so<br><b>B</b> &nbsp;Garret. Look at him<br><b>C</b> &nbsp;Derek, still<br><b>D</b> &nbsp;Joanne did it and let the rest of you take the fall</p>
@@ -72,10 +72,13 @@ poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 """
 ask=f"""<h2 class="sec">Ask Margo</h2>
 <p><b>Ariel writes:</b> &ldquo;Margo, didn&rsquo;t Garret turn down the thermostat?&rdquo;</p>
-<p>Well, well. The man who owns the f&#8209;&#8209;&#8209;ing paper.</p>
-<p>Let&rsquo;s look at what we have. Five days of coverage. I&rsquo;ve accused his father, I&rsquo;ve apologized to his father, and his wife has blamed Derek, who doesn&rsquo;t even read this. In all that time the owner hasn&rsquo;t said one goddamn word. On Monday I asked him a question by name, in print, and he didn&rsquo;t answer that either. I figured he was busy. Now I figure he had a lawyer.</p>
-<p>And look who&rsquo;s talking, Ariel. You two have the same birthday. You&rsquo;ve been sharing October 25 with this man for as long as you&rsquo;ve both been around. If anybody knows what he looks like when he&rsquo;s done something, it&rsquo;s you.</p>
-<p>Garret: you can fire me or you can answer her. The link&rsquo;s right here.</p>
+<p><b>Garret writes:</b> &ldquo;You work for me, woman. A man answers when he is good and ready.&rdquo;</p>
+<p>Well, well. The man who owns the f&#8209;&#8209;&#8209;ing paper found a pen.</p>
+<p>Ariel, notice what&rsquo;s missing. You asked him a yes or no question and he didn&rsquo;t say no. Innocent people say no. It&rsquo;s the first thing out of their mouths. This one says he&rsquo;ll answer when he&rsquo;s &ldquo;good and ready.&rdquo; That&rsquo;s not a denial. That&rsquo;s a man stalling until his lawyer picks up.</p>
+<p>And Garret. &ldquo;Woman&rdquo;? I told all of Buffalo to get the f&#8209;&#8209;&#8209; off the roads on live television. You think I&rsquo;m going to pipe down over a thermostat? I work for you the way a smoke alarm works for you.</p>
+<p><b>Kaylani writes:</b> &ldquo;I&rsquo;m really confused as to why Gregg confessed I just don&rsquo;t believe it.&rdquo;</p>
+<p>Honey, I&rsquo;m not confused at all. Gregg&rsquo;s a father. Fathers take the fall. Now look over at the other end of your couch and ask yourself who he&rsquo;d take it for.</p>
+<p>Whenever you&rsquo;re ready, Garret. I&rsquo;ve got all winter.</p>
 <div class="tally-live" data-title="Ask Margo" data-src="https://tally.so/embed/EqxJpo?{EMB}"><div class="tally-fallback"><div style="text-align:center;margin:.7rem 0 .3rem"><a href="https://tally.so/r/EqxJpo" style="display:inline-block;font-family:Archivo,Arial,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.4rem;border:2px solid var(--red,#9c3216);color:var(--red,#9c3216);text-decoration:none;border-radius:4px">Ask Margo anything &rarr;</a></div></div></div>
 """
 grid="""<h2 class="sec">The Gridiron</h2>
@@ -174,7 +177,7 @@ FI,FW='&#9729;','mostly cloudy'
 SI,SW='&#9729;','mostly cloudy'
 UI,UW='&#9728;&#65039;','mostly sunny'   # Fri, Sat, Sun icons and words: set from the feed
 for k,v in {'__FI__':FI,'__FW__':FW,'__SI__':SI,'__SW__':SW,'__UI__':UI,'__UW__':UW}.items(): alm=alm.replace(k,v)
-ed={'date':D,'no':189,'body_html':pre+news+alm,'plate_path':PLATE,'plate_caption':CAP,'headline':'Up to 12 feet of snow for California · Ariel accuses Garret · Broadway’s best week in eight years'}
+ed={'date':D,'no':189,'body_html':pre+news+alm,'plate_path':PLATE,'plate_caption':CAP,'headline':'Up to 12 feet of snow for California · Garret writes back · Broadway’s best week in eight years'}
 for p in ['/home/claude/edition-2026-12-30.json',S+'data/edition-2026-12-30.json']:
     json.dump(ed,open(p,'w'),ensure_ascii=False)
 assert '__' not in ed['body_html']+CAP or OK

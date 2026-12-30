@@ -14,10 +14,13 @@ jobs:
           U=$(cat data/poll-endpoint.txt); S=$(date -u -d '4 days ago' +%F)
           curl -fsS --retry 5 --retry-all-errors "$U/all?since=$S" > /tmp/v.json
           curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=test-2026-01-01" > /tmp/t.json; cat /tmp/t.json
-          jq -n --arg at "$(date -u +%FT%H:%MZ)" --slurpfile v /tmp/v.json '{fetched_utc:$at, votes:$v[0]}' > data/votes.json
+          I=""; for n in 0 1 2 3 4; do I="$I,test-callout-$(TZ=America/New_York date -d "$n days ago" +%F)"; done
+          curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=${I#,}" | jq 'with_entries(.key |= sub("test-callout-";""))' > /tmp/r.json   # replies to Margo's personal lines
+          jq -n --arg at "$(date -u +%FT%H:%MZ)" --slurpfile v /tmp/v.json --slurpfile r /tmp/r.json '{fetched_utc:$at, votes:$v[0], replies:$r[0]}' > data/votes.json
+          python3 tools/family_log.py votes
       - name: Save
         run: |
-          git config user.name "Poll votes"; git config user.email "noreply@anthropic.com"; git add data/votes.json
+          git config user.name "Poll votes"; git config user.email "noreply@anthropic.com"; git add data/votes.json data/family-log.csv
           git diff --cached --quiet && exit 0
           git commit -m "Poll votes: $(date -u +'%Y-%m-%d %H:%MZ')"
           for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1
