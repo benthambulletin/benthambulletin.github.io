@@ -302,7 +302,12 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .ha,.hw>div{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.hello button{border:0;border-radius:99px;background:var(--navy);color:#fff;font:600 1.02rem 'LO',Georgia,serif;padding:.6rem 1rem;min-height:2.8rem;text-align:left;cursor:pointer}
 .hw button{background:#fff;color:var(--navy);font-family:'PF';font-weight:700}.ha button[aria-pressed=true]{background:var(--gold2);color:#14213d}.app .hs{font-family:'LOI';font-style:italic;font-size:1rem;margin-top:.5rem}.hs:empty{display:none}
 
-.hellow{background:var(--navy);overflow:hidden;margin:0 -1.1rem}.hellow .hello{margin:.9rem 1.1rem .4rem}.hc1 h2{font-size:1.75rem}.hw>div{gap:.35rem}.hello .hw button{padding:.45rem .75rem;min-height:2.75rem;font-size:.98rem}
+.hellow{background:var(--navy);overflow:hidden;margin:0 -1.1rem}.hellow .hello{background:none;border-radius:0;margin:.7rem 1.1rem .2rem;padding:0;gap:.7rem;align-items:flex-start;color:#f4f1e8}
+.hellow .hello img{width:3.3rem;height:3.3rem;object-fit:cover;object-position:50% 12%;border-radius:50%;background:#ebe4d0;margin:.1rem 0 0;align-self:flex-start}.hellow .hb{padding:0}
+.hellow .hc1 h2{color:#e3c27a;font-size:1.3rem;margin:0 0 .15rem}.hellow .hello p{font-size:1rem;line-height:1.35;color:#f4f1e8}.hellow .hello .hs{font-size:.88rem;font-style:italic;color:#c9cfdd}.hellow .hello .hs:empty{display:none}
+.hellow .ha,.hellow .hw>div{gap:0 .4rem;margin-top:.1rem}.hellow .hello button{position:relative;background:none;color:#f4f1e8;font-size:.92rem;font-weight:500;padding:0 .75rem;min-height:2.75rem;z-index:0}
+.hellow .hello button::before{content:'';position:absolute;inset:.4rem 0;border:1px solid rgba(227,194,122,.6);border-radius:99px;z-index:-1}.hellow .hello button[aria-pressed=true]{color:#14213d}.hellow .hello button[aria-pressed=true]::before{background:#e3c27a}
+.big .hellow .hello p{font-size:1.15rem}.big .hellow .hello button{font-size:1.05rem}
 </style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
