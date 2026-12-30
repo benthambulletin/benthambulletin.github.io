@@ -28,13 +28,20 @@ plate=re.search(r'<img src="([^"]*plate[^"]*)" alt="([^"]*)"',src); cap=between(
 res=re.findall(r'<p style="font-size:\.9rem[^>]*>(.*?)</p>',poll,re.S); ques=re.search(r'font-size:1\.15rem[^>]*>(.*?)</p>',poll,re.S).group(1)
 opts=re.findall(r'<b>([A-D])</b> &nbsp;(.*?)(?=<br>|</p>)',poll,re.S)
 EMB='alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1'
-pollhtml=f'<div class="ballot2" data-form="https://tally.so/embed/gbGYaN?poll={D}&amp;{EMB}"><h3>{ques}</h3>'+''.join(f'<a class="opt" data-pick="{k}" href="https://tally.so/r/gbGYaN?poll={D}&amp;pick={k}"><b>{k}</b><span>{t}</span></a>' for k,t in opts)+f'<div class="slot"></div><div class="yest"><i>{res[1]}</i></div></div>'
+# one-tap poll, practice version (Garret, Dec 29, 9:05: "1!"): name asked once and remembered on the phone; votes kept on the phone only until there is somewhere to store them
+NAMES=['Ariel','Claire','Derek','Garret','Gregg','Joanne','Kaylani','Leah','Tom','Tommy']; WAIT=[n for n in NAMES if n!='Derek']
+def poll1(pid,opts,seed,wait):
+    import json as J
+    b=''.join(f'<button type="button" class="pv" data-k="{k}" aria-pressed="false"><i class="fill"></i><b>{k}</b><span>{t}<em></em></span><strong></strong></button>' for k,t in opts)
+    return f'<div class="tap" data-id="{pid}" data-seed="{html.escape(J.dumps(seed))}" data-wait="{html.escape(J.dumps(wait))}">{b}<div class="who" hidden><p>Who&rsquo;s this? Your phone will remember.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES)}</div></div><p class="st8" role="status"></p></div>'
+SEED={'Ariel':'D','Tommy':'D'} if D=='2026-12-29' else {}   # the real votes from Tuesday's form, for the practice poll
+pollhtml=f'<div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,SEED,WAIT)+f'<div class="yest"><i>{res[1]}</i></div><p class="prac">Practice poll. Votes stay on your phone and don&rsquo;t count yet.</p></div>'
 # weather
 wl=re.search(r'<p class="wlede">(.*?)</p>',wx,re.S).group(1); body,rest=wl.split('Tommy,',1); call='Tommy,'+rest.split('<br>')[0]
 cq=re.split(r'\s*<a href="[^"]*pick=A">',call)[0].rstrip(' :')+'. Pick one.'; cq=cq.replace('Vikings on Sunday. Pick one.','The Vikings come Sunday. What do you want?')
 copts=re.findall(r'<a href="[^"]*pick=([ABC])">[ABC]\) (.*?)</a>',call)
 who,cq=cq.split(', ',1); cq=cq[0].upper()+cq[1:]
-callhtml=f'<p>{cq}</p><div data-form="https://tally.so/embed/gbGYaN?poll=callout-{D}&amp;{EMB}">'+''.join(f'<a class="opt" data-pick="{k}" href="https://tally.so/r/gbGYaN?poll=callout-{D}&amp;pick={k}"><b>{k}</b><span>{t[0].upper()+t[1:]}</span></a>' for k,t in copts)+'<div class="slot"></div></div>'
+callhtml=f'<p>{cq}</p>'+poll1('callout-'+D,[(k,t[0].upper()+t[1:]) for k,t in copts],{},[])+'<p class="prac">Practice. This one doesn&rsquo;t count yet either.</p>'
 nowline=re.search(r'<div class="nowline".*?</div>',wx,re.S).group(0)
 cells=re.search(r'<div class="wxrow">.*?</div>\n</div>',wx,re.S).group(0)
 cells=re.sub(r'<div class="wxc"><div class="k">Tonight</div>.*?</div></div>\s*','',cells,count=1,flags=re.S)
@@ -259,6 +266,19 @@ function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.
   if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='forecast for this hour'}}}});mood()}})}})}}
 function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];
  h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
+function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);else localStorage.removeItem('bb-me')}}return localStorage.getItem('bb-me')||me.v||''}}catch(e){{if(n!==undefined)me.v=n;return me.v||''}}}}
+[].forEach.call(document.querySelectorAll('.tap'),function(B){{var id='bb-vote-'+B.getAttribute('data-id'),seed=JSON.parse(B.getAttribute('data-seed')),wait=JSON.parse(B.getAttribute('data-wait')),W=B.querySelector('.who'),S=B.querySelector('.st8'),mem=null,pend=null;
+ function saved(v){{try{{if(v!==undefined)localStorage.setItem(id,JSON.stringify(v));return JSON.parse(localStorage.getItem(id))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
+ function list(a){{return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}}
+ function draw(){{var m=me(),v=saved(),all={{}},k;for(k in seed)all[k]=seed[k];if(v&&v.n===m)all[v.n]=v.k;var mine=m&&all[m],names=Object.keys(all).sort(),n=names.length;B.classList.toggle('done',!!mine);
+  [].forEach.call(B.querySelectorAll('.pv'),function(o){{var q=o.getAttribute('data-k'),who=names.filter(function(z){{return all[z]===q}});o.setAttribute('aria-pressed',mine===q);o.classList.toggle('pend',!mine&&pend===q);
+   o.querySelector('.fill').style.width=mine&&n?who.length/n*100+'%':'0';o.querySelector('em').textContent=mine?list((who.indexOf(m)<0?[]:['You']).concat(who.filter(function(z){{return z!==m}}))):'';o.querySelector('strong').textContent=mine&&who.length?who.length:''}});
+  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(w.length?'Still waiting on '+list(w)+'.<br>':'')+'You&rsquo;re '+m+'. Tap another answer to change it. <button type="button" class="notme">Not '+m+'?</button>'}}else S.textContent=m?'Voting as '+m+'. One tap and you’re done.':''}}
+ B.redraw=draw;
+ function vote(k){{saved({{n:me(),k:k}});pend=null;W.hidden=true;draw()}}
+ B.addEventListener('click',function(e){{var o=e.target.closest('.pv'),n=e.target.closest('[data-n]');if(o){{var k=o.getAttribute('data-k');if(me())vote(k);else{{pend=k;W.hidden=false;draw();W.scrollIntoView({{block:'nearest',behavior:'smooth'}})}}}}
+  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}
+  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}}});draw()}});
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
