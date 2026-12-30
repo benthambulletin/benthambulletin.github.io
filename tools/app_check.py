@@ -6,7 +6,7 @@ def clean(s):
     s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S); return s
 def norm(s): return re.sub(r'[^a-z0-9$%]+','',html.unescape(re.sub(r'<[^>]+>','',s)).lower())
 b=clean(src[src.index('<div class="part">'):src.index('<div class="colo">')])
-for a,z in ((r'<div class="wxrow">',r'</div>\s*</div>\s*</div>'),(r'<div class="strip5">',r'</div>\s*</div>\s*</div>'),(r'<div class="tally-live"',r'</div>\s*</div>\s*(?:</div>)?'),(r'<div class="towns',r'</div>\s*</div>\s*</div>'),(r'<svg viewBox="0 0 340 150"',r'</svg>'),(r'<div style="display:flex;gap:\.8rem',r'</div></div></div>'),(r'<div class="nowline"',r'</div>')):
+for a,z in ((r'<div class="wxrow">',r'</div>\s*</div>\s*</div>'),(r'<div class="strip5">',r'</div>\s*</div>\s*</div>'),(r'<div class="tally-live"',r'</div>\s*</div>\s*(?:</div>)?'),(r'<div class="towns',r'</div>\s*</div>\s*</div>'),(r'<svg viewBox="0 0 340 150"',r'</svg>'),(r'<svg viewBox="0 0 380 412"',r'</svg>'),(r'<div style="display:flex;gap:\.8rem',r'</div></div></div>'),(r'<div class="nowline"',r'</div>')):
     b=re.sub(a+r'.*?'+z,' ',b,flags=re.S)
 A=norm(clean(app[app.index('<main'):app.index('</main>')])); miss=[]
 b=re.sub(r'<br>Or ask me something yourself:.*?</a>','',b); b=re.sub(r'[A-H]\) ','',b)

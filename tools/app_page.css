@@ -267,3 +267,26 @@ html:has(.app){background:#14213d}
 .band{position:relative}.band:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--paper);border-radius:28px 28px 0 0}
 .mhead h1{padding:0 .05em .16em 0;line-height:1.1;bottom:-.1rem}.app .twn{gap:.4rem}.app .twn button{padding:.5rem .75rem;font-size:.97rem}
 .app .hd{margin-top:2.1rem!important}.lh+.lbody+.hd{margin-top:1.4rem!important}
+
+/* after the outside review (Dec 29): fewer boxes, clearer levels, a faster start, the lake in the page's own hand */
+#t-today .hd,#t-news .hd{font-family:'PFI';font-style:italic;font-weight:600;font-size:1.45rem;color:#7a5a17}
+.crest{width:5.9rem}.flag{padding-top:calc(.7rem + env(safe-area-inset-top))}.name{margin:.2rem 0 .45rem}.name i{font-size:.42em;margin-bottom:.05em}.app .flag .folio{align-items:center;padding:.1rem 0}
+.aa{background:none;border:0;color:var(--gold2);font:700 1.25rem 'PF',Georgia,serif;min-width:2.8rem;min-height:2.8rem;text-align:right;padding:0;cursor:pointer}
+.band{padding-top:.1rem;padding-bottom:3.1rem}.band strong{font-size:3.9rem}.band .moonmini{width:3rem;height:3rem}.band p{margin-top:.2rem}
+.fam1{padding-top:.7rem}
+.app .pv{background:none;border-radius:14px;box-shadow:none;margin:0;border-bottom:1px solid rgba(220,189,128,.28);border-radius:0;min-height:3.5rem;padding:.55rem .3rem}.app .pv:last-of-type{border-bottom:0}
+.app .pv b{width:2.1rem;height:2.1rem;border:1.5px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font-size:1.05rem;line-height:1}.app .pv{grid-template-columns:2.1rem 1fr auto}
+.app .pv .fill{border-radius:14px;top:4px;bottom:4px;opacity:.85}.app .pv.pend,.app .pv[aria-pressed=true]{box-shadow:none}.app .pv.pend b,.app .pv[aria-pressed=true] b{background:var(--gold2);color:#14213d}
+.tap{margin-bottom:.4rem}.ballot2:has(.who:not([hidden])) .yest{display:none}.ballot2 .yest{border-top:1px solid rgba(220,189,128,.28);margin-top:.9rem;padding-top:.2rem}
+.foot p{gap:0 1.4rem}.foot a,.foot button{background:none;border-radius:0;border-bottom:1px solid #dcd6c5;padding:.85rem 0}
+.row{border-bottom:1px solid #dcd6c5}.row:last-of-type{border-bottom:0}.row summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.3rem;padding:.55rem 0;cursor:pointer}.row summary::-webkit-details-marker{display:none}
+.row summary:after{content:"";flex:none;width:.6rem;height:.6rem;margin-right:.2rem;border-right:2px solid #7a5a17;border-bottom:2px solid #7a5a17;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.row[open] summary:after{transform:rotate(225deg)}
+.row h3{font-family:'PF';font-weight:700;font-size:1.18rem;line-height:1.25;margin:0;scroll-margin-top:1rem}.row small{display:block;font:italic 480 .95rem 'LOI',Georgia,serif;color:#7a5a17}.row>div{padding:0 0 .9rem}.row p{margin:0 0 .6rem;line-height:1.5}
+details.src{margin-top:1.6rem}details.src summary{cursor:pointer;padding:.7rem 0;font-size:1rem}details.src p{margin:0;font-size:.95rem;line-height:1.5}
+.bar{background:#faf8f2;-webkit-backdrop-filter:none;backdrop-filter:none;padding:.25rem}.bar a{padding:.38rem 0 .36rem;gap:.12rem}.bar svg,.bar img{width:1.65rem;height:1.65rem}.beeb{height:1.65rem;width:2.1rem}
+body.app:after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(6.4rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 62%);pointer-events:none;z-index:8}.bar{z-index:9}
+.lstat{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.6rem 0 .2rem}.lstat b{display:block;font-family:'PF';font-weight:800;font-size:1.45rem;line-height:1.15;color:var(--navy);font-variant-numeric:lining-nums}.lstat span{display:block;font-size:.98rem;line-height:1.3}.lstat em{font-family:'LOI';font-size:.95rem;color:var(--soft);line-height:1.3;display:block}
+.lakemap,.slosh{display:block;width:100%;height:auto;margin:.3rem 0}.lt{font:480 14.5px 'LO',Georgia,serif;fill:#1a1f2b}.lq{fill:#4c5661}.sh{font-family:'PF';font-weight:800;font-size:1.3rem;margin:1rem 0 .1rem}
+.hf{font:italic 480 14px 'LOI',Georgia,serif;fill:#2f6485;paint-order:stroke;stroke:#f4f1e8;stroke-width:4px}.hc{font-size:14.5px}
+.sunarc text{font-family:'LO',Georgia,serif!important;font-size:13px;letter-spacing:0!important}
+body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 70%)}

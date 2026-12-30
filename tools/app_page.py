@@ -96,7 +96,7 @@ BOX=open('data/poll-endpoint.txt').read().strip()   # the vote box; 'test-' poll
 def poll1(pid,opts,seed,wait):
     import json as J
     b=''.join(f'<button type="button" class="pv" data-k="{k}" aria-pressed="false"><i class="fill"></i><b>{k}</b><span>{t}<em></em></span><strong></strong></button>' for k,t in opts)
-    return f'<div class="tap" data-id="{pid if LIVE else "test-"+pid}" data-box="{BOX}" data-seed="{html.escape(J.dumps(seed))}" data-wait="{html.escape(J.dumps(wait))}">{b}<div class="who" hidden><p>Who&rsquo;s this? Your phone will remember.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES)}</div></div><p class="st8" role="status"></p></div>'
+    return f'<div class="tap" data-id="{pid if LIVE else "test-"+pid}" data-box="{BOX}" data-seed="{html.escape(J.dumps(seed))}" data-wait="{html.escape(J.dumps(wait))}">{b}<div class="who" hidden><p>One more tap: who are you? Your phone will remember.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES)}</div></div><p class="st8" role="status"></p></div>'
 
 # ---- the sky
 def cell(k,s): m=re.search(r'<div class="k">'+k+r'</div>.*?(?:<div class="v">(.*?)</div>)?<div class="s">(.*?)</div>',s,re.S); return (m.group(1) or '',m.group(2)) if m else ('','')
@@ -121,7 +121,7 @@ for b in blocks(poll):
 NOTE='' if LIVE else '<p class="prac">Practice poll. Votes are saved and shared, but don&rsquo;t count yet.</p>'
 def pollblock():
     if not (ques and opts): return poll
-    y=f'<div class="yest"><h4>Last time</h4>{"".join(f"<p>{t}</p>" for t in res)}</div>' if res else ''
+    y=f'<div class="yest"><h4>Yesterday</h4>{"".join(f"<p>{t}</p>" for t in res)}</div>' if res else ''
     return f'<div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,{},WAIT)+y+NOTE+'</div>'
 WX=[]                                    # Weather Glass in groups: [heading, blocks]
 for b in blocks(wx):
@@ -153,11 +153,32 @@ wbody,who,callhtml=callout()
 radar=''.join(pull(lambda b:'radar' in cls(b))); pull(lambda b:b.startswith('<script') or 'strip5' in cls(b) or 'wxrow' in cls(b))
 rec=''.join(pull(lambda b:'line' in cls(b) and '>Records<' in b)); pull(lambda b:'line' in cls(b) and '>Next 24 hours<' in b); pull(lambda b:b.startswith('<svg') and 'data-start=' in b[:400])
 lake=''.join(pull(lambda b:b.startswith('<svg') and 'viewBox="0 0 380 412"' in b[:200])); lakecap=''.join(pull(lambda b:'gauge minus Toledo' in b))
-lake=re.sub(r'font-size="([\d.]+)"',lambda m:f'font-size="{max(10,float(m.group(1))*1.08):.1f}"' if float(m.group(1))<11 else m.group(0),lake)
+def spline(P,close=False):
+    n=len(P); g=lambda i:P[i%n] if close else P[min(max(i,0),n-1)]; s=f'M{P[0][0]:.1f} {P[0][1]:.1f}'
+    for i in range(n if close else n-1):
+        a,b,c,d=g(i-1),g(i),g(i+1),g(i+2); s+=f'C{b[0]+(c[0]-a[0])/6:.1f} {b[1]+(c[1]-a[1])/6:.1f} {c[0]-(d[0]-b[0])/6:.1f} {c[1]-(d[1]-b[1])/6:.1f} {c[0]:.1f} {c[1]:.1f}'
+    return s+('Z' if close else '')
+def lakeart(s):
+    """tools/erie_graphic.py's numbers and shapes, redrawn to match the page; the original drawing if anything can't be read."""
+    try:
+        t=[(float(a),float(b),html.unescape(re.sub('<[^>]+>','',c))) for a,b,c in re.findall(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>(.*?)</text>',s)]
+        v=[c for a,b,c in t if b==46]; u=[c for a,b,c in t if b==69]; say=next(c for a,b,c in t if b==263); pts=[tuple(map(float,q.split(','))) for q in re.search(r'<polygon points="([^"]+)"',s).group(1).split()][:-1]
+        pth=[(float(a),float(b)) for a,b in re.findall(r'[ML]([\d.]+),([\d.]+)',re.search(r'<path d="(M[^"]+)" fill="none"',s).group(1))]; w=[float(k) for k in re.search(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"[^>]*marker-end',s).groups()]
+        ax=[(a,re.sub(r'(\d+)([ap])$',lambda m:m.group(1)+(' a.m.' if m.group(2)=='a' else ' p.m.'),c)) for a,b,c in t if b==372]; top=next(c for a,b,c in t if b==281); wc=re.sub(r'^Buffalo gauge, ','',u[2]); wc=re.sub(r'\b(\d+)([ap])\b',lambda m:m.group(1)+(' a.m.' if m.group(2)=='a' else ' p.m.'),wc)
+        st=''.join(f'<div><b>{html.escape(a)}</b><span>{b}</span><em>{html.escape(c)}</em></div>' for a,b,c in ((v[0],'water off Buffalo',u[0]),(v[1],'ice cover',u[1]),(v[2],'mph wind at Buffalo',wc)))
+        cx,cy=(w[0]+w[2])/2,(w[1]+w[3])/2; k=.62; w=[cx+(w[0]-cx)*k,cy+(w[1]-cy)*k,cx+(w[2]-cx)*k,cy+(w[3]-cy)*k]
+        town=''.join(f'<circle cx="{a}" cy="{b}" r="3.2" fill="#14213d"/><text x="{a+dx}" y="{b+dy}" text-anchor="{an}" class="lt">{n}</text>' for n,a,b,dx,dy,an in (('Toledo',29.9,177.3,-6,22,'start'),('Cleveland',152.7,192,0,21,'middle'),('Erie, Pa.',263.2,148.5,6,19,'middle'),('Dunkirk',315.6,124.5,2,20,'start'),('Buffalo',346.7,95,4,-10,'end')))
+        m=f'<svg class="lakemap" viewBox="8 68 366 152" role="img" aria-label="Lake Erie from Toledo to Buffalo, with the wind direction"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a9c3d3"/><stop offset="1" stop-color="#7fa5bd"/></linearGradient><marker id="ew2" markerWidth="9" markerHeight="9" refX="6" refY="4.500" orient="auto"><path d="M1 1L7 4.500L1 8" fill="none" stroke="#14213d" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="{spline(pts,True)}" fill="url(#lg)"/><line x1="{w[0]:.1f}" y1="{w[1]:.1f}" x2="{w[2]:.1f}" y2="{w[3]:.1f}" stroke="#14213d" stroke-width="1.800" stroke-linecap="round" marker-end="url(#ew2)"/>{town}</svg>'
+        d=spline(pth); z=f'<svg class="slosh" viewBox="8 262 366 128" role="img" aria-label="{html.escape(say)}"><path d="{d}L364 319L44 319Z" fill="#a9c3d3" opacity=".55"/><line x1="44" y1="319" x2="364" y2="319" stroke="#8b95a8" stroke-width="1"/><path d="{d}" fill="none" stroke="#14213d" stroke-width="2.600" stroke-linecap="round"/><circle cx="{pth[-1][0]}" cy="{pth[-1][1]}" r="4.500" fill="#b07f2a"/><text x="44" y="282" class="lt">Buffalo higher</text><text x="364" y="363" text-anchor="end" class="lt">Toledo higher</text>'+''.join(f'<text x="{a}" y="385" text-anchor="{"start" if a<60 else "end" if a>350 else "middle"}" class="lt lq">{c}</text>' for a,c in ax)+'</svg>'
+        return f'<div class="lstat">{st}</div>{m}<h3 class="sh">The slosh</h3><p class="say">{html.escape(say)} It&rsquo;s called a seiche: a southwest wind piles water up at Buffalo, a northeast wind pushes it to Toledo, and when the wind quits it sloshes back for hours.</p>{z}'
+    except Exception as e: print('lake: kept the original drawing,',repr(e)); return s
+if lake: lake=lakeart(lake)
+if 'class="slosh"' not in lake: lake=re.sub(r'font-size="([\d.]+)"',lambda m:f'font-size="{max(10,float(m.group(1))*1.08):.1f}"' if float(m.group(1))<11 else m.group(0),lake)
 snow=''.join(pull(lambda b:'line' in cls(b) and '>Snow so far<' in b)+pull(lambda b:'snow' in cls(b))); snowmore=re.sub(r'^.*?through \w+\.\s*','',inner(blocks(snow)[0])) if snow else ''
 towns=''.join(pull(lambda b:'towns' in cls(b)))
 TN=re.findall(r'<div class="n">(.*?)</div>\s*<div class="t">(.*?)(?:<sup>.*?</sup>)?</div>\s*<div class="d">(.*?)</div>',towns,re.S); T5={a:(b,c) for a,b,c in TN}
 def lakes():
+    if 'class="slosh"' in lake and 'Lake Ontario' in T5: o=T5['Lake Ontario']; return f'<p class="say">Lake Ontario is {o[0]}&deg; off Rochester.</p>'
     e,o=T5.get('Lake Erie'),T5.get('Lake Ontario'); d=(o or e or ('',''))[1].split('&middot;')[-1].strip(); w=[f'Erie {e[0]}&deg; off Buffalo'] if e else []
     if o: w.append(f'Ontario {o[0]}&deg; off Rochester')
     return f'<p class="say">The water: {", ".join(w)}{f" ({d})" if d and len(d)<12 else ""}.</p>' if w else ''
@@ -178,25 +199,30 @@ def hero():
         tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
         panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
     return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></svg>
-<div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div><div class="twn" role="group" aria-label="Pick a town">{tabs}</div>{panes}<blockquote>{wbody}<cite>Margo</cite></blockquote></div>"""
+<div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div><div class="twn" role="group" aria-label="Pick a town">{tabs}</div>{panes}<blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
 
 def hours():
-    h=NT['hourly'][:24]; T=[q['temp'] for q in h]; W,H,L,top,base=358,190,16,44,124; lo,hi=min(T),max(T); sp=max(5,hi-lo)
+    h=NT['hourly'][:24]; T=[q['temp'] for q in h]; W,H,L,top,base=358,206,16,44,124; lo,hi=min(T),max(T); sp=max(5,hi-lo)
     X=lambda i:L+i*(W-2*L)/(len(T)-1); Y=lambda t:base-(t-lo)*(base-top)/sp; st=dt.datetime.fromisoformat(h[0]['start']).hour
-    pts=' '.join(f'{X(i):.1f},{Y(t):.1f}' for i,t in enumerate(T)); o=f'<svg class="hours" viewBox="0 0 {W} {H-22}" data-start="{st}" role="img" aria-label="Hourly temperatures for North Tonawanda, high {hi}, low {lo}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcbd80" stop-opacity=".75"/><stop offset="1" stop-color="#dcbd80" stop-opacity="0"/></linearGradient></defs><polygon points="{X(0):.1f},{base+14} {pts} {X(len(T)-1):.1f},{base+14}" fill="url(#hg)"/>'
+    pts=' '.join(f'{X(i):.1f},{Y(t):.1f}' for i,t in enumerate(T)); o=f'<svg class="hours" viewBox="0 0 {W} {H-30}" data-start="{st}" role="img" aria-label="Hourly temperatures for North Tonawanda, high {hi}, low {lo}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcbd80" stop-opacity=".75"/><stop offset="1" stop-color="#dcbd80" stop-opacity="0"/></linearGradient></defs><polygon points="{X(0):.1f},{base+28} {pts} {X(len(T)-1):.1f},{base+28}" fill="url(#hg)"/>'
     if lo<32<hi: o+=f'<line x1="{L}" x2="{W-L}" y1="{Y(32):.1f}" y2="{Y(32):.1f}" stroke="#3d78a0" stroke-dasharray="1 5" stroke-width="1.6" stroke-linecap="round"/>'
-    P2=[(X(i),Y(t)) for i,t in enumerate(T)]; sm=f'M{P2[0][0]:.1f} {P2[0][1]:.1f}'
+    S=[float(t) for t in T]   # whole-degree readings draw as stairs; ease them for the line only, the labels keep the real numbers
+    for _ in range(3): S=[S[0]]+[(S[i-1]+2*S[i]+S[i+1])/4 for i in range(1,len(S)-1)]+[S[-1]]
+    P2=[(X(i),Y(t)) for i,t in enumerate(S)]; pts=' '.join(f'{a:.1f},{b:.1f}' for a,b in P2); sm=f'M{P2[0][0]:.1f} {P2[0][1]:.1f}'
     for i in range(len(P2)-1):   # a smooth line through every reading (it never overshoots them)
         (x1,y1),(x2,y2)=P2[i],P2[i+1]; dx=(x2-x1)/2; s1=0 if i==0 or (y2-y1)*(y1-P2[i-1][1])<=0 else (y2-P2[i-1][1])/4; s2=0 if i+2>=len(P2) or (P2[i+2][1]-y2)*(y2-y1)<=0 else (P2[i+2][1]-y1)/4
         sm+=f'C{x1+dx:.1f} {y1+s1:.1f} {x2-dx:.1f} {y2-s2:.1f} {x2:.1f} {y2:.1f}'
-    o=re.sub(r'<polygon points="[^"]*"',f'<path d="{sm}L{P2[-1][0]:.1f} {base+14}L{P2[0][0]:.1f} {base+14}Z"',o)
-    o+=f'<path d="{sm}" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline points="{pts}" fill="none" stroke="none"/>\'
-    for i in range(0,24,4):
-        c=(st+i)%24; cl='noon' if c==12 else '12 a.m.' if c==0 else f'{c%12 or 12} {"a.m." if c<12 else "p.m."}'; an='start' if i==0 else 'middle'; xx=X(i)-(8 if i==0 else 0)
-        o+=f'<text x="{xx:.1f}" y="{min(Y(v) for v in T[max(0,i-1):i+2])-13:.1f}" text-anchor="{an}" class="ht">{T[i]}&deg;</text><text x="{xx:.1f}" y="{base+34}" text-anchor="{an}" class="hc">{cl}</text>'
+    o=re.sub(r'<polygon points="[^"]*"',f'<path d="{sm}L{P2[-1][0]:.1f} {base+28}L{P2[0][0]:.1f} {base+28}Z"',o)
+    o+=f'<path d="{sm}" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline points="{pts}" fill="none" stroke="none"/>'
+    if lo<32<hi: k=max(range(3,21),key=lambda i:min(abs(S[j]-32) for j in range(i-3,min(24,i+4)))); o+=f'<text x="{X(k):.1f}" y="{Y(32)+(-7 if S[k]<32 else 17):.1f}" text-anchor="middle" class="hf">32&deg; freezing</text>'
+    im,ix=T.index(lo),T.index(hi)
+    for i,dn in {ix:0,im:1}.items():
+        a='start' if i<2 else 'end' if i>21 else 'middle'; o+=f'<text x="{X(i):.1f}" y="{Y(T[i])+(24 if dn else -13):.1f}" text-anchor="{a}" class="ht">{"low" if dn else "high"} {T[i]}&deg;</text>'
+    for i in range(0,24,6):
+        c=(st+i)%24; cl='noon' if c==12 else 'midnight' if c==0 else f'{c%12 or 12} {"a.m." if c<12 else "p.m."}'; o+=f'<text x="{X(i)-(6 if i==0 else 0):.1f}" y="{base+44}" text-anchor="{"start" if i==0 else "middle"}" class="hc">{cl}</text>'
     P=[q for q in NT['periods'] if q['name']!='Overnight'][:2]; b=P[1] if 'ight' in P[0]['name'] else P[0]; c=max(P,key=lambda q:q.get('pop') or 0); w=words(c); wet='chance' in w or w in ('rain','snow','rain or snow')
     nm=cell('Normal',wx)[0]; D={'N':'North','S':'South','E':'East','W':'West','NW':'Northwest','NE':'Northeast','SW':'Southwest','SE':'Southeast'}
-    d,sp2=b['wind'].split(' ',1); d=D.get(d,d); fz=' The dotted line is freezing.' if lo<32<hi else ''
+    d,sp2=b['wind'].split(' ',1); d=D.get(d,d); fz=''
     return o+f'</svg><p class="say">{d} wind, {sp2}, {b["name"] if "ight" not in b["name"] else "tonight"}. '+(f'{w[0].upper()+w[1:]}.' if wet else 'No rain or snow.')+f' A normal high is {nm}.{fz}</p>'
 
 def weekhtml():
@@ -228,11 +254,14 @@ def item(w):
         p=inner(bs[0]); a=first(p); r=p[len(a):].strip(); return t,a,(f'<p>{r}</p>' if r else '')+''.join(bs[1:])
     return t,'',''.join(bs)
 def split1(w): t,a,r=item(w); return t,a,[r] if r else []
-def stories(sec):
-    o=''
+def stories(sec,full=99):
+    """The first `full` stories open with their first sentence; the rest are one-line rows that open on a tap."""
+    o='';n=0
     for w in (blocks(sec) if isinstance(sec,str) else sec):
         if 'wire' not in cls(w): o+=w if text(w) or '<svg' in w or '<img' in w else ''; continue
-        t,a,r=item(w); pl,hl=headline(t); up='Update: ' in t
+        t,a,r=item(w); pl,hl=headline(t); up='Update: ' in t; n+=1
+        if n>full:
+            q=f'<small>{pl}{", update" if up and pl else "Update" if up else ""}</small>' if pl or up else ''; o+=f'<details class="row"><summary><h3 data-h="{html.escape(html.unescape(t))}">{hl}{q}</h3></summary><div>{f"<p>{a}</p>" if a else ""}{r}</div></details>'; continue
         o+=f'<article class="st"><h3 data-h="{html.escape(html.unescape(t))}">{hl}</h3>'+(f'<p class="pl">{pl}{", update" if up and pl else "Update" if up else ""}</p>' if pl or up else '')
         if a: o+=f'<p>{a}</p>'+(f'<div class="rest" hidden>{r}</div><button type="button" class="more">Read more</button>' if r else '')
         else: o+=r
@@ -250,7 +279,7 @@ def spotlight():
     if not spot: return ''
     b=blocks(spot); s=inner(b[0]) if len(b)==1 else spot; bs=blocks(s); t=h3(s) if '<h3>' in s else 'The Sunday Spotlight'; ps=[x for x in bs if not x.startswith('<h3')]
     return f'<h2 class="hd" id="spot">The Sunday Spotlight</h2><article class="st"><h3>{t}</h3>{"".join(ps[:2])}'+(f'<div class="rest" hidden>{"".join(ps[2:])}</div><button type="button" class="more big1">Read the rest</button>' if ps[2:] else '')+'</article>'
-def nsec(i,t,s): b=stories(s); return f'<h2 class="hd" id="{i}">{t}</h2>{b}' if text(b) else ''
+def nsec(i,t,s,full=1): b=stories(s,full); return f'<h2 class="hd" id="{i}">{t}</h2>{b}' if text(b) else ''
 def ledhtml():
     if not led: return ''
     b=re.search(r'class="big">(.*?)</div>',led).group(1); c=re.search(r'class="cap">(.*?)</div>',led).group(1); t=re.search(r'class="txt">(.*?)</div>',led,re.S).group(1)
@@ -324,7 +353,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#14213d"><style>{css}</style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
-<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
+<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span><button type="button" class="aa" aria-label="Bigger print">Aa</button></div></div>
 {band()}
 <div class="alert livealert" hidden></div>{alertbox}
 {f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''}
@@ -332,17 +361,17 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {pollblock()}
 <h2 class="hd">In the news</h2>{newslist()}{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
-<div class="foot"><p><a href="https://tally.so/r/rjxDpl">Send something</a> <a href="https://tally.so/r/obWNYP">Log a migraine</a> <a href="/album/">Family Album</a> <a href="/archive/">Past papers</a> <a href="/{Y}/{M}/{DD}/">One long page</a> <button type="button" id="big">Bigger print</button></p></div>
+<div class="foot"><p><a href="https://tally.so/r/rjxDpl">Send a photo or news</a> <a href="https://tally.so/r/obWNYP">Log a migraine</a> <a href="/album/">Family Album</a> <a href="/archive/">Past papers</a> <a href="/{Y}/{M}/{DD}/">One long page</a> <button type="button" id="big">Bigger print</button></p></div>
 </section>
 <section class="tab" id="t-news">{leadhero()}
-{nsec('nat','Around the country',''.join(NB))}{spotlight()}{nsec('home','Close to home',home)}{nsec('grid','Football and the rest',grid)}{nsec('marq','The Marquee',marq)}
-{ledhtml()}{otdhtml()}<p class="src">{colo}</p></section>
+{nsec('nat','Around the country',''.join(NB))}{spotlight()}{nsec('home','Close to home',home)}{nsec('grid','Football and the rest',grid,2)}{nsec('marq','The Marquee',marq)}
+{ledhtml()}{otdhtml()}<details class="src"><summary>Sources</summary><p>{colo}</p></details></section>
 <section class="tab" id="t-weather">{hero()}{alertbox}{gtop}
 <h2 class="hd">The next 24 hours</h2><p class="key">North Tonawanda</p>{hours()}{gtoday}{special}
 <h2 class="hd" id="week">The week</h2>{weekhtml()}<h2 class="hd" id="radar">Radar</h2>{radar}<div class="notes">{gweek}</div>
 {moonlong()}
 {f'<h2 class="hd">Snow so far</h2>{snowbars()}{f"<p>{snowmore}</p>" if text(snowmore) else ""}' if snow else ''}
-<h2 class="hd" id="lake">The lakes</h2>{lakes()}{lake}{lakecap}{garound}
+<h2 class="hd" id="lake">The lakes</h2>{lake}{lakes()}{lakecap}{garound}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
 <section class="tab" id="t-margo"><header class="mhead"><img src="/assets/margo-cut.webp" width="720" height="720" alt="Margo Bentham, in ink: gray bun with a pencil through it, cat-eye glasses, cigarette"><h1>Margo</h1></header>
 {deskhtml()}{margoask()}
@@ -357,7 +386,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
 function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
  var el=null;if(to){{el=document.getElementById(to);if(!el)[].forEach.call(document.querySelectorAll('#t-'+k+' h3'),function(h){{if(h.innerHTML===to||h.textContent===to||h.getAttribute('data-h')===to||h.getAttribute('data-h')===plain(to))el=h}})}}
- if(el)el.scrollIntoView();else scrollTo(0,0);if(window.bbTick)bbTick();[].forEach.call(document.querySelectorAll('.tap'),function(t){{if(t.load)t.load()}})}}
+ if(el&&el.closest('details'))el.closest('details').open=true;if(el)el.scrollIntoView();else scrollTo(0,0);if(window.bbTick)bbTick();[].forEach.call(document.querySelectorAll('.tap'),function(t){{if(t.load)t.load()}})}}
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){{e.preventDefault();var k=a.getAttribute('href').slice(1);if(location.hash!=='#'+k)history.pushState(null,'','#'+k);show(k,a.getAttribute('data-to'));return}}
  a=e.target.closest&&e.target.closest('[data-form] .opt,[data-form] .btn');if(a){{e.preventDefault();var b=a.closest('[data-form]'),p=a.getAttribute('data-pick');[].forEach.call(b.querySelectorAll('.opt'),function(o){{o.classList.toggle('on',o===a)}});
   b.querySelector('.slot').innerHTML='';var f=document.createElement('iframe');f.title='Form';f.src=b.getAttribute('data-form')+(p?'&pick='+p:'');f.height=p?420:460;b.querySelector('.slot').appendChild(f);if(!p)a.style.display='none'}}}});
@@ -371,7 +400,7 @@ function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.
  [].forEach.call(document.querySelectorAll('.ob[data-st='+s+']'),function(o){{var em=o.querySelector('em');
   if(ok){{o.querySelector('strong').innerHTML=Math.round(v*9/5+32)+'&deg;';o.querySelector('span').textContent=(p.textDescription||'').toLowerCase();if(em)em.textContent='as of '+ck(t);return}}
   if(s!=='KIAG'||Date.now()-Date.parse(o.getAttribute('data-t'))<6e6)return;var H=JSON.parse(o.closest('[data-hr]').getAttribute('data-hr')),h=H.filter(function(q){{var d=Date.now()-Date.parse(q[0]);return d>=0&&d<36e5}})[0];
-  if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='forecast for this hour'}}}});mood()}})}})}}
+  if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='expected right now'}}}});mood()}})}})}}
 function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];
  h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
 function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);else localStorage.removeItem('bb-me')}}return localStorage.getItem('bb-me')||me.v||''}}catch(e){{if(n!==undefined)me.v=n;return me.v||''}}}}
@@ -381,7 +410,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
  function draw(){{var m=me(),v=saved(),all={{}},k;for(k in seed)if(known[k])all[k]=seed[k];if(v&&v.n===m)all[v.n]=v.k;var mine=m&&all[m],names=Object.keys(all).sort(),n=names.length;B.classList.toggle('done',!!mine);
   [].forEach.call(B.querySelectorAll('.pv'),function(o){{var q=o.getAttribute('data-k'),who=names.filter(function(z){{return all[z]===q}});o.setAttribute('aria-pressed',mine===q);o.classList.toggle('pend',!mine&&pend===q);
    o.querySelector('.fill').style.width=mine&&n?who.length/n*100+'%':'0';o.querySelector('em').textContent=mine?list((who.indexOf(m)<0?[]:['You']).concat(who.filter(function(z){{return z!==m}}))):'';o.querySelector('strong').textContent=mine&&who.length?who.length:''}});
-  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(w.length?'Still waiting on '+list(w)+'.<br>':'')+'You&rsquo;re '+m+'. Tap another answer to change it. <button type="button" class="notme">Not '+m+'?</button>'}}else S.textContent=err?'':m?'Voting as '+m+'. One tap and you’re done.':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
+  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(err?'':'<b>Got it, '+m+'.</b> ')+(w.length?'Still waiting on '+list(w)+'. ':'')+'Tap another answer to change your mind. <button type="button" class="notme">Not '+m+'?</button>'}}else S.textContent=err?'':m?'Voting as '+m+'. One tap and you’re done.':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
  B.redraw=draw;
  [].forEach.call(B.querySelectorAll('[data-n]'),function(o){{known[o.getAttribute('data-n')]=1}});
  function take(r){{return r.json().then(function(j){{if(!r.ok||!j[pid])throw r.status;seed=j[pid]}})}}
@@ -393,6 +422,6 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}
   else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap'),function(t){{t.redraw()}})}}}});draw();load()}});
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
-var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
+var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
 os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); open(OUT,'w').write(out); print('app page ok',D,len(out))
