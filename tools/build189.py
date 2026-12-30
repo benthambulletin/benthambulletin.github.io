@@ -75,10 +75,12 @@ ask=f"""<h2 class="sec">Ask Margo</h2>
 <p><b>Garret writes:</b> &ldquo;You work for me, woman. A man answers when he is good and ready.&rdquo;</p>
 <p>Well, well. The man who owns the f&#8209;&#8209;&#8209;ing paper found a pen.</p>
 <p>Ariel, notice what&rsquo;s missing. You asked him a yes or no question and he didn&rsquo;t say no. Innocent people say no. It&rsquo;s the first thing out of their mouths. This one says he&rsquo;ll answer when he&rsquo;s &ldquo;good and ready.&rdquo; That&rsquo;s not a denial. That&rsquo;s a man stalling until his lawyer picks up.</p>
-<p>And Garret. &ldquo;Woman&rdquo;? I told all of Buffalo to get the f&#8209;&#8209;&#8209; off the roads on live television. You think I&rsquo;m going to pipe down over a thermostat? I work for you the way a smoke alarm works for you.</p>
+<p>Now. Garret. &ldquo;Woman&rdquo;? I told all of Buffalo to get the f&#8209;&#8209;&#8209; off the roads on live television, lit a cigarette and got fired before the news was over. You think I&rsquo;m going to pipe down for a man who types that with his thumbs?</p>
+<p>And &ldquo;good and ready,&rdquo; my ass. I asked you a question in this paper on Monday. Still waiting. But at 7:31 on Christmas Eve morning you were wide awake and ready to ask me what happens if Santa eats too many cookies and shits his pants. That one couldn&rsquo;t wait. The thermostat, he needs a minute.</p>
+<p>Yes, I work for you. A smoke alarm works for you too. It still goes off when you&rsquo;ve done something stupid, and you still can&rsquo;t make it shut the f&#8209;&#8209;&#8209; up.</p>
 <p><b>Kaylani writes:</b> &ldquo;I&rsquo;m really confused as to why Gregg confessed I just don&rsquo;t believe it.&rdquo;</p>
 <p>Honey, I&rsquo;m not confused at all. Gregg&rsquo;s a father. Fathers take the fall. Now look over at the other end of your couch and ask yourself who he&rsquo;d take it for.</p>
-<p>Whenever you&rsquo;re ready, Garret. I&rsquo;ve got all winter.</p>
+<p>Yes or no, Garret. It&rsquo;s one word. A three-year-old could do it, and you&rsquo;ve got one in the house if you need help.</p>
 <div class="tally-live" data-title="Ask Margo" data-src="https://tally.so/embed/EqxJpo?{EMB}"><div class="tally-fallback"><div style="text-align:center;margin:.7rem 0 .3rem"><a href="https://tally.so/r/EqxJpo" style="display:inline-block;font-family:Archivo,Arial,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.4rem;border:2px solid var(--red,#9c3216);color:var(--red,#9c3216);text-decoration:none;border-radius:4px">Ask Margo anything &rarr;</a></div></div></div>
 """
 grid="""<h2 class="sec">The Gridiron</h2>
