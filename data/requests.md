@@ -434,3 +434,7 @@ When Garret asks for something in chat, add it here and push in the same turn.
 - Oct 11, No. 109 — Barograph note (Garret's call); lake-effect Spotlight with the AI-forecasting (Isaias/NYT) beat.
 - Oct 18, No. 116 — Ariel's Sunday answer (pumpkin) ran; ballot Spotlight.
 - Barograph analysis — superseded: ran early on Garret's own history (Oct 10); Barograph retired from the paper Oct 21.
+
+## App layout (Garret, Dec 29)
+- "Do we need to set this up more like an app?" Yes to a working version, "but also leverage the B logo"; "Classy. Old world newspaper logo". Four tabs (Today, News, Weather, Margo). His family likes weather: hide none of it.
+- Preview: `/preview/app/`, built from a finished edition by `tools/app_preview.py DATE` + `tools/app_preview.css`. The B is the crest, the Today tab and the end mark on stories. Not linked from the paper. **The live paper stays as it is until he says go.**
