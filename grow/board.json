@@ -2,11 +2,11 @@
  "tents": {
   "4x4": {
    "dayOffset": 0,
-   "doNow": "Fan back to Auto with the lowest speed at 2. Get the fan cord off the soil, then wet the bed slowly and mulch it.",
-   "endDate": "2027-01-01",
-   "endLabel": "Plant by",
+   "doNow": "Drop the grid to 10–12 inches above the soil. Fan and light stay where they are.",
+   "endDate": "2027-01-23",
+   "endLabel": "Flip",
    "grid": {
-    "from": "2027-01-01",
+    "from": "2026-12-27",
     "up": "2026-12-27"
    },
    "light": {
@@ -28,28 +28,20 @@
     "ppfd": 595,
     "spread": "Center 1,081 · sides 493–715 · corners 321–490 · board 20 in above the tops"
    },
-   "lightsOff": 22,
-   "lightsOn": 10,
-   "msnl": [
-    {
-     "gsq": "46–56",
-     "height": "100–180 cm",
-     "strain": "Kushberry Moonrocks",
-     "weeks": "8–10"
-    }
-   ],
+   "lightsOff": 1,
+   "lightsOn": 6,
    "order": 1,
    "size": "The Hive",
-   "stage": "Soil resting",
+   "stage": "Veg",
    "startDate": "2026-12-27",
-   "status": "The Moonrocks harvest came down on Dec 27, ten days after the cut. The crust on the bed is broken up and the wooden grid is hanging over the middle three feet. Next in this tent: two Stardawg seedlings around Jan 1.",
-   "strain": "Empty",
-   "updated": "2026-12-27",
+   "status": "Two Stardawg seedlings planted in the bed on Dec 27, under the wooden grid. The light runs 6 am to 1 am at level 3. They have until Jan 23 to grow into the grid, then this tent flips.",
+   "strain": "Two Stardawg",
+   "updated": "2026-12-30",
    "watch": "",
    "dims": "4×4",
    "wname": "Hive",
    "sqft": 16,
-   "tagline": ""
+   "tagline": "Two Stardawg"
   },
   "2x3": {
    "wname": "Den",
@@ -136,7 +128,7 @@
   "seedlings": {
    "wname": "Nursery",
    "alwaysOn": true,
-   "doNow": "Keep the Stardawg cups close to the light so the tall one stops stretching. Let the surface dry between waterings.",
+   "doNow": "Cuts from the Loft and the Den go in the dome here.",
    "msnl": [
     {
      "gsq": "46–56",
@@ -147,35 +139,32 @@
    ],
    "order": 4,
    "size": "The Nursery",
-   "stage": "Seedlings · veg",
-   "status": "One Kushberry Moonrocks in veg, and two Stardawg seedlings, both up and open by Dec 20. One is short and sturdy, the other tall and thin from reaching for light. The light stays on around the clock on purpose, to keep the tent mild.",
-   "strain": "Stardawg",
-   "tagline": "Two Stardawg, spare Moonrocks",
-   "updated": "2026-12-21",
+   "stage": "Veg",
+   "status": "One spare Kushberry Moonrocks in a pot. The two Stardawg moved to the Hive on Dec 27. The light stays on around the clock on purpose, to keep the tent mild.",
+   "strain": "Kushberry Moonrocks",
+   "tagline": "Spare Moonrocks",
+   "updated": "2026-12-30",
    "watch": "",
    "dims": "2×2",
    "sqft": 4,
    "draw": {
     "pots": 1,
-    "cups": 2,
-    "at": "2026-12-21",
-    "strain": "Stardawg, Moonrocks",
-    "say": "Two new sprouts",
-    "dome": true
+    "cups": 0,
+    "say": "Spare plant"
    },
    "goals": {
     "rh": [
-     40,
-     85
+     35,
+     70
     ]
    }
   }
  },
  "events": {
   "e46": {
-   "date": "2027-01-01",
+   "date": "2026-12-27",
    "detail": "Plant the tall seedling deep.\nThen drop the grid to 10–12 inches above the soil and tie each corner down and out.\nFan on Auto, lowest speed 2.",
-   "done": false,
+   "done": true,
    "tent": "4x4",
    "title": "Plant both Stardawg",
    "plain": "Two Stardawg go into the Hive under the wooden grid"
@@ -189,12 +178,12 @@
    "plain": "The Loft switches to flowering"
   },
   "e50": {
-   "date": "2026-12-31",
-   "detail": "1. Wipe the bed frame, poles and corners with alcohol, into the joints and screw holes.\n2. Lift the fan and cords off the soil. Wet the surface slowly until the top two inches are damp.\n3. Top-dress, then an inch or two of mulch. Do not till: the worms are in there.\n4. Glue and clamp the split at the front left corner of the grid.\n5. Center and level the light over the grid. Take the nine PPFD readings at 16, 18 and 20 inches. Keep the height that lights the 3×3 edges best with the center under 1,400.\n6. Turn the basement dehumidifier down about 5 points, and leave it there for the run.",
+   "date": "2027-01-02",
+   "detail": "10–12 inches above the soil. Tie each corner down and out.\nIf the front left corner is still split, glue and clamp it first.",
    "done": false,
    "tent": "4x4",
-   "title": "Finish resetting the Hive",
-   "plain": "The Hive gets cleaned, watered and mulched for the next plants"
+   "title": "Drop the grid in the Hive",
+   "plain": "The wooden grid comes down over the two Stardawg"
   },
   "e60": {
    "date": "2026-12-30",
@@ -284,12 +273,12 @@
    "tent": "seedlings"
   },
   "stardawg-1": {
-   "date": "2027-01-01",
-   "name": "Stardawg, two seedlings",
-   "next": "Both into the Hive around Jan 1",
-   "note": "one sturdy, one tall and thin; under a dome",
-   "order": 5,
-   "tent": "seedlings"
+   "date": "2027-01-23",
+   "name": "Stardawg, two plants",
+   "next": "Flip Jan 23",
+   "note": "planted in the bed Dec 27",
+   "order": 1,
+   "tent": "4x4"
   }
  },
  "runs": {
@@ -493,7 +482,7 @@
        "what": "Dry"
       },
       {
-       "from": "2027-01-01",
+       "from": "2026-12-27",
        "k": "veg",
        "short": "Stardawg",
        "to": "2027-01-23",
@@ -591,7 +580,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-27b",
+  "build": "2026-12-30a",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-27",
@@ -1051,12 +1040,12 @@
    "d": "2026-12-16"
   },
   "seedlings-1217": {
-   "tent": "seedlings",
+   "tent": "4x4",
    "src": "photos/seedlings-1217.jpg",
    "d": "2026-12-17"
   },
   "seedlings-1220": {
-   "tent": "seedlings",
+   "tent": "4x4",
    "src": "photos/seedlings-1220.jpg",
    "d": "2026-12-20"
   },
@@ -1076,7 +1065,7 @@
    "d": "2026-12-22"
   },
   "seedlings-1222": {
-   "tent": "seedlings",
+   "tent": "4x4",
    "src": "photos/seedlings-1222.jpg",
    "d": "2026-12-22"
   },
