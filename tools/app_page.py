@@ -359,6 +359,10 @@ ic={'today':'<span class="beeb"></span>',
 'news':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h19v18.5a2.5 2.5 0 0 0 2.5 2.5H6.500A2.500 2.500 0 0 1 4 24.500z"/><path d="M23 11h5v13.500a2.500 2.500 0 0 1-5 0"/><path d="M8 11h11" stroke-width="3"/><path d="M8 16h4.500M15 16h4M8 19.500h4.500M15 19.500h4M8 23h4.500M15 23h4" stroke-width="1.400"/></svg>',
 'weather':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v20M11 29h10"/><path d="M4 9h22"/><path d="M28.500 9l-6-4v8z" fill="currentColor"/><path d="M4 5.500v7l3.500-3.500z" fill="currentColor"/><circle cx="16" cy="18" r="4.500" fill="none"/><path d="M16 5V3"/></svg>',
 'margo':'<img src="/assets/margo.jpg" alt="">'}
+def coverhtml():
+    t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
+    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'
+    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
 out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -371,7 +375,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="hellow">{hellohtml()}</div>
 {band()}
 <div class="alert livealert" hidden></div>{alertbox}
-{f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''}
+{coverhtml()}
 {famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {pollblock()}
 <h2 class="hd">In the news</h2>{newslist()}{sunday}
