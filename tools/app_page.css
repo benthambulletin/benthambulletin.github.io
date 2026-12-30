@@ -350,3 +350,13 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .big .led{font-size:2.1rem}.big .gms{grid-template-columns:1fr;gap:.8rem}.big .ph h3{font-size:1.9rem}.big .lh.lp1 h2{font-size:2.9rem}.big .msign h3{font-size:1.55rem}
 #t-news .hd{margin-bottom:.7rem!important}.mlead{margin:0}.mlead+p{margin:.5rem 0 .4rem}.ph .phc+p{font-size:1.08rem}
 [data-pin].pin text{letter-spacing:0;word-spacing:0}
+/* Write to Margo on the page (Garret, Dec 29: "Its still a tally") */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.askm[hidden],.askr[hidden],.askm [hidden]{display:none!important}
+.askm{background:#fffdf5;margin:1.2rem -.35rem 1.4rem;padding:1.2rem 1.2rem 1.25rem;border-radius:4px;box-shadow:0 1px 0 #e4dcc4,0 16px 34px -18px rgba(20,33,61,.55);transform:rotate(-.5deg)}
+.askm .dear{font:italic 700 1.75rem/1 'PFI',Georgia,serif;color:var(--navy);margin:0 0 .2rem}
+.askm textarea{display:block;width:100%;border:0;border-radius:0;resize:none;outline:0;padding:0;margin:0;color:#1c2436;font:400 1.22rem/2.15rem 'LO',Georgia,serif;background:repeating-linear-gradient(transparent 0 calc(2.15rem - 1px),#d9e0ee calc(2.15rem - 1px) 2.15rem);background-attachment:local;min-height:8.6rem;field-sizing:content;caret-color:#b3261e}.askm textarea::placeholder{color:#6b7080;font-style:italic;font-family:'LOI',Georgia,serif;opacity:1}
+.askm:focus-within{box-shadow:0 1px 0 #e4dcc4,0 0 0 2px var(--gold2),0 16px 34px -18px rgba(20,33,61,.55)}
+.sigl{display:flex;align-items:center;justify-content:flex-end;gap:.7rem;min-height:2.75rem}.me1{font:italic 700 1.4rem/1 'PFI',Georgia,serif;color:var(--navy)}.sw,.again{background:none;border:0;padding:0 .2rem;min-height:2.75rem;color:#7a5a17;font:400 .98rem 'LO',Georgia,serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.sts,.nm>div{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin:.2rem 0 .9rem}.sts button,.nm button{background:none;border:0;padding:0;min-height:2.75rem;color:var(--navy);font:600 1.05rem 'LO',Georgia,serif;text-decoration:underline;text-decoration-color:var(--gold2);text-decoration-thickness:2px;text-underline-offset:.28em;cursor:pointer}.nm p{margin:.2rem 0 0;font:italic 700 1.25rem 'PFI',Georgia,serif;color:#b3261e}
+.send{display:block;width:100%;border:0;border-radius:99px;background:var(--navy);color:#fff;font:700 1.2rem 'PF',Georgia,serif;min-height:3.3rem;cursor:pointer}.send:disabled{opacity:.6}.er{color:#b3261e;margin:0 0 .7rem}
+.askr{margin:1.3rem 0 1.6rem}.askr .rp{font:800 1.9rem/1.12 'PF',Georgia,serif;color:var(--navy);margin:0 0 .6rem;text-wrap:balance}.askr .yq{font-style:italic;font-family:'LOI',Georgia,serif;color:var(--soft);margin:0}

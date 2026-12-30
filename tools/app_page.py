@@ -390,6 +390,14 @@ def margoask():
             o+=f'<div class="qq"><b>{m.group(1)} asks</b><p>{m.group(2)}</p></div>' if m else f'<p class="{"lp" if n==0 and not qa else "aa"}">{t}</p>'
         else: o+=b
     return f'<div class="letter{" qa" if qa else ""}">{o}</div>'
+ASKON=os.path.exists('data/ask-on.txt')   # set once the vote box can hold a written question
+def askhtml():
+    if LIVE and not ASKON: return '<div data-form="https://tally.so/embed/EqxJpo?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"><a class="askbtn btn" href="https://tally.so/r/EqxJpo">Ask me something</a><div class="slot"></div></div>'
+    pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
+    st=[('Settle a bet','Settle a bet for us: '),('Roast somebody','I need you to roast '),('Will it snow?','Is it going to snow '),('I need advice','I need advice. ')]
+    return f'''<form class="askm" data-box="{BOX}" data-pk="{pk}" data-on="{1 if ASKON else 0}"><p class="dear">Margo,</p><label class="vh" for="askt">Your question for Margo</label><textarea id="askt" rows="4" maxlength="500" placeholder="Say it. I don&rsquo;t have all day."></textarea>
+<div class="sigl"><span class="me1"></span><button type="button" class="sw" hidden>Not you?</button></div><div class="nm" hidden><p>Who&rsquo;s asking?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>
+<div class="sts">{"".join(f'<button type="button" data-s="{b}">{a}</button>' for a,b in st)}</div><button type="submit" class="send">Send it</button></form><div class="askr" hidden role="status"><p class="rp"></p><p class="yq"></p><button type="button" class="again">Ask me something else</button></div>'''
 def deskhtml():
     if not desk: return ''
     bs=[b for b in blocks(desk) if text(b) and text(b)!='— Margo']; m=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S)
@@ -450,7 +458,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
 <section class="tab" id="t-margo"><header class="mhead"><img src="/assets/margo-cut.webp" width="720" height="720" alt="Margo Bentham, in ink: gray bun with a pencil through it, cat-eye glasses, cigarette"><h1>Margo</h1></header>
 {deskhtml()}{margoask()}
-<div data-form="https://tally.so/embed/EqxJpo?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"><a class="askbtn btn" href="https://tally.so/r/EqxJpo">Ask me something</a><div class="slot"></div></div>
+{askhtml()}
 {f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
 {remember}
 <h2 class="hd">Your stars</h2>{stars}
@@ -494,8 +502,8 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:pid,name:n,pick:k}})}}).then(take).catch(function(e){{saved(was);err=e===409?'This poll is closed. Look for the new one in the morning.':'That one didn\u2019t go through. Tap it again.'}}).then(function(){{busy--;draw()}})}}
  B.load=load;setInterval(load,20000);document.addEventListener('visibilitychange',load);
  B.addEventListener('click',function(e){{var o=e.target.closest('.pv'),n=e.target.closest('[data-n]');if(o){{var k=o.getAttribute('data-k');if(me())vote(k);else{{pend=k;W.hidden=false;draw();W.scrollIntoView({{block:'nearest',behavior:'smooth'}})}}}}
-  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}
-  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}}});draw();load()}});
+  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}
+  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}}});draw();load()}});
 (function(){{var H=document.querySelector('.hello');if(!H)return;var id=H.getAttribute('data-id'),box=H.getAttribute('data-box'),key='bb-hello-'+id,mem=null;
  function got(v){{try{{if(v!==undefined)localStorage.setItem(key,JSON.stringify(v));return JSON.parse(localStorage.getItem(key))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
  function draw(err){{var m=me(),v=got(),hit=null;[].forEach.call(H.querySelectorAll('.hc1'),function(c){{var y=c.getAttribute('data-for')===m;c.hidden=!y;if(y)hit=c}});var hr=new Date().getHours();[].forEach.call(H.querySelectorAll('.gr'),function(g){{g.textContent=hr<4?'Go to bed':hr<12?'Morning':hr<17?'Afternoon':'Evening'}});H.querySelector('.hw').hidden=!!m;H.hidden=!!(m&&!hit);
@@ -504,7 +512,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
    if(s){{s.textContent='';if(err)s.textContent='That one didn\u2019t go through. Tap it again.';else if(b){{s.appendChild(document.createTextNode('You said \u201c'+b.textContent+'.\u201d '));var u=document.createElement('button');u.type='button';u.className='undo';u.textContent='Change it';s.appendChild(u)}}}}}}}}
  function say(el,t){{if(el._t===t)return 0;el._t=t;el.textContent='';var ws=t.split(' ');ws.forEach(function(w,i){{var x=document.createElement('span');x.className='wd';x.style.animationDelay=(.25+i*.09)+'s';x.textContent=w;el.appendChild(x);el.appendChild(document.createTextNode(' '))}});return ws.length}}
  H.redraw=draw;H.addEventListener('click',function(e){{var n=e.target.closest('[data-n]'),a=e.target.closest('.ha button');
-  if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello'),function(t){{t.redraw()}})}}
+  if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}
   else if(e.target.closest('.undo')){{got(null);draw()}}
   else if(a){{var B=H.querySelector('.mbust');B.classList.remove('react');void B.offsetWidth;B.classList.add('react');var was=got(),b={{n:me(),k:a.getAttribute('data-k')}};got(b);draw();fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:id,name:b.n,pick:b.k}})}}).then(function(r){{if(!r.ok)throw 0}}).catch(function(){{got(was);draw(1)}})}}}});draw()}})();
 (function(){{var M=document.querySelector('.wmap');if(!M)return;var P=[].slice.call(M.querySelectorAll('.pin')),W=[].slice.call(document.querySelectorAll('.row[data-pin]'));
@@ -513,6 +521,22 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
  M.addEventListener('click',pick);M.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();pick(e)}}}});
  W.forEach(function(d){{d.addEventListener('toggle',function(){{if(d.open)on(d.getAttribute('data-pin'))}})}})}})();
 (function(){{var S=document.querySelectorAll('.sbd,.msign');if(!('IntersectionObserver' in window)){{[].forEach.call(S,function(x){{x.classList.add('lit')}});return}}var o=new IntersectionObserver(function(E){{E.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('lit');o.unobserve(e.target)}}}})}},{{threshold:.4}});[].forEach.call(S,function(x){{o.observe(x)}})}})();
+(function(){{var F=document.querySelector('.askm');if(!F)return;var T=F.querySelector('textarea'),Q=document.querySelector('.askr'),N=F.querySelector('.nm'),B=F.querySelector('.send'),need=0;
+ var RP=['Fine. I\u2019ll deal with you in the morning.','That\u2019s what you came here with? All right. See you at six.','Oh, I\u2019ve got an answer. You won\u2019t like it.','Noted. Bring coffee.','I heard you. Now go do something useful.','Good question. I hate that. Tomorrow.'];
+ function draw(){{var m=me();F.querySelector('.me1').textContent=m?'\u2014 '+m:'';F.querySelector('.sw').hidden=!m;N.hidden=!!m||!need}}F.redraw=draw;
+ function b64(u){{var s='';new Uint8Array(u).forEach(function(c){{s+=String.fromCharCode(c)}});return btoa(s)}}
+ function seal(t){{var C=crypto.subtle,raw=Uint8Array.from(atob(F.getAttribute('data-pk')),function(c){{return c.charCodeAt(0)}}),iv=crypto.getRandomValues(new Uint8Array(12)),k=crypto.getRandomValues(new Uint8Array(32));
+  return Promise.all([C.importKey('spki',raw,{{name:'RSA-OAEP',hash:'SHA-256'}},false,['encrypt']).then(function(p){{return C.encrypt({{name:'RSA-OAEP'}},p,k)}}),C.importKey('raw',k,'AES-GCM',false,['encrypt']).then(function(a){{return C.encrypt({{name:'AES-GCM',iv:iv}},a,new TextEncoder().encode(t))}})]).then(function(r){{var o=new Uint8Array(12+r[1].byteLength);o.set(iv);o.set(new Uint8Array(r[1]),12);return b64(r[0])+'.'+b64(o)}})}}
+ function say(t){{var p=Q.querySelector('.rp');p.textContent='';t.split(' ').forEach(function(w,i){{var x=document.createElement('span');x.className='wd';x.style.animationDelay=(.2+i*.09)+'s';x.textContent=w;p.appendChild(x);p.appendChild(document.createTextNode(' '))}})}}
+ function send(){{var t=T.value.trim(),m=me();if(!t){{T.focus();T.placeholder='You have to actually ask me something.';return}}if(!m){{need=1;draw();return}}
+  B.disabled=true;B.textContent='Sending\u2026';var on=F.getAttribute('data-on')==='1';
+  (on?seal(t).then(function(x){{return fetch(F.getAttribute('data-box')+'/ask',{{method:'POST',body:JSON.stringify({{name:m,box:x}})}})}}).then(function(r){{if(!r.ok)throw 0}}):Promise.resolve()).then(function(){{
+   F.hidden=true;Q.hidden=false;say(RP[(t.length+new Date().getDate())%RP.length]);Q.querySelector('.yq').textContent='You asked: \u201c'+t+'\u201d'+(on?'':' (Practice. This one wasn\u2019t sent.)');T.value=''}}).catch(function(){{E('That didn\u2019t go through. Your question\u2019s still here. Hit it again.')}}).then(function(){{B.disabled=false;B.textContent='Send it'}})}}
+ function E(t){{var e=F.querySelector('.er')||F.insertBefore(document.createElement('p'),B);e.className='er';e.setAttribute('role','alert');e.textContent=t}}
+ F.addEventListener('submit',function(e){{e.preventDefault();var x=F.querySelector('.er');if(x)x.remove();send()}});
+ F.addEventListener('click',function(e){{var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){{T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}}
+  else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}else if(e.target.closest('.sw')){{me('');need=1;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}}});
+ Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
