@@ -437,4 +437,4 @@ When Garret asks for something in chat, add it here and push in the same turn.
 
 ## App layout (Garret, Dec 29)
 - "Do we need to set this up more like an app?" Yes to a working version, "but also leverage the B logo"; "Classy. Old world newspaper logo". Four tabs (Today, News, Weather, Margo). His family likes weather: hide none of it.
-- Preview: `/preview/app/`, built from a finished edition by `tools/app_preview.py DATE` + `tools/app_preview.css`. The B is the crest, the Today tab and the end mark on stories. Not linked from the paper. **The live paper stays as it is until he says go.**
+- Preview: `/preview/app/`, built from a finished edition by `tools/app_preview.py DATE` + `tools/app_preview.css`. His answer on which B: "The b from our grow project", the gold bee B. Copies live in `assets/bee-gold.webp` (on navy), `bee-solid.webp` (one ink) and `bee-end.webp` (the bee that ends a story); never link or edit `/grow/` itself. Not linked from the paper. **The live paper stays as it is until he says go.**

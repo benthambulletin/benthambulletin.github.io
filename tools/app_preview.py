@@ -1,9 +1,8 @@
 """Preview of the four-tab layout (Garret, Dec 29: "set this up more like an app"; "leverage the B logo";
-"Classy. Old world newspaper logo"). Reads a finished edition page and writes /preview/app/index.html.
+"Classy. Old world newspaper logo"; "The b from our grow project": the gold bee B). Reads a finished edition page and writes /preview/app/index.html.
 Nothing live changes. Usage: python3 tools/app_preview.py 2026-12-29"""
 import re,sys,os,html
 D=sys.argv[1]; Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read()
-B='M28 708Q57 707 105 706Q152 705 200 705Q250 705 296 706Q342 707 361 707Q498 707 565 663Q632 619 632 550Q632 515 607 478Q582 440 531 412Q480 383 401 373V371Q504 366 566 339Q628 312 656 274Q684 235 684 194Q684 127 648 84Q612 41 545 20Q477 0 384 0Q360 0 314 2Q267 3 202 3Q152 3 105 2Q57 2 28 0V20Q59 22 74 28Q89 34 94 52Q99 70 99 106V602Q99 639 94 656Q89 674 73 680Q58 687 28 688ZM356 688Q322 688 312 671Q302 654 302 602V106Q302 71 307 53Q312 35 326 29Q340 23 367 23Q423 23 449 68Q474 114 474 198Q474 275 438 317Q401 359 316 359H302V376H329Q368 376 389 398Q410 421 418 458Q426 496 426 539Q426 613 410 650Q394 688 356 688Z'
 def between(a,b,s=src):
     i=s.index(a)+len(a); return s[i:s.index(b,i)]
 def sec(name):
@@ -39,23 +38,15 @@ colo=between('<div class="colo"><div class="s">','</div>'); js=re.search(r"<scri
 js=js.replace("if(!s._drawn&&pl.getTotalLength)","if(!s._drawn&&pl.getTotalLength&&pl.getBoundingClientRect().width)").replace("'#f8eedb'","'#f4f1e8'").replace("tick();obs()","window.bbTick=tick;tick();obs()")
 curve=curve.replace('#6b5a48','#4c5661')
 ears=[f'<b>{tiles[0][0]}</b><span>{tiles[0][1]}</span>',f'<b>{tiles[2][0]}</b><span>{tiles[2][1]}</span>']
-END='<svg class="endb" viewBox="0 0 712 712" aria-hidden="true"><use href="#b"/></svg>'
+END='<span class="endb" aria-hidden="true"></span>'
 def end(s):
     k=s.rindex('</p>'); return s[:k]+'&nbsp;'+END+s[k:]
 def news(s): return '\n'.join(end(w) if 'class="wire lead"' in w else w for w in wires(s))
-def head(t,sub): return f'<header class="top"><svg class="tm" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><div><h1>{t}</h1><p>{sub}</p></div></header>'
+def head(t,sub): return f'<header class="top"><img class="tm" src="/assets/bee-gold.webp" alt=""><div><h1>{t}</h1><p>{sub}</p></div></header>'
 others=[h3(w) for w in wires(nat)[1:]]+[h3(w) for w in wires(home)]
 css=open('tools/app_preview.css').read()
-defs=f'''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<path id="b" d="{B}" transform="translate(0 710) scale(1 -1)"/>
-<g id="mark"><rect width="100" height="100" fill="var(--navy)"/><g fill="var(--cream)"><rect x="13" y="12" width="74" height="2.6"/><rect x="13" y="16" width="74" height=".9"/><rect x="13" y="83.1" width="74" height=".9"/><rect x="13" y="85.4" width="74" height="2.6"/></g><text x="50" y="30" text-anchor="middle" font-family="PFI,Georgia,serif" font-style="italic" font-weight="500" font-size="14" fill="var(--rose)">The</text><use href="#b" transform="translate(28 35.5) scale(.0625)" fill="var(--cream)"/></g>
-<pattern id="hat" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="11" fill="var(--cream)"/></pattern>
-<clipPath id="shade">{''.join(f'<path d="{B}" transform="translate({k*6} {710+k*6}) scale(1 -1)"/>' for k in range(1,14))}</clipPath>
-<clipPath id="face"><path d="{B}" transform="translate(0 710) scale(1 -1)"/></clipPath>
-<g id="shaded"><rect x="0" y="0" width="830" height="830" fill="url(#hat)" clip-path="url(#shade)"/><use href="#b" fill="var(--cream)" stroke="var(--navy)" stroke-width="26" stroke-linejoin="round" paint-order="stroke"/><g clip-path="url(#face)"><use href="#b" fill="none" stroke="var(--navy)" stroke-width="50"/><use href="#b" fill="none" stroke="var(--cream)" stroke-width="32"/></g></g>
-</defs></svg>'''
-crest='''<svg class="crest" viewBox="0 0 200 178" role="img" aria-label="The Bentham Bulletin's B"><g fill="var(--cream)"><rect x="0" y="0" width="200" height="6"/><rect x="0" y="9" width="200" height="1.8"/><rect x="0" y="167" width="200" height="1.8"/><rect x="0" y="172" width="200" height="6"/></g><text x="100" y="38" text-anchor="middle" font-family="PFI,Georgia,serif" font-style="italic" font-weight="500" font-size="28" fill="var(--rose)">The</text><use href="#shaded" transform="translate(42 48) scale(.142)"/></svg>'''
-ic={'today':'<svg viewBox="0 0 712 712"><use href="#b" fill="currentColor"/></svg>',
+crest='<img class="crest" src="/assets/bee-gold.webp" alt="The Bentham bee, wings spread across a gold letter B">'
+ic={'today':'<span class="beeb"></span>',
 'news':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h19v18.5a2.5 2.5 0 0 0 2.5 2.5H6.500A2.500 2.500 0 0 1 4 24.500z"/><path d="M23 11h5v13.500a2.500 2.500 0 0 1-5 0"/><path d="M8 11h11" stroke-width="3"/><path d="M8 16h4.500M15 16h4M8 19.500h4.500M15 19.500h4M8 23h4.500M15 23h4" stroke-width="1.400"/></svg>',
 'weather':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v20M11 29h10"/><path d="M4 9h22"/><path d="M28.500 9l-6-4v8z" fill="currentColor"/><path d="M4 5.500v7l3.500-3.500z" fill="currentColor"/><circle cx="16" cy="18" r="4.500" fill="none"/><path d="M16 5V3"/></svg>',
 'margo':'<img src="/assets/margo.jpg" alt="">'}
@@ -64,11 +55,11 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>The Bentham Bulletin · app layout preview</title>
 <link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
-<meta name="theme-color" content="#14213d"><style>{css}</style></head><body class="app">{defs}
+<meta name="theme-color" content="#14213d"><style>{css}</style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
 <div class="flag"><div class="ears"><div class="ear">{ears[0]}</div>{crest}<div class="ear">{ears[1]}</div></div>
-<h1 class="name">Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
+<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
 <figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>
 <div class="alert livealert" hidden></div>
 <h2 class="hd">The family</h2>
