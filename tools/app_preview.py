@@ -16,11 +16,11 @@ stars=sky[sky.index('<div class="stars slim">'):]; sky=sky[:sky.index('<div clas
 # the night sky (Garret, Dec 29: "What about the moon stuff"): a night panel in Weather with the stars under it, and a moon strip on Today
 moon=re.search(r'<svg class="moonmini".*?</svg>',sky,re.S).group(0).replace('#1c2128','#4a5d86').replace('opacity=".25"','opacity=".55"').replace('#e9eef2','#f3e7bd')
 lit=re.search(r'</svg><div class="s">(.*?)</div>',sky,re.S).group(1); note=re.search(r'<p class="skynote"><b>Tonight:</b> (.*?)</p>',sky,re.S).group(1)
-nxt=re.search(r'Next new moon[^,]*, next full one [A-Z][a-z]+\.? \d+\.',note).group(0); note=note.replace(nxt,'').strip()
+nxt=re.search(r'Next new moon[^,]*, next full one [A-Z][a-z]+\.? \d+\.',note).group(0); note=note.replace(nxt,'').strip(); nxt=re.sub(r'(Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec|May|June|July)(\.?) (\d)',r'\1\2&nbsp;\3',nxt)
 suncells=re.findall(r'<div class="wxc"><div class="k">(Sunrise|Daylight)</div><div class="v">(.*?)</div><div class="s">(.*?)</div></div>',sky)
 arc=sky[sky.index('<svg class="sunarc"'):sky.index('<p class="skynote">')]
 night=f'<div class="night">{moon}<div><h3>The moon is {lit}</h3><p>{note}</p><p class="nx">{nxt}</p></div></div>'
-strip2=f'<a class="moonrow" href="#weather" data-to="sky">{moon}<div><b>Tonight&rsquo;s moon</b><span>{lit}. New one {re.search(r"new moon ([A-Z][a-z]+[.]? [0-9]+)",nxt).group(1).replace(" ","&nbsp;")}.</span></div></a>'
+strip2=f'<a class="moonrow" href="#weather" data-to="sky">{moon}<div><b>Tonight&rsquo;s moon</b><span>{lit}. New one {re.search(r"new moon ([A-Z][a-z]+[.]? [0-9]+)",nxt.replace("&nbsp;"," ")).group(1).replace(" ","&nbsp;")}.</span></div></a>'
 no=re.search(r'No\. (\d+)',src).group(1); date=re.sub(r'\s*&middot;\s*',', ',between('<div class="dateline">','</div>'),count=1).replace(' &middot; ',', ')
 tiles=re.findall(r'<div class="v">(.*?)</div><div class="k">(.*?)</div>',between('<div class="tiles">','<div class="plate-wrap">'))
 plate=re.search(r'<img src="([^"]*plate[^"]*)" alt="([^"]*)"',src); cap=between('<div class="plate-sub">','</div>')
@@ -33,6 +33,7 @@ pollhtml=f'<div class="ballot2" data-form="https://tally.so/embed/gbGYaN?poll={D
 wl=re.search(r'<p class="wlede">(.*?)</p>',wx,re.S).group(1); body,rest=wl.split('Tommy,',1); call='Tommy,'+rest.split('<br>')[0]
 cq=re.split(r'\s*<a href="[^"]*pick=A">',call)[0].rstrip(' :')+'. Pick one.'; cq=cq.replace('Vikings on Sunday. Pick one.','The Vikings come Sunday. What do you want?')
 copts=re.findall(r'<a href="[^"]*pick=([ABC])">[ABC]\) (.*?)</a>',call)
+who,cq=cq.split(', ',1); cq=cq[0].upper()+cq[1:]
 callhtml=f'<p>{cq}</p><div data-form="https://tally.so/embed/gbGYaN?poll=callout-{D}&amp;{EMB}">'+''.join(f'<a class="opt" data-pick="{k}" href="https://tally.so/r/gbGYaN?poll=callout-{D}&amp;pick={k}"><b>{k}</b><span>{t[0].upper()+t[1:]}</span></a>' for k,t in copts)+'<div class="slot"></div></div>'
 nowline=re.search(r'<div class="nowline".*?</div>',wx,re.S).group(0)
 cells=re.search(r'<div class="wxrow">.*?</div>\n</div>',wx,re.S).group(0)
@@ -44,7 +45,7 @@ around=wx[wx.index('<div class="towns">'):wx.index('<div class="radar">')]; rada
 lake=wx[wx.index('<svg viewBox="0 0 380 412"'):wx.index('<div class="line" style="margin-top:.4rem">')]; snow=wx[wx.index('<div class="line" style="margin-top:.4rem">'):]
 lead=re.search(r'<div class="wire lead">.*?</div></div>',nat,re.S).group(0); lp=re.findall(r'<p>(.*?)</p>',lead,re.S)
 colo=between('<div class="colo"><div class="s">','</div>'); js=re.search(r"<script>(\(function\(\)\{\nvar D=.*?)</script>",src,re.S).group(1)
-js=js.replace("if(!s._drawn&&pl.getTotalLength)","if(!s._drawn&&pl.getTotalLength&&pl.getBoundingClientRect().width)").replace("'#f8eedb'","'#f4f1e8'").replace("tick();obs()","window.bbTick=tick;tick();obs()")
+js=js.replace('#c8302f','#a5701a').replace("if(!s._drawn&&pl.getTotalLength)","if(!s._drawn&&pl.getTotalLength&&pl.getBoundingClientRect().width)").replace("'#f8eedb'","'#f4f1e8'").replace("tick();obs()","window.bbTick=tick;tick();obs()")
 curve=curve.replace('#6b5a48','#4c5661')
 import json,datetime as dt
 FC=json.load(open('data/forecast.json')); TW=FC['towns']; NT=TW['North Tonawanda']; ST={'North Tonawanda':'KIAG','Dunkirk':'KDKK','Scottsville':'KROC'}
@@ -88,27 +89,58 @@ def cells24():
     nm=re.search(r'<div class="k">Normal</div><div class="v">(.*?)</div>',wx).group(1); n=lambda q:q['name'].lower() if 'ight' in q['name'] and q['name']=='Tonight' else q['name']
     ch=re.match(r'(\d+)% chance of (.*)',w)
     return f'<div class="wxrow"><div class="wxc"><div class="k">Wind</div><div class="v">{wd(b)}</div><div class="s">mph, {n(b)}</div></div><div class="wxc"><div class="k">Rain or snow</div><div class="v">{ch.group(1)+"%" if ch else "None"}</div><div class="s">{n(c) if ch else "in the forecast"}</div></div><div class="wxc"><div class="k">Normal high</div><div class="v">{nm}</div><div class="s">for the date</div></div></div>'
-def nowrows():
-    r=''
-    for t in ('North Tonawanda','Dunkirk','Scottsville'):
-        o=TW[t]['observation']; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']])) if t=='North Tonawanda' else '[]'
-        r+=f'<div class="nr now" data-hr="{hr}"><div class="ob" data-st="{ST[t]}" data-t="{o["time"]}"><div><b>{t}</b><span>{o["text"].lower()}</span><em>{clock(o["time"])}</em></div><strong>{deg(o["temp_f"])}</strong></div></div>'
-    return f'<h2 class="sr">Right now</h2><div class="nows">{r}</div>'
+TOWNS=('North Tonawanda','Dunkirk','Scottsville')
+def seq(t):
+    """Day rows: (name, period, high, low)."""
+    P=[q for q in TW[t]['periods'] if q['name']!='Overnight']; rows=[]; k=0
+    while k<len(P) and len(rows)<6:
+        q=P[k]
+        if 'ight' in q['name']: rows.append((q['name'],q,None,q['temp'])); k+=1
+        else: rows.append((q['name'],q,q['temp'],P[k+1]['temp'] if k+1<len(P) else None)); k+=2
+    return rows
+STARS=''.join(f'<circle cx="{a}" cy="{b}" r="{c}" fill="#f4f1e8" opacity="{d}"/>' for a,b,c,d in ((28,60,1,.7),(70,118,.8,.5),(112,46,.9,.6),(150,92,.7,.5),(196,34,1,.6),(228,120,.8,.45),(258,64,.7,.5),(348,150,.9,.5),(366,46,.8,.6),(48,190,.7,.4),(176,170,.7,.35),(312,196,.8,.4)))
+CL='<path d="M-20 0a46 46 0 0 1 70-52 66 66 0 0 1 118-18 52 52 0 0 1 84 26 40 40 0 0 1 58 44z"/>'
+def hero():
+    tabs='';panes=''; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
+    for n,t in enumerate(TOWNS):
+        o=TW[t]['observation']; rows=seq(t); nm,q,hi,lo=rows[0]
+        line=f'Tonight&rsquo;s low {deg(lo)}. {rows[1][0]}&rsquo;s high {deg(rows[1][2])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}.'
+        tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
+        panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
+    return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></svg>
+<div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div><div class="twn" role="group" aria-label="Pick a town">{tabs}</div>{panes}<blockquote>{body.strip()}<cite>Margo</cite></blockquote></div>"""
+def hours():
+    h=NT['hourly'][:24]; T=[q['temp'] for q in h]; W,H,L,top,base=358,190,16,44,124; lo,hi=min(T),max(T); sp=max(5,hi-lo)
+    X=lambda i:L+i*(W-2*L)/(len(T)-1); Y=lambda t:base-(t-lo)*(base-top)/sp; st=dt.datetime.fromisoformat(h[0]['start']).hour
+    pts=' '.join(f'{X(i):.1f},{Y(t):.1f}' for i,t in enumerate(T)); o=f'<svg class="hours" viewBox="0 0 {W} {H-22}" data-start="{st}" role="img" aria-label="Hourly temperatures for North Tonawanda, high {hi}, low {lo}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcbd80" stop-opacity=".75"/><stop offset="1" stop-color="#dcbd80" stop-opacity="0"/></linearGradient></defs><polygon points="{X(0):.1f},{base+14} {pts} {X(len(T)-1):.1f},{base+14}" fill="url(#hg)"/>'
+    if lo<32<hi: o+=f'<line x1="{L}" x2="{W-L}" y1="{Y(32):.1f}" y2="{Y(32):.1f}" stroke="#3d78a0" stroke-dasharray="1 5" stroke-width="1.6" stroke-linecap="round"/>'
+    o+=f'<polyline points="{pts}" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+    for i in range(0,24,4):
+        c=(st+i)%24; cl='noon' if c==12 else '12 a.m.' if c==0 else f'{c%12 or 12} {"a.m." if c<12 else "p.m."}'; an='start' if i==0 else 'middle'; xx=X(i)-(8 if i==0 else 0)
+        o+=f'<text x="{xx:.1f}" y="{min(Y(v) for v in T[max(0,i-1):i+2])-13:.1f}" text-anchor="{an}" class="ht">{T[i]}&deg;</text><text x="{xx:.1f}" y="{base+34}" text-anchor="{an}" class="hc">{cl}</text>'
+    P=[q for q in NT['periods'] if q['name']!='Overnight'][:2]; b=P[1] if 'ight' in P[0]['name'] else P[0]; c=max(P,key=lambda q:q.get('pop') or 0); w=words(c); wet='chance' in w or w in ('rain','snow','rain or snow')
+    nm=re.search(r'<div class="k">Normal</div><div class="v">(.*?)</div>',wx).group(1); D={'N':'North','S':'South','E':'East','W':'West','NW':'Northwest','NE':'Northeast','SW':'Southwest','SE':'Southeast'}
+    d,sp2=b['wind'].split(' ',1); d=D.get(d,d); fz=' The dotted line is freezing.' if lo<32<hi else ''
+    return o+f'</svg><p class="say">{d} wind, {sp2}, {b["name"] if "ight" not in b["name"] else "tonight"}. '+(f'{w[0].upper()+w[1:]}.' if wet else 'No rain or snow.')+f' A normal high is {nm}.{fz}</p>'
 def weekhtml():
-    tabs='';blocks=''
-    for n,t in enumerate(('North Tonawanda','Dunkirk','Scottsville')):
-        P=[q for q in TW[t]['periods'] if q['name']!='Overnight']; rows=[]; k=0
-        while k<len(P) and len(rows)<6:
-            q=P[k]; nt=not q.get('day','ight' not in q['name'])
-            if nt: rows.append((q['name'],q,None,q['temp'])); k+=1
-            else: lo=P[k+1]['temp'] if k+1<len(P) else None; rows.append((q['name'],q,q['temp'],lo)); k+=2
+    A=[v for t in TOWNS for r in seq(t) for v in r[2:] if v is not None]; mn,mx=min(A),max(A); pc=lambda v:(v-mn)*100/(mx-mn); out=''
+    for n,t in enumerate(TOWNS):
         h=''
-        for name,q,hi,lo in rows:
-            w=words(q)
-            h+=f'<div class="dr"><b>{name.replace("New Year&#39;s","New Year&rsquo;s").replace("\'","&rsquo;")}</b>{icon(q["short"])}<span>{w}</span><strong>{deg(hi) if hi is not None else ""}</strong><i>{deg(lo) if lo is not None else ""}</i></div>'
-        tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}">{t}</button>'
-        blocks+=f'<div class="wk" data-town="{n}"{"" if n==0 else " hidden"}>{h}</div>'
-    return f'<div class="twn" role="group" aria-label="Pick a town">{tabs}</div><div class="dr dh"><b></b><u></u><span></span><strong>High</strong><i>Low</i></div>{blocks}'
+        for name,q,hi,lo in seq(t):
+            nm=name.replace("'","&rsquo;"); bar=f'<u style="left:{pc(lo):.0f}%;right:{100-pc(hi):.0f}%"></u>' if hi is not None and lo is not None else f'<u class="dot" style="left:{pc(lo if hi is None else hi):.0f}%"></u>'
+            h+=f'<div class="dr">{icon(q["short"])}<div><b>{nm}</b><span>{words(q)}</span></div><i>{lo if lo is not None else ""}</i><div class="rg">{bar}</div><strong>{hi if hi is not None else ""}</strong></div>'
+        out+=f'<div class="wk" data-town="{n}"{"" if n==0 else " hidden"}><p class="key">Low to high, {t}</p>{h}</div>'
+    return out
+def snowbars():
+    S=re.findall(r'<div class="n">(.*?)</div><div class="t">(.*?)<sup>"</sup></div><div class="d">normal ([\d.]+)"',snow); mx=max(float(c) for _,_,c in S); thru=re.search(r'through (\w+)',snow).group(1)
+    return '<div class="sb">'+''.join(f'<div><b>{a}</b><span>{b}" <em>of a normal {c}"</em></span><div class="tr" style="width:{float(c)/mx*100:.0f}%"><u style="width:{min(100,float(b)/float(c)*100):.0f}%"></u></div></div>' for a,b,c in S)+f'</div><p class="key">Since July 1, through {thru}.</p>'
+askline=re.search(r'<p>(.*?)</p>',ask,re.S).group(1)
+# her long memory, from data/margo/ledger.md (what the family said in print)
+RECORD=[('Gregg','&ldquo;It was me, and I&rsquo;d do it again.&rdquo; Monday, 3:25 p.m. Framed it.'),
+('Kaylani','&ldquo;My guess is Derek.&rdquo; It was the man you were vouching for, honey.'),
+('Leah','Took the Bills by a touchdown or more in Denver. They won by four.'),
+('Ariel','Won the snow bet. Still hasn&rsquo;t told me what she wants for it.'),
+('Garret','I asked him a question on Monday. He owns the paper and he can&rsquo;t find a pen.')]
 stale=dt.datetime.fromisoformat(FC['fetched_utc'].replace('Z','+00:00') if 'fetched_utc' in FC else NT['observation']['time']).astimezone(__import__('zoneinfo').ZoneInfo('America/New_York')).hour>=12
 notes=''.join(l for l in re.findall(r'<div class="line">.*?</div>',week,re.S) if not (stale and 'this morning' in l))
 TN=re.findall(r'<div class="n">(.*?)</div><div class="t">(.*?)<sup>&deg;</sup></div><div class="d">(.*?)</div></div>',around,re.S); T5={a:(b,c) for a,b,c in TN}
@@ -156,20 +188,22 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div id="nat">{news(nat)}</div><h2 class="hd" id="home">Local news</h2>{news(home)}
 <h2 class="hd" id="marq">The Marquee</h2>{news(marq)}<h2 class="hd" id="grid">The Gridiron</h2>{news(grid)}
 <h2 class="hd">The Ledger</h2>{led}<h2 class="hd">On this day</h2>{end(otd)}<p class="src">{colo}</p></section>
-<section class="tab" id="t-weather">{head('The Weather','Margo Bentham, lead meteorologist')}
-<nav class="jump"><a href="#weather" data-to="week">Week</a><a href="#weather" data-to="radar">Radar</a><a href="#weather" data-to="lake">Lakes</a><a href="#weather" data-to="sky">Moon</a></nav>
-{nowrows()}<p class="wlede">{body.strip()}</p>
-<h2 class="hd">The next 24 hours</h2>{curve}{cells24()}
+<section class="tab" id="t-weather">{hero()}
+<h2 class="hd">The next 24 hours</h2><p class="key">North Tonawanda</p>{hours()}
 <h2 class="hd" id="week">The week</h2>{weekhtml()}{notes}
 <h2 class="hd" id="radar">Radar</h2>{radar}
-<h2 class="hd" id="lake">The lakes and the snow</h2>{lake}{ontario}{snow}
-<h2 class="hd" id="sky">The moon and stars</h2>{night}{arc}<p class="key day">{suncells[1][1]} of daylight, {suncells[1][2].replace("+","").replace("&minus;","").replace("sec","seconds").replace("min","minutes")} {"less" if "&minus;" in suncells[1][2] or "-" in suncells[1][2] else "more"} than yesterday.</p>
-{stars}
+<div class="moonp" id="sky">{moon}<h2>The moon is {lit}</h2><p>{note}</p><p class="nx">{nxt}</p></div>
+{arc}<p class="key day">{suncells[1][1]} of daylight, {suncells[1][2].replace("+","").replace("&minus;","").replace("sec","seconds").replace("min","minutes")} {"less" if "&minus;" in suncells[1][2] or "-" in suncells[1][2] else "more"} than yesterday.</p>
+<h2 class="hd">Snow so far</h2>{snowbars()}
+<h2 class="hd" id="lake">Lake Erie</h2>{lake}{ontario}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
-<section class="tab" id="t-margo"><header class="mg"><img src="/assets/margo.jpg" alt="Margo Bentham, in ink"><div><h1>Margo</h1><p>Editor-in-chief. Has never once been seen at the office.</p></div></header>
-<div class="desk"><h2>Ask me something</h2>{re.search(r'<p>.*?</p>',ask,re.S).group(0)}<div class="askbox" data-form="https://tally.so/embed/EqxJpo?{EMB}"><a class="btn" href="https://tally.so/r/EqxJpo">Ask Margo</a><div class="slot"></div></div></div>
-<div class="desk"><h2>I&rsquo;m calling you out</h2>{callhtml}</div>
-<h2 class="hd">Question of the day</h2>{q}</section>
+<section class="tab" id="t-margo"><header class="mhead"><img src="/assets/margo-cut.webp" width="720" height="720" alt="Margo Bentham, in ink: gray bun with a pencil through it, cat-eye glasses, cigarette"><h1>Margo</h1></header>
+<div class="letter"><p>{askline}</p></div>
+<div data-form="https://tally.so/embed/EqxJpo?{EMB}"><a class="askbtn btn" href="https://tally.so/r/EqxJpo">Ask me something</a><div class="slot"></div></div>
+<div class="callout"><h2>{who},</h2>{callhtml}</div>
+<h2 class="hd">I remember everything</h2><ul class="rec">{''.join(f'<li><b>{a}</b><p>{t}</p></li>' for a,t in RECORD)}</ul>
+<h2 class="hd">Your stars</h2>{stars}
+<h2 class="hd">One for the road</h2>{q}</section>
 </main>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js');
@@ -180,7 +214,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
  a=e.target.closest&&e.target.closest('[data-form] .opt,[data-form] .btn');if(a){{e.preventDefault();var b=a.closest('[data-form]'),p=a.getAttribute('data-pick');[].forEach.call(b.querySelectorAll('.opt'),function(o){{o.classList.toggle('on',o===a)}});
   b.querySelector('.slot').innerHTML='';var f=document.createElement('iframe');f.title='Form';f.src=b.getAttribute('data-form')+(p?'&pick='+p:'');f.height=p?420:460;b.querySelector('.slot').appendChild(f);if(!p)a.style.display='none'}}}});
 document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.twn button');if(b)town(b.getAttribute('data-town'),1)}});
-function town(n,s){{[].forEach.call(document.querySelectorAll('.twn button'),function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-town')===n)}});[].forEach.call(document.querySelectorAll('.wk'),function(w){{w.hidden=w.getAttribute('data-town')!==n}});if(s)try{{localStorage.setItem('bb-town',n)}}catch(e){{}}}}
+function town(n,s){{[].forEach.call(document.querySelectorAll('.twn button'),function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-town')===n)}});[].forEach.call(document.querySelectorAll('.wk'),function(w){{w.hidden=w.getAttribute('data-town')!==n}});[].forEach.call(document.querySelectorAll('.pane'),function(w){{w.hidden=w.getAttribute('data-town')!==n}});if(window.mood2)mood2();if(s)try{{localStorage.setItem('bb-town',n)}}catch(e){{}}}}
 try{{var tn=localStorage.getItem('bb-town');if(/^[012]$/.test(tn))town(tn)}}catch(e){{}}
 document.addEventListener('click',function(e){{if(e.target.className==='more'){{e.target.previousElementSibling.hidden=false;e.target.remove()}}}});
 function ck(t){{return new Intl.DateTimeFormat('en-US',{{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}}).format(t).replace('AM','a.m.').replace('PM','p.m.')}}
@@ -188,8 +222,10 @@ function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.
  var p=j&&j.properties,v=p&&p.temperature&&p.temperature.value,t=p&&Date.parse(p.timestamp),ok=typeof v==='number'&&Date.now()-t<6e6;
  [].forEach.call(document.querySelectorAll('.ob[data-st='+s+']'),function(o){{var em=o.querySelector('em');
   if(ok){{o.querySelector('strong').innerHTML=Math.round(v*9/5+32)+'&deg;';o.querySelector('span').textContent=(p.textDescription||'').toLowerCase();if(em)em.textContent='as of '+ck(t);return}}
-  if(s!=='KIAG'||Date.now()-Date.parse(o.getAttribute('data-t'))<6e6)return;var H=JSON.parse(o.closest('.now').getAttribute('data-hr')),h=H.filter(function(q){{var d=Date.now()-Date.parse(q[0]);return d>=0&&d<36e5}})[0];
-  if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='forecast for this hour'}}}})}})}})}}live();setInterval(live,6e5);
+  if(s!=='KIAG'||Date.now()-Date.parse(o.getAttribute('data-t'))<6e6)return;var H=JSON.parse(o.closest('[data-hr]').getAttribute('data-hr')),h=H.filter(function(q){{var d=Date.now()-Date.parse(q[0]);return d>=0&&d<36e5}})[0];
+  if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='forecast for this hour'}}}});mood()}})}})}}
+function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];
+ h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
