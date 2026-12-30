@@ -1,17 +1,13 @@
 {
- "generated_utc": "2026-12-30T10:36Z",
+ "generated_utc": "2026-12-30T17:35Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-30T10:02:01+00:00",
+   "updated": "2026-12-30T14:57:46+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -80,18 +76,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-30T04:00:00+00:00/PT1H",
-     25.928
-    ],
-    [
-     "2026-12-30T05:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT2H",
-     22.224
-    ],
     [
      "2026-12-30T08:00:00+00:00/PT1H",
      20.372
@@ -379,11 +363,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -453,48 +433,6 @@
    ],
    "hourly": [
     {
-     "start": "2026-12-30T05:00:00-05:00",
-     "temp": 28,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T06:00:00-05:00",
-     "temp": 28,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T07:00:00-05:00",
-     "temp": 28,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T08:00:00-05:00",
-     "temp": 29,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T09:00:00-05:00",
-     "temp": 31,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T10:00:00-05:00",
-     "temp": 32,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T11:00:00-05:00",
-     "temp": 33,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
      "start": "2026-12-30T12:00:00-05:00",
      "temp": 34,
      "short": "Partly Sunny",
@@ -502,7 +440,7 @@
     },
     {
      "start": "2026-12-30T13:00:00-05:00",
-     "temp": 35,
+     "temp": 36,
      "short": "Partly Sunny",
      "pop": 0
     },
@@ -526,13 +464,13 @@
     },
     {
      "start": "2026-12-30T17:00:00-05:00",
-     "temp": 34,
+     "temp": 33,
      "short": "Partly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T18:00:00-05:00",
-     "temp": 33,
+     "temp": 32,
      "short": "Mostly Cloudy",
      "pop": 0
     },
@@ -883,19 +821,57 @@
      "temp": 34,
      "short": "Chance Rain And Snow Showers",
      "pop": 26
+    },
+    {
+     "start": "2027-01-02T05:00:00-05:00",
+     "temp": 33,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 26
+    },
+    {
+     "start": "2027-01-02T06:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 26
+    },
+    {
+     "start": "2027-01-02T07:00:00-05:00",
+     "temp": 31,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 18
+    },
+    {
+     "start": "2027-01-02T08:00:00-05:00",
+     "temp": 32,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 18
+    },
+    {
+     "start": "2027-01-02T09:00:00-05:00",
+     "temp": 33,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 18
+    },
+    {
+     "start": "2027-01-02T10:00:00-05:00",
+     "temp": 35,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 18
+    },
+    {
+     "start": "2027-01-02T11:00:00-05:00",
+     "temp": 35,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 18
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-30T10:02:01+00:00",
+   "updated": "2026-12-30T14:57:46+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -964,22 +940,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-30T04:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-30T05:00:00+00:00/PT1H",
-     22.224
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT1H",
-     20.372
-    ],
-    [
-     "2026-12-30T07:00:00+00:00/PT1H",
-     18.52
-    ],
     [
      "2026-12-30T08:00:00+00:00/PT1H",
      16.668
@@ -1243,11 +1203,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1317,63 +1273,21 @@
    ],
    "hourly": [
     {
-     "start": "2026-12-30T05:00:00-05:00",
-     "temp": 26,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T06:00:00-05:00",
-     "temp": 27,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T07:00:00-05:00",
-     "temp": 28,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T08:00:00-05:00",
-     "temp": 28,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T09:00:00-05:00",
-     "temp": 30,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T10:00:00-05:00",
-     "temp": 31,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T11:00:00-05:00",
-     "temp": 32,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
      "start": "2026-12-30T12:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Sunny",
+     "temp": 33,
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T13:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Sunny",
+     "temp": 34,
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T14:00:00-05:00",
      "temp": 35,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
@@ -1396,7 +1310,7 @@
     },
     {
      "start": "2026-12-30T18:00:00-05:00",
-     "temp": 32,
+     "temp": 31,
      "short": "Mostly Cloudy",
      "pop": 0
     },
@@ -1747,19 +1661,57 @@
      "temp": 33,
      "short": "Chance Rain And Snow Showers",
      "pop": 46
+    },
+    {
+     "start": "2027-01-02T05:00:00-05:00",
+     "temp": 33,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 46
+    },
+    {
+     "start": "2027-01-02T06:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 46
+    },
+    {
+     "start": "2027-01-02T07:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T08:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T09:00:00-05:00",
+     "temp": 33,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T10:00:00-05:00",
+     "temp": 34,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T11:00:00-05:00",
+     "temp": 35,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-30T10:02:01+00:00",
+   "updated": "2026-12-30T14:57:46+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -1829,22 +1781,6 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-30T04:00:00+00:00/PT1H",
-     42.596
-    ],
-    [
-     "2026-12-30T05:00:00+00:00/PT1H",
-     38.892
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT1H",
-     35.188
-    ],
-    [
-     "2026-12-30T07:00:00+00:00/PT1H",
-     33.336
-    ],
-    [
      "2026-12-30T08:00:00+00:00/PT1H",
      29.632
     ],
@@ -1853,12 +1789,16 @@
      25.928
     ],
     [
-     "2026-12-30T12:00:00+00:00/PT4H",
+     "2026-12-30T12:00:00+00:00/PT2H",
      22.224
     ],
     [
+     "2026-12-30T14:00:00+00:00/PT2H",
+     27.78
+    ],
+    [
      "2026-12-30T16:00:00+00:00/PT1H",
-     20.372
+     24.076
     ],
     [
      "2026-12-30T17:00:00+00:00/PT5H",
@@ -2071,11 +2011,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2145,92 +2081,50 @@
    ],
    "hourly": [
     {
-     "start": "2026-12-30T05:00:00-05:00",
-     "temp": 33,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T06:00:00-05:00",
-     "temp": 32,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T07:00:00-05:00",
-     "temp": 32,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T08:00:00-05:00",
-     "temp": 32,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T09:00:00-05:00",
-     "temp": 34,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T10:00:00-05:00",
-     "temp": 34,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T11:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
      "start": "2026-12-30T12:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Sunny",
+     "temp": 36,
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T13:00:00-05:00",
-     "temp": 36,
-     "short": "Partly Sunny",
+     "temp": 37,
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T14:00:00-05:00",
-     "temp": 36,
+     "temp": 38,
      "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T15:00:00-05:00",
-     "temp": 36,
+     "temp": 38,
      "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T16:00:00-05:00",
      "temp": 37,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T17:00:00-05:00",
      "temp": 36,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T18:00:00-05:00",
-     "temp": 36,
+     "temp": 34,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-30T19:00:00-05:00",
-     "temp": 36,
+     "temp": 34,
      "short": "Mostly Cloudy",
      "pop": 1
     },
@@ -2575,19 +2469,57 @@
      "temp": 35,
      "short": "Rain And Snow Showers Likely",
      "pop": 64
+    },
+    {
+     "start": "2027-01-02T05:00:00-05:00",
+     "temp": 34,
+     "short": "Rain And Snow Showers Likely",
+     "pop": 64
+    },
+    {
+     "start": "2027-01-02T06:00:00-05:00",
+     "temp": 34,
+     "short": "Rain And Snow Showers Likely",
+     "pop": 64
+    },
+    {
+     "start": "2027-01-02T07:00:00-05:00",
+     "temp": 34,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T08:00:00-05:00",
+     "temp": 34,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T09:00:00-05:00",
+     "temp": 35,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T10:00:00-05:00",
+     "temp": 36,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
+    },
+    {
+     "start": "2027-01-02T11:00:00-05:00",
+     "temp": 37,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 25
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-30T10:02:01+00:00",
+   "updated": "2026-12-30T14:57:46+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -2656,14 +2588,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     24.076
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT2H",
-     22.224
-    ],
     [
      "2026-12-30T08:00:00+00:00/PT2H",
      20.372
@@ -2987,11 +2911,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3061,69 +2981,27 @@
    ],
    "hourly": [
     {
-     "start": "2026-12-30T05:00:00-05:00",
-     "temp": 30,
-     "short": "Mostly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T06:00:00-05:00",
-     "temp": 29,
-     "short": "Partly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T07:00:00-05:00",
-     "temp": 29,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T08:00:00-05:00",
-     "temp": 29,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T09:00:00-05:00",
-     "temp": 31,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T10:00:00-05:00",
-     "temp": 32,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T11:00:00-05:00",
-     "temp": 34,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
      "start": "2026-12-30T12:00:00-05:00",
      "temp": 34,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T13:00:00-05:00",
      "temp": 35,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T14:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Sunny",
+     "temp": 36,
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T15:00:00-05:00",
      "temp": 35,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
@@ -3146,7 +3024,7 @@
     },
     {
      "start": "2026-12-30T19:00:00-05:00",
-     "temp": 30,
+     "temp": 29,
      "short": "Mostly Cloudy",
      "pop": 0
     },
@@ -3491,19 +3369,57 @@
      "temp": 32,
      "short": "Chance Rain And Snow Showers",
      "pop": 38
+    },
+    {
+     "start": "2027-01-02T05:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 38
+    },
+    {
+     "start": "2027-01-02T06:00:00-05:00",
+     "temp": 31,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 38
+    },
+    {
+     "start": "2027-01-02T07:00:00-05:00",
+     "temp": 31,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 20
+    },
+    {
+     "start": "2027-01-02T08:00:00-05:00",
+     "temp": 32,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 20
+    },
+    {
+     "start": "2027-01-02T09:00:00-05:00",
+     "temp": 33,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 20
+    },
+    {
+     "start": "2027-01-02T10:00:00-05:00",
+     "temp": 34,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 20
+    },
+    {
+     "start": "2027-01-02T11:00:00-05:00",
+     "temp": 35,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 20
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-30T10:02:01+00:00",
+   "updated": "2026-12-30T14:57:46+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3573,22 +3489,6 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-30T04:00:00+00:00/PT1H",
-     25.928
-    ],
-    [
-     "2026-12-30T05:00:00+00:00/PT1H",
-     24.076
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT1H",
-     22.224
-    ],
-    [
-     "2026-12-30T07:00:00+00:00/PT1H",
-     20.372
-    ],
-    [
      "2026-12-30T08:00:00+00:00/PT1H",
      18.52
     ],
@@ -3605,11 +3505,23 @@
      16.668
     ],
     [
-     "2026-12-30T13:00:00+00:00/PT2H",
+     "2026-12-30T13:00:00+00:00/PT1H",
      14.816
     ],
     [
-     "2026-12-30T15:00:00+00:00/PT4H",
+     "2026-12-30T14:00:00+00:00/PT2H",
+     22.224
+    ],
+    [
+     "2026-12-30T16:00:00+00:00/PT1H",
+     20.372
+    ],
+    [
+     "2026-12-30T17:00:00+00:00/PT1H",
+     18.52
+    ],
+    [
+     "2026-12-30T18:00:00+00:00/PT1H",
      16.668
     ],
     [
@@ -3621,12 +3533,12 @@
      12.964
     ],
     [
-     "2026-12-30T22:00:00+00:00/PT1H",
+     "2026-12-30T22:00:00+00:00/PT2H",
      11.112
     ],
     [
-     "2026-12-30T23:00:00+00:00/PT2H",
-     7.408
+     "2026-12-31T00:00:00+00:00/PT1H",
+     9.26
     ],
     [
      "2026-12-31T01:00:00+00:00/PT2H",
@@ -3875,11 +3787,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-30T04:00:00+00:00/PT2H",
-     0
-    ],
-    [
-     "2026-12-30T06:00:00+00:00/PT6H",
+     "2026-12-30T08:00:00+00:00/PT4H",
      0
     ],
     [
@@ -3949,48 +3857,6 @@
    ],
    "hourly": [
     {
-     "start": "2026-12-30T05:00:00-05:00",
-     "temp": 27,
-     "short": "Partly Cloudy",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T06:00:00-05:00",
-     "temp": 28,
-     "short": "Mostly Sunny",
-     "pop": 1
-    },
-    {
-     "start": "2026-12-30T07:00:00-05:00",
-     "temp": 28,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T08:00:00-05:00",
-     "temp": 29,
-     "short": "Mostly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T09:00:00-05:00",
-     "temp": 31,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T10:00:00-05:00",
-     "temp": 32,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-30T11:00:00-05:00",
-     "temp": 33,
-     "short": "Partly Sunny",
-     "pop": 0
-    },
-    {
      "start": "2026-12-30T12:00:00-05:00",
      "temp": 34,
      "short": "Partly Sunny",
@@ -3999,7 +3865,7 @@
     {
      "start": "2026-12-30T13:00:00-05:00",
      "temp": 35,
-     "short": "Partly Sunny",
+     "short": "Mostly Sunny",
      "pop": 0
     },
     {
@@ -4022,19 +3888,19 @@
     },
     {
      "start": "2026-12-30T17:00:00-05:00",
-     "temp": 34,
+     "temp": 33,
      "short": "Partly Sunny",
      "pop": 0
     },
     {
      "start": "2026-12-30T18:00:00-05:00",
-     "temp": 33,
+     "temp": 32,
      "short": "Mostly Cloudy",
      "pop": 0
     },
     {
      "start": "2026-12-30T19:00:00-05:00",
-     "temp": 32,
+     "temp": 31,
      "short": "Mostly Cloudy",
      "pop": 0
     },
@@ -4379,6 +4245,48 @@
      "temp": 33,
      "short": "Chance Rain And Snow Showers",
      "pop": 34
+    },
+    {
+     "start": "2027-01-02T05:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 34
+    },
+    {
+     "start": "2027-01-02T06:00:00-05:00",
+     "temp": 32,
+     "short": "Chance Rain And Snow Showers",
+     "pop": 34
+    },
+    {
+     "start": "2027-01-02T07:00:00-05:00",
+     "temp": 32,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
+    },
+    {
+     "start": "2027-01-02T08:00:00-05:00",
+     "temp": 32,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
+    },
+    {
+     "start": "2027-01-02T09:00:00-05:00",
+     "temp": 34,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
+    },
+    {
+     "start": "2027-01-02T10:00:00-05:00",
+     "temp": 35,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
+    },
+    {
+     "start": "2027-01-02T11:00:00-05:00",
+     "temp": 36,
+     "short": "Slight Chance Rain And Snow Showers",
+     "pop": 21
     }
    ]
   }
@@ -4386,8 +4294,8 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Wed, 30 Dec 2026 10:36:21 GMT",
-   "bytes": 35550
+   "last_modified": "Wed, 30 Dec 2026 17:34:15 GMT",
+   "bytes": 32828
   },
   "wpc-day1-4in.gif": {
    "url": "https://www.wpc.ncep.noaa.gov/wwd/day1_psnow_gt_04.gif",
@@ -4402,8 +4310,8 @@
  },
  "errors": [],
  "afd": {
-  "issued": "2026-12-30T06:16:00+00:00",
-  "text": "\n000\nFXUS61 KBUF 300616\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n116 AM EST Wed Dec 30 2026\n\n.WHAT HAS CHANGED...\nMinor changes made with this forecast update.\n\n&&\n\n.KEY MESSAGES...\n1) The next round of precipitation arrives Friday, with generally \nminor snow accumulations expected across the Southern Tier.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...The next round of precipitation arrives Friday, with \ngenerally minor snow accumulations expected across the Southern Tier.\n\nA quiet weather pattern today and Thursday to end 2026, as weak \nsurface high pressure settles across the region. Broad mid level \ntroughing across the Great lakes by the end of the week will draw a \ncold front through the region Friday and Friday night. Overall \nmoisture quality is limited, but there looks to be at least some\npotential for a minor precipitation event as the front moves \nthrough. Uncertainty to depth of the moist layer maintains a \nquestionable profile, so looking at a light mix of rain and snow\nwith only a minor snow accumulation potential, with the best \nchance of across the Southern Tier.\n\n&&\n\n.AVIATION /06Z WEDNESDAY THROUGH SUNDAY/...\nElongated low pressure draped from the Canadian Maritimes southward \nto the western Atlantic will continue to pull northeastward and away \nfrom our region during the TAF period...while high pressure settles \nfrom the Upper Mississippi Valley to the Upper Ohio Valley. \nContinued dry air advection in between these two systems will help \nto scour out any lingering MVFR/lower VFR ceilings through sunrise. \nWidespread VFR conditions under lingering cirrus-level cloudiness \nwill then prevail through today and tonight...with lingering \nnortherly to northwesterly winds today becoming light and variable \ntonight.\n\nOutlook...\n\nThursday and Thursday night...VFR.\n\nFriday...Mainly VFR with just a slight chance of rain and snow \nshowers in the afternoon. \n\nFriday night and Saturday...Areas of MVFR/IFR with scattered light \nrain and snow showers into Saturday morning...then improvement to \nVFR/MVFR. \n\nSunday...Mainly VFR.\n\n&&\n\n.MARINE...\nA coastal low will move towards the Gulf of St Lawrence overnight.\nThis has resulted in generally a northerly flow pattern over the\nlower Great Lakes with winds 15 to 20 knots. Small Craft Advisories\nremain for Lake America through Wednesday morning, with choppy \nconditions on Lake Erie. \n\nLighter winds are expected mid-to-late this week with high pressure \nsettling over the lower Great Lakes region.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...None.\nMARINE...Small Craft Advisory until 10 AM EST this morning for \n         LOZ042>045.\n\n&&\n\n$$\n\nDISCUSSION...TMA\nAVIATION...JJR\nMARINE...TMA\n"
+  "issued": "2026-12-30T17:18:00+00:00",
+  "text": "\n000\nFXUS61 KBUF 301718\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n1218 PM EST Wed Dec 30 2026\n\n.WHAT HAS CHANGED...\nMinor changes made with this forecast update.\n\n&&\n\n.KEY MESSAGES...\n1) The next round of precipitation arrives Friday, with generally \nminor snow accumulations expected across the Southern Tier.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...The next round of precipitation arrives Friday, with \ngenerally minor snow accumulations expected across the Southern Tier.\n\nA quiet weather pattern today and Thursday to end 2026, as weak \nsurface high pressure settles across the region. Broad mid level \ntroughing across the Great lakes by the end of the week will draw a \ncold front through the region Friday and Friday night. Overall \nmoisture quality is limited, but there looks to be at least some\npotential for a minor precipitation event as the front moves \nthrough. Uncertainty to depth of the moist layer maintains a \nquestionable profile, so looking at a light mix of rain and snow\nwith only a minor snow accumulation potential, with the best \nchance of across the Southern Tier.\n\n&&\n\n.AVIATION /18Z WEDNESDAY THROUGH MONDAY/...\nDry weather and VFR are expected through 18Z/Thurs as a surface\nridge continues to affect Western and Central NY, and the \nembedded high pressure center wobbles E'ward from the Lower OH \nValley to WV. Our regional surface winds trend NW'erly to N'erly\naround 5 to 10 knots through ~23Z/Wed. Thereafter, our regional\nsurface winds are expected to trend light and variable before \nbecoming SW'erly around 5 to 10 knots after ~14Z/Thurs.\n\nOutlook... \n\nThursday afternoon through Thursday night...Dry weather and VFR \nexpected.\n\nFriday through Saturday morning...Periodic showers with MVFR or \nworse expected. Snow will be the predominant precip type in the \nhigher terrain, while rain should mix with or change to wet snow at \ntimes at lower elevations, especially during the evening through mid-\nmorning hours.\n\nSaturday afternoon through Monday...Dry weather and VFR likely.\n\n&&\n\n.MARINE...\nA coastal low will move towards the Gulf of St Lawrence overnight.\nThis has resulted in generally a northerly flow pattern over the\nlower Great Lakes with winds 15 to 20 knots. Small Craft Advisories\nremain for Lake America through Wednesday morning, with choppy \nconditions on Lake Erie. \n\nLighter winds are expected mid-to-late this week with high pressure \nsettling over the lower Great Lakes region.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...None.\nMARINE...Small Craft Advisory until 1 AM EST Thursday for LOZ043-044.\n\n&&\n\n$$\n\nDISCUSSION...TMA\nAVIATION...Jaszka\nMARINE...TMA\n"
  },
  "reports": [
   {
