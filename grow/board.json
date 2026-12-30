@@ -46,20 +46,19 @@
   "2x3": {
    "wname": "Den",
    "dayOffset": 0,
-   "doNow": "Tonight: scope the curled top at the front right, take the cuts, then the timer to 13 hours. No more topping.",
-   "endDate": "2026-12-30",
-   "endLabel": "Flip",
+   "doNow": "Water when the top inch is dry.",
+   "endDate": "2027-03-10",
+   "endLabel": "Harvest",
    "experiment": "13-hour flowering day",
    "order": 3,
    "size": "The Den",
    "sqft": 5,
-   "stage": "Veg",
-   "startDate": "2026-12-16",
-   "status": "One Girl Scout Cookies planted in the bed on Dec 16, three days ahead of plan. Topped on Dec 20. Light runs 6 am to midnight, 18 hours. It flips Wednesday Dec 30, onto a 13-hour flowering day: that is this tent's test. The tent is 63 inches tall, so a short veg keeps it under the light.",
+   "stage": "Flower",
+   "startDate": "2026-12-30",
+   "status": "Flipped to flower on Dec 30. Light runs 9 am to 10 pm, 13 hours. Harvest is planned for about Mar 10.",
    "strain": "Girl Scout Cookies",
    "tagline": "Girl Scout Cookies",
    "updated": "2026-12-30",
-   "watch": "",
    "msnl": [
     {
      "gsq": "37–46",
@@ -68,17 +67,18 @@
      "weeks": "8–10"
     }
    ],
-   "lightsOn": 6,
-   "lightsOff": 0,
-   "dims": "2×3 Vivosun"
+   "lightsOn": 9,
+   "lightsOff": 22,
+   "dims": "2×3 Vivosun",
+   "flipSeen": "2026-12-30"
   },
   "aci632": {
    "wname": "Loft",
-   "doNow": "Tonight: cuts from the two low side branches, then the timer to 12 and 12. Trim the tall cover crop.",
-   "endDate": "2026-12-30",
-   "endLabel": "Flip",
-   "lightsOff": 0,
-   "lightsOn": 6,
+   "doNow": "Water when the top inch is dry.",
+   "endDate": "2027-03-09",
+   "endLabel": "Harvest",
+   "lightsOff": 22,
+   "lightsOn": 10,
    "msnl": [
     {
      "gsq": "46–56",
@@ -90,14 +90,14 @@
    "order": 3.5,
    "size": "The Loft",
    "sqft": 5.8,
-   "stage": "Veg",
-   "startDate": "2026-12-13",
-   "status": "One Kushberry Moonrocks planted deep in the center of the bed on Dec 13, with the long bare stem buried. Topped on Dec 16. Light runs 6 am to midnight, 18 hours. It flips Wednesday Dec 30, once the cuts are taken.",
+   "stage": "Flower",
+   "startDate": "2026-12-30",
+   "status": "Flipped to flower on Dec 30. Light runs 10 am to 10 pm, 12 hours. Harvest is planned for about Mar 9.",
    "strain": "Kushberry Moonrocks",
    "tagline": "Kushberry Moonrocks",
    "updated": "2026-12-30",
-   "watch": "",
-   "dims": "2×3 AC Infinity"
+   "dims": "2×3 AC Infinity",
+   "flipSeen": "2026-12-30"
   },
   "curing": {
    "clockNote": "in jars",
@@ -195,14 +195,6 @@
    "title": "Plant both Stardawg",
    "plain": "Two Stardawg go into the Hive under the wooden grid"
   },
-  "e47": {
-   "date": "2026-12-30",
-   "detail": "Timer to 12 on, 12 off. Snip the tall cover crop at the soil line and leave the short clover.",
-   "done": false,
-   "tent": "aci632",
-   "title": "Flip the Loft to 12 hours",
-   "plain": "The Loft switches to flowering"
-  },
   "e50": {
    "date": "2027-01-02",
    "detail": "10–12 inches above the soil. Tie each corner down and out.\nIf the front left corner is still split, glue and clamp it first.",
@@ -211,14 +203,6 @@
    "title": "Drop the grid in the Hive",
    "plain": "The wooden grid comes down over the two Stardawg"
   },
-  "e60": {
-   "date": "2026-12-30",
-   "detail": "Timer to 13 on, 11 off, not 12 and 12. This is the 13-hour test.",
-   "done": false,
-   "tent": "2x3",
-   "title": "Flip the Den to 13 hours",
-   "plain": "The Den plant switches to flowering, on a 13-hour day"
-  },
   "e62": {
    "date": "2026-12-26",
    "detail": "Bent on Dec 24, so it needed more time. Bend a few small stems again. Still bending: try again Monday.\nIf they snap, seal a few buds from the thickest cola in a jar with a humidity sensor overnight.\n55–62% in the morning: jar everything. Over 65%: keep hanging.",
@@ -226,24 +210,6 @@
    "tent": "4x4",
    "title": "Snap test, second try",
    "plain": "The hanging harvest gets its first dryness check"
-  },
-  "e64": {
-   "date": "2026-12-30",
-   "detail": "Use the two low side branches near the soil. They would only grow small buds down there, and taking them off cleans up the stem for the flip. Into the dome.",
-   "done": false,
-   "tent": "aci632",
-   "title": "Take cuts from the Moonrocks before the flip",
-   "short": "Cuts",
-   "plain": "Cuttings come off the Loft plant before it flowers"
-  },
-  "e65": {
-   "date": "2026-12-30",
-   "detail": "First scope the curled top at the front right, both sides of the leaf. If it is clean, take one or two cuts from the low shoots, into the dome. If there are mites, spray before the flip, because spraying stops there.",
-   "done": false,
-   "tent": "2x3",
-   "title": "Take cuts from the Girl Scout Cookies before the flip",
-   "short": "Cuts",
-   "plain": "Cuttings come off the Den plant before it flowers"
   },
   "e66": {
    "date": "2027-01-22",
@@ -275,17 +241,17 @@
  },
  "plants": {
   "gsc": {
-   "date": "2026-12-30",
+   "date": "2027-03-10",
    "name": "Girl Scout Cookies",
-   "next": "Flip to 13 hours Dec 30",
+   "next": "Harvest about Mar 10",
    "note": "planted in the bed Dec 16, topped Dec 20",
    "order": 4,
    "tent": "2x3"
   },
   "moonrocks-a": {
-   "date": "2026-12-30",
+   "date": "2027-03-09",
    "name": "Moonrocks A",
-   "next": "Flip Dec 30",
+   "next": "Harvest about Mar 9",
    "note": "planted in the bed Dec 13, topped Dec 16",
    "order": 2,
    "tent": "aci632"
@@ -440,6 +406,28 @@
    "tentName": "3×3",
    "ts": 6,
    "when": "Fall 2026"
+  },
+  "2x3-2026-12-30": {
+   "dryG": null,
+   "experiment": "13-hour flowering day",
+   "flip": "2026-12-30",
+   "hours": 13,
+   "sqft": 5,
+   "strain": "Girl Scout Cookies",
+   "tent": "2x3",
+   "tentName": "The Den",
+   "ts": 7
+  },
+  "aci632-2026-12-30": {
+   "dryG": null,
+   "experiment": null,
+   "flip": "2026-12-30",
+   "hours": 12,
+   "sqft": 5.8,
+   "strain": "Kushberry Moonrocks",
+   "tent": "aci632",
+   "tentName": "The Loft",
+   "ts": 8
   }
  },
  "logs": {
@@ -613,7 +601,7 @@
    "price": "$70.85",
    "sale": ""
   },
-  "build": "2026-12-30d",
+  "build": "2026-12-30e",
   "tech": {
    "first": "2026-12-24",
    "checked": "2026-12-27",

@@ -25,7 +25,7 @@
 function get(f){return fetch(f+'?'+Date.now()).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){return Promise.all([get('board.json').then(function(d){if(d&&d.tents){B=d;fresh(d)}},function(){}),get('live.json').then(function(d){if(d&&d.readings)L=d},function(){})])}
 /* A phone can hold an old copy of this page for a while. board.json is always fetched fresh and carries the page's build stamp; when the stamps differ, load the page again past the cache, once. */
-var BUILD='2026-12-30d';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
+var BUILD='2026-12-30e';function fresh(d){try{var b=d.meta&&d.meta.build;if(!b||b===BUILD)return;var k='garden-build-'+b;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(b)+location.hash)}catch(e){}}
 var ready=load();
 function coll(c){var B0=B||{},L0=L||{};
  if(c==='live'){var o={},R=L0.readings||{};Object.keys(R).forEach(function(tent){R[tent].forEach(function(r){var d={tent:tent,t:r[0],f:r[1],h:r[2],via:'hourly'};
@@ -682,7 +682,10 @@ const GUIDE={
 };
 /* stage goals, with seedling goals for a tent whose stage says seedling, and per-tent overrides in tent.goals */
 const SEEDG={day:[72,84],night:[66,78],rh:[65,85],vpd:[0.4,0.8]};
-function guideOf(t){const g=GUIDE[stageKey(t)];if(!g)return g;const o=/seedling/i.test(t?.stage||'')?SEEDG:null,c=['drying','curing','resting'].includes(stageKey(t))?null:(t?.goals||null);return o||c?{...g,...(o||{}),...(c||{})}:g}
+function guideOf(t){let g=GUIDE[stageKey(t)];if(!g)return g;
+  /* the first two weeks after a flip are stretch, with no buds to rot, so the air may stay closer to what the plant had in veg */
+  if(isFlower(t)&&t.startDate&&dayOf(t)<14)g={...g,rh:[50,65]};
+  const o=/seedling/i.test(t?.stage||'')?SEEDG:null,c=['drying','curing','resting'].includes(stageKey(t))?null:(t?.goals||null);return o||c?{...g,...(o||{}),...(c||{})}:g}
 /* the temperature goal that applies at a moment: day or night by the light schedule, or the whole span when the tent has no schedule */
 function tempGoal(t,ms){const g=guideOf(t);if(!g)return null;const lit=litAt(t,ms);return lit===false?(g.night||g.day):lit===true?(g.day||g.night):(g.day&&g.night?[Math.min(g.day[0],g.night[0]),Math.max(g.day[1],g.night[1])]:g.day||g.night||null)}
 function vpdGoal(t){const b=basOf(t);if(b)return b.vpd;const g=guideOf(t);return (g&&g.vpd)||VPDG[stageKey(t)]}
@@ -987,7 +990,7 @@ function plainLine(t){if(typeof t.plain==='string'&&t.plain.trim())return t.plai
   if(k==='veg')return 'Growing leaves and branches. No buds yet.'+(e&&/flip/.test(lab)&&e>=td?' It switches to flowering '+md(e)+'.':'');
   if(k==='early'||k==='late'){const w=n!=null&&n>=0?'Week '+(Math.floor(n/7)+1)+' of flowering. ':'Flowering. ';
     if(ws&&ws<=td)return w+'The buds are nearly ripe. It gets cut any day now'+(e&&e>=td?', by about '+md(e):'')+'.';
-    return w+(k==='early'?'Buds are forming.':'The buds are filling out.')+(ws?' Harvest starts around '+md(ws)+'.':'')}
+    return w+(k==='early'?(dayOf(t)<10?'Stretching up. No buds yet.':'Buds are forming.'):'The buds are filling out.')+(ws?' Harvest starts around '+md(ws)+'.':'')}
   return ''}
 /* the front page, written for a visitor: the story first, one tile per tent, then what is coming. The tile's dot is the tent's colour. */
 function shortLine(t){if(typeof t.short==='string'&&t.short.trim())return t.short.trim();const k=stageKey(t),n=dayOf(t),td=today(),e=t.endDate,ws=t.windowStart,lab=(t.endLabel||'').toLowerCase();
@@ -1395,8 +1398,8 @@ function wireCharts(){document.querySelectorAll('.cw').forEach(w=>{const c=CH[w.
 function playbook(t){const k=stageKey(t),P=[],A=(d,title,why)=>P.push({d,title,why}),G=t.grid&&t.startDate&&(!t.grid.from||t.startDate>=t.grid.from);
   /* a tent with a dowel grid (tent doc: grid:{from:'YYYY-MM-DD'}) gets the training steps for runs started on or after that date */
   if(G&&k==='veg'){A(t.startDate,'Tuck branches under the grid','Steer each one to an empty square, working outward from the plant.');
-    A(addDays(t.startDate,7),'Last topping','They need about ten days to recover before the flip.');
-    A(addDays(t.startDate,18),'Flip at about 24 of 36 squares','The stretch fills the rest. Anything that cannot reach the grid comes off.')}
+    A(/flip/i.test(t.endLabel||'')&&t.endDate?addDays(t.endDate,-10):addDays(t.startDate,7),'Last topping','They need about ten days to recover before the flip.');
+    if(!(/flip/i.test(t.endLabel||'')&&t.endDate))A(addDays(t.startDate,18),'Flip at about 24 of 36 squares','The stretch fills the rest. Anything that cannot reach the grid comes off.')}
   if(isFlower(t)&&t.startDate){const f=t.startDate,ws=t.windowStart||t.endDate;
     if(G){A(f,'Flip: strip everything below the grid','Branches, shoots and leaves. Bare stems under the dowels.');
       A(addDays(f,1),'Tuck every day or two','One top per square. If two share a square, cut the weaker one.');
