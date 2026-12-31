@@ -248,3 +248,11 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Do you believe Gregg?: Ariel and Kaylani, he likes seeing his name in the paper; Tommy switched that night to covering for Joanne. Nobody said yes. Tommy skipped his own call-out (Jets-Vikings).
 - Call-out: Leah (what happens to her resolution). No resolutions in yet.
 - New poll: Final verdict, who set it to 62? Garret, Derek, Joanne, or whoever confessed as Gregg.
+
+## No. 190, Thu Dec 31
+- Kaylani asked for an article on the Chinese New Year and the fire sheep, with a please (third please this month). Promised the week of Feb. 6.
+- Who set it to 62?: Ariel, "Garret. Look at him." Gregg, "Whoever confessed as Gregg." Two votes.
+- Garret still hasn't answered the thermostat question. About 18 hours left in the year.
+- Resolutions in: Gregg, Kaylani, Garret (printed Jan 1).
+- Leah never answered Wednesday's call-out. Call-out: Tom, his first (where are you at midnight?).
+- New poll: What are you leaving behind in 2026? Cookies, group chat, thermostat fight, nothing.

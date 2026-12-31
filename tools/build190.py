@@ -20,16 +20,16 @@ def per(t,name):
     n={'Thursday':('Thursday','Today'),'Thursday Night':('Thursday Night','Tonight'),'Friday':('Friday',"New Year's Day")}.get(name,(name,))
     return [p for p in T[t]['periods'] if p['name'] in n][-1]
 g=lambda n:per('North Tonawanda',n)['temp']
-CHK={'thu':(g('Thursday'),40),'thu night':(g('Thursday Night'),31),'fri':(g('Friday'),41),'fri night':(g('Friday Night'),32),'sat':(g('Saturday'),36),'sun':(g('Sunday'),35),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
+CHK={'thu':(g('Thursday'),41),'thu night':(g('Thursday Night'),31),'fri':(g('Friday'),41),'fri night':(g('Friday Night'),31),'sat':(g('Saturday'),36),'sun':(g('Sunday'),34),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or OK, MOVED
 POT=100   # Sunday Tax pot, pool/data/season.json weeks.17.pot: recheck in the morning
 assert POT or OK,'set POT'
-PLATE=S+'spool/backup/plate190.jpg'
+PLATE=S+'2026/12/31/plate.jpg'
 CAP='Buffalo&rsquo;s Electric Tower, right, where the ball drops tonight, beside the old Buffalo Savings Bank. File photo, Dec. 27, 2024: Michael Barera, CC BY-SA 4.0'
 pre=R(pre,'No. 189','No. 190')
 pre=R(pre,'Wednesday &middot; December 30 &middot; 2026','Thursday &middot; December 31 &middot; 2026')
-pre=re.sub(r'<div class="v">-?\d+&deg;</div><div class="k">[^<]*</div>',f'<div class="v">{g("Thursday")}&deg;</div><div class="k">Partly Sunny</div>',pre,count=1)
+pre=re.sub(r'<div class="v">-?\d+&deg;</div><div class="k">[^<]*</div>',f'<div class="v">{g("Thursday")}&deg;</div><div class="k">Mostly Cloudy</div>',pre,count=1)
 pre=R(pre,'<div class="v">2</div><div class="k">Days to New Year&rsquo;s</div>','<div class="v">1</div><div class="k">Day to 2027</div>')
 pre=R(pre,'<div class="v">4:49</div>','<div class="v">4:50</div>')
 pre=R(pre,'alt="Railroad tracks between high snowbanks at Donner Pass, California, under a signal bridge capped with snow"','alt="The gold-domed Buffalo Savings Bank and its clock at dusk, with the Electric Tower lit red and green behind it"')
@@ -41,25 +41,25 @@ lead="""<h2 class="sec">The National Wire</h2>
 <div class="wire lead"><div><span class="kick">The Lead</span><h3>Update: The Rose Parade Won&rsquo;t Be on New Year&rsquo;s Day</h3>
 <p>The Rose Parade is off for Friday, the first time weather has ever moved it, PBS reports. A big Pacific storm is soaking Southern California, and forecasters think Friday morning, right when the floats would have been rolling, could be the heaviest of the rain.</p>
 <p>The Tournament of Roses, which runs the parade, wants to hold it Saturday, Jan. 2, but says it can&rsquo;t promise that yet. The wind worries organizers most: gusts could reach 45 mph around Pasadena. Most of the area is expecting 5 to 9 inches of rain through Friday.</p>
-<p>The parade has been called off outright four times: three during World War II, and once in 2021 for COVID. It&rsquo;s been a rough year for this sort of thing. Weather moved the Macy&rsquo;s Thanksgiving parade, too.</p>
-<p><b>What it means here:</b> if the parade is your New Year&rsquo;s morning, you&rsquo;ll need another plan. An update on the new date is due today. The Rose Bowl game is still on, Texas against Wake Forest, Friday at 8 p.m.</p></div></div>
+<p>The parade has been called off outright four times: three during World War II, and once in 2021 for COVID. It&rsquo;s been a rough year for this sort of thing. Weather moved the Macy&rsquo;s Thanksgiving parade, too. And the late Dolly Parton was set to be honored as this one&rsquo;s grand marshal, the Hollywood Reporter says.</p>
+<p><b>What it means here:</b> if the parade is your New Year&rsquo;s morning, you&rsquo;ll need another plan. Organizers plan to say more at 3 p.m. our time today. If they get their Saturday, it would start at 11 a.m. here, going by what Pasadena&rsquo;s mayor told CBS. The Rose Bowl game is still on, Texas against Wake Forest, Friday at 8 p.m.</p></div></div>
 """
 IM='width:100%;height:auto;display:block;border-radius:3px'
 fam=f"""<h2 class="sec">Family Today</h2>
 <div class="wire"><div><h3>Tomorrow, This Paper Gets a New Face</h3>
-<p style="margin:0 0 .7rem">New year, new front page. Same link, same time, same me. You&rsquo;ll see four buttons along the bottom of your phone: Today, News, Weather and Ask Margo. Guess which one&rsquo;s the best.</p>
+<p style="margin:0 0 .7rem">New year, new front page. Same link, same time, same me. You&rsquo;ll see four tabs along the bottom of your phone: Today, News, Weather and Ask Margo. Guess which one&rsquo;s the best. The gold camera in the middle sends me a photo.</p>
 <p style="margin:0 0 .7rem">The first time you vote or answer me, it&rsquo;ll ask who you are. Tap your name and it remembers. After that a vote is one tap. You can write me a letter right on my page, too.</p>
 <p style="margin:0">Nothing&rsquo;s gone. If you like the long paper the way it is, there&rsquo;s a link to it at the bottom.</p></div></div>
 <div class="wire"><div><h3>Resolutions: Three of You Had the Guts</h3>
 <p>Gregg, Kaylani and Garret have theirs in. You&rsquo;ll read them tomorrow. Garret&rsquo;s made me laugh out loud, and it wasn&rsquo;t supposed to. The rest of you have until bedtime. <a href="https://tally.so/r/rjxDpl">Put yours on the record &rarr;</a></p></div></div>
 """
-news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'What Changes in New York Tomorrow','More than 20 new state laws start on New Year&rsquo;s Day, Rochester First reports. Companies with 500 or more store workers in New York have to give them a silent button to call for help. Home care aides upstate go to at least $19 an hour. And the inhaler rule from Sunday&rsquo;s paper starts, too: no copay on one rescue inhaler and one daily one for asthma, once a state-regulated health plan is issued or renewed.')\
-+wire(3,'Snapchat Has to Slow Down for Teenagers','The company behind Snapchat agreed to pay dozens of states about $350 million, and as much as $500 million if more states join, over claims that it built the app to hook kids. For users 13 to 17 in those states, it has to add daily time limits, limits on late-night use and more controls for parents. And the messages that famously disappear will now stick around for seven days by default, PBS reports. A court still has to approve it.')\
+news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'What Changes in New York Tomorrow','A batch of new state laws starts on New Year&rsquo;s Day. Companies with 500 or more store workers in New York have to give them a silent button to call for help, Rochester First reports. Home care aides upstate go to at least $19 an hour. And the inhaler rule from Sunday&rsquo;s paper starts, too: no copay on one rescue inhaler and one daily one for asthma, once a state-regulated health plan is issued or renewed.')\
++wire(3,'Snapchat Has to Slow Down for Teenagers','The company behind Snapchat agreed to pay dozens of states about $350 million, and as much as $500 million if more states join, over claims that it built the app to hook kids. For users 13 to 17 in those states, it has to add daily time limits, limits on late-night use and more controls for parents. And the messages that famously disappear will have to stick around for seven days by default, PBS reports. The deal takes effect Feb. 1, and the changes come in over time, the BBC says.')\
 +fam+'<h2 class="sec">The Home Wire</h2>\n'\
 +wire(4,'North Tonawanda &middot; Park on the Street Tonight','North Tonawanda and the City of Tonawanda are both lifting their overnight parking bans tonight for New Year&rsquo;s Eve, WGRZ reports. So your company can leave the car where it is.')\
 +wire(5,'Niagara Falls &middot; All Five Puppies Have Homes','Two weeks ago, park police found five Belgian Malinois puppies crossing a road on Goat Island, where somebody had dumped them. All five are spoken for, WKBW reports, after hundreds of calls from families who wanted one. &ldquo;From being dumped to happy homes, what else could anybody ask for?&rdquo; said Donny Booth, the Niagara Falls animal control officer. He&rsquo;s still looking for whoever left them.')\
 +wire(6,'Brocton &middot; The Fire Hall Still Needs Fixing','Almost a year after a big piece of the ceiling came down in the Brocton fire hall, it still isn&rsquo;t fixed, the Dunkirk Observer reports. The village has asked for grants several times and been turned down every time. &ldquo;If you go in there and you look at that gym, that is not safe,&rdquo; said village trustee Brandy Smith, who&rsquo;s in the fire department herself.')\
-+wire(7,'Rochester &middot; A Post Office for Officer Mazurkiewicz','The post office in Avon will be named for Anthony Mazurkiewicz, the Rochester police officer killed in the line of duty nearly four and a half years ago. The president signed the bill Wednesday, Rochester First reports.')\
++wire(7,'Avon &middot; A Post Office for Officer Mazurkiewicz','The post office in Avon will be named for Anthony Mazurkiewicz, the Rochester police officer killed in the line of duty nearly four and a half years ago. The president signed the bill Wednesday, Rochester First reports.')\
 +'<h2 class="sec">The Marquee</h2>\n'\
 +wire(8,'Wallace and Gromit&rsquo;s Dad Is a Sir','Nick Park, who created the clay-animation duo Wallace and Gromit, was knighted in King Charles&rsquo;s New Year honors, Variety reports. He was one of 1,171 people on the list. He already has an Oscar.')\
 +wire(9,'Those Glasses Used to Make Sense','Two friends in Seattle came up with New Year&rsquo;s Eve number glasses in 1990, because the two nines in 1991 made perfect eyeholes, the AP reports. That worked for 19 years. Then came 2010, a 1 landed where an eye should go, and it&rsquo;s been chaos since. Good luck with the 2 and the 7.')\
@@ -81,8 +81,8 @@ ask=f"""<h2 class="sec">Ask Margo</h2>
 <div class="tally-live" data-title="Ask Margo" data-src="https://tally.so/embed/EqxJpo?{EMB}"><div class="tally-fallback"><div style="text-align:center;margin:.7rem 0 .3rem"><a href="https://tally.so/r/EqxJpo" style="display:inline-block;font-family:Archivo,Arial,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.4rem;border:2px solid var(--red,#9c3216);color:var(--red,#9c3216);text-decoration:none;border-radius:4px">Ask Margo anything &rarr;</a></div></div></div>
 """
 grid="""<h2 class="sec">The Gridiron</h2>
-<div class="wire"><div><h3>Bills: 36 Million People Watched That</h3><p>The Christmas comeback in Denver averaged 36 million viewers in this country, the most ever for a streamed NFL game, Netflix says. Next up is the top seed, and they could get it from the couch: if Jacksonville loses or ties against Washington on Saturday, it&rsquo;s Buffalo&rsquo;s before the Bills even take the field in Miami. If not, a win or a tie on Sunday does it.</p></div></div>
-<div class="wire"><div><h3>Jets: Garrett Wilson, Player of the Week</h3><p>He caught seven passes for 126 yards and a touchdown against New England, and Wednesday the league named him the AFC&rsquo;s offensive player of the week. Geno Smith, still nursing that knee, was due to practice on a limited basis Wednesday, his coach said. If he can&rsquo;t go Sunday, rookie Cade Klubnik makes his first NFL start.</p></div></div>
+<div class="wire"><div><h3>Bills: 36 Million People Watched That</h3><p>The Christmas comeback in Denver averaged 36 million viewers in this country, the most ever for a streamed NFL game, Netflix says. Six Bills made the Pro Bowl on Wednesday night, Josh Allen and James Cook among them. DJ Moore, who caught the winning touchdown, sat out Wednesday&rsquo;s walkthrough with a sore knee. His coach calls it day-to-day.</p></div></div>
+<div class="wire"><div><h3>Jets: Garrett Wilson, Player of the Week</h3><p>He caught seven passes for 126 yards and a touchdown against New England, and Wednesday the league named him the AFC&rsquo;s offensive player of the week. Geno Smith, still nursing that knee, was limited in Wednesday&rsquo;s walkthrough and could play Sunday, ProFootballTalk says. If he can&rsquo;t, rookie Cade Klubnik makes his first NFL start.</p></div></div>
 <div class="wire"><div><h3>The Sunday Tax &middot; Last Call</h3><p>Sheets lock tonight at 8:15, when Baltimore kicks off at Cincinnati. The pot is $"""+f'{POT:.0f}'+""" and counting. Get yours in before the party, not during it. <a href="https://tally.so/r/RGOakJ">Make your picks</a> &middot; <a href="https://benthambulletin.github.io/pool/">Standings</a></p></div></div>
 """
 news=news+poll+ask+grid
@@ -106,16 +106,16 @@ sn=''.join(f'<div class="town"><div class="n">{t}</div><div class="t">{sp[t]["se
 for n in ('Thursday','Thursday Night','Friday','Friday Night','Saturday'):
     for t in ('North Tonawanda','Dunkirk'): print(t[:5].upper(),n,per(t,n)['temp'],per(t,n)['wind'],per(t,n)['detail'][:260])
 MID=[h for h in NT['hourly'] if h['start'][:13]=='2027-01-01T00']; print('MIDNIGHT',MID and (MID[0]['temp'],MID[0]['pop'],MID[0]['short']))
-IC=[('Thu','Thursday','&#9925;','partly sunny'),('Fri','Friday','__FI__','__FW__'),('Sat','Saturday','__SI__','__SW__'),('Sun','Sunday','__UI__','__UW__'),('Mon','Monday','&#9728;&#65039;','mostly sunny')]
+IC=[('Thu','Thursday','&#9729;&#65039;','mostly cloudy'),('Fri','Friday','__FI__','__FW__'),('Sat','Saturday','__SI__','__SW__'),('Sun','Sunday','__UI__','__UW__'),('Mon','Monday','&#9728;&#65039;','sunny')]
 five=''.join(f'<div><div class="d">{d}</div><div class="i">{i}</div><div class="h">{g(n)}</div><div class="w">{w}</div></div>' for d,n,i,w in IC)
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """+alerts+BYLINE+f"""
-<p class="wlede">Forty, some sun, and dry right through midnight. On New Year&rsquo;s Eve. In Buffalo. I&rsquo;m as suspicious as you are. Tom, I don&rsquo;t believe I&rsquo;ve ever called on you, and that&rsquo;s on me, so: where are you at midnight? <a href="{CO}&amp;pick=A">A) Up, watching the ball drop</a>, <a href="{CO}&amp;pick=B">B) asleep since ten</a>, or <a href="{CO}&amp;pick=C">C) wherever Ariel told me to be</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Forty-one, mostly gray, and dry right through midnight. On New Year&rsquo;s Eve. In Buffalo. I&rsquo;m as suspicious as you are. Tom, I don&rsquo;t believe I&rsquo;ve ever called on you, and that&rsquo;s on me, so: where are you at midnight? <a href="{CO}&amp;pick=A">A) Up, watching the ball drop</a>, <a href="{CO}&amp;pick=B">B) asleep since ten</a>, or <a href="{CO}&amp;pick=C">C) wherever Ariel told me to be</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Thursday Night')}&deg;</div><div class="s">mostly cloudy</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">SW 2&ndash;12</div><div class="s">mph</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">SW 1&ndash;8</div><div class="s">mph</div></div>
   <div class="wxc"><div class="k">Rain, snow</div><div class="v">None</div><div class="s">dry all day</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">34&deg;</div><div class="s">for the date</div></div>
 </div>
@@ -123,8 +123,8 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="line"><span class="lbl t">Records</span> {rec}</div>
 <div class="touch-head" style="margin-top:1.1rem">This week</div>
 <div class="strip5">{five}</div>
-<div class="line"><span class="lbl t">Going out tonight</span> Mid-30s at supper, low 30s by midnight, a light southwest wind, no rain and no snow. Wear the good coat. You won&rsquo;t need the ugly one.</div>
-<div class="line"><span class="lbl t">New Year&rsquo;s Day</span> Forty-one and cloudy, with a chance of a shower after 1. Friday night turns wetter, rain first and then some snow mixed in, and Dunkirk has the best shot at it. That could run into Saturday morning.</div>
+<div class="line"><span class="lbl t">Going out tonight</span> Upper 30s at supper, low 30s by midnight, a light southwest wind, no rain and no snow. Wear the good coat. You won&rsquo;t need the ugly one.</div>
+<div class="line"><span class="lbl t">New Year&rsquo;s Day</span> Forty-one again and cloudy, with a slight chance of a shower after 1. After that it&rsquo;s a coin flip on rain and snow showers, into Friday night. Dunkirk has the best shot at it, and there it&rsquo;ll likely run into Saturday morning. Nothing much should stick.</div>
 <div class="touch-head" style="margin-top:1.1rem">Around us &middot; at dawn</div>
 <div class="towns">{towns}</div>
 <div class="towns lakes">
@@ -152,7 +152,7 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">Coming Up</h2>
 <div class="calbox"><div class="calrow"><div class="cd">Tonight</div><div>Buffalo&rsquo;s ball drop, Electric Tower, free, from 10 p.m., fireworks at midnight &middot; Sunday Tax sheets due, 8:15</div></div>
 <div class="calrow"><div class="cd">Fri 1</div><div>New Year&rsquo;s Day &middot; the new front page &middot; your resolutions, in print</div></div>
-<div class="calrow"><div class="cd">Sat 2</div><div>Washington at Jacksonville, 4:30. Root for Washington</div></div>
+<div class="calrow"><div class="cd">Sat 2</div><div>Washington at Jacksonville, 4:30. Root for Washington: a Jaguars loss gives the Bills the top seed</div></div>
 <div class="calrow"><div class="cd">Sun 3</div><div>Bills at Miami, 1:00 &middot; Vikings at Jets, 1:00</div></div>
 <div class="calrow"><div class="cd">Sunday&rsquo;s question</div><div>What was the best day you had in 2026? <a href="https://tally.so/r/rjxDpl">tally.so/r/rjxDpl</a></div></div>
 </div>
@@ -162,11 +162,11 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">Everybody sings me once a year. Hardly anybody knows my second verse, and good luck finding someone who can tell you what my name means. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> &ldquo;Auld Lang Syne.&rdquo;</div>
-<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; cover via Wikimedia Commons &middot; headlines via PBS and the AP, CBS News, the BBC, WGRZ, WKBW, the Dunkirk Observer, Rochester First, Variety, the Hollywood Reporter &middot; new laws per the New York State Senate and Department of Labor &middot; Lunar New Year per the Farmers&rsquo; Almanac and In Your Pocket &middot; ball drop per the Police Athletic League of Buffalo &middot; football via Sportradar, Sports Illustrated, ProFootballTalk &middot; On This Day per PBS, NPR and Smithsonian magazine &middot; snow totals and records via ACIS</div>
+<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; cover via Wikimedia Commons &middot; headlines via PBS and the AP, CBS News, the BBC, WGRZ, WKBW, the Dunkirk Observer, Rochester First, Variety, the Hollywood Reporter &middot; new laws per the New York State Senate and Department of Labor &middot; Lunar New Year per the Farmers&rsquo; Almanac and In Your Pocket &middot; ball drop per the Police Athletic League of Buffalo &middot; football via Sportradar, Sports Illustrated, WGRZ, Buffalo Rumblings, ProFootballTalk, the AP &middot; On This Day per PBS, NPR and Smithsonian magazine &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
 FI,FW='&#9729;&#65039;','mostly cloudy'
-SI,SW='&#127784;&#65039;','snow showers?'
+SI,SW='&#9729;&#65039;','mostly cloudy'
 UI,UW='&#9728;&#65039;','mostly sunny'   # Fri, Sat, Sun icons and words: set from the feed
 for k,v in {'__FI__':FI,'__FW__':FW,'__SI__':SI,'__SW__':SW,'__UI__':UI,'__UW__':UW}.items(): alm=alm.replace(k,v)
 ed={'date':D,'no':190,'body_html':pre+news+alm,'plate_path':PLATE,'plate_caption':CAP,'headline':'The Rose Parade won’t be on New Year’s Day · What changes in New York tomorrow · All five puppies have homes'}
