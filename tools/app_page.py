@@ -507,7 +507,7 @@ def lukahtml():
     return f'<section class="toon"><h2 class="hd">Margo &amp; Luka</h2>{a}{b}{n}</section>'
 PON=os.path.exists('data/photo-on.txt') and os.path.exists('data/photo-endpoint.txt'); PBOX=open('data/photo-endpoint.txt').read().strip() if PON else ''   # the photo box; until it is on, the live page's button opens the family form
 def camhtml():
-    i=f'{_sv}{MI["cam"]}</svg>Send yours'
+    i=f'<i>{_sv}{MI["cam"]}</svg></i><span>Send a photo</span>'
     if LIVE and not PON: return f'<a class="cam" href="https://tally.so/r/rjxDpl">{i}</a>'
     return f'<label class="cam">{i}<input type="file" accept="image/*" aria-label="Send a photo to the paper"></label>'
 def snaphtml():
@@ -517,8 +517,8 @@ def snaphtml():
 <div class="nm" hidden><p>Who&rsquo;s sending it?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div><button type="button" class="go">Send it to the paper</button><button type="button" class="no">Never mind</button></div><div class="s2" hidden role="status"><p class="rp"></p><button type="button" class="go x">Done</button></div></dialog>'''
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
-    if t: return f'<figure class="cover"><div class="cvw"><img src="{t["src"]}" alt="{t["alt"]}">{camhtml()}</div><figcaption>{capline(t["caption"],"cover")}</figcaption></figure>'
-    return f'<figure class="cover"><div class="cvw"><img src="{plate.group(1)}" alt="{plate.group(2)}">{camhtml()}</div><figcaption>{capline(cap,"cover",ED.get("cover_line"))}</figcaption></figure>' if plate else ''
+    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{capline(t["caption"],"cover")}</figcaption></figure>'
+    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{capline(cap,"cover",ED.get("cover_line"))}</figcaption></figure>' if plate else ''
 MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
 def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
@@ -536,7 +536,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {pollblock()+lukahtml() if ED.get('toon_last') else lukahtml()+pollblock()}
 {sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
-<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>@@C0@@
+<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>@@C0@@
 </section>
 <section class="tab" id="t-news">{leadhero()}
 {nathtml()}{spotlight()}{homehtml()}{boardhtml()}{marqhtml()}
@@ -556,7 +556,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {deskhtml()}</section>
 </main>
 {snaphtml()}<dialog id="sure"><h2></h2><p>I only ask once. This phone&rsquo;s yours from here on.</p><button type="button" class="y"></button><button type="button" class="n">No, go back</button></dialog>
-<nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
+<nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{camhtml()}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
 function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
