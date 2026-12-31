@@ -465,7 +465,7 @@ BUST='<div class="mbust"><img src="/assets/margo-bust.webp" width="420" height="
 TRY=not LIVE and os.path.exists('data/margo/remember.json') and json.load(open('data/margo/remember.json')).get('trybust')
 FLIP=BUST
 if D[5:]=='01-01' or TRY:   # New Year's Day: hung over, hat still on (Garret, Dec 30). tools/margo/hungover.py draws her; the picture is taller than her square, for the hat
-    _p=BUST.replace('class="mbust"','class="mbust ny"').replace('height="420" alt="Margo, cigarette lit"','height="470" alt="Margo, hung over, in a crooked 2027 party hat"')
+    _p=BUST.replace('class="mbust"','class="mbust ny"').replace('height="420" alt="Margo, cigarette lit"','height="470" alt="Margo, looking rough, in a crooked 2027 party hat"')
     BUST=_p.replace('/assets/margo-bust.webp','/'+'assets/margo-bust-newyear.webp'); FLIP=_p.replace('/assets/margo-bust.webp','/assets/margo-bust-newyear-flip.webp')
 def hellohtml():
     if not HELLO: return ''
