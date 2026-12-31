@@ -17,6 +17,7 @@ def save(rows):
 ONE=('Photo','Poll','Call-out','Reply to Margo',"Margo's line")   # one row a day each; everything else can repeat
 def put(rows,**r):
     r={k:str(r.get(k,'') or '') for k in COL}
+    if r['name']=='Tom': r['name']='Tommy'   # one person (Garret, Dec 31)
     for o in rows:
         if (o['date'],o['kind'],o['name'])==(r['date'],r['kind'],r['name']) and (r['kind'] in ONE or o['said']==r['said']): o.update({k:v for k,v in r.items() if v}); return
     rows.append(r)

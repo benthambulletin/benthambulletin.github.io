@@ -254,5 +254,5 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Who set it to 62?: Ariel, "Garret. Look at him." Gregg, "Whoever confessed as Gregg." Two votes.
 - Garret still hasn't answered the thermostat question. About 18 hours left in the year.
 - Resolutions in: Gregg, Kaylani, Garret (printed Jan 1).
-- Leah never answered Wednesday's call-out. Call-out: Tom, his first (where are you at midnight?).
+- Leah never answered Wednesday's call-out. Call-out: Tom (where are you at midnight?), printed as his first by mistake: Tom is Tommy, who has been called on before and has answered plenty.
 - New poll: What are you leaving behind in 2026? Cookies, group chat, thermostat fight, nothing.

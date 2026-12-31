@@ -111,7 +111,7 @@ def first(p):
 def headline(t):
     t=t.replace('Update: ',''); k=t.split(' &middot; ',1); return ('',t.replace(' &middot; ',', ')) if 'Tax' in t else (k[0],k[1]) if len(k)==2 and len(k[0])<22 else ('',t)
 
-NAMES=['Ariel','Claire','Derek','Garret','Gregg','Joanne','Kaylani','Leah','Tom','Tommy']; WAIT=[n for n in NAMES if n!='Derek']
+NAMES=['Ariel','Claire','Derek','Garret','Gregg','Joanne','Kaylani','Leah','Tommy']; WAIT=[n for n in NAMES if n!='Derek']
 BOX=open('data/poll-endpoint.txt').read().strip()   # the vote box; 'test-' polls never reach the paper
 def poll1(pid,opts,seed,wait):
     import json as J
