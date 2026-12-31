@@ -10,6 +10,8 @@ with sync_playwright() as p:
     g.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     for t in ('today','news','weather','margo'):
         g.goto('about:blank'); g.goto(U+'#'+t,wait_until='domcontentloaded'); g.wait_for_timeout(700)
+        if g.evaluate("getComputedStyle(document.querySelector('.page')).overflowY")!='auto': bad.append(f'{t}: the tabs are not locked')
+        g.evaluate("document.documentElement.classList.remove('lock')")   # draw the whole tab, not one screen of it
         h=g.evaluate('document.documentElement.scrollHeight'); out.append(f'{t} {h/844:.1f} screens')
         x=g.evaluate("[...document.images].filter(i=>i.offsetParent&&!i.closest('.radar')&&i.complete&&!i.naturalWidth&&i.src.startsWith(location.origin)).map(i=>i.src)")
         if x: bad.append(f'{t}: broken image {x[0]}')

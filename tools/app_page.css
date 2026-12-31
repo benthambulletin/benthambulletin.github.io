@@ -371,3 +371,8 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .ystk .pile{transform:scaleY(.02);transform-origin:0 262px;transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}.ystk.lit .pile{transform:none}
 @media (prefers-reduced-motion:reduce){.wxart *,.strk path{animation:none!important}.ystk .pile{transform:none;transition:none}}
 .letter .mans{margin:.75rem 0;font-size:1.12rem;line-height:1.5}.letter .qq+.qq{margin-top:-.4rem}.letter .mans+.qq{margin-top:1.6rem}
+/* The tabs stay put (Garret, Dec 30: "make sure the bottom tab stays locked in place"): the page scrolls inside the screen, so Safari never slides its toolbar and the tabs never ride with it */
+.lock{height:100%;overflow:hidden}.lock body.app{position:fixed;inset:0;margin:0;overflow:hidden}
+.lock .page{height:100%;min-height:0;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+.bar{left:0;right:0;bottom:0;border-radius:0;padding:.3rem .5rem calc(.3rem + env(safe-area-inset-bottom));box-shadow:0 -1px 0 rgba(20,33,61,.14),0 -10px 24px -16px rgba(20,33,61,.4);touch-action:none}
+.bar a{touch-action:manipulation}body.app:after{display:none}
