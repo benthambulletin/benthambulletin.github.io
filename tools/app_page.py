@@ -184,7 +184,7 @@ def lakeart(s):
         cx,cy=(w[0]+w[2])/2,(w[1]+w[3])/2; k=.62; w=[cx+(w[0]-cx)*k,cy+(w[1]-cy)*k,cx+(w[2]-cx)*k,cy+(w[3]-cy)*k]
         town=''.join(f'<circle cx="{a}" cy="{b}" r="3.2" fill="#14213d"/><text x="{a+dx}" y="{b+dy}" text-anchor="{an}" class="lt">{n}</text>' for n,a,b,dx,dy,an in (('Toledo',29.9,177.3,-6,22,'start'),('Cleveland',152.7,192,0,21,'middle'),('Erie, Pa.',263.2,148.5,6,19,'middle'),('Dunkirk',315.6,124.5,2,20,'start'),('Buffalo',346.7,95,4,-10,'end')))
         m=f'<svg class="lakemap" viewBox="8 68 366 152" role="img" aria-label="Lake Erie from Toledo to Buffalo, with the wind direction"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a9c3d3"/><stop offset="1" stop-color="#7fa5bd"/></linearGradient><marker id="ew2" markerWidth="9" markerHeight="9" refX="6" refY="4.500" orient="auto"><path d="M1 1L7 4.500L1 8" fill="none" stroke="#14213d" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="lkc"><path d="{spline(pts,True)}"/></clipPath></defs><path d="{spline(pts,True)}" fill="url(#lg)"/>{gusts(w,v[2])}<line x1="{w[0]:.1f}" y1="{w[1]:.1f}" x2="{w[2]:.1f}" y2="{w[3]:.1f}" stroke="#14213d" stroke-width="1.800" stroke-linecap="round" marker-end="url(#ew2)"/>{town}</svg>'
-        d=spline(pth); z=f'<svg class="slosh" viewBox="8 262 366 128" role="img" aria-label="{html.escape(say)}"><path d="{d}L364 319L44 319Z" fill="#a9c3d3" opacity=".55"/><line x1="44" y1="319" x2="364" y2="319" stroke="#8b95a8" stroke-width="1"/><path d="{d}" fill="none" stroke="#14213d" stroke-width="2.600" stroke-linecap="round"/><circle cx="{pth[-1][0]}" cy="{pth[-1][1]}" r="4.500" fill="#b07f2a"/><text x="44" y="282" class="lt">Buffalo higher</text><text x="364" y="363" text-anchor="end" class="lt">Toledo higher</text>'+''.join(f'<text x="{a}" y="385" text-anchor="{"start" if a<60 else "end" if a>350 else "middle"}" class="lt lq">{c}</text>' for a,c in ax)+'</svg>'
+        d=spline(pth); z=f'<svg class="slosh" viewBox="8 262 366 128" role="img" aria-label="{html.escape(say)}"><path d="{d}L364 319L44 319Z" fill="#a9c3d3" opacity=".55"/><line x1="44" y1="319" x2="364" y2="319" stroke="#8b95a8" stroke-width="1"/><path d="{d}" fill="none" stroke="#14213d" stroke-width="2.600" stroke-linecap="round"/><circle cx="{pth[-1][0]}" cy="{pth[-1][1]}" r="4.500" fill="#b07f2a"/><text x="44" y="282" class="lt">Buffalo higher</text><text x="44" y="363" class="lt">Toledo higher</text>'+''.join(f'<text x="{a}" y="385" text-anchor="{"start" if a<60 else "end" if a>350 else "middle"}" class="lt lq">{c}</text>' for a,c in ax)+'</svg>'
         return f'<div class="lstat">{st}</div>{m}<h3 class="sh">The slosh</h3><p class="say">{html.escape(say)} It&rsquo;s called a seiche: a southwest wind piles water up at Buffalo, a northeast wind pushes it to Toledo, and when the wind quits it sloshes back for hours.</p>{z}'
     except Exception as e: print('lake: kept the original drawing,',repr(e)); return s
 if lake: lake=lakeart(lake)
@@ -387,7 +387,7 @@ def newslist():
     o=''; hw=[b for b in blocks(home) if 'wire' in cls(b)]; nw=[b for b in NB if 'wire' in cls(b)]; gw=[b for b in blocks(grid) if 'wire' in cls(b)]
     if not LEADUP: o+=f'<li class="first"><a href="#news"><span>{lt.replace("Update: ","")}</span><small>{la}</small></a></li>'
     if spot: o+=f'<li><a href="#news" data-to="spot"><span>Sunday Spotlight: {h3(spot) if "<h3>" in spot else ""}</span></a></li>'
-    for w in hw[:1]+nw[:2 if LEADUP else 1]+gw[:1]: o+=f'<li><a href="#news" data-to="{html.escape(html.unescape(h3(w)))}"><span>{h3(w).replace("Update: ","")}</span></a></li>'
+    if LEADUP: o+=''.join(f'<li><a href="#news" data-to="{html.escape(html.unescape(h3(w)))}"><span>{h3(w).replace("Update: ","")}</span></a></li>' for w in nw[:1])   # one story here; the rest are a tap away on News
     return f'<ul class="also">{o}</ul>'
 def calhtml():
     o=''
@@ -418,11 +418,14 @@ def askhtml():
     return f'''<form class="askm" data-box="{BOX}" data-pk="{pk}" data-on="{1 if ASKON else 0}"><p class="dear">Margo,</p><label class="vh" for="askt">Your question for Margo</label><textarea id="askt" rows="4" maxlength="500" placeholder="Say it. I don&rsquo;t have all day."></textarea>
 <div class="sigl"><span class="me1"></span><button type="button" class="sw" hidden>Not you?</button></div><div class="nm" hidden><p>Who&rsquo;s asking?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>
 <div class="sts">{"".join(f'<button type="button" data-s="{b}">{a}</button>' for a,b in st)}</div><button type="submit" class="send">Send it</button></form><div class="askr" hidden role="status"><p class="rp"></p><p class="yq"></p><button type="button" class="again">Ask me something else</button></div>'''
+MTITLE='What do you want?'   # over her portrait; her column's own headline takes its place on Wednesdays
 def deskhtml():
+    global MTITLE
     if not desk: return ''
     bs=[b for b in blocks(desk) if text(b) and text(b)!='— Margo']; m=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S)
     t,bs=(m.group(1),[f'<p>{m.group(2)}</p>']+bs[1:]) if m and len(text(m.group(1)))<70 else ('From my desk',bs)
-    return f'<article class="column"><h2>{t}</h2>{"".join(bs)}</article>'
+    MTITLE=t
+    return f'<article class="column">{"".join(bs)}</article>'
 REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if os.path.exists('data/margo/remember.json') else None) or []
 # Margo says hello (Garret, Dec 29: "Yes" to a line for whoever's phone it is). Edition JSON: "hello": {"Leah": {"line": "...", "answers": [["A","..."],["B","..."]]}, ...}
 HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
@@ -468,6 +471,7 @@ def coverhtml():
 MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
 def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
+DESKH=deskhtml()
 out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>The Bentham Bulletin · No. {no} · {date}</title>{meta}<link rel="manifest" href="/app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bulletin">
@@ -496,8 +500,8 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<h2 class="hd">Snow so far</h2>{snowbars()}{f"<p>{snowmore}</p>" if text(snowmore) else ""}' if snow else ''}
 <h2 class="hd" id="lake">The lakes</h2>{lake}{lakes()}{lakecap}{garound}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
-<section class="tab" id="t-margo"><header class="mhead"><img src="/assets/margo-cut.webp" width="720" height="720" alt="Margo Bentham, in ink: gray bun with a pencil through it, cat-eye glasses, cigarette"><h1>Margo</h1></header>
-{deskhtml()}{margoask()}
+<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Margo</h1></div><h2>{MTITLE}</h2>{BUST}</header>
+{DESKH}{margoask()}
 {askhtml()}
 {f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
 {remember}

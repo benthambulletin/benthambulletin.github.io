@@ -396,3 +396,41 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .lkrow{display:flex;align-items:center;gap:1.1rem;border-bottom:2px solid var(--navy);text-align:left}.lkrow img{width:42%;height:auto;flex:none;display:block;align-self:flex-end}
 .lsaid .lkrow blockquote{position:relative;flex:1;min-width:0;margin:.4rem 0 1.4rem;padding:1rem .95rem 1.1rem;background:#fff;border:2px solid var(--navy);border-radius:1.4rem;text-align:center;font-size:1.75rem;overflow-wrap:break-word}.lsaid .lkrow .lq{font-size:1.25rem;line-height:1.25}
 .lkrow blockquote:before{content:"";position:absolute;left:-11px;top:56%;width:18px;height:18px;background:#fff;border:solid var(--navy);border-width:0 0 2px 2px;transform:rotate(45deg) skew(14deg,14deg)}
+
+/* ONE SET OF RULES (Garret, Dec 30: "there's a lot going on and the tabs arent cohesive"). Keep this block last.
+   1. Every tab opens the same: navy, the bee and the tab's name, one big thing, then the paper rises in a curve.
+   2. One section title everywhere: gold italic, left. Navy bold is only for headlines.
+   3. One card: navy, the text's own width, one corner, no shadow. Navy, gold and paper only; red is for warnings and today's pin.
+   4. One reading size. */
+.app{--r:18px;--soft-shadow:none}
+#t-today .hd,#t-news .hd,#t-weather .hd,#t-margo .hd,.lsaid h2,.otd1 h2,.mtop h2{font:italic 600 1.45rem/1.15 'PFI',Georgia,serif;color:#7a5a17;text-align:left;margin:2.6rem 0 .6rem!important;padding:0}
+.wxtop{min-height:2.9rem}.wxtop h1{font-size:1.35rem}
+/* Margo's top */
+.mhd{position:relative;overflow:hidden;background:linear-gradient(#14213d,#27407a);color:#fff;margin:0 -1.1rem;padding:calc(.8rem + env(safe-area-inset-top)) 1.1rem 0;min-height:21.5rem;isolation:isolate}
+.mhd h2{font:800 clamp(2.5rem,12vw,4rem)/1.02 'PF',Georgia,serif;letter-spacing:-.02em;margin:1.4rem 0 0;color:#fff;text-wrap:balance;position:relative;z-index:1;text-shadow:0 2px 16px rgba(12,20,42,.7)}
+.mhd .mbust{position:absolute;right:-.6rem;bottom:1.2rem;width:15.5rem;margin:0}.mhd .mbust img{display:block;width:100%;height:auto}
+.mhd:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--paper);border-radius:28px 28px 0 0}
+.column{border:0;padding:.4rem 0 0}.big .mhd h2{font-size:2.5rem}
+/* the cards */
+.ballot2,.callout,.moonp,.num1,.insc,.sbd,.msign,.ystk{margin-left:0;margin-right:0;border-radius:var(--r);box-shadow:none}
+.ballot2,.callout,.insc,.sbd,.msign,.moonp{background:linear-gradient(165deg,#1e3160,#14213d)}
+.ystk{width:100%}.cover figcaption,.ph .phc,.rxs{padding-left:0;margin-left:0}
+.ballot2,.callout{padding:1.3rem 1.1rem 1.1rem;margin-top:2.6rem}.ballot2 h3,.insc h2{font:800 1.6rem/1.15 'PF',Georgia,serif}
+.callout h2{font-size:2.2rem}.callout p{font-size:1.08rem}
+/* the map, the scoreboard and the theater sign keep their shapes, in the paper's own colors */
+.wmap{width:100%;margin:.2rem 0 .3rem;border-radius:var(--r);background:#1e3160}.pin.on .pdot,.row[open] .pn{fill:#a5701a;background:#a5701a}.pin .ring{stroke:#a5701a}
+.sbd{border:0;padding:1.1rem 1.1rem 1rem}.gm p{color:#b9c5de}.gm span{color:#c9d2e6}.nx{color:#d4daea}.rc{border-top-color:rgba(220,189,128,.3)}.led{color:#f0c46c;text-shadow:0 0 12px rgba(240,190,90,.4)}.gm>div:not(.win) .led{color:#b99653}
+.mq{margin:2.6rem 0 1rem}.mtop{background:none;box-shadow:none;border-radius:0;margin:0;padding:0}.mtop h2{margin-top:0!important;text-shadow:none}.msign{padding:1.35rem}.msign h3{border-radius:4px}
+/* Luka, the letter, the links: same edge as everything else, no tilt, no floating box */
+.lsaid{text-align:left;margin:0}.lsaid>p{margin-top:.6rem}.lsaid a{display:inline;margin:0 0 0 .3rem}
+.askm{margin:1.4rem 0 0;transform:none;border-radius:var(--r);box-shadow:inset 0 0 0 1px #e2dac2}.askm:focus-within{box-shadow:inset 0 0 0 2px var(--gold2)}
+.mlist{background:none;border-radius:0;padding:0;border-top:1px solid #dcd6c5}.mlist a,.mlist button{border-bottom-color:#dcd6c5;min-height:3.3rem}
+.dn,.qq{border-radius:12px}
+/* reactions sit quietly under the picture */
+.rxb{gap:.2rem;margin:.3rem 0 0 -.55rem}.rxb button{flex:none;min-width:3.1rem;padding:0 .55rem;min-height:2.75rem;background:none}.rxs{margin:0 0 .4rem;font-size:.95rem}
+/* one reading size */
+.ldp,.lbody p,.fam1 p,.fam2 p,.column p,.letter p.mans,.letter p.aa,.letter p.lp,.otd1 p,.mlead,.mlead+p,.ph>p:not(.phc),.st p:not(.pl),.row p,.say,.notes .line,.notes p,.rec p,.star,.moonp p,.dt p,.num1 p,#t-today .also .first small,#t-margo .qotd,.sq p{font-size:1.08rem;line-height:1.5}
+.letter .qq p{font-size:1.14rem;line-height:1.4}
+.fam1 h2,#t-today .also .first span{font:800 1.7rem/1.12 'PF',Georgia,serif}
+.mhd h2{max-width:11.5rem;font-size:2.65rem;line-height:1.04}.mhd .mbust{width:14.6rem;right:-1rem}.mhd{min-height:20.5rem}.big .mhd h2{font-size:2.3rem;max-width:10rem}.big .mhd .mbust{width:13.5rem}
+#t-weather .wxhero+.hd{margin-top:1.1rem!important}
