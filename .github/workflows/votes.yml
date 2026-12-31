@@ -16,7 +16,9 @@ jobs:
           curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=test-2026-01-01" > /tmp/t.json; cat /tmp/t.json
           I=""; for n in 0 1 2 3 4; do I="$I,test-callout-$(TZ=America/New_York date -d "$n days ago" +%F)"; done
           curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=${I#,}" | jq 'with_entries(.key |= sub("test-callout-";""))' > /tmp/r.json   # replies to Margo's personal lines
-          jq -n --arg at "$(date -u +%FT%H:%MZ)" --slurpfile v /tmp/v.json --slurpfile r /tmp/r.json '{fetched_utc:$at, votes:$v[0], replies:$r[0]}' > data/votes.json
+          I=""; for n in 0 1 2 3 4; do D=$(TZ=America/New_York date -d "$n days ago" +%F); I="$I,test-$((${D%%-*}+50))${D#????}"; done
+          curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=${I#,}" | jq 'with_entries(.key |= (sub("test-";"") | ((.[0:4]|tonumber-50|tostring) + .[4:])))' > /tmp/x.json   # reactions to the cover photo
+          jq -n --arg at "$(date -u +%FT%H:%MZ)" --slurpfile v /tmp/v.json --slurpfile r /tmp/r.json --slurpfile x /tmp/x.json '{fetched_utc:$at, votes:$v[0], replies:$r[0], reactions:$x[0]}' > data/votes.json
           python3 tools/family_log.py votes
           if [ -f data/ask-on.txt ]; then curl -fsS --retry 5 --retry-all-errors "$U/asks?since=$S" > data/asks.json; fi   # questions for Margo, still sealed; tools/asks.py opens them
       - name: Save

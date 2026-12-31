@@ -232,7 +232,7 @@ def hero():
         tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
         panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
     return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g class="c1"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g></g><g class="c2"><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></g><g class="rainy">{RAIN}</g><g class="snowy">{FLAKES}</g></svg>
-<div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div><div class="twn" role="group" aria-label="Pick a town">{tabs}</div>{panes}<blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
+<div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div>{panes}<div class="twn" role="group" aria-label="Pick a town">{tabs}</div><blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
 
 def hours():
     h=NT['hourly'][:24]; T=[q['temp'] for q in h]; W,H,L,top,base=358,206,16,44,124; lo,hi=min(T),max(T); sp=max(5,hi-lo)
@@ -439,14 +439,34 @@ meta=''.join(re.findall(r'<meta (?:property="og:|name="twitter:)[^>]*>',src)); c
 js=re.search(r"<script>(\(function\(\)\{\nvar D=.*?)</script>",src,re.S); js=js.group(1) if js else ''
 js=js.replace('#c8302f','#a5701a').replace("if(!s._drawn&&pl.getTotalLength)","if(!s._drawn&&pl.getTotalLength&&pl.getBoundingClientRect().width)").replace("'#f8eedb'","'#f4f1e8'").replace("tick();obs()","window.bbTick=tick;tick();obs()")
 crest='<img class="crest" src="/assets/bee-gold.webp" alt="The Bentham bee, wings spread across a gold letter B">'
-ic={'today':'<span class="beeb"></span>',
-'news':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h19v18.5a2.5 2.5 0 0 0 2.5 2.5H6.500A2.500 2.500 0 0 1 4 24.500z"/><path d="M23 11h5v13.500a2.500 2.500 0 0 1-5 0"/><path d="M8 11h11" stroke-width="3"/><path d="M8 16h4.500M15 16h4M8 19.500h4.500M15 19.500h4M8 23h4.500M15 23h4" stroke-width="1.400"/></svg>',
-'weather':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v20M11 29h10"/><path d="M4 9h22"/><path d="M28.500 9l-6-4v8z" fill="currentColor"/><path d="M4 5.500v7l3.500-3.500z" fill="currentColor"/><circle cx="16" cy="18" r="4.500" fill="none"/><path d="M16 5V3"/></svg>',
-'margo':'<img src="/assets/margo.jpg" alt="">'}
+_sv='<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+ic={'today':_sv+'<ellipse cx="13" cy="16" rx="3.6" ry="6"/><path d="M9.700 14h6.600M9.500 17.200h7M11.200 5.200 9.800 3M14.800 5.200 16.200 3"/><circle cx="13" cy="7.500" r="2.300"/><path d="M10 11.500C6.500 6.800 2.300 7.200 2.400 10.200c.1 2.800 3.800 4.300 7.200 3.400M16 11.500c3.500-4.700 7.700-4.300 7.600-1.300-.1 2.800-3.800 4.300-7.200 3.400"/></svg>',
+'news':_sv+'<path d="M3.500 5h15v14.500a2 2 0 0 0 2 2h-15a2 2 0 0 1-2-2zM18.500 9.500h4v10a2 2 0 0 1-2 2"/><path d="M6.800 8.500h8.400v4.200H6.800zM6.800 15.700h8.400M6.800 18.500h5.600"/></svg>',
+'weather':_sv+'<path d="M8 21.500a4.200 4.200 0 0 1-.4-8.400 6 6 0 0 1 11.500 1.300 3.600 3.600 0 0 1-.4 7.100z"/><path d="M16 7.600a4 4 0 0 1 5.600 5.200M17.600 2.500v1.600M23.700 5l-1.200 1.200M25 11.200h-1.300M12.200 4.700l1.100 1.200"/></svg>',
+'margo':_sv+'<path d="M11 13.700c-.3 3.200-2 5-4.500 5S2.600 16.800 2.300 13.700L1 9.500c3 .9 8 .8 10 1.800zM15 13.700c.3 3.200 2 5 4.500 5s3.900-1.900 4.200-5L25 9.500c-3 .9-8 .8-10 1.800zM11 12.300c1.300-.8 2.700-.8 4 0"/></svg>'}
+def namepick(q): return f'<div class="rxn" hidden><p>{q}</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>'
+def _yr(d,n): return f'{int(d[:4])+n}{d[4:]}'   # the vote box only knows dates: photo reactions live 50 years on, "who's in" 60 years on
+def rxhtml():
+    """Tap a reaction on the cover photo; the names show under it (Garret, Dec 30: "1-yes")."""
+    o=''.join(f'<button type="button" data-k="{k}" aria-label="{l}"><i>{e}</i><b></b></button>' for k,e,l in (('A','&#10084;&#65039;','Love it'),('B','&#128514;','Funny'),('C','&#128558;','Wow'),('D','&#128079;','Nice')))
+    return f'<div class="rx" data-id="test-{_yr(D,50)}" data-box="{BOX}" data-none="Tap one. Your name goes under the photo."><div class="rxb">{o}</div>{namepick("Who&rsquo;s tapping?")}<p class="rxs" role="status"></p></div>'
+def rsvphtml():
+    """Who's in? Edition JSON "rsvp": {"what": "...", "when": "Sunday at 4", "date": "2027-01-03"}; run it every day until the date, answers carry over."""
+    r=ED.get('rsvp') or (None if LIVE else json.load(open('data/margo/remember.json')).get('rsvp-try'))
+    if not r: return ''
+    o=''.join(f'<button type="button" data-k="{k}"><b>{t}</b></button>' for k,t in (('A','I&rsquo;m in'),('B','Can&rsquo;t'),('C','Maybe')))
+    return f'<section class="insc"><h2>{r["what"]}</h2><p class="wn">{r["when"]}</p><div class="rx" data-list="1" data-id="test-{_yr(r["date"],60)}" data-box="{BOX}" data-none="Nobody&rsquo;s answered yet."><div class="rxb">{o}</div>{namepick("Who&rsquo;s answering?")}<div class="rxs" role="status"></div></div></section>'
+def lukahtml():
+    """Luka Said. Edition JSON "luka": {"line": "his words, exactly", "note": "who he said it to, and when"}. Real quotes only; no key, no block."""
+    l=ED.get('luka')
+    if not l: return '' if LIVE else '<section class="lsaid"><h2>Luka said</h2><blockquote>(His words go here.)</blockquote><p>To whom, and when. <a href="https://tally.so/r/rjxDpl">Heard a good one? Send it in</a></p></section>'
+    return f'<section class="lsaid"><h2>Luka said</h2><blockquote>&ldquo;{l["line"]}&rdquo;</blockquote><p>{l["note"]} <a href="https://tally.so/r/rjxDpl">Heard a good one? Send it in</a></p></section>'
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
-    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'
-    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''
+    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'+rxhtml()
+    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>{rxhtml()}' if plate else ''
+MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
+def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
 out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -459,12 +479,12 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="hellow">{hellohtml()}</div>
 {band()}
 <div class="alert livealert" hidden></div>{alertbox}
-{coverhtml()}
+{coverhtml()}{rsvphtml()}
 {famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
-{pollblock()}
+{lukahtml()}{pollblock()}
 <h2 class="hd">In the news</h2>{newslist()}{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
-<div class="foot"><p><a href="https://tally.so/r/rjxDpl">Send a photo or news</a> <a href="https://tally.so/r/obWNYP">Log a migraine</a> <a href="/album/">Family Album</a> <a href="/archive/">Past papers</a> <a href="/{Y}/{M}/{DD}/">One long page</a> <button type="button" id="big">Bigger print</button></p></div>
+<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}<button type="button" id="big"><span>Bigger print</span></button></nav>
 </section>
 <section class="tab" id="t-news">{leadhero()}
 {nathtml()}{spotlight()}{homehtml()}{boardhtml()}{marqhtml()}
@@ -522,8 +542,8 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:pid,name:n,pick:k}})}}).then(take).catch(function(e){{saved(was);err=e===409?'This poll is closed. Look for the new one in the morning.':'That one didn\u2019t go through. Tap it again.'}}).then(function(){{busy--;draw()}})}}
  B.load=load;setInterval(load,20000);document.addEventListener('visibilitychange',load);
  B.addEventListener('click',function(e){{var o=e.target.closest('.pv'),n=e.target.closest('[data-n]');if(o){{var k=o.getAttribute('data-k');if(me())vote(k);else{{pend=k;W.hidden=false;draw();W.scrollIntoView({{block:'nearest',behavior:'smooth'}})}}}}
-  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}
-  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}}});draw();load()}});
+  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}
+  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}}});draw();load()}});
 (function(){{var H=document.querySelector('.hello');if(!H)return;var id=H.getAttribute('data-id'),box=H.getAttribute('data-box'),key='bb-hello-'+id,mem=null;
  function got(v){{try{{if(v!==undefined)localStorage.setItem(key,JSON.stringify(v));return JSON.parse(localStorage.getItem(key))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
  function draw(err){{var m=me(),v=got(),hit=null;[].forEach.call(H.querySelectorAll('.hc1'),function(c){{var y=c.getAttribute('data-for')===m;c.hidden=!y;if(y)hit=c}});var hr=new Date().getHours();[].forEach.call(H.querySelectorAll('.gr'),function(g){{g.textContent=hr<4?'Go to bed':hr<12?'Morning':hr<17?'Afternoon':'Evening'}});H.querySelector('.hw').hidden=!!m;H.hidden=!!(m&&!hit);
@@ -532,9 +552,21 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
    if(s){{s.textContent='';if(err)s.textContent='That one didn\u2019t go through. Tap it again.';else if(b){{s.appendChild(document.createTextNode('You said \u201c'+b.textContent+'.\u201d '));var u=document.createElement('button');u.type='button';u.className='undo';u.textContent='Change it';s.appendChild(u)}}}}}}}}
  function say(el,t){{if(el._t===t)return 0;el._t=t;el.textContent='';var ws=t.split(' ');ws.forEach(function(w,i){{var x=document.createElement('span');x.className='wd';x.style.animationDelay=(.25+i*.09)+'s';x.textContent=w;el.appendChild(x);el.appendChild(document.createTextNode(' '))}});return ws.length}}
  H.redraw=draw;H.addEventListener('click',function(e){{var n=e.target.closest('[data-n]'),a=e.target.closest('.ha button');
-  if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}
+  if(n){{me(n.getAttribute('data-n'));[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}
   else if(e.target.closest('.undo')){{got(null);draw()}}
   else if(a){{var B=H.querySelector('.mbust');B.classList.remove('react');void B.offsetWidth;B.classList.add('react');var was=got(),b={{n:me(),k:a.getAttribute('data-k')}};got(b);draw();fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:id,name:b.n,pick:b.k}})}}).then(function(r){{if(!r.ok)throw 0}}).catch(function(){{got(was);draw(1)}})}}}});draw()}})();
+[].forEach.call(document.querySelectorAll('.rx'),function(B){{var id=B.getAttribute('data-id'),box=B.getAttribute('data-box'),N=B.querySelector('.rxn'),S=B.querySelector('.rxs'),L=B.getAttribute('data-list'),all={{}},pend=null,busy=0,err='';
+ var known={{}};[].forEach.call(N.querySelectorAll('[data-n]'),function(o){{known[o.getAttribute('data-n')]=1}});
+ function keep(v){{try{{if(v)localStorage.setItem('bb-rx-'+id,JSON.stringify(v));return JSON.parse(localStorage.getItem('bb-rx-'+id))}}catch(e){{return null}}}}
+ function draw(){{var m=me(),v=keep(),a={{}},k,n=0;for(k in all)if(known[k])a[k]=all[k];if(v&&v.n===m)a[m]=v.k;S.textContent='';
+  [].forEach.call(B.querySelectorAll('.rxb button'),function(b){{var q=b.getAttribute('data-k'),w=Object.keys(a).filter(function(z){{return a[z]===q}}).sort(function(x,y){{return x===m?-1:y===m?1:x<y?-1:1}});n+=w.length;b.setAttribute('aria-pressed',a[m]===q);
+   if(!L)b.querySelector('b').textContent=w.length||'';if(w.length){{var s=document.createElement('span'),t=document.createElement(L?'strong':'i');t.textContent=L?b.textContent.trim()+': ':b.querySelector('i').textContent+' ';s.appendChild(t);s.appendChild(document.createTextNode(w.map(function(z){{return z===m?'You':z}}).join(', ')));S.appendChild(s)}}}});
+  if(err||!n)S.textContent=err||plain(B.getAttribute('data-none'))}}B.redraw=draw;
+ function take(r){{return r.json().then(function(j){{if(!r.ok||!j[id])throw 0;all=j[id]}})}}
+ function load(){{if(busy||document.hidden||!B.offsetParent)return;fetch(box+'/votes?ids='+id,{{cache:'no-store'}}).then(take).then(draw).catch(function(){{}})}}
+ function send(k){{var was=keep(),m=me();keep({{n:m,k:k}});N.hidden=true;pend=null;err='';busy++;draw();fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:id,name:m,pick:k}})}}).then(take).catch(function(){{if(was)keep(was);else try{{localStorage.removeItem('bb-rx-'+id)}}catch(e){{}}err='That one didn\u2019t go through. Tap it again.'}}).then(function(){{busy--;draw()}})}}
+ B.addEventListener('click',function(e){{var b=e.target.closest('.rxb button'),n=e.target.closest('[data-n]');if(b){{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(me())send(b.getAttribute('data-k'));else{{pend=b.getAttribute('data-k');N.hidden=false}}}}
+  else if(n){{me(n.getAttribute('data-n'));var k=pend;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(k)send(k)}}}});draw();load();setInterval(load,20000)}});
 (function(){{var M=document.querySelector('.wmap');if(!M)return;var P=[].slice.call(M.querySelectorAll('.pin')),W=[].slice.call(document.querySelectorAll('.row[data-pin]'));
  function on(n){{P.forEach(function(p){{p.classList.toggle('on',p.getAttribute('data-pin')===n)}})}}
  function pick(e){{var p=e.target.closest('.pin');if(!p)return;var n=p.getAttribute('data-pin');W.forEach(function(d){{d.open=d.getAttribute('data-pin')===n}});on(n)}}
@@ -555,9 +587,9 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
  function E(t){{var e=F.querySelector('.er')||F.insertBefore(document.createElement('p'),B);e.className='er';e.setAttribute('role','alert');e.textContent=t}}
  F.addEventListener('submit',function(e){{e.preventDefault();var x=F.querySelector('.er');if(x)x.remove();send()}});
  F.addEventListener('click',function(e){{var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){{T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}}
-  else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}else if(e.target.closest('.sw')){{me('');need=1;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm'),function(t){{t.redraw()}})}}}});
+  else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}else if(e.target.closest('.sw')){{me('');need=1;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}}});
  Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
-var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);g.textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
+var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);(g.querySelector('span')||g).textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
 <script>{js}</script></body></html>'''
 os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); open(OUT,'w').write(out); print('app page ok',D,len(out))

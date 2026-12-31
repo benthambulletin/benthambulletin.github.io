@@ -14,7 +14,7 @@ def load(): return list(csv.DictReader(open(F,encoding='utf-8'))) if os.path.exi
 def save(rows):
     rows.sort(key=lambda r:(r['date'],r['time'],r['kind'],r['name']))
     with open(F,'w',newline='',encoding='utf-8') as f: w=csv.DictWriter(f,COL,lineterminator='\n'); w.writeheader(); w.writerows(rows)
-ONE=('Poll','Call-out','Reply to Margo',"Margo's line")   # one row a day each; everything else can repeat
+ONE=('Photo','Poll','Call-out','Reply to Margo',"Margo's line")   # one row a day each; everything else can repeat
 def put(rows,**r):
     r={k:str(r.get(k,'') or '') for k in COL}
     for o in rows:
@@ -45,6 +45,9 @@ if __name__=='__main__':
             for nm,k in who.items():
                 h=hello(d).get(nm); 
                 if h and nm in FAMILY: put(rows,date=d,kind='Reply to Margo',name=nm,asked=text(h['line']),said=text({a[0]:a[1] for a in h.get('answers',[])}.get(k,'')),pick=k)
+        for d,who in (V.get('reactions') or {}).items():
+            for nm,k in who.items():
+                if nm in FAMILY: put(rows,date=d,kind='Photo',name=nm,asked=text(edition(d).get('plate_caption','')),said={'A':'heart','B':'laugh','C':'wow','D':'clap'}.get(k,''),pick=k)
     elif a[0]=='lines': lines(rows,a[1])
     elif a[0]=='add': put(rows,date=a[1],kind=a[2],name=a[3],asked=a[4],said=a[5])
     save(rows); print(f'family log: {len(rows)} rows ({len(rows)-n} new)')
