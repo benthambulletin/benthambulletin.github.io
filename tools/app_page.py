@@ -127,7 +127,7 @@ MON='Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec'
 def nb(s): return re.sub(r'\b('+MON+r')(\.?) (\d)',r'\1\2&nbsp;\3',s)
 def moonlong():
     v,s=daylight; ls=s.replace('&minus;','-'); more='less' if '-' in ls else 'more'; ls=ls.replace('+','').replace('-','').replace('sec','seconds').replace('min','minutes').strip()
-    big=lit if lit.lower().startswith(('full','new','half','first','last')) else 'The moon is '+lit
+    big=lit if lit.lower().startswith(('full','new','half','first','last')) else 'The moon is '+('a ' if re.search('crescent|moon|sliver',lit.lower()) and not re.match(r'(an?|the) ',lit.lower()) else '')+lit
     day=f'<p class="key day">{v} of daylight, {ls} {more} than yesterday.</p>' if re.match(r'\d',ls) else f'<p class="key day">{v} of daylight, {s}.</p>'
     return f'<div class="moonp" id="sky">{moon}<h2>{cap1(big)}</h2>'+''.join(f'<p>{nb(t)}</p>' if not t.startswith('<div') else t for t in skynotes)+f'</div>{arc}{day}'
 # ---- the poll and the call-out
@@ -330,24 +330,31 @@ def rowhtml(w,n=0,opened=False):
     t,a,r=item(w); pl,hl=headline(t); up='Update: ' in t; q=f'<small>{pl}{", update" if up and pl else "Update" if up else ""}</small>' if pl or up else ''
     return f'<details class="row{" nr" if n else ""}"{" open" if opened else ""}{f" data-pin={chr(34)}{n}{chr(34)}" if n else ""}><summary>{f"<b class={chr(34)}pn{chr(34)}>{n}</b>" if n else ""}<h3 data-h="{html.escape(html.unescape(t))}">{hl}{q}</h3></summary><div>{f"<p>{a}</p>" if a else ""}{r}</div></details>'
 # ---- Close to home: a real map of the counties (tools/wny_map.json, Census county lines), a pin for each story's town
-PINS_AT={'north tonawanda':(43.039,-78.864),'tonawanda':(43.02,-78.88),'lockport':(43.171,-78.69),'niagara falls':(43.095,-79.05),'niagara gorge':(43.12,-79.06),'niagara county':(43.2,-78.77),'lewiston':(43.172,-79.036),'wheatfield':(43.1,-78.9),'dunkirk':(42.479,-79.334),'fredonia':(42.44,-79.332),'jamestown':(42.097,-79.235),'chautauqua county':(42.3,-79.4),'westfield':(42.322,-79.578),'rochester':(43.157,-77.615),'scottsville':(43.026,-77.753),'monroe county':(43.2,-77.7),'henrietta':(43.05,-77.62),'greece':(43.21,-77.69),'webster':(43.21,-77.43),'buffalo':(42.886,-78.878),'orchard park':(42.767,-78.744),'hamburg':(42.716,-78.829),'amherst':(42.978,-78.8),'cheektowaga':(42.903,-78.754),'grand island':(43.02,-78.96),'erie county':(42.75,-78.7),'batavia':(42.998,-78.187),'orleans county':(43.25,-78.2),'genesee county':(43,-78.2),'western new york':(42.8,-78.6)}
+PINS_AT={'north tonawanda':(43.039,-78.864),'tonawanda':(43.02,-78.88),'lockport':(43.171,-78.69),'niagara falls':(43.095,-79.05),'niagara gorge':(43.12,-79.06),'niagara county':(43.2,-78.77),'lewiston':(43.172,-79.036),'wheatfield':(43.1,-78.9),'dunkirk':(42.479,-79.334),'fredonia':(42.44,-79.332),'jamestown':(42.097,-79.235),'chautauqua county':(42.3,-79.4),'westfield':(42.322,-79.578),'rochester':(43.157,-77.615),'scottsville':(43.026,-77.753),'monroe county':(43.2,-77.7),'henrietta':(43.05,-77.62),'greece':(43.21,-77.69),'webster':(43.21,-77.43),'buffalo':(42.886,-78.878),'orchard park':(42.767,-78.744),'hamburg':(42.716,-78.829),'amherst':(42.978,-78.8),'cheektowaga':(42.903,-78.754),'grand island':(43.02,-78.96),'erie county':(42.75,-78.7),'batavia':(42.998,-78.187),'orleans county':(43.25,-78.2),'genesee county':(43,-78.2),'western new york':(42.8,-78.6),
+ 'brocton':(42.389,-79.441),'pomfret':(42.41,-79.35),'chautauqua':(42.21,-79.467),'silver creek':(42.544,-79.167),'wilson':(43.31,-78.826),'town of tonawanda':(42.985,-78.875),'the tonawandas':(43.03,-78.875),'tonawandas':(43.03,-78.875),'sherman':(42.16,-79.595),'sanborn':(43.137,-78.885),'hilton':(43.288,-77.793),'falconer':(42.119,-79.198),'ellicottville':(42.275,-78.673),'brockport':(43.214,-77.939),'youngstown':(43.247,-79.05),'town of niagara':(43.115,-78.98),'sheridan':(42.488,-79.237),'rochester area':(43.157,-77.615),'portland':(42.38,-79.467),'pendleton':(43.09,-78.74),'olcott':(43.338,-78.715),'ogden':(43.17,-77.81),'niagara':(43.2,-78.77),'newfane':(43.287,-78.71),'honeoye falls':(42.952,-77.59),'hanover':(42.5,-79.12),'frewsburg':(42.055,-79.158),'clymer':(42.021,-79.63),'chili':(43.09,-77.75),'chautauqua lake':(42.17,-79.4),'brighton':(43.12,-77.57),'bemus point':(42.159,-79.391),'arkwright':(42.39,-79.24),'lancaster':(42.9,-78.67),'west seneca':(42.85,-78.8),'lackawanna':(42.826,-78.823),'depew':(42.904,-78.692),'clarence':(42.977,-78.592),'east aurora':(42.768,-78.613),'williamsville':(42.964,-78.738),'kenmore':(42.966,-78.87),'middleport':(43.213,-78.476),'barker':(43.33,-78.553),'medina':(43.22,-78.387),'albion':(43.246,-78.194),'mayville':(42.254,-79.504),'ripley':(42.267,-79.71),'lakewood':(42.104,-79.333),'forestville':(42.469,-79.175),'cassadaga':(42.343,-79.317),'gates':(43.151,-77.707),'irondequoit':(43.213,-77.58),'penfield':(43.13,-77.476),'pittsford':(43.09,-77.515),'spencerport':(43.186,-77.804),'churchville':(43.104,-77.884),'wheatland':(43.02,-77.82),'mumford':(42.993,-77.862),'fairport':(43.099,-77.442),'avon':(42.912,-77.746),'olean':(42.077,-78.43),'springville':(42.508,-78.667)}
+NOPIN=("western new york","new york","statewide","albany","finger lakes")   # places with no one spot on this map
 def homehtml():
     ws=[b for b in blocks(home) if 'wire' in cls(b)]
     if not ws: return nsec('home','Close to home',home)
     M=json.load(open('tools/wny_map.json')); pins=lab=''; rows=''; n=0; used=[]; boxes=[]
+    at=lambda w:PINS_AT.get(text(headline(item(w)[0])[0] or '').lower().strip())
+    BOT=808 if any(at(w) and 610<(M['N']-at(w)[0])*M['ky']<795 for w in ws) else 640   # the map grows south for Jamestown, Westfield and the lake
     for w in ws:
         pl=text(headline(item(w)[0])[0] or '').lower().strip(); c=PINS_AT.get(pl)
         if c:
             n+=1; x=(c[1]-M['W'])*M['kx']; y=(M['N']-c[0])*M['ky']
+            if not (20<x<980 and 90<y<BOT-13): print(f'NO PIN (off the map): {pl}'); n-=1; rows+=rowhtml(w,0,False); continue
             while any(abs(x-a)<58 and abs(y-b)<58 for a,b in used): x+=60
             used.append((x,y)); nm=headline(item(w)[0])[0]; L=len(text(nm))*21
             for lx,ly,an,bx in ((x+46,y+13,'start',(x+40,y-28,x+46+L,y+28)),(x,y+76,'middle',(x-L/2,y+40,x+L/2,y+90)),(x,y-50,'middle',(x-L/2,y-90,x+L/2,y-40)),(x-46,y+13,'end',(x-46-L,y-28,x-40,y+28))):
-                if bx[0]>8 and bx[2]<992 and bx[1]>76 and bx[3]<634 and not any(bx[0]<q[2] and bx[2]>q[0] and bx[1]<q[3] and bx[3]>q[1] for q in boxes): break
+                if bx[0]>8 and bx[2]<992 and bx[1]>76 and bx[3]<BOT-6 and not any(bx[0]<q[2] and bx[2]>q[0] and bx[1]<q[3] and bx[3]>q[1] for q in boxes): break
             boxes+=[bx,(x-32,y-32,x+32,y+32)]
             pins+=f'<g class="pin{" on" if n==1 else ""}" data-pin="{n}" role="button" tabindex="0" aria-label="{text(nm)}"><circle class="hit" cx="{x:.0f}" cy="{y:.0f}" r="75"/><circle class="ring" cx="{x:.0f}" cy="{y:.0f}" r="30"/><circle class="pdot" cx="{x:.0f}" cy="{y:.0f}" r="30"/><text class="pno" x="{x:.0f}" y="{y+13:.0f}">{n}</text><text class="tn" x="{lx:.0f}" y="{ly:.0f}" text-anchor="{an}">{nm}</text></g>'
             rows+=rowhtml(w,n)
-        else: rows+=rowhtml(w,0,False)
-    m=f'<svg class="wmap" viewBox="0 70 1000 570" role="group" aria-label="Map of western New York with today&rsquo;s local stories"><path class="ca" d="{M["ca"]}"/><path class="us" d="{M["us"]}"/><path class="cty" d="{M["cty"]}"/><text class="wt" x="640" y="118">Lake Ontario</text><text class="wt" transform="translate(58 598) rotate(-31)">Lake Erie</text>{pins}</svg>' if n else ''
+        else:
+            rows+=rowhtml(w,0,False)
+            if pl and pl not in NOPIN: print(f'NO PIN: {pl} (add it to PINS_AT)')
+    m=f'<svg class="wmap" viewBox="0 70 1000 {BOT-70}" role="group" aria-label="Map of western New York with today&rsquo;s local stories"><path class="ca" d="{M["ca"]}"/><path class="us" d="{M["us"]}"/><path class="cty" d="{M["cty"]}"/><text class="wt" x="640" y="118">Lake Ontario</text><text class="wt" transform="translate(58 598) rotate(-31)">Lake Erie</text>{pins}</svg>' if n else ''
     return f'<h2 class="hd" id="home">Close to home</h2>{m}<div class="rows">{rows}</div>'
 # ---- Football: the scoreboard. Edition JSON "board": {"games": [["Friday","Bills",24,"Denver",20], ...], "rec": [["Bills","13–2"],["Jets","6–9"]], "next": "..."} from fetch_sports_data
 def boardhtml():
