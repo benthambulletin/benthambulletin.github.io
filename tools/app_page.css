@@ -466,3 +466,9 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .res li i{display:block;height:.5rem;border-radius:1rem;background:#e2dbc7;overflow:hidden}.res li u{display:block;height:100%;border-radius:1rem;background:#27407a}.res .w u{background:#c79a45}
 .res li span{display:block;margin-top:.3rem;font:italic 400 1rem/1.35 'LOI',Georgia,serif;color:var(--soft)}.res .mv{margin:.2rem 0 0;font-size:1.08rem;line-height:1.5}.res .mv em{font:italic 600 1rem 'PFI',Georgia,serif;color:#7a5a17;white-space:nowrap}
 .ballot2 .st8{margin-top:.5rem}
+/* Margo & Luka: a two-panel strip */
+.toon .pnl{display:flex;align-items:flex-end;gap:.9rem;border:2px solid var(--navy);overflow:hidden;padding:.9rem .9rem 0}.toon .p1{background:#dbe5ec;border-radius:var(--r) var(--r) 0 0}.toon .p2{background:#f0dfb8;border-top:0;border-radius:0 0 var(--r) var(--r);padding-right:.2rem;justify-content:space-between}.toon .p1:last-of-type{border-radius:var(--r)}
+.toon .p1 img{width:8.4rem;height:auto;flex:none;display:block;margin:0 0 0 -.3rem}.toon .mbust{width:9.4rem;margin:0;transform:scaleX(-1)}.toon .mbust img{display:block;width:100%;height:auto}
+.toon blockquote{position:relative;align-self:center;flex:1;min-width:0;margin:0 0 .9rem;padding:.85rem .8rem .9rem;background:#fff;border:2px solid var(--navy);border-radius:1.3rem;text-align:center;font:800 1.45rem/1.15 'PF',Georgia,serif;color:var(--navy);text-wrap:balance}.toon .lq{font-size:1.15rem;line-height:1.25}
+.toon blockquote:before{content:"";position:absolute;top:56%;width:15px;height:15px;background:#fff;border:solid var(--navy);transform:rotate(45deg) skew(12deg,12deg)}.toon .bl:before{left:-10px;border-width:0 0 2px 2px}.toon .br:before{right:-10px;border-width:2px 2px 0 0}
+.toon>p{margin:.6rem 0 0;font:italic 400 1rem/1.4 'LOI',Georgia,serif;color:var(--soft)}

@@ -478,10 +478,15 @@ def rsvphtml():
     o=''.join(f'<button type="button" data-k="{k}"><b>{t}</b></button>' for k,t in (('A','I&rsquo;m in'),('B','Can&rsquo;t'),('C','Maybe')))
     return f'<section class="insc"><h2>{r["what"]}</h2><p class="wn">{r["when"]}</p><div class="rx" data-list="1" data-id="test-{_yr(r["date"],60)}" data-box="{BOX}" data-none="Nobody&rsquo;s answered yet."><div class="rxb">{o}</div>{namepick("Who&rsquo;s answering?")}<div class="rxs" role="status"></div></div></section>'
 def lukahtml():
-    """Luka Said. Edition JSON "luka": {"line": "his words, exactly", "note": "who he said it to, and when"}. Real quotes only; no key, no block."""
-    l=ED.get('luka') or (None if LIVE else json.load(open('data/margo/remember.json')).get('luka-try'))
-    if not l: return ''
-    return f'<section class="lsaid"><h2>Luka said</h2><div class="lkrow"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink, looking up like he knows what he did"><blockquote{" class=lq" if len(l["line"])>60 else ""}>&ldquo;{l["line"]}&rdquo;</blockquote></div><p>{l["note"]}</p></section>'
+    """The cartoon: two panels, Luka then Margo (Garret, Dec 30: "Can we add a daily cartoon"). Edition JSON "toon": {"luka": "...", "margo": "...", "note": "..."}; "note" only when Luka really said it: who to, and when. "luka" alone still works."""
+    J={} if LIVE else json.load(open('data/margo/remember.json')); t=ED.get('toon') or J.get('toon-'+D); l=ED.get('luka') or (None if t else J.get('luka-try'))
+    if not t and l: t={'luka':l['line'],'margo':l.get('margo',''),'note':l['note']}
+    if not t: return ''
+    q=lambda x,c:f'<blockquote class="{c}{" lq" if len(html.unescape(x))>60 else ""}">{x}</blockquote>'
+    a=f'<div class="pnl p1"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink">{q(t["luka"],"bl")}</div>'
+    b=f'<div class="pnl p2">{q(t["margo"],"br")}{BUST}</div>' if t.get('margo') else ''
+    n=f'<p>He really said this. {t["note"]}</p>' if t.get('note') else ''
+    return f'<section class="toon"><h2 class="hd">Margo &amp; Luka</h2>{a}{b}{n}</section>'
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
     if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'
