@@ -644,6 +644,14 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
  F.addEventListener('click',function(e){{var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){{T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}}
   else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}}});
  Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
+/* never show an old paper: when the page is opened or comes back, ask which paper is newest and get it (Garret's phone held an old copy, Dec 30). Never in the middle of a letter or a photo. */
+(function(){{var D='{D if LIVE else ''}',B='@@BUILD@@',away=0,pick=0;if(!D)return;
+ function busy(){{var t=document.getElementById('askt'),s=document.getElementById('snap');return(t&&t.value.trim())||(s&&s.open)||Date.now()-pick<180000}}
+ function get(f){{return fetch('/'+f+'?'+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.ok?r.text():''}}).then(function(t){{return t.trim()}})}}
+ function look(){{if(document.hidden||busy())return;Promise.all([get('today.txt'),get('front.txt')]).then(function(v){{var d=/^20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}}$/.test(v[0])?v[0]:'',b=/^[0-9a-f]{{10}}$/.test(v[1])?v[1]:'';if(!(d>D||(d===D&&b&&b!==B))||busy())return;
+  var k='bb-new-'+d+b,n=0;try{{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,n+1)}}catch(e){{return}}if(n>1)return;location.replace('/?'+(b||d)+n+(d>D?'':location.hash))}}).catch(function(){{}})}}
+ document.addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('.cam'))pick=Date.now()}},true);
+ document.addEventListener('visibilitychange',function(){{if(document.hidden)away=Date.now();else if(Date.now()-away>60000)look()}});addEventListener('pageshow',function(e){{if(e.persisted)look()}});setTimeout(look,1500)}})();
 /* send a photo: shrink it, seal it, send it. Drawing it on a canvas also drops the location the phone wrote into it. */
 (function(){{var S=document.getElementById('snap'),I=document.querySelector('.cam input');if(!S||!I)return;var im=S.querySelector('img'),T=S.querySelector('#snapt'),N=S.querySelector('.nm'),G=S.querySelector('.go'),A=S.querySelector('.s1'),Z=S.querySelector('.s2'),jpg=null,need=0,url='';
  var RP=['Got it. If it\u2019s any good, it\u2019s going on the front page.','Finally. Somebody in this family owns a camera.','I\u2019ve got it. Now go take another one.','That\u2019s mine now. See you at six.'];
@@ -670,4 +678,6 @@ addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(loc
 }})();</script>
 <script>{js}</script></body></html>'''
 out=out.replace('@@C0@@',f'\n<p class="cred">{CRED["cover"]}</p>' if CRED.get('cover') else '').replace('@@C1@@',''.join(f'<p>{CRED[k]}</p>' for k in ('lead','story') if CRED.get(k)))
-os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); open(OUT,'w').write(out); print('app page ok',D,len(out))
+os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); B=__import__('hashlib').md5(out.encode()).hexdigest()[:10]; out=out.replace('@@BUILD@@',B); open(OUT,'w').write(out)
+if LIVE and OUT=='index.html': open('front.txt','w').write(B)   # what the newest front page is; open copies compare themselves with it
+print('app page ok',D,len(out))

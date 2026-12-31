@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>The Bentham Bulletin · No. 189 · Wednesday, December 30, 2026</title><meta property="og:title" content="The Bentham Bulletin · No. 189 · Wednesday, December 30, 2026"><meta property="og:description" content="Up to 12 feet of snow for California · Garret writes back · Broadway’s best week in eight years"><meta property="og:image" content="https://benthambulletin.github.io/2026/12/30/plate.jpg"><meta property="og:image:secure_url" content="https://benthambulletin.github.io/2026/12/30/plate.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1500"><meta property="og:image:height" content="900"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://benthambulletin.github.io/2026/12/30/plate.jpg"><meta property="og:type" content="article"><link rel="manifest" href="/app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bulletin">
-<link rel="stylesheet" href="/assets/style.css?v=9534fe07"><link rel="icon" href="/assets/bee-icon-192.png"><link rel="apple-touch-icon" href="/assets/bee-icon-180.png">
+<link rel="stylesheet" href="/assets/style.css?v=68201174"><link rel="icon" href="/assets/bee-icon-192.png"><link rel="apple-touch-icon" href="/assets/bee-icon-180.png">
 <meta name="theme-color" content="#14213d"><style>.app{--navy:#14213d;--cream:#f4efe2;--rose:#f08a99;--paper:#f4f1e8!important;--rule:#cfcabb!important;--ink:#1a1f2b;--teal:#1f4d3a;--red:#8f1d2c;background:var(--paper);-webkit-tap-highlight-color:transparent}
 html:has(.app){background:#14213d}
 .app .page{padding:0 1.1rem calc(6.2rem + env(safe-area-inset-bottom));background:var(--paper);min-height:100vh}
@@ -650,6 +650,14 @@ D.querySelector('.y').onclick=function(){D.close();ok=1;b.click();ok=0};D.queryS
  F.addEventListener('click',function(e){var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}
   else if(n){me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){t.redraw()});if(w&&T.value.trim())send()}});
  Q.querySelector('.again').onclick=function(){Q.hidden=true;F.hidden=false;T.focus()};draw()})();
+/* never show an old paper: when the page is opened or comes back, ask which paper is newest and get it (Garret's phone held an old copy, Dec 30). Never in the middle of a letter or a photo. */
+(function(){var D='',B='8c8bcdac7f',away=0,pick=0;if(!D)return;
+ function busy(){var t=document.getElementById('askt'),s=document.getElementById('snap');return(t&&t.value.trim())||(s&&s.open)||Date.now()-pick<180000}
+ function get(f){return fetch('/'+f+'?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){return t.trim()})}
+ function look(){if(document.hidden||busy())return;Promise.all([get('today.txt'),get('front.txt')]).then(function(v){var d=/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(v[0])?v[0]:'',b=/^[0-9a-f]{10}$/.test(v[1])?v[1]:'';if(!(d>D||(d===D&&b&&b!==B))||busy())return;
+  var k='bb-new-'+d+b,n=0;try{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,n+1)}catch(e){return}if(n>1)return;location.replace('/?'+(b||d)+n+(d>D?'':location.hash))}).catch(function(){})}
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cam'))pick=Date.now()},true);
+ document.addEventListener('visibilitychange',function(){if(document.hidden)away=Date.now();else if(Date.now()-away>60000)look()});addEventListener('pageshow',function(e){if(e.persisted)look()});setTimeout(look,1500)})();
 /* send a photo: shrink it, seal it, send it. Drawing it on a canvas also drops the location the phone wrote into it. */
 (function(){var S=document.getElementById('snap'),I=document.querySelector('.cam input');if(!S||!I)return;var im=S.querySelector('img'),T=S.querySelector('#snapt'),N=S.querySelector('.nm'),G=S.querySelector('.go'),A=S.querySelector('.s1'),Z=S.querySelector('.s2'),jpg=null,need=0,url='';
  var RP=['Got it. If it’s any good, it’s going on the front page.','Finally. Somebody in this family owns a camera.','I’ve got it. Now go take another one.','That’s mine now. See you at six.'];
