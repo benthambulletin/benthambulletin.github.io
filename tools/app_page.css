@@ -460,3 +460,9 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 /* one name per phone */
 #sure{border:0;border-radius:var(--r);background:linear-gradient(165deg,#1e3160,#14213d);color:#f4f1e8;width:min(21rem,84vw);padding:1.5rem 1.3rem 1rem;text-align:center;box-sizing:border-box}#sure::backdrop{background:rgba(10,17,36,.6)}
 #sure h2{font:800 1.8rem/1.1 'PF',Georgia,serif;color:#fff;margin:0 0 .5rem}#sure p{font-size:1.08rem;line-height:1.45;margin:0 0 1.1rem}#sure button{display:block;width:100%;min-height:3.1rem;border:0;border-radius:99px;font:700 1.12rem 'PF',Georgia,serif;cursor:pointer}#sure .y{background:var(--gold2);color:#14213d}#sure .n{background:none;color:#d4daea;font:500 1.02rem 'LO',Georgia,serif}
+/* yesterday's poll, plain and quick to read (Garret, Dec 30: "Focus on displaying the previous days result crisply") */
+.res h3{font:800 1.45rem/1.15 'PF',Georgia,serif;color:var(--navy);margin:0 0 .9rem;text-wrap:balance}.res ul{list-style:none;margin:0;padding:0}.res li{margin:0 0 1rem}
+.res li p{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 .35rem}.res li b{font:600 1.08rem/1.35 'LO',Georgia,serif}.res li strong{font:800 1.45rem/1 'PF',Georgia,serif;font-variant-numeric:lining-nums;color:var(--navy)}
+.res li i{display:block;height:.5rem;border-radius:1rem;background:#e2dbc7;overflow:hidden}.res li u{display:block;height:100%;border-radius:1rem;background:#27407a}.res .w u{background:#c79a45}
+.res li span{display:block;margin-top:.3rem;font:italic 400 1rem/1.35 'LOI',Georgia,serif;color:var(--soft)}.res .mv{margin:.2rem 0 0;font-size:1.08rem;line-height:1.5}.res .mv em{font:italic 600 1rem 'PFI',Georgia,serif;color:#7a5a17;white-space:nowrap}
+.ballot2 .st8{margin-top:.5rem}

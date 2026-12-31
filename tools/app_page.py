@@ -132,10 +132,22 @@ for b in blocks(poll):
     if 'font-size:1.15rem' in b: ques=inner(b)
     else: res.append(inner(b) if b.startswith('<p') else b)
 NOTE='' if LIVE else '<p class="prac">Practice poll. Votes are saved and shared, but don&rsquo;t count yet.</p>'
+def pollresult():
+    """Yesterday's result: each answer, a bar, a count, the names. Edition JSON "result": {"q": "...", "rows": [["answer", ["Ariel","Tom"]], ...], "margo": "..."}; without the key it is read out of the poll text ("answer, 2 (Ariel, Tom)")."""
+    if not res: return ''
+    r=ED.get('result')
+    if not r:
+        m=re.match(r'<b>(.*?)</b>\s*(.*)$',res[0],re.S) or re.match(r'()(.*)$',res[0],re.S); q,body=m.groups()
+        rows=[[re.sub(r'^[\s.,;:]+|[\s,;]+$','',a.replace('&ldquo;','').replace('&rdquo;','')),[n.strip() for n in w.split(',')]] for a,c,w in re.findall(r'(.+?),?\s*(?:&rdquo;)?\s*(\d+) \(([A-Z][\w ,]*)\)[.;]?',body,re.S)]
+        mg=next((re.sub(r'^Margo:\s*','',x) for x in res[1:] if text(x).startswith('Margo:')),'')
+        r={'q':q,'rows':rows,'margo':mg} if q and rows and sum(len(a) for a in res)<900 and len(res)<3 else None
+    if not r: return '<h2 class="hd">Yesterday&rsquo;s poll</h2><div class="res">'+''.join(f'<p>{t}</p>' for t in res)+'</div>'
+    top=max([len(n) for _,n in r['rows']]+[1]); L=lambda a:a[0] if len(a)<2 else ', '.join(a[:-1])+' and '+a[-1]
+    rows=''.join(f'<li{" class=\"w\"" if len(n)==top else ""}><p><b>{cap1(a)}</b><strong>{len(n)}</strong></p><i><u style="width:{len(n)/top*100:.0f}%"></u></i><span>{L(n) if n else "Nobody"}</span></li>' for a,n in sorted(r['rows'],key=lambda x:-len(x[1])))
+    return f'<h2 class="hd">Yesterday&rsquo;s poll</h2><div class="res"><h3>{r["q"]}</h3><ul>{rows}</ul>'+(f'<p class="mv">{r["margo"]} <em>&mdash; Margo</em></p>' if r.get('margo') else '')+'</div>'
 def pollblock():
     if not (ques and opts): return poll
-    y=f'<details class="yest"><summary>Yesterday&rsquo;s result</summary>{"".join(f"<p>{t}</p>" for t in res)}</details>' if res else ''
-    return f'<h2 class="hd">Today&rsquo;s poll</h2><div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,{},WAIT)+y+NOTE+'</div>'
+    return pollresult()+f'<h2 class="hd">Today&rsquo;s poll</h2><div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,{},WAIT)+NOTE+'</div>'
 WX=[]                                    # Weather Glass in groups: [heading, blocks]
 for b in blocks(wx):
     if 'touch-head' in cls(b): WX.append([inner(b),[]])
@@ -384,12 +396,6 @@ def famhtml():
     a=f'{pre}<article class="fam1"><h2>{h3(w)}</h2>{"".join(x[:1])}'+(f'<div class="rest" hidden>{"".join(x[1:])}</div><button type="button" class="more">Read the rest</button>' if x[1:] else '')+'</article>'
     return a+(f'<div class="fam2">{stories(rest)}</div>' if rest else ''),False
 famh,LEADUP=famhtml()
-def newslist():
-    o=''; hw=[b for b in blocks(home) if 'wire' in cls(b)]; nw=[b for b in NB if 'wire' in cls(b)]; gw=[b for b in blocks(grid) if 'wire' in cls(b)]
-    if not LEADUP: o+=f'<li class="first"><a href="#news"><span>{lt.replace("Update: ","")}</span><small>{la}</small></a></li>'
-    if spot: o+=f'<li><a href="#news" data-to="spot"><span>Sunday Spotlight: {h3(spot) if "<h3>" in spot else ""}</span></a></li>'
-    if LEADUP: o+=''.join(f'<li><a href="#news" data-to="{html.escape(html.unescape(h3(w)))}"><span>{h3(w).replace("Update: ","")}</span></a></li>' for w in nw[:1])   # one story here; the rest are a tap away on News
-    return f'<ul class="also">{o}</ul>'
 def calhtml():
     o=''
     for r in blocks(''.join(inner(b) if 'calbox' in cls(b) else b for b in blocks(cal))):
@@ -478,8 +484,8 @@ def lukahtml():
     return f'<section class="lsaid"><h2>Luka said</h2><div class="lkrow"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink, looking up like he knows what he did"><blockquote{" class=lq" if len(l["line"])>60 else ""}>&ldquo;{l["line"]}&rdquo;</blockquote></div><p>{l["note"]}</p></section>'
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
-    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'+rxhtml()
-    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>{rxhtml()}' if plate else ''
+    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'
+    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''
 MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
 def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
@@ -494,9 +500,9 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="hellow">{hellohtml()}</div>
 <div class="alert livealert" hidden></div>{alertbox}
 {coverhtml()}{rsvphtml()}
-<h2 class="hd">{"Top story" if LEADUP else "In the family"}</h2>{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
+{"" if LEADUP else f'<h2 class="hd">In the family</h2>{famh}'}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {lukahtml()}{pollblock()}
-{"" if LEADUP else f'<h2 class="hd">Top story</h2>{newslist()}'}{sunday}
+{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
 <nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>
 </section>
@@ -550,7 +556,7 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
  function draw(){{var m=me(),v=saved(),all={{}},k;for(k in seed)if(known[k])all[k]=seed[k];if(v&&v.n===m)all[v.n]=v.k;var mine=m&&all[m],names=Object.keys(all).sort(),n=names.length;B.classList.toggle('done',!!mine);
   [].forEach.call(B.querySelectorAll('.pv'),function(o){{var q=o.getAttribute('data-k'),who=names.filter(function(z){{return all[z]===q}});o.setAttribute('aria-pressed',mine===q);o.classList.toggle('pend',!mine&&pend===q);
    o.querySelector('.fill').style.width=mine&&n?who.length/n*100+'%':'0';o.querySelector('em').textContent=mine?list((who.indexOf(m)<0?[]:['You']).concat(who.filter(function(z){{return z!==m}}))):'';o.querySelector('strong').textContent=mine&&who.length?who.length:''}});
-  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(err?'':'<b>Got it, '+m+'.</b> ')+(w.length?'Still waiting on '+list(w)+'. ':'')+'Tap another answer to change your mind.'}}else S.textContent=err?'':m?'Voting as '+m+'. One tap and you’re done.':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
+  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(err?'':'<b>Got it, '+m+'.</b> ')+(w.length?'Still waiting on '+w.length+' of you.':'That\u2019s everybody.')}}else S.textContent=err?'':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
  B.redraw=draw;
  [].forEach.call(B.querySelectorAll('[data-n]'),function(o){{known[o.getAttribute('data-n')]=1}});
  function take(r){{return r.json().then(function(j){{if(!r.ok||!j[pid])throw r.status;seed=j[pid]}})}}
