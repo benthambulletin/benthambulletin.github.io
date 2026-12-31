@@ -1,0 +1,35 @@
+name: Photo box, claimable
+# Puts the vote box up on a temporary Cloudflare account that Garret then claims into his own.
+# (Dec 29, 2026: "Cant you do that for me"; approved 9:19 p.m.)
+# The claim link is a credential: it never reaches the log, and it is committed only sealed with tools/photo_pubkey.pem.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  put-up:
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --silent -g wrangler@4
+      - name: Put it up
+        run: |
+          cd tools/photo-worker
+          R=0; wrangler deploy --temporary > /tmp/out.txt 2>&1 < /dev/null || R=$?
+          sed -E 's#https://dash\.[^ ]*#[claim link hidden]#g; s#claimToken=[^ ]*#[hidden]#g; s#[A-Za-z0-9_-]{36,}#[hidden]#g' /tmp/out.txt | tail -30
+          U=$(grep -oE 'https://bulletin-photo\.[a-z0-9.-]+\.workers\.dev' /tmp/out.txt | head -1 || true); echo "U=$U" >> "$GITHUB_ENV"
+          [ $R -eq 0 ] && [ -n "$U" ] && grep -q claimToken /tmp/out.txt
+      - name: Seal the claim link and save the address
+        run: |
+          mkdir -p data/inbox; openssl rand -hex 32 > /tmp/k
+          openssl enc -aes-256-cbc -pbkdf2 -in /tmp/out.txt -out data/inbox/photo-claim.enc -pass file:/tmp/k
+          openssl pkeyutl -encrypt -pubin -inkey tools/photo_pubkey.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k -out data/inbox/photo-claim.key
+          echo "$U" > data/photo-endpoint.txt
+          git config user.name "Photo box"; git config user.email "noreply@anthropic.com"; git add data/inbox/photo-claim.enc data/inbox/photo-claim.key data/photo-endpoint.txt
+          git commit -m "Photo box is up (claim link sealed)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1
+      - name: Try it
+        run: |
+          for i in $(seq 1 18); do curl -fsS "$U/photos?since=2026-12-01" && break; sleep 10; done

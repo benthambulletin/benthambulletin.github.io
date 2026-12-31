@@ -505,10 +505,20 @@ def lukahtml():
     b=f'<div class="pnl p2">{q(t["margo"],"br")}{FLIP}</div>' if t.get('margo') else ''
     n=f'<p>He really said this. {t["note"]}</p>' if t.get('note') else ''
     return f'<section class="toon"><h2 class="hd">Margo &amp; Luka</h2>{a}{b}{n}</section>'
+PON=os.path.exists('data/photo-on.txt') and os.path.exists('data/photo-endpoint.txt'); PBOX=open('data/photo-endpoint.txt').read().strip() if PON else ''   # the photo box; until it is on, the live page's button opens the family form
+def camhtml():
+    i=f'{_sv}{MI["cam"]}</svg>Send yours'
+    if LIVE and not PON: return f'<a class="cam" href="https://tally.so/r/rjxDpl">{i}</a>'
+    return f'<label class="cam">{i}<input type="file" accept="image/*" aria-label="Send a photo to the paper"></label>'
+def snaphtml():
+    if LIVE and not PON: return ''
+    pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
+    return f'''<dialog id="snap" data-box="{PBOX}" data-pk="{pk}"><div class="s1"><img alt="The photo you picked"><label for="snapt">What&rsquo;s going on here?</label><input id="snapt" type="text" maxlength="200" autocomplete="off" placeholder="Who, where, what happened">
+<div class="nm" hidden><p>Who&rsquo;s sending it?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div><button type="button" class="go">Send it to the paper</button><button type="button" class="no">Never mind</button></div><div class="s2" hidden role="status"><p class="rp"></p><button type="button" class="go x">Done</button></div></dialog>'''
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
-    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{capline(t["caption"],"cover")}</figcaption></figure>'
-    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{capline(cap,"cover",ED.get("cover_line"))}</figcaption></figure>' if plate else ''
+    if t: return f'<figure class="cover"><div class="cvw"><img src="{t["src"]}" alt="{t["alt"]}">{camhtml()}</div><figcaption>{capline(t["caption"],"cover")}</figcaption></figure>'
+    return f'<figure class="cover"><div class="cvw"><img src="{plate.group(1)}" alt="{plate.group(2)}">{camhtml()}</div><figcaption>{capline(cap,"cover",ED.get("cover_line"))}</figcaption></figure>' if plate else ''
 MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
 def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
@@ -545,7 +555,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
 {deskhtml()}</section>
 </main>
-<dialog id="sure"><h2></h2><p>I only ask once. This phone&rsquo;s yours from here on.</p><button type="button" class="y"></button><button type="button" class="n">No, go back</button></dialog>
+{snaphtml()}<dialog id="sure"><h2></h2><p>I only ask once. This phone&rsquo;s yours from here on.</p><button type="button" class="y"></button><button type="button" class="n">No, go back</button></dialog>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
@@ -633,6 +643,28 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
  F.addEventListener('click',function(e){{var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){{T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}}
   else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}}});
  Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
+/* send a photo: shrink it, seal it, send it. Drawing it on a canvas also drops the location the phone wrote into it. */
+(function(){{var S=document.getElementById('snap'),I=document.querySelector('.cam input');if(!S||!I)return;var im=S.querySelector('img'),T=S.querySelector('#snapt'),N=S.querySelector('.nm'),G=S.querySelector('.go'),A=S.querySelector('.s1'),Z=S.querySelector('.s2'),jpg=null,need=0,url='';
+ var RP=['Got it. If it\u2019s any good, it\u2019s going on the front page.','Finally. Somebody in this family owns a camera.','I\u2019ve got it. Now go take another one.','That\u2019s mine now. See you at six.'];
+ function er(t){{var e=S.querySelector('.er');if(e)e.remove();if(t){{e=document.createElement('p');e.className='er';e.setAttribute('role','alert');e.textContent=t;A.insertBefore(e,G)}}}}
+ function shut(){{S.close();jpg=null;if(url)URL.revokeObjectURL(url);url='';im.removeAttribute('src');I.value=''}}
+ function shrink(g){{var W=[2000,1600,1300,1000];return new Promise(function(ok,no){{(function go(i){{var k=Math.min(1,W[i]/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(g.naturalWidth*k);c.height=Math.round(g.naturalHeight*k);c.getContext('2d').drawImage(g,0,0,c.width,c.height);c.toBlob(function(b){{if(!b)no();else if(b.size>1400000&&i<3)go(i+1);else ok(b)}},'image/jpeg',.86)}})(0)}})}}
+ I.addEventListener('change',function(){{var f=I.files[0];if(!f)return;er();A.hidden=false;Z.hidden=true;T.value='';need=0;N.hidden=true;jpg=null;G.disabled=true;url=URL.createObjectURL(f);im.onload=function(){{shrink(im).then(function(b){{jpg=b;G.disabled=false}}).catch(function(){{er('I can\u2019t open that one. Try a different picture.')}})}};im.onerror=function(){{if(url)er('I can\u2019t open that one. Try a different picture.')}};im.src=url;S.showModal();G.focus()}});
+ function seal(b,note){{var C=crypto.subtle,pk=Uint8Array.from(atob(S.getAttribute('data-pk')),function(c){{return c.charCodeAt(0)}}),iv=crypto.getRandomValues(new Uint8Array(12)),k=crypto.getRandomValues(new Uint8Array(32)),m=new TextEncoder().encode(JSON.stringify({{t:note}}));
+  return new Response(b).arrayBuffer().then(function(j){{var p=new Uint8Array(4+m.length+j.byteLength);new DataView(p.buffer).setUint32(0,m.length);p.set(m,4);p.set(new Uint8Array(j),4+m.length);
+   return Promise.all([C.importKey('spki',pk,{{name:'RSA-OAEP',hash:'SHA-256'}},false,['encrypt']).then(function(q){{return C.encrypt({{name:'RSA-OAEP'}},q,k)}}),C.importKey('raw',k,'AES-GCM',false,['encrypt']).then(function(a){{return C.encrypt({{name:'AES-GCM',iv:iv}},a,p)}})])}}).then(function(r){{return new Blob([r[0],iv,r[1]])}})}}
+ function send(){{var m=me();if(!jpg)return;if(!m){{need=1;N.hidden=false;return}}er();G.disabled=true;G.textContent='Sending\u2026';var box=S.getAttribute('data-box');
+  (box?seal(jpg,T.value.trim()).then(function(x){{return fetch(box+'/photo?name='+m,{{method:'POST',headers:{{'content-type':'text/plain'}},body:x}})}}).then(function(r){{if(!r.ok)throw r.status}}):Promise.resolve()).then(function(){{A.hidden=true;Z.hidden=false;S.querySelector('.rp').textContent=RP[new Date().getSeconds()%RP.length]+(box?'':' (Practice. This one wasn\u2019t sent.)');S.querySelector('.x').focus()}}).catch(function(e){{er(e===429?'That\u2019s plenty for one day. Try me tomorrow.':'That didn\u2019t go through. Your photo\u2019s still here. Hit it again.')}}).then(function(){{G.disabled=false;G.textContent='Send it to the paper'}})}}
+ G.onclick=send;S.querySelector('.no').onclick=shut;S.querySelector('.x').onclick=shut;S.addEventListener('cancel',function(e){{e.preventDefault();shut()}});
+ S.addEventListener('click',function(e){{var n=e.target.closest('[data-n]');if(!n)return;me(n.getAttribute('data-n'));N.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(need){{need=0;send()}}}})}})();
+/* swipe left or right between the tabs (Garret, Dec 30: "sure as long as the tabs stay") */
+(function(){{var x=0,y=0,t=0,ok=0;function at(){{var a=document.querySelector('.bar [aria-current]');return T.indexOf(a?a.getAttribute('data-tab'):'today')}}
+ PG.addEventListener('touchstart',function(e){{var p=e.touches[0];ok=e.touches.length===1&&p.clientX>26&&p.clientX<innerWidth-26&&!e.target.closest('textarea,input,select,iframe,.wmap,dialog');x=p.clientX;y=p.clientY;t=Date.now()}},{{passive:true}});
+ PG.addEventListener('touchmove',function(e){{if(e.touches.length>1)ok=0}},{{passive:true}});
+ PG.addEventListener('touchend',function(e){{if(!ok)return;ok=0;var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.5||Date.now()-t>700||(window.visualViewport&&visualViewport.scale>1.05)||String(getSelection()))return;
+  var i=at()+(dx<0?1:-1);if(i<0||i>=T.length)return;history.replaceState(null,'','#'+T[i]);show(T[i]);var s=document.getElementById('t-'+T[i]);s.classList.remove('fromr','froml');void s.offsetWidth;s.classList.add(dx<0?'fromr':'froml')}},{{passive:true}})}})();
+/* the cartoon's timing: Luka talks, a beat, then she does; tap to see it again */
+(function(){{var C=document.querySelector('.toon');if(!C||!C.querySelector('.br')||!('IntersectionObserver' in window))return;C.classList.add('wait');var o=new IntersectionObserver(function(E){{if(E[0].isIntersecting){{o.disconnect();C.classList.add('go')}}}},{{threshold:.55}});o.observe(C);C.addEventListener('click',function(){{C.classList.remove('go');void C.offsetWidth;C.classList.add('go')}})}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 }})();</script>
 <script>{js}</script></body></html>'''

@@ -18,6 +18,6 @@ with sync_playwright() as p:
         for big in (0,):   # bigger print left the front page Dec 30, 2026
             g.evaluate(f"document.documentElement.classList.toggle('big',{str(bool(big)).lower()})")
             if g.evaluate('document.documentElement.scrollWidth')>390: bad.append(f'{t}: scrolls sideways{" in bigger print" if big else ""}')
-        g.evaluate("document.documentElement.classList.remove('big')"); g.add_style_tag(content='.bar{display:none!important}'); g.screenshot(path=f'/home/claude/a-{t}.png',full_page=True)
+        g.evaluate("document.documentElement.classList.remove('big')"); g.add_style_tag(content='.bar{display:none!important}.toon .bl,.toon .br{opacity:1!important;animation:none!important}'); g.screenshot(path=f'/home/claude/a-{t}.png',full_page=True)
     b.close()
 print('APP TABS: '+', '.join(out)); [print(x) for x in bad]; sys.exit(1 if bad else 0)

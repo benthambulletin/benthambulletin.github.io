@@ -1,0 +1,19 @@
+name: Photo box
+# Brings the family's photos, still sealed, from the photo box into data/inbox/ for the build (Garret, Dec 30, 2026). tools/box_photos.py runs it.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          U=$(cat data/photo-endpoint.txt); S=$(date -u -d '15 days ago' +%F); L=data/inbox/box.json; mkdir -p data/inbox
+          LAST=$(jq '[.photos[].n]|max // 0' $L 2>/dev/null || echo 0)
+          curl -fsS --retry 5 --retry-all-errors "$U/photos?since=$S" > /tmp/l.json
+          for n in $(jq -r --argjson l "$LAST" '.[]|select(.n>$l)|.n' /tmp/l.json); do curl -fsS --retry 5 --retry-all-errors "$U/photo?n=$n" -o "data/inbox/box-$n.sealed"; done
+          jq --arg at "$(date -u +%FT%TZ)" --argjson l "$LAST" '{fetched_utc:$at, photos:(if length>0 then . else [{n:$l,name:"",size:0,at:""}] end)}' /tmp/l.json > $L
+          git config user.name "Photo box"; git config user.email "noreply@anthropic.com"; git add data/inbox; git commit -m "Photo box: sealed photos"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1

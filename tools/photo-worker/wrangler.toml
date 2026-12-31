@@ -1,0 +1,11 @@
+name = "bulletin-photo"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+[[durable_objects.bindings]]
+name = "PHOTOS"
+class_name = "Photos"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Photos"]
