@@ -510,3 +510,8 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 #snap .nm{margin-top:.9rem}#snap .nm p{margin:0 0 .5rem;font-weight:600}#snap .nm div{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}#snap .nm button{min-height:2.8rem;border:1px solid var(--navy);border-radius:99px;background:none;color:var(--navy);font:700 1rem 'PF',Georgia,serif}
 #snap .rp{margin:.4rem 0 .6rem;font:700 1.5rem/1.25 'PF',Georgia,serif;color:var(--navy);text-align:center;text-wrap:balance}#snap .er{margin:.8rem 0 0;font-weight:600;color:#8f1d2c}#snap [hidden]{display:none}
 .app #snap .nm p{color:#7a5a17;font:italic 700 1.15rem 'PFI',Georgia,serif}.app #snap .nm button{text-decoration:none;border-bottom:1px solid var(--navy);background:none;box-shadow:none}
+/* the bee flutters now and then, like the garden's; the B stays still (Garret, Dec 30, 11:23 p.m.) */
+.bb{position:relative;display:block;flex:none;width:2.9rem;aspect-ratio:438/382}.app .bb.crest{width:4rem}.bb img,.wxtop .bb img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0;margin:0}
+.bb .wl{transform-origin:41.1% 43%;animation:wbl 8s linear .5s infinite}.bb .wr{transform-origin:50.7% 43%;animation:wbr 8s linear .5s infinite}
+@keyframes wbl{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(9deg) scaleX(.86)}}@keyframes wbr{0%,3%,6%,9%,12%,15%,18%,100%{transform:none}1.5%,4.5%,7.5%,10.5%,13.5%,16.5%{transform:rotate(-9deg) scaleX(.86)}}
+@media (prefers-reduced-motion:reduce){.bb .wl,.bb .wr{animation:none}}

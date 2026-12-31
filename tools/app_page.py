@@ -42,6 +42,7 @@ def clock(iso):
 def deg(v): return '&ndash;' if v is None else f'{v}&deg;'
 def cap1(s): return s[0].upper()+s[1:] if s and s[0]!='<' else s
 CRED={}   # photo credits, gathered here and printed small at the foot of the page
+BEE='<span class="bb"><img src="/assets/bee-b.webp" width="438" height="382" alt=""><img class="wl" src="/assets/bee-l.webp" width="438" height="382" alt=""><img class="wr" src="/assets/bee-r.webp" width="438" height="382" alt=""></span>'   # the bee in three pieces, so the wings can beat
 def capline(c,k,override=None):
     """One short line under a picture; the credit goes to the foot of the page (Garret, Dec 30: captions "feels like that's a lot of real estate")."""
     m=re.search(r'\s*\b(?:File photos?|Photos?|Images?|Photo illustration)\b.*$',c,re.S); cr=m.group(0).strip() if m else ''; t=c[:m.start()].strip() if m else c
@@ -250,7 +251,7 @@ def hero():
         tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
         panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
     return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g class="c1"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g></g><g class="c2"><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></g><g class="rainy">{RAIN}</g><g class="snowy">{FLAKES}</g></svg>
-<div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The Weather</h1></div>{panes}<div class="twn" role="group" aria-label="Pick a town">{tabs}</div><blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
+<div class="wxtop">{BEE}<h1>The Weather</h1></div>{panes}<div class="twn" role="group" aria-label="Pick a town">{tabs}</div><blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
 
 def hours():
     h=NT['hourly'][:24]; T=[q['temp'] for q in h]; W,H,L,top,base=358,206,16,44,124; lo,hi=min(T),max(T); sp=max(5,hi-lo)
@@ -381,8 +382,8 @@ def leadhero():
     k=re.search(r'<span class="kick">(.*?)</span>',lead); k=re.sub(r'^The Lead(?: &middot; )?','',k.group(1)) if k else ''; k=k or ('Update' if lt.startswith('Update: ') else ''); up=f'<p class="lup">{k}</p>' if k else ''; r=lrest
     if r.rstrip().endswith('</p>'): k=r.rindex('</p>'); r=r[:k]+'&nbsp;'+END+r[k:]
     b=f'<article class="lbody">{r}</article>' if STORM else f'<article class="lbody"><div class="rest" hidden>{r}</div><button type="button" class="more big1">Read the whole story</button></article>' if r else ''
-    if LP: return f'<header class="lh lp1" style="background-image:url({vsrc(LP["path"])})"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2></header><p class="phc">{capline(LP["caption"],"lead")}</p><p class="ldp">{lp1}</p>{b}'
-    return f'<header class="lh"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2><p>{lp1}</p></header>{b}'
+    if LP: return f'<header class="lh lp1" style="background-image:url({vsrc(LP["path"])})"><div class="wxtop">{BEE}<h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2></header><p class="phc">{capline(LP["caption"],"lead")}</p><p class="ldp">{lp1}</p>{b}'
+    return f'<header class="lh"><div class="wxtop">{BEE}<h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2><p>{lp1}</p></header>{b}'
 def spotlight():
     if not spot: return ''
     b=blocks(spot); s=inner(b[0]) if len(b)==1 else spot; bs=blocks(s); t=h3(s) if '<h3>' in s else 'The Sunday Spotlight'; ps=[x for x in bs if not x.startswith('<h3')]
@@ -477,7 +478,7 @@ left=''.join(f'<h2 class="hd">{k}</h2>{v}' for k,v in SEC.items() if text(v))   
 meta=''.join(re.findall(r'<meta (?:property="og:|name="twitter:)[^>]*>',src)); css=open('tools/app_page.css').read()
 js=re.search(r"<script>(\(function\(\)\{\nvar D=.*?)</script>",src,re.S); js=js.group(1) if js else ''
 js=js.replace('#c8302f','#a5701a').replace("if(!s._drawn&&pl.getTotalLength)","if(!s._drawn&&pl.getTotalLength&&pl.getBoundingClientRect().width)").replace("'#f8eedb'","'#f4f1e8'").replace("tick();obs()","window.bbTick=tick;tick();obs()")
-crest='<img class="crest" src="/assets/bee-gold.webp" alt="The Bentham bee, wings spread across a gold letter B">'
+crest=BEE.replace('class="bb"','class="bb crest" role="img" aria-label="The Bentham bee, wings spread across a gold letter B"')
 _sv='<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 ic={'today':_sv+'<ellipse cx="13" cy="16" rx="3.6" ry="6"/><path d="M9.700 14h6.600M9.500 17.200h7M11.200 5.200 9.800 3M14.800 5.200 16.200 3"/><circle cx="13" cy="7.500" r="2.300"/><path d="M10 11.500C6.500 6.800 2.300 7.200 2.400 10.200c.1 2.800 3.800 4.300 7.200 3.400M16 11.500c3.500-4.700 7.700-4.300 7.600-1.300-.1 2.800-3.800 4.300-7.200 3.400"/></svg>',
 'news':_sv+'<path d="M3.500 5h15v14.500a2 2 0 0 0 2 2h-15a2 2 0 0 1-2-2zM18.500 9.500h4v10a2 2 0 0 1-2 2"/><path d="M6.800 8.500h8.400v4.200H6.800zM6.800 15.700h8.400M6.800 18.500h5.600"/></svg>',
@@ -549,7 +550,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<h2 class="hd">Snow so far</h2>{snowbars()}{f"<p>{snowmore}</p>" if text(snowmore) else ""}' if snow else ''}
 <h2 class="hd" id="lake">The lakes</h2>{lake}{lakes()}{lakecap}{garound}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
-<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Ask Margo</h1></div><h2>Ask me anything.</h2><p class="edr">Margo Bentham, editor-in-chief</p>{BUST}</header>
+<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop">{BEE}<h1>Ask Margo</h1></div><h2>Ask me anything.</h2><p class="edr">Margo Bentham, editor-in-chief</p>{BUST}</header>
 {askhtml()}
 {answers()}
 {f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
