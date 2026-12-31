@@ -149,6 +149,9 @@ if ed:
         fails.append(f'TEMP mismatch: tile {tile.group(1)} vs bigtemp {big.group(1)}')
     # 4. yesterday's date must not appear
     if prev and prev['date'] in s: fails.append(f'STALE DATE {prev["date"]} in body')
+    # 4b. the masthead must carry this edition's own day and date (Dec 31: a rehearsal printed Thursday on Friday's paper and nothing noticed)
+    _dl=re.search(r'<div class="dateline">(.*?)</div>',s,re.S); _dl=re.sub(r'[\s,]+',' ',re.sub(r'<[^>]+>|&middot;|·',' ',_dl.group(1))) if _dl else ''
+    if f"{dt:%A} {dt:%B} {dt.day} {dt.year}" not in _dl: fails.append(f'MASTHEAD DATE: says "{_dl.strip()[:60]}", this paper is {dt:%A}, {dt:%B} {dt.day}, {dt.year}')
     # 5. recycled text from yesterday (long identical blocks)
     if prev:
         def blocks(x):

@@ -247,7 +247,7 @@ def hero():
     tabs='';panes=''; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
     for n,t in enumerate(TOWNS):
         o=TW[t]['observation']; rows=seq(t); nm,q,hi,lo=rows[0]
-        line=f'Tonight&rsquo;s low {deg(lo)}. {rows[1][0]}&rsquo;s high {deg(rows[1][2])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}.'
+        line=f'Tonight&rsquo;s low {deg(lo)}. Tomorrow&rsquo;s high {deg(rows[1][2])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}.'
         tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
         panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
     return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g class="c1"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g></g><g class="c2"><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></g><g class="rainy">{RAIN}</g><g class="snowy">{FLAKES}</g></svg>
@@ -275,7 +275,7 @@ def hours():
     P=[q for q in NT['periods'] if q['name']!='Overnight'][:2]; b=P[1] if 'ight' in P[0]['name'] else P[0]; c=max(P,key=lambda q:q.get('pop') or 0); w=words(c); wet='chance' in w or w in ('rain','snow','rain or snow')
     nm=cell('Normal',wx)[0]; D={'N':'North','S':'South','E':'East','W':'West','NW':'Northwest','NE':'Northeast','SW':'Southwest','SE':'Southeast'}
     d,sp2=b['wind'].split(' ',1); d=D.get(d,d); fz=''
-    return o+f'</svg><p class="say">{d} wind, {sp2}, {b["name"] if "ight" not in b["name"] else "tonight"}. '+(f'{w[0].upper()+w[1:]}.' if wet else 'No rain or snow.')+f' A normal high is {nm}.{fz}</p>'
+    return o+f'</svg><p class="say">{d} wind, {sp2}, {"tomorrow" if "ight" in P[0]["name"] else "today"}. '+(f'{w[0].upper()+w[1:]}.' if wet else 'No rain or snow.')+f' A normal high is {nm}.{fz}</p>'
 
 def weekhtml():
     A=[v for t in TOWNS for r in seq(t) for v in r[2:] if v is not None]; mn,mx=min(A),max(A); pc=lambda v:(v-mn)*100/(mx-mn); out=''

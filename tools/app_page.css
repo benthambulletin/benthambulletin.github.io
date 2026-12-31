@@ -519,3 +519,5 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 /* send news: a note to the paper, on the page, not a form (Garret, Dec 31: "The send news still uses tally do we want that") */
 #news textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--navy);border-radius:12px;background:#fff;padding:.75rem .8rem;font:400 1.08rem/1.45 'LO',Georgia,serif;color:inherit;resize:vertical;min-height:8.5rem}#news textarea:focus{outline:2px solid #a5701a;outline-offset:1px}
 #news h2{margin:.1rem 0 .7rem;font:700 1.5rem/1.2 'PF',Georgia,serif;color:var(--navy);text-wrap:balance}#news .tip{margin:.6rem 0 0;font-size:.98rem}
+/* no hairline where the paper curve meets the page on some screen sizes (Dec 31) */
+.app .wxhero{overflow:visible}.wxart{overflow:hidden}
