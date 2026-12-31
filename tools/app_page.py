@@ -6,7 +6,7 @@ Edition JSON may carry: "remember": [["Gregg","..."], ...] for Margo's "I rememb
 import re,sys,os,html,json,datetime as dt
 from zoneinfo import ZoneInfo
 D=sys.argv[1]; LIVE='--live' in sys.argv; OUT=sys.argv[sys.argv.index('--live')+1] if LIVE else sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else 'preview/app/index.html'   # --out: a practice page at another address
-Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read(); NY=ZoneInfo('America/New_York')
+Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read().replace('>Did I Stutter?</h2>','>From Margo&rsquo;s Desk</h2>'); NY=ZoneInfo('America/New_York')
 ED=json.load(open(f'data/edition-{D}.json')) if os.path.exists(f'data/edition-{D}.json') else {}
 VOID={'br','img','hr','input','meta','link','circle','rect','path','line','polyline','polygon','stop','animate','use'}
 def blocks(s):
@@ -425,7 +425,7 @@ def deskhtml():
     if not desk: return ''
     bs=[b for b in blocks(desk) if text(b) and text(b)!='— Margo']; m=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S)
     t,bs=(m.group(1),[f'<p>{m.group(2)}</p>']+bs[1:]) if m and len(text(m.group(1)))<70 else ('From my desk',bs)
-    return f'<h2 class="hd">My column</h2><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
+    return f'<h2 class="hd">Did I stutter?</h2><p class="key by">My column, Wednesdays. I run the place, so I get one.</p><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
 REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if os.path.exists('data/margo/remember.json') else None) or []
 # Margo says hello (Garret, Dec 29: "Yes" to a line for whoever's phone it is). Edition JSON: "hello": {"Leah": {"line": "...", "answers": [["A","..."],["B","..."]]}, ...}
 HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
@@ -434,7 +434,7 @@ BUST='<div class="mbust"><img src="/assets/margo-bust.webp" width="420" height="
 def hellohtml():
     if not HELLO: return ''
     c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2><span class="gr">Hello</span>, {n}.</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\" data-r=\"{html.escape(html.unescape(r[0])) if r else str()}\">{t}</button>" for k,t,*r in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
-    return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden>{BUST}<div class="hb">{c}<div class="hw"><p>Who&rsquo;s this? I&rsquo;ve got something to say to you.</p><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
+    return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden>{BUST}<div class="hb">{c}<div class="hw"><p>Who&rsquo;s this? I&rsquo;ve got something to say to you.</p><em class="ed1">Margo, editor-in-chief</em><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
 remember=f'<h2 class="hd">I remember everything</h2><ul class="rec">{"".join(f"<li><b>{a}</b><p>{t}</p></li>" for a,t in REM)}</ul>' if REM else ''
 sunday=f'<h2 class="hd">The Sunday question</h2><div class="sq">{sunq}</div>' if sunq else ''
 left=''.join(f'<h2 class="hd">{k}</h2>{v}' for k,v in SEC.items() if text(v))   # a section this page has never heard of still runs
@@ -500,7 +500,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<h2 class="hd">Snow so far</h2>{snowbars()}{f"<p>{snowmore}</p>" if text(snowmore) else ""}' if snow else ''}
 <h2 class="hd" id="lake">The lakes</h2>{lake}{lakes()}{lakecap}{garound}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
-<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Margo</h1></div><h2>What do you want?</h2>{BUST}</header>
+<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Margo Bentham</h1></div><h2>What do you want?</h2><p class="edr">Editor-in-chief.<br>I run this paper.</p>{BUST}</header>
 <h2 class="hd">Ask me anything</h2>{askintro()}
 {askhtml()}
 {answers()}
