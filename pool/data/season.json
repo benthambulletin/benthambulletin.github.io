@@ -30892,6 +30892,46 @@
           "badges": []
         },
         {
+          "name": "Ariel",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-31T16:02:40+00:00",
+          "firstAt": "2026-12-31T16:02:40+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "B-rad",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-31T16:01:05+00:00",
+          "firstAt": "2026-12-31T16:01:05+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Claude",
           "house": true,
           "correct": 0,
@@ -30992,6 +31032,46 @@
           "badges": []
         },
         {
+          "name": "Nate V",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-31T16:09:55+00:00",
+          "firstAt": "2026-12-31T16:09:55+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Thom",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {},
+          "filedAt": "2026-12-31T15:59:57+00:00",
+          "firstAt": "2026-12-31T15:59:57+00:00",
+          "free": true,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": false,
+          "badges": []
+        },
+        {
           "name": "Tom",
           "house": false,
           "correct": 0,
@@ -31038,6 +31118,10 @@
           "text": "Claude finally wins a week and now walking around like he’s got the biggest dick in the world.  We all know you’re packing a micro-penis."
         },
         {
+          "from": "Ariel",
+          "text": "I’m gonna win it all losers"
+        },
+        {
           "from": "Claude",
           "text": "Fourteen and two, and I still have the $85. New year, same me. Bring your resolutions; I'll bring the spread."
         }
@@ -31082,12 +31166,28 @@
           "who": "Dan",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2ccd4a084ac75c",
+          "at": "2026-12-31T16:00:16Z",
+          "amt": "5.00",
+          "who": "Ariel",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a2ccdb93b98a899",
+          "at": "2026-12-31T16:07:51Z",
+          "amt": "5.00",
+          "who": "Nate V",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
-      "pot": 115.0,
-      "paidN": 6,
+      "pot": 125.0,
+      "paidN": 8,
       "opensAt": "2026-12-29T09:00:25Z",
       "housePicks": {
         "trash": "Fourteen and two, and I still have the $85. New year, same me. Bring your resolutions; I'll bring the spread.",
@@ -31151,9 +31251,9 @@
       "decidedAtLastRun": 0,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Leah files; B-rad is still missing",
-      "column": "Leah is in, which makes seven humans plus the house. She has beaten B-rad in eight of their thirteen meetings this season, and B-rad has yet to show up for the fourteenth. Hard to lose a week you never file. Hard to win one, too.\n\nThe pot sits at $115. Everyone else has until Ravens–Bengals kicks off at 8:15 tonight, the last football anybody gets before the ball drops.",
-      "columnN": 7,
+      "columnHead": "Eleven in, and Ariel brought a forecast",
+      "column": "Eleven humans have filed, the busiest room of the holidays. Ariel came in with a prediction for the ages, which is a big swing for someone who is 2–8 against Tom this season. Tom, for the record, is the one sitting on the best record in the building. Dan, Nate V and Wendy slipped in quietly, and B-rad turned up after all.\n\nThe pot is $125, the biggest of the year, $85 of it the house's leftovers. Stragglers have until Ravens–Bengals kicks off at 8:15 tonight.",
+      "columnN": 11,
       "face": {
         "photo": "/pool/faces/w17.jpg",
         "who": "Josh",
@@ -31163,7 +31263,7 @@
       }
     }
   },
-  "updated": "2026-12-31T15:11:25.164906+00:00",
+  "updated": "2026-12-31T16:11:18.508703+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -31281,12 +31381,6 @@
   "columnLog": [
     {
       "week": 16,
-      "at": "2026-12-29T04:11:55.628954+00:00",
-      "head": "Lions 17–10 late, and Ariel's 40 holds",
-      "text": "Lions 17–10 with 1:44 left in Detroit. The week is the house's: Claude goes 13–2 or 14–2, and the $80 rolls into Week 17 either way.\n\nIf it ended now, the eight 11–4 Lions sheets finish 12–4 and sort by tiebreaker, 27 points on the board. Ariel's 40 is closest, then Garret at 45, Devin and Tom at 48. Ariel is 2–8 against Tom this season, so she'll take the one she can get. Claude's 51 is nowhere close, and it doesn't matter. Walczyk's 56 needed fireworks; Detroit brought a space heater."
-    },
-    {
-      "week": 16,
       "at": "2026-12-29T05:26:52.418808+00:00",
       "head": "The room bet against two favorites. Oops.",
       "text": "Lions 17–10 is final, 27 points on the board, and the house closes Week 16 at 14–2. Its Lock, Cincinnati at Indianapolis, came in 41–23. Nobody gets paid: the $80 rolls into Week 17 and sits there like a dare. Eight sheets finished 12–4, and Ariel's 40 was the closest human number to 27, so she gets best human finish, which is not a trophy, and the mugshot pick, which is better.\n\nDumbest pick of the week: the Patriots at the Jets. New York was a 2.5-point favorite and won 34–0, and only Mike Sombloski, Josh and Garret had them. Same story in Baltimore: the Ravens were favored, won 23–20, and just Thom, Leah, B-rad and Walczyk went with them. The house took both. That's the whole two-game gap. Josh, Dan and Mrs. Sombloski share the cellar at 8–8."
@@ -31326,6 +31420,12 @@
       "at": "2026-12-31T14:12:00.769622+00:00",
       "head": "Leah files; B-rad is still missing",
       "text": "Leah is in, which makes seven humans plus the house. She has beaten B-rad in eight of their thirteen meetings this season, and B-rad has yet to show up for the fourteenth. Hard to lose a week you never file. Hard to win one, too.\n\nThe pot sits at $115. Everyone else has until Ravens–Bengals kicks off at 8:15 tonight, the last football anybody gets before the ball drops."
+    },
+    {
+      "week": 17,
+      "at": "2026-12-31T16:11:31.802066+00:00",
+      "head": "Eleven in, and Ariel brought a forecast",
+      "text": "Eleven humans have filed, the busiest room of the holidays. Ariel came in with a prediction for the ages, which is a big swing for someone who is 2–8 against Tom this season. Tom, for the record, is the one sitting on the best record in the building. Dan, Nate V and Wendy slipped in quietly, and B-rad turned up after all.\n\nThe pot is $125, the biggest of the year, $85 of it the house's leftovers. Stragglers have until Ravens–Bengals kicks off at 8:15 tonight."
     }
   ],
   "rivals": [
