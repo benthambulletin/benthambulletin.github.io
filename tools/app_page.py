@@ -7,6 +7,7 @@ import re,sys,os,html,json,datetime as dt
 from zoneinfo import ZoneInfo
 D=sys.argv[1]; LIVE='--live' in sys.argv; OUT=sys.argv[sys.argv.index('--live')+1] if LIVE else sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else 'preview/app/index.html'   # --out: a practice page at another address
 Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read().replace('>My Opinion, Not That You Asked</h2>','>From Margo&rsquo;s Desk</h2>'); NY=ZoneInfo('America/New_York')
+if LIVE and '<a href="/#margo">A)' in src: sys.exit('This long page is already finished (its votes point at the front page). Run bulletin_site.py to rebuild both; app_page.py alone would lose the poll and the call-out.')
 ED=json.load(open(f'data/edition-{D}.json')) if os.path.exists(f'data/edition-{D}.json') else {}
 VOID={'br','img','hr','input','meta','link','circle','rect','path','line','polyline','polygon','stop','animate','use'}
 def blocks(s):

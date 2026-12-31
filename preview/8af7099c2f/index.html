@@ -489,6 +489,13 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .app .flag+.livealert[hidden]+.cover{margin-top:0}
 /* New Year's Day: room for the hat */
 .app .mbust.ny img{margin-top:-11.900%!important}.hellow:has(.mbust.ny) .hb{min-height:5.9rem;padding-top:1rem}.toon .p2:has(.ny){padding-top:1.5rem}
+/* Larger text and small phones (Dec 30 check): anything that has to fit across the screen is held to the screen's width, not only to the text size */
+.app .name{font-size:min(3.2rem,9vw,calc((100vw - 7.2rem)/7.9))}
+.app .flag .folio{font-size:min(1rem,4.200vw);white-space:nowrap}.tnow strong{font-size:min(1.15rem,4.800vw)}.tnow span{font-size:min(1rem,4.200vw)}
+.bar a,.bar a[aria-current]{white-space:nowrap}.bar a span{font-size:min(1em,3.500vw)}
+.app .twn{flex-wrap:wrap}
+.mhd h2{font-size:min(2.65rem,10.900vw);max-width:min(11.5rem,47vw)}.mhd .mbust{width:min(14.6rem,60vw)}.edr{font-size:min(1.1rem,4.600vw);max-width:min(9.5rem,40vw)}
+.hellow .mbust{width:min(5.6rem,23vw)}
 </style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
