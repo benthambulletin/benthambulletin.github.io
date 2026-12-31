@@ -47,7 +47,7 @@ lead="""<h2 class="sec">The National Wire</h2>
 IM='width:100%;height:auto;display:block;border-radius:3px'
 fam=f"""<h2 class="sec">Family Today</h2>
 <div class="wire"><div><h3>Tomorrow, This Paper Gets a New Face</h3>
-<p style="margin:0 0 .7rem">New year, new front page. Same link, same time, same me. You&rsquo;ll see four buttons along the bottom of your phone: Today, News, Weather and Margo. Guess which one&rsquo;s the best.</p>
+<p style="margin:0 0 .7rem">New year, new front page. Same link, same time, same me. You&rsquo;ll see four buttons along the bottom of your phone: Today, News, Weather and Ask Margo. Guess which one&rsquo;s the best.</p>
 <p style="margin:0 0 .7rem">The first time you vote or answer me, it&rsquo;ll ask who you are. Tap your name and it remembers. After that a vote is one tap. You can write me a letter right on my page, too.</p>
 <p style="margin:0">Nothing&rsquo;s gone. If you like the long paper the way it is, there&rsquo;s a link to it at the bottom.</p></div></div>
 <div class="wire"><div><h3>Resolutions: Two of You Had the Guts</h3>

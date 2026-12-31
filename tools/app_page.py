@@ -412,7 +412,7 @@ def margoask():
     return f'<div class="letter{" qa" if qa else ""}">{o}</div>'
 ASKQ=bool(re.search(r'<b>\w+ (?:writes|asks):</b>',ask))   # somebody wrote in: her answers get their own section; nobody did: her gripe sits over the box
 def askintro(): return ('' if ASKQ else margoask())+'<p class="aski">Send me a question. I answer it in tomorrow morning&rsquo;s paper, with your name on it. A fight to settle, the weather, somebody who needs yelling at. I&rsquo;ll take it.</p>'
-def answers(): return f'<h2 class="hd">You asked, I answered</h2>{margoask()}' if ASKQ else ''
+def answers(): return f'<h2 class="hd" id="m-ans">You asked, I answered</h2><p class="key by">What the family sent me, and what I told them.</p>{margoask()}' if ASKQ else ''
 ASKON=os.path.exists('data/ask-on.txt')   # set once the vote box can hold a written question
 def askhtml():
     if LIVE and not ASKON: return '<div data-form="https://tally.so/embed/EqxJpo?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"><a class="askbtn btn" href="https://tally.so/r/EqxJpo">Ask me something</a><div class="slot"></div></div>'
@@ -425,7 +425,17 @@ def deskhtml():
     if not desk: return ''
     bs=[b for b in blocks(desk) if text(b) and text(b)!='— Margo']; m=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S)
     t,bs=(m.group(1),[f'<p>{m.group(2)}</p>']+bs[1:]) if m and len(text(m.group(1)))<70 else ('From my desk',bs)
-    return f'<h2 class="hd">Did I stutter?</h2><p class="key by">My column, Wednesdays. I run the place, so I get one.</p><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
+    return f'<h2 class="hd" id="m-col">Did I stutter?</h2><p class="key by">My column, Wednesdays. I run the place, so I get one.</p><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
+def mtoc():
+    """What is on this tab, in plain words, right under her face (Garret, Dec 30: "It needs to be clearer what the fuck is on that tab")."""
+    L=lambda a:a[0] if len(a)<2 else ', '.join(a[:-1])+' and '+a[-1]
+    w=list(dict.fromkeys(re.findall(r'<b>(\w+) (?:writes|asks):</b>',ask))); t=re.search(r'<b>(.*?)</b>',desk) if desk else None; t=t.group(1).rstrip('.') if t and len(text(t.group(1)))<70 else 'My weekly column'
+    r=[('m-ask','Ask me a question','I answer it in tomorrow&rsquo;s paper')]
+    if ASKQ: r.append(('m-ans','Read my answers',f'Today: {L(w)}'))
+    if who: r.append(('m-turn',f'{who}, you&rsquo;re up','My question for one of you'))
+    if desk: r.append(('m-col','Read my column',t))
+    if REM: r.append(('m-rem','See what I&rsquo;ve got on you',L([a for a,_ in REM])))
+    return '<nav class="toc" aria-label="On this tab">'+''.join(f'<a href="#margo" data-to="{i}"><span>{a}</span><small>{b}</small></a>' for i,a,b in r)+'</nav>'
 REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if os.path.exists('data/margo/remember.json') else None) or []
 # Margo says hello (Garret, Dec 29: "Yes" to a line for whoever's phone it is). Edition JSON: "hello": {"Leah": {"line": "...", "answers": [["A","..."],["B","..."]]}, ...}
 HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
@@ -435,7 +445,7 @@ def hellohtml():
     if not HELLO: return ''
     c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2><span class="gr">Hello</span>, {n}.</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\" data-r=\"{html.escape(html.unescape(r[0])) if r else str()}\">{t}</button>" for k,t,*r in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
     return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden>{BUST}<div class="hb">{c}<div class="hw"><p>Who&rsquo;s this? I&rsquo;ve got something to say to you.</p><em class="ed1">Margo, editor-in-chief</em><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
-remember=f'<h2 class="hd">I remember everything</h2><ul class="rec">{"".join(f"<li><b>{a}</b><p>{t}</p></li>" for a,t in REM)}</ul>' if REM else ''
+remember=f'<h2 class="hd" id="m-rem">I remember everything</h2><p class="key by">Things you people said in this paper. I kept them.</p><ul class="rec">{"".join(f"<li><b>{a}</b><p>{t}</p></li>" for a,t in REM)}</ul>' if REM else ''
 sunday=f'<h2 class="hd">The Sunday question</h2><div class="sq">{sunq}</div>' if sunq else ''
 left=''.join(f'<h2 class="hd">{k}</h2>{v}' for k,v in SEC.items() if text(v))   # a section this page has never heard of still runs
 meta=''.join(re.findall(r'<meta (?:property="og:|name="twitter:)[^>]*>',src)); css=open('tools/app_page.css').read()
@@ -501,13 +511,13 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <h2 class="hd" id="lake">The lakes</h2>{lake}{lakes()}{lakecap}{garound}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
 <section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Margo Bentham</h1></div><h2>What do you want?</h2><p class="edr">Editor-in-chief.<br>I run this paper.</p>{BUST}</header>
-<h2 class="hd">Ask me anything</h2>{askintro()}
+{mtoc()}<h2 class="hd" id="m-ask">Ask me anything</h2>{askintro()}
 {askhtml()}
 {answers()}
-{f'<h2 class="hd">My turn to ask</h2><div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
+{f'<h2 class="hd" id="m-turn">My turn to ask</h2><p class="key by">I pick on one of you every day. Tap an answer.</p><div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
 {deskhtml()}{remember}</section>
 </main>
-<nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Margo')}</nav>
+<nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
 function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
