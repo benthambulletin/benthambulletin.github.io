@@ -483,3 +483,5 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .hellow .hello{margin:0 .9rem 0 .5rem;gap:.7rem}.hellow .mbust{width:5.6rem;margin:0 0 0 -.3rem}.hellow .hb{padding:.85rem 0 .75rem}
 .hellow .hc1>p:not(.hs),.hellow .hw>p{font-size:1.16rem;line-height:1.28}.hellow .hc1 h2{font-size:1rem}
 .app .flag+.livealert[hidden]+.cover{margin-top:0}
+/* New Year's Day: room for the hat */
+.app .mbust.ny img{margin-top:-11.900%!important}.hellow:has(.mbust.ny) .hb{min-height:5.9rem;padding-top:1rem}.toon .p2:has(.ny){padding-top:1.5rem}

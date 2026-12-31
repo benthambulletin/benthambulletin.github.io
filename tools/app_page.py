@@ -454,6 +454,11 @@ REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if
 HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
 RID='test-callout-'+(D if LIVE else '2099'+D[4:])   # the vote box takes three kinds of id; replies to Margo use this one
 BUST='<div class="mbust"><img src="/assets/margo-bust.webp" width="420" height="420" alt="Margo, cigarette lit"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="lid"><ellipse cx="52.500" cy="52.600" rx="5.600" ry="2.900"/><path d="M47 53q5.500 3 11 .3"/><ellipse cx="70.800" cy="52.300" rx="4.800" ry="2.700"/><path d="M66.300 53q4.500 2.600 9 0"/></g><g class="smk"><path d="M86 79c-5-9 6-15 1-25s-7-16 0-26 3-19-2-30"/><path d="M86 79c4-10-5-14 0-24s6-17 0-27-4-17 3-27"/><path d="M86 79c-2-8 3-16-1-24s-2-18 3-26 0-20 1-30"/></g><circle class="emb" cx="85" cy="80.700" r="1.900"/></svg></div>'
+TRY=not LIVE and os.path.exists('data/margo/remember.json') and json.load(open('data/margo/remember.json')).get('trybust')
+FLIP=BUST
+if D[5:]=='01-01' or TRY:   # New Year's Day: hung over, hat still on (Garret, Dec 30). tools/margo/hungover.py draws her; the picture is taller than her square, for the hat
+    _p=BUST.replace('class="mbust"','class="mbust ny"').replace('height="420" alt="Margo, cigarette lit"','height="470" alt="Margo, hung over, in a crooked 2027 party hat"')
+    BUST=_p.replace('/assets/margo-bust.webp','/'+'assets/margo-bust-newyear.webp'); FLIP=_p.replace('/assets/margo-bust.webp','/assets/margo-bust-newyear-flip.webp')
 def hellohtml():
     if not HELLO: return ''
     c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2><span class="gr">Hello</span>, {n}.</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\" data-r=\"{html.escape(html.unescape(r[0])) if r else str()}\">{t}</button>" for k,t,*r in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
@@ -489,7 +494,7 @@ def lukahtml():
     if not t: return ''
     q=lambda x,c:f'<blockquote class="{c}{" lq" if len(html.unescape(x))>60 else ""}">{x}</blockquote>'
     a=f'<div class="pnl p1"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink">{q(t["luka"],"bl")}</div>'
-    b=f'<div class="pnl p2">{q(t["margo"],"br")}{BUST}</div>' if t.get('margo') else ''
+    b=f'<div class="pnl p2">{q(t["margo"],"br")}{FLIP}</div>' if t.get('margo') else ''
     n=f'<p>He really said this. {t["note"]}</p>' if t.get('note') else ''
     return f'<section class="toon"><h2 class="hd">Margo &amp; Luka</h2>{a}{b}{n}</section>'
 def coverhtml():
