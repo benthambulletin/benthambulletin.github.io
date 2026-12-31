@@ -476,3 +476,4 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .hellow,.hellow:has(.hello[hidden]){padding-bottom:0}.hellow:has(.hello[hidden]){padding-top:0}.hellow:after{display:none}
 .hellow+.livealert+.cover,.cover{margin:0 -1.1rem;position:relative}.cover img{border-radius:0;box-shadow:none;width:100%}
 .cover figcaption{position:relative;background:var(--paper);margin:-26px 0 0;border-radius:28px 28px 0 0;padding:1.15rem 1.1rem 0}
+.cred{margin:1.2rem 0 0;font:italic 400 .85rem/1.4 "LOI",Georgia,serif;color:var(--soft)}.cover figcaption{padding-top:.95rem;font-size:1rem}.cover+.hd{margin-top:1.7rem!important}#t-today .cover~.hd:first-of-type{margin-top:1.7rem!important}

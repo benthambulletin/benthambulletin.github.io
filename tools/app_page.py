@@ -40,6 +40,11 @@ def clock(iso):
     t=dt.datetime.fromisoformat(iso).astimezone(NY); return t.strftime('%-I:%M ')+('a.m.' if t.hour<12 else 'p.m.')
 def deg(v): return '&ndash;' if v is None else f'{v}&deg;'
 def cap1(s): return s[0].upper()+s[1:] if s and s[0]!='<' else s
+CRED={}   # photo credits, gathered here and printed small at the foot of the page
+def capline(c,k,override=None):
+    """One short line under a picture; the credit goes to the foot of the page (Garret, Dec 30: captions "feels like that's a lot of real estate")."""
+    m=re.search(r'\s*\b(?:File photos?|Photos?|Images?|Photo illustration)\b.*$',c,re.S); cr=m.group(0).strip() if m else ''; t=c[:m.start()].strip() if m else c
+    line=(override or re.split(r'(?<=[.!?])\s+(?=[A-Z])',t)[0]).strip().rstrip('.'); CRED[k]=f'{line}. {cr}' if cr else ''; return line
 END='<span class="endb" aria-hidden="true"></span>'
 FAMILY='Ariel|Claire|Derek|Garret|Gregg|Joanne|Kaylani|Leah|Luka|Tommy|Tom'
 no=re.search(r'No\. (\d+)',src).group(1); date=re.sub(r'\s*&middot;\s*',', ',between('<div class="dateline">','</div>'),count=1).replace(' &middot; ',', ')
@@ -314,7 +319,7 @@ NP=ED.get('news_photo') or (json.load(open('data/margo/remember.json')).get('pho
 def nphoto(t):
     if not NP or text(t)!=text(NP['story']): return ''
     v=__import__('hashlib').md5(open(NP['path'],'rb').read()).hexdigest()[:8]
-    return f'<figure class="npic"><img src="/{NP["path"]}?v={v}" alt="{NP["alt"]}" loading="lazy"><figcaption>{NP["caption"]}</figcaption></figure>'
+    return f'<figure class="npic"><img src="/{NP["path"]}?v={v}" alt="{NP["alt"]}" loading="lazy"><figcaption>{capline(NP["caption"],"story")}</figcaption></figure>'
 NB=blocks(nat); lead=next((b for b in NB if 'lead' in cls(b)),None) or NB[0]; NB.remove(lead)
 lt,la,lr=item(lead); lp1=(la+' '+(inner(blocks(lr)[0]) if lr and lr.startswith('<p>') and la!=inner([b for b in blocks(inner(blocks(inner(lead))[0])) if b.startswith('<p')][0]) else '')).strip(); lrest=lr[len(blocks(lr)[0]):] if lp1!=la else lr
 STORM='stormtab' in lead or '<table' in lead
@@ -362,13 +367,13 @@ def nathtml():
     ws=[b for b in NB if 'wire' in cls(b)]; pw=next((w for w in ws if nphoto(item(w)[0])),None)
     if not pw or len(ws)!=len(NB): return nsec('nat','Around the country',''.join(NB))
     t,a,r=item(pw)
-    o=f'<article class="ph"><figure><img src="{vsrc(NP["path"])}" alt="{NP["alt"]}" loading="lazy"><h3 data-h="{html.escape(html.unescape(t))}">{headline(t)[1]}</h3></figure><p class="phc">{NP["caption"]}</p><p>{a}</p>'+(f'<div class="rest" hidden>{r}</div><button type="button" class="more">Read more</button>' if r else '')+'</article>'
+    o=f'<article class="ph"><figure><img src="{vsrc(NP["path"])}" alt="{NP["alt"]}" loading="lazy"><h3 data-h="{html.escape(html.unescape(t))}">{headline(t)[1]}</h3></figure><p class="phc">{capline(NP["caption"],"story")}</p><p>{a}</p>'+(f'<div class="rest" hidden>{r}</div><button type="button" class="more">Read more</button>' if r else '')+'</article>'
     return f'<h2 class="hd" id="nat">Around the country</h2>{o}<div class="rows">{"".join(rowhtml(w) for w in ws if w is not pw)}</div>'
 def leadhero():
     k=re.search(r'<span class="kick">(.*?)</span>',lead); k=re.sub(r'^The Lead(?: &middot; )?','',k.group(1)) if k else ''; k=k or ('Update' if lt.startswith('Update: ') else ''); up=f'<p class="lup">{k}</p>' if k else ''; r=lrest
     if r.rstrip().endswith('</p>'): k=r.rindex('</p>'); r=r[:k]+'&nbsp;'+END+r[k:]
     b=f'<article class="lbody">{r}</article>' if STORM else f'<article class="lbody"><div class="rest" hidden>{r}</div><button type="button" class="more big1">Read the whole story</button></article>' if r else ''
-    if LP: return f'<header class="lh lp1" style="background-image:url({vsrc(LP["path"])})"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2></header><p class="phc">{LP["caption"]}</p><p class="ldp">{lp1}</p>{b}'
+    if LP: return f'<header class="lh lp1" style="background-image:url({vsrc(LP["path"])})"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2></header><p class="phc">{capline(LP["caption"],"lead")}</p><p class="ldp">{lp1}</p>{b}'
     return f'<header class="lh"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>The News</h1></div>{up}<h2>{lt.replace("Update: ","")}</h2><p>{lp1}</p></header>{b}'
 def spotlight():
     if not spot: return ''
@@ -489,8 +494,8 @@ def lukahtml():
     return f'<section class="toon"><h2 class="hd">Margo &amp; Luka</h2>{a}{b}{n}</section>'
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
-    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'
-    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{cap}</figcaption></figure>' if plate else ''
+    if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{capline(t["caption"],"cover")}</figcaption></figure>'
+    return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{capline(cap,"cover",ED.get("cover_line"))}</figcaption></figure>' if plate else ''
 MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
 def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
@@ -509,11 +514,11 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {lukahtml()}{pollblock()}
 {sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
-<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>
+<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>@@C0@@
 </section>
 <section class="tab" id="t-news">{leadhero()}
 {nathtml()}{spotlight()}{homehtml()}{boardhtml()}{marqhtml()}
-{ledhtml()}{otdhtml()}<h2 class="hd">One for the road</h2>{q}<details class="src"><summary>Sources</summary><p>{colo}</p></details></section>
+{ledhtml()}{otdhtml()}<h2 class="hd">One for the road</h2>{q}<details class="src"><summary>Sources</summary><p>{colo}</p>@@C1@@</details></section>
 <section class="tab" id="t-weather">{hero()}{alertbox}{gtop}
 <h2 class="hd">The next 24 hours</h2><p class="key">North Tonawanda</p>{hours()}{gtoday}{special}
 <h2 class="hd" id="week">The week</h2>{weekhtml()}<h2 class="hd" id="radar">Radar</h2>{radar}<div class="notes">{gweek}</div>
@@ -619,4 +624,5 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 }})();</script>
 <script>{js}</script></body></html>'''
+out=out.replace('@@C0@@',f'\n<p class="cred">{CRED["cover"]}</p>' if CRED.get('cover') else '').replace('@@C1@@',''.join(f'<p>{CRED[k]}</p>' for k in ('lead','story') if CRED.get(k)))
 os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); open(OUT,'w').write(out); print('app page ok',D,len(out))
