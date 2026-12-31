@@ -14,6 +14,6 @@ for piece in re.split(r'</?(?:p|div|h2|h3|li|tr|td|table|br|svg|text|section|but
     for s in re.split(r'(?<=[.!?:,;”])\s+| · ',html.unescape(re.sub(r'<[^>]+>','',piece))):
         n=norm(s)
         if len(n)>=14 and n not in A: miss.append(s.strip())
-OK=('since July 1,','Vote on the front page','The National Wire','The Weather Glass','Question of the Day','The Home Wire','From Margo’s Desk','Did I Stutter?','The Almanac Sky','The Gridiron','Monday Morning Quarterback','The Weekend','tally.so/r/rjxDpl','Next 24 hours','Around us','Update:','Next new moon')   # said another way on the app page
+OK=('since July 1,','Vote on the front page','The National Wire','The Weather Glass','Question of the Day','The Home Wire','From Margo’s Desk','My Opinion, Not That You Asked','The Almanac Sky','The Gridiron','Monday Morning Quarterback','The Weekend','tally.so/r/rjxDpl','Next 24 hours','Around us','Update:','Next new moon')   # said another way on the app page
 miss=[m for m in miss if not any(m.startswith(o) or o in m for o in OK)]
 print(f'APP CHECK {D}: '+('nothing missing' if not miss else f'{len(miss)} missing')); [print('  -',m[:160]) for m in miss]; sys.exit(1 if miss else 0)

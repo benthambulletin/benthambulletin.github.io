@@ -6,7 +6,7 @@ Edition JSON may carry: "remember": [["Gregg","..."], ...] for Margo's "I rememb
 import re,sys,os,html,json,datetime as dt
 from zoneinfo import ZoneInfo
 D=sys.argv[1]; LIVE='--live' in sys.argv; OUT=sys.argv[sys.argv.index('--live')+1] if LIVE else sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else 'preview/app/index.html'   # --out: a practice page at another address
-Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read().replace('>Did I Stutter?</h2>','>From Margo&rsquo;s Desk</h2>'); NY=ZoneInfo('America/New_York')
+Y,M,DD=D.split('-'); src=open(f'{Y}/{M}/{DD}/index.html').read().replace('>My Opinion, Not That You Asked</h2>','>From Margo&rsquo;s Desk</h2>'); NY=ZoneInfo('America/New_York')
 ED=json.load(open(f'data/edition-{D}.json')) if os.path.exists(f'data/edition-{D}.json') else {}
 VOID={'br','img','hr','input','meta','link','circle','rect','path','line','polyline','polygon','stop','animate','use'}
 def blocks(s):
@@ -431,13 +431,13 @@ def askhtml():
     pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
     _st=[('Settle a bet','Settle a bet for us: '),('Roast somebody','I need you to roast '),('Will it snow?','Is it going to snow '),('I need advice','I need advice. ')]
     return f'''<form class="askm" data-box="{BOX}" data-pk="{pk}" data-on="{1 if ASKON else 0}"><label class="vh" for="askt">Your question for Margo</label><textarea id="askt" rows="3" maxlength="500" placeholder="Type your question."></textarea>
-<div class="sigl"><span class="me1"></span><button type="button" class="sw" hidden>Not you?</button></div><div class="nm" hidden><p>Who&rsquo;s asking?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>
+<div class="sigl"><span class="me1"></span></div><div class="nm" hidden><p>Who&rsquo;s asking?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>
 <button type="submit" class="send">Ask Margo</button><p class="aft">I answer in tomorrow&rsquo;s paper, with your name on it.</p></form><div class="askr" hidden role="status"><p class="rp"></p><p class="yq"></p><p class="yq2">Look for my answer right here tomorrow.</p><button type="button" class="again">Ask me something else</button></div>'''
 def deskhtml():
     if not desk: return ''
     bs=[b for b in blocks(desk) if text(b) and text(b)!='— Margo']; m=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S)
     t,bs=(m.group(1),[f'<p>{m.group(2)}</p>']+bs[1:]) if m and len(text(m.group(1)))<70 else ('From my desk',bs)
-    return f'<h2 class="hd">Did I stutter?</h2><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
+    return f'<h2 class="hd">My Opinion, Not That You Asked</h2><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
 REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if os.path.exists('data/margo/remember.json') else None) or []
 # Margo says hello (Garret, Dec 29: "Yes" to a line for whoever's phone it is). Edition JSON: "hello": {"Leah": {"line": "...", "answers": [["A","..."],["B","..."]]}, ...}
 HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
@@ -517,6 +517,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
 {deskhtml()}</section>
 </main>
+<dialog id="sure"><h2></h2><p>I only ask once. This phone&rsquo;s yours from here on.</p><button type="button" class="y"></button><button type="button" class="n">No, go back</button></dialog>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
@@ -539,14 +540,17 @@ function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.
   if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='expected right now'}}}});mood()}})}})}}
 function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];
  h.classList.toggle('isnight',m<+h.getAttribute('data-rise')||m>+h.getAttribute('data-set'));h.classList.toggle('gray',/cloud|overcast|fog|rain|snow|drizzle|mist/.test(w)&&!/partly|few|mostly clear/.test(w));h.classList.toggle('issnow',/snow|flurr|wintry/.test(w)&&!/chance/.test(w));h.classList.toggle('israin',/rain|drizzle|shower|storm/.test(w)&&!/chance/.test(w)&&!/snow showers/.test(w));h.classList.toggle('isclear',/clear|sunny|fair/.test(w)&&!/partly|mostly/.test(w))}}mood();window.mood2=mood;live();setInterval(live,6e5);
-function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);else localStorage.removeItem('bb-me')}}return localStorage.getItem('bb-me')||me.v||''}}catch(e){{if(n!==undefined)me.v=n;return me.v||''}}}}
+function me(n){{var h='';try{{h=localStorage.getItem('bb-me')||''}}catch(e){{}}h=h||me.v||'';if(n&&!h){{h=me.v=n;try{{localStorage.setItem('bb-me',n)}}catch(e){{}}}}return h}}   /* one name per phone, for good (Garret, Dec 30: "Can you lock everyone's name once they select it"); /#unlock clears it */
+if(location.hash==='#unlock'){{try{{localStorage.removeItem('bb-me')}}catch(e){{}}history.replaceState(null,'','#today')}}
+(function(){{var D=document.getElementById('sure'),b=null,ok=0;document.addEventListener('click',function(e){{var t=e.target.closest&&e.target.closest('button[data-n]');if(!t||ok||me())return;e.stopPropagation();e.preventDefault();b=t;var n=t.getAttribute('data-n');D.querySelector('h2').textContent='You\u2019re '+n+'?';D.querySelector('.y').textContent='Yes, I\u2019m '+n;D.showModal()}},true);
+D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.querySelector('.n').onclick=function(){{D.close()}}}})();
 [].forEach.call(document.querySelectorAll('.tap'),function(B){{var pid=B.getAttribute('data-id'),box=B.getAttribute('data-box'),id='bb-vote-'+pid,known={{}},err='',busy=0,seed=JSON.parse(B.getAttribute('data-seed')),wait=JSON.parse(B.getAttribute('data-wait')),W=B.querySelector('.who'),S=B.querySelector('.st8'),mem=null,pend=null;
  function saved(v){{try{{if(v!==undefined)localStorage.setItem(id,JSON.stringify(v));return JSON.parse(localStorage.getItem(id))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
  function list(a){{return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}}
  function draw(){{var m=me(),v=saved(),all={{}},k;for(k in seed)if(known[k])all[k]=seed[k];if(v&&v.n===m)all[v.n]=v.k;var mine=m&&all[m],names=Object.keys(all).sort(),n=names.length;B.classList.toggle('done',!!mine);
   [].forEach.call(B.querySelectorAll('.pv'),function(o){{var q=o.getAttribute('data-k'),who=names.filter(function(z){{return all[z]===q}});o.setAttribute('aria-pressed',mine===q);o.classList.toggle('pend',!mine&&pend===q);
    o.querySelector('.fill').style.width=mine&&n?who.length/n*100+'%':'0';o.querySelector('em').textContent=mine?list((who.indexOf(m)<0?[]:['You']).concat(who.filter(function(z){{return z!==m}}))):'';o.querySelector('strong').textContent=mine&&who.length?who.length:''}});
-  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(err?'':'<b>Got it, '+m+'.</b> ')+(w.length?'Still waiting on '+list(w)+'. ':'')+'Tap another answer to change your mind. <button type="button" class="notme">Not '+m+'?</button>'}}else S.textContent=err?'':m?'Voting as '+m+'. One tap and you’re done.':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
+  if(mine){{var w=wait.filter(function(z){{return!all[z]}});S.innerHTML=(err?'':'<b>Got it, '+m+'.</b> ')+(w.length?'Still waiting on '+list(w)+'. ':'')+'Tap another answer to change your mind.'}}else S.textContent=err?'':m?'Voting as '+m+'. One tap and you’re done.':'';if(err)S.insertAdjacentHTML('afterbegin','<b>'+err+'</b> ')}}
  B.redraw=draw;
  [].forEach.call(B.querySelectorAll('[data-n]'),function(o){{known[o.getAttribute('data-n')]=1}});
  function take(r){{return r.json().then(function(j){{if(!r.ok||!j[pid])throw r.status;seed=j[pid]}})}}
@@ -555,8 +559,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
   fetch(box+'/vote',{{method:'POST',body:JSON.stringify({{id:pid,name:n,pick:k}})}}).then(take).catch(function(e){{saved(was);err=e===409?'This poll is closed. Look for the new one in the morning.':'That one didn\u2019t go through. Tap it again.'}}).then(function(){{busy--;draw()}})}}
  B.load=load;setInterval(load,20000);document.addEventListener('visibilitychange',load);
  B.addEventListener('click',function(e){{var o=e.target.closest('.pv'),n=e.target.closest('[data-n]');if(o){{var k=o.getAttribute('data-k');if(me())vote(k);else{{pend=k;W.hidden=false;draw();W.scrollIntoView({{block:'nearest',behavior:'smooth'}})}}}}
-  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}
-  else if(e.target.closest('.notme')){{me('');pend=null;W.hidden=false;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}}});draw();load()}});
+  else if(n){{me(n.getAttribute('data-n'));if(pend)vote(pend);else W.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}}});draw();load()}});
 (function(){{var H=document.querySelector('.hello');if(!H)return;var id=H.getAttribute('data-id'),box=H.getAttribute('data-box'),key='bb-hello-'+id,mem=null;
  function got(v){{try{{if(v!==undefined)localStorage.setItem(key,JSON.stringify(v));return JSON.parse(localStorage.getItem(key))}}catch(e){{if(v!==undefined)mem=v;return mem}}}}
  function draw(err){{var m=me(),v=got(),hit=null;[].forEach.call(H.querySelectorAll('.hc1'),function(c){{var y=c.getAttribute('data-for')===m;c.hidden=!y;if(y)hit=c}});var hr=new Date().getHours();[].forEach.call(H.querySelectorAll('.gr'),function(g){{g.textContent=hr<4?'Go to bed':hr<12?'Morning':hr<17?'Afternoon':'Evening'}});H.querySelector('.hw').hidden=!!m;H.hidden=!!(m&&!hit);
@@ -588,7 +591,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
 (function(){{var S=document.querySelectorAll('.sbd,.msign,.ystk');if(!('IntersectionObserver' in window)){{[].forEach.call(S,function(x){{x.classList.add('lit')}});return}}var o=new IntersectionObserver(function(E){{E.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('lit');o.unobserve(e.target)}}}})}},{{threshold:.4}});[].forEach.call(S,function(x){{o.observe(x)}})}})();
 (function(){{var F=document.querySelector('.askm');if(!F)return;var T=F.querySelector('textarea'),Q=document.querySelector('.askr'),N=F.querySelector('.nm'),B=F.querySelector('.send'),need=0;
  var RP=['Fine. I\u2019ll deal with you in the morning.','That\u2019s what you came here with? All right. See you at six.','Oh, I\u2019ve got an answer. You won\u2019t like it.','Noted. Bring coffee.','I heard you. Now go do something useful.','Good question. I hate that. Tomorrow.'];
- function draw(){{var m=me();F.querySelector('.me1').textContent=m?'\u2014 '+m:'';F.querySelector('.sw').hidden=!m;N.hidden=!!m||!need}}F.redraw=draw;
+ function draw(){{var m=me();F.querySelector('.me1').textContent=m?'\u2014 '+m:'';N.hidden=!!m||!need}}F.redraw=draw;
  function b64(u){{var s='';new Uint8Array(u).forEach(function(c){{s+=String.fromCharCode(c)}});return btoa(s)}}
  function seal(t){{var C=crypto.subtle,raw=Uint8Array.from(atob(F.getAttribute('data-pk')),function(c){{return c.charCodeAt(0)}}),iv=crypto.getRandomValues(new Uint8Array(12)),k=crypto.getRandomValues(new Uint8Array(32));
   return Promise.all([C.importKey('spki',raw,{{name:'RSA-OAEP',hash:'SHA-256'}},false,['encrypt']).then(function(p){{return C.encrypt({{name:'RSA-OAEP'}},p,k)}}),C.importKey('raw',k,'AES-GCM',false,['encrypt']).then(function(a){{return C.encrypt({{name:'AES-GCM',iv:iv}},a,new TextEncoder().encode(t))}})]).then(function(r){{var o=new Uint8Array(12+r[1].byteLength);o.set(iv);o.set(new Uint8Array(r[1]),12);return b64(r[0])+'.'+b64(o)}})}}
@@ -600,7 +603,7 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
  function E(t){{var e=F.querySelector('.er')||F.insertBefore(document.createElement('p'),B);e.className='er';e.setAttribute('role','alert');e.textContent=t}}
  F.addEventListener('submit',function(e){{e.preventDefault();var x=F.querySelector('.er');if(x)x.remove();send()}});
  F.addEventListener('click',function(e){{var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){{T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}}
-  else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}else if(e.target.closest('.sw')){{me('');need=1;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}}});
+  else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}}});
  Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
 }})();</script>
