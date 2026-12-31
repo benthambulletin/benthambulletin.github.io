@@ -434,3 +434,10 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .fam1 h2,#t-today .also .first span{font:800 1.7rem/1.12 'PF',Georgia,serif}
 .mhd h2{max-width:11.5rem;font-size:2.65rem;line-height:1.04}.mhd .mbust{width:14.6rem;right:-1rem}.mhd{min-height:20.5rem}.big .mhd h2{font-size:2.3rem;max-width:10rem}.big .mhd .mbust{width:13.5rem}
 #t-weather .wxhero+.hd{margin-top:1.1rem!important}
+/* Margo's tab in the order you use it (Garret, Dec 30: "Is the letter to margo obvious what it is?"; "disorganized") */
+#t-margo .mhd+.hd{margin-top:1.1rem!important}.aski{font-size:1.08rem;line-height:1.5;margin:0}.askm{margin-top:.9rem}
+.asl{display:block;font:700 1.2rem/1.2 'PF',Georgia,serif;color:var(--navy);margin:0 0 .5rem}.stk{margin:.3rem 0 0;font:italic 400 1rem/1.4 'LOI',Georgia,serif;color:var(--soft)}
+#t-margo .callout{margin-top:0}.column h3{font:800 1.7rem/1.12 'PF',Georgia,serif;margin:0 0 .5rem;color:var(--navy)}.letter p:first-child{margin-top:0}.letter .qq:first-child{margin-top:.2rem}
+.askr .yq2{margin:.7rem 0 0;font-size:1.08rem;line-height:1.5}
+#t-weather .star{border:0;padding:.45rem 0}#t-news .reveal{background:none;color:var(--navy);padding:.6rem 0;text-decoration:underline;text-underline-offset:.2em;font-family:'LO',Georgia,serif}
+.app .letter p.lp:first-letter{all:unset}#t-news .qotd+*,#t-news .qotd i,#t-news .ans{color:#7a5a17!important}#t-news .qotd{font-size:1.08rem;line-height:1.5}
