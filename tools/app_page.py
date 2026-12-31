@@ -458,9 +458,9 @@ def rsvphtml():
     return f'<section class="insc"><h2>{r["what"]}</h2><p class="wn">{r["when"]}</p><div class="rx" data-list="1" data-id="test-{_yr(r["date"],60)}" data-box="{BOX}" data-none="Nobody&rsquo;s answered yet."><div class="rxb">{o}</div>{namepick("Who&rsquo;s answering?")}<div class="rxs" role="status"></div></div></section>'
 def lukahtml():
     """Luka Said. Edition JSON "luka": {"line": "his words, exactly", "note": "who he said it to, and when"}. Real quotes only; no key, no block."""
-    l=ED.get('luka')
-    if not l: return '' if LIVE else '<section class="lsaid"><h2>Luka said</h2><blockquote>(His words go here.)</blockquote><p>To whom, and when. <a href="https://tally.so/r/rjxDpl">Heard a good one? Send it in</a></p></section>'
-    return f'<section class="lsaid"><h2>Luka said</h2><blockquote>&ldquo;{l["line"]}&rdquo;</blockquote><p>{l["note"]} <a href="https://tally.so/r/rjxDpl">Heard a good one? Send it in</a></p></section>'
+    l=ED.get('luka') or (None if LIVE else json.load(open('data/margo/remember.json')).get('luka-try'))
+    if not l: return ''
+    return f'<section class="lsaid"><h2>Luka said</h2><div class="lkrow"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink, looking up like he knows what he did"><blockquote{" class=lq" if len(l["line"])>60 else ""}>&ldquo;{l["line"]}&rdquo;</blockquote></div><p>{l["note"]} <a href="https://tally.so/r/rjxDpl">Heard a good one? Send it in</a></p></section>'
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
     if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'+rxhtml()
