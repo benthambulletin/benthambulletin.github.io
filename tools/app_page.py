@@ -134,8 +134,8 @@ for b in blocks(poll):
 NOTE='' if LIVE else '<p class="prac">Practice poll. Votes are saved and shared, but don&rsquo;t count yet.</p>'
 def pollblock():
     if not (ques and opts): return poll
-    y=f'<div class="yest"><h4>Yesterday</h4>{"".join(f"<p>{t}</p>" for t in res)}</div>' if res else ''
-    return f'<div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,{},WAIT)+y+NOTE+'</div>'
+    y=f'<details class="yest"><summary>Yesterday&rsquo;s result</summary>{"".join(f"<p>{t}</p>" for t in res)}</details>' if res else ''
+    return f'<h2 class="hd">Today&rsquo;s poll</h2><div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,{},WAIT)+y+NOTE+'</div>'
 WX=[]                                    # Weather Glass in groups: [heading, blocks]
 for b in blocks(wx):
     if 'touch-head' in cls(b): WX.append([inner(b),[]])
@@ -271,6 +271,7 @@ def weekhtml():
 def band():
     o=NT['observation']; rows=seq('North Tonawanda'); nm,q,hi,lo=rows[0]; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
     line=f'Tonight {deg(lo)}. {rows[1][0]} {deg(rows[1][2])}, {words(rows[1][1])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}. {rows[1][0]} {deg(rows[1][2])}, {words(rows[1][1])}.'
+    return f'<span class="tnow" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong> <span>{o["text"].lower()}</span><em hidden></em></a></span>'
     return f'<div class="band" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong><div><span>{o["text"].lower()}</span><em>{clock(o["time"])}</em></div></a><a href="#weather" data-to="sky" class="mo">{moon}<small>{lit.split(",")[0]}</small></a><p>{line}</p></div>'
 
 # ---- news
@@ -380,7 +381,7 @@ def famhtml():
         t=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S); hd=f'<h2>{t.group(1).rstrip(".")}</h2><p>{cap1(t.group(2))}</p>' if t else f'<h2>In the family</h2>{bs[0]}'
         return f'<article class="fam1">{hd}{"".join(bs[1:])}</article>',False
     pre=''.join(b for b in bs[:bs.index(w)]); rest=bs[bs.index(w)+1:]; x=[b for b in blocks(inner(blocks(inner(w))[0])) if not b.startswith('<h3')]
-    a=f'{pre}<article class="fam1"><h2>{h3(w)}</h2>{"".join(x[:2])}'+(f'<div class="rest" hidden>{"".join(x[2:])}</div><button type="button" class="more">Read the rest</button>' if x[2:] else '')+'</article>'
+    a=f'{pre}<article class="fam1"><h2>{h3(w)}</h2>{"".join(x[:1])}'+(f'<div class="rest" hidden>{"".join(x[1:])}</div><button type="button" class="more">Read the rest</button>' if x[1:] else '')+'</article>'
     return a+(f'<div class="fam2">{stories(rest)}</div>' if rest else ''),False
 famh,LEADUP=famhtml()
 def newslist():
@@ -463,7 +464,7 @@ def _yr(d,n): return f'{int(d[:4])+n}{d[4:]}'   # the vote box only knows dates:
 def rxhtml():
     """Tap a reaction on the cover photo; the names show under it (Garret, Dec 30: "1-yes")."""
     o=''.join(f'<button type="button" data-k="{k}" aria-label="{l}"><i>{e}</i><b></b></button>' for k,e,l in (('A','&#10084;&#65039;','Love it'),('B','&#128514;','Funny'),('C','&#128558;','Wow'),('D','&#128079;','Nice')))
-    return f'<div class="rx" data-id="test-{_yr(D,50)}" data-box="{BOX}" data-none="Tap one. Your name goes under the photo."><div class="rxb">{o}</div>{namepick("Who&rsquo;s tapping?")}<p class="rxs" role="status"></p></div>'
+    return f'<div class="rx" data-id="test-{_yr(D,50)}" data-box="{BOX}" data-none=""><div class="rxb">{o}</div>{namepick("Who&rsquo;s tapping?")}<p class="rxs" role="status"></p></div>'
 def rsvphtml():
     """Who's in? Edition JSON "rsvp": {"what": "...", "when": "Sunday at 4", "date": "2027-01-03"}; run it every day until the date, answers carry over."""
     r=ED.get('rsvp') or (None if LIVE else json.load(open('data/margo/remember.json')).get('rsvp-try'))
@@ -474,7 +475,7 @@ def lukahtml():
     """Luka Said. Edition JSON "luka": {"line": "his words, exactly", "note": "who he said it to, and when"}. Real quotes only; no key, no block."""
     l=ED.get('luka') or (None if LIVE else json.load(open('data/margo/remember.json')).get('luka-try'))
     if not l: return ''
-    return f'<section class="lsaid"><h2>Luka said</h2><div class="lkrow"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink, looking up like he knows what he did"><blockquote{" class=lq" if len(l["line"])>60 else ""}>&ldquo;{l["line"]}&rdquo;</blockquote></div><p>{l["note"]} <a href="https://tally.so/r/rjxDpl">Heard a good one? Send it in</a></p></section>'
+    return f'<section class="lsaid"><h2>Luka said</h2><div class="lkrow"><img src="/assets/luka-cartoon.webp" width="420" height="520" alt="Luka, in ink, looking up like he knows what he did"><blockquote{" class=lq" if len(l["line"])>60 else ""}>&ldquo;{l["line"]}&rdquo;</blockquote></div><p>{l["note"]}</p></section>'
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
     if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{t["caption"]}</figcaption></figure>'+rxhtml()
@@ -489,14 +490,13 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#14213d"><style>{css}</style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
-<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
+<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>{date.rsplit(",",1)[0]}</span>{band()}</div></div>
 <div class="hellow">{hellohtml()}</div>
-{band()}
 <div class="alert livealert" hidden></div>{alertbox}
 {coverhtml()}{rsvphtml()}
-{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
+<h2 class="hd">{"Top story" if LEADUP else "In the family"}</h2>{famh}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {lukahtml()}{pollblock()}
-<h2 class="hd">In the news</h2>{newslist()}{sunday}
+{"" if LEADUP else f'<h2 class="hd">Top story</h2>{newslist()}'}{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
 <nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>
 </section>
