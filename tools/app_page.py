@@ -515,7 +515,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="alert livealert" hidden></div>{alertbox}
 {coverhtml()}<div class="hellow">{hellohtml()}</div>{rsvphtml()}
 {"" if LEADUP else f'<h2 class="hd">In the family</h2>{famh}'}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
-{lukahtml()}{pollblock()}
+{pollblock()+lukahtml() if ED.get('toon_last') else lukahtml()+pollblock()}
 {sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
 <nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>@@C0@@
