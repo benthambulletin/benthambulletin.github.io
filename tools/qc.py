@@ -195,7 +195,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
-    pg.goto('http://localhost:8765/'); pg.wait_for_timeout(1500)
+    pg.goto('http://localhost:8765/' + (TODAY.replace('-', '/') + '/' if TODAY >= '2027-01-01' else ''))   # from Jan 1 the front page is the app page (app_shot.py draws it); this reads the full long page; pg.wait_for_timeout(1500)
     pg.screenshot(path='shot.png',full_page=True)
     for sel in ['.fam','h1.mast','.wire p','.press','.bigtemp']:
         v=pg.evaluate(f"(e=>e?getComputedStyle(e).fontSize:'absent')(document.querySelector('{sel}'))")
@@ -217,7 +217,8 @@ if TODAY and TODAY >= '2027-01-01':
     if 'id="t-weather"' not in _h: fails.append('APP PAGE: the front page is not the app page (run tools/app_page.py and read the error)')
     else:
         if f'data-id="{TODAY}"' not in _h: fails.append("APP PAGE: today's one-tap poll is missing")
-        if 'data-id="test-' in _h or 'Practice' in _h: fails.append('APP PAGE: practice poll on the live page')
+        # "test-callout-<date>" is the live id for replies to Margo's hello; anything else starting test- is practice
+        if re.search(r'data-id="test-(?!callout-20)', _h) or 'data-id="test-callout-2099' in _h or 'Practice poll' in _h: fails.append('APP PAGE: practice poll on the live page')
         _c = subprocess.run([sys.executable, 'tools/app_check.py', TODAY, 'index.html'], cwd=_r, capture_output=True, text=True); print(_c.stdout.strip())
         if _c.returncode: fails.append('APP PAGE: something in the edition is missing from the front page')
         _s = subprocess.run([sys.executable, 'tools/app_shot.py'], cwd=_r, capture_output=True, text=True); print(_s.stdout.strip())
