@@ -417,7 +417,7 @@ def calhtml():
         if not m: o+=r if text(r) else ''; continue
         d,t=m.groups(); t=t.replace('>tally.so/r/rjxDpl</a>','>Answer</a>'); k=re.match(r'([A-Z][a-z]{2})\w*\.? (\d+)$',text(d)); w=text(d)
         if k: tile=f'<b>{k.group(2)}</b><span>{k.group(1)}</span>'
-        elif 'question' in w.lower(): tile='<b>?</b><span>Sun</span>'; t='<b>Sunday&rsquo;s question.</b> '+t
+        elif 'question' in w.lower(): tile='<b>?</b><span>Sun</span>'; _q=re.sub(r'\s+',' ',html.unescape(text(re.sub(r'<a .*?</a>','',t)))).strip(); t=t.replace('<a href="https://tally.so/r/rjxDpl"',f'<a data-q="{html.escape(_q)}" href="https://tally.so/r/rjxDpl"'); t='<b>Sunday&rsquo;s question.</b> '+t
         else: tile=f'<b class="wd">{w}</b>'
         o+=f'<div class="dt"><div class="dn">{tile}</div><div>{"".join(f"<p>{cap1(q)}</p>" for q in t.split(" &middot; "))}</div></div>'
     return o
@@ -473,6 +473,7 @@ def hellohtml():
     c=''.join(f'<div class="hc1" data-for="{n}" hidden><h2><span class="gr">Hello</span>, {n}.</h2><p>{h["line"]}</p>'+(f'<div class="ha">{"".join(f"<button type=\"button\" data-k=\"{k}\" data-r=\"{html.escape(html.unescape(r[0])) if r else str()}\">{t}</button>" for k,t,*r in h["answers"])}</div><p class="hs" role="status"></p>' if h.get('answers') else '')+'</div>' for n,h in HELLO.items())
     return f'<div class="hello" data-id="{RID}" data-box="{BOX}" hidden>{BUST}<div class="hb">{c}<div class="hw"><p>Who&rsquo;s this? I&rsquo;ve got something to say to you.</p><em class="ed1">Margo, editor-in-chief</em><div>{"".join(f"<button type=\"button\" data-n=\"{n}\">{n}</button>" for n in NAMES if n in HELLO)}</div></div></div></div>'
 remember=f'<h2 class="hd" id="m-rem">I remember everything</h2><p class="key by">Things you people said in this paper. I kept them.</p><ul class="rec">{"".join(f"<li><b>{a}</b><p>{t}</p></li>" for a,t in REM)}</ul>' if REM else ''
+sunq=sunq.replace('<a href="https://tally.so/r/rjxDpl"','<a data-q="Sunday&rsquo;s question" href="https://tally.so/r/rjxDpl"') if sunq else sunq
 sunday=f'<h2 class="hd">The Sunday question</h2><div class="sq">{sunq}</div>' if sunq else ''
 left=''.join(f'<h2 class="hd">{k}</h2>{v}' for k,v in SEC.items() if text(v))   # a section this page has never heard of still runs
 meta=''.join(re.findall(r'<meta (?:property="og:|name="twitter:)[^>]*>',src)); css=open('tools/app_page.css').read()
@@ -516,11 +517,16 @@ def snaphtml():
     pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
     return f'''<dialog id="snap" data-box="{PBOX}" data-pk="{pk}"><div class="s1"><img alt="The photo you picked"><label for="snapt">What&rsquo;s going on here?</label><input id="snapt" type="text" maxlength="200" autocomplete="off" placeholder="Who, where, what happened">
 <div class="nm" hidden><p>Who&rsquo;s sending it?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div><button type="button" class="go">Send it to the paper</button><button type="button" class="no">Never mind</button></div><div class="s2" hidden role="status"><p class="rp"></p><button type="button" class="go x">Done</button></div></dialog>'''
+def newshtml():   # "Send news", resolutions, Sunday answers: written on the page, sealed like a letter to Margo, same box (Garret, Dec 31); tools/asks.py prints them as NEWS or ANSWER
+    if not ASKON: return ''
+    pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
+    return f'''<dialog id="news" data-box="{BOX}" data-pk="{pk}"><div class="s1"><h2 id="newsh">What&rsquo;s the news?</h2><textarea id="newst" rows="5" maxlength="1200" aria-labelledby="newsh"></textarea><p class="tip">Got a picture? Use the gold camera instead.</p>
+<div class="nm" hidden><p>Who&rsquo;s sending it?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div><button type="button" class="go">Send it to the paper</button><button type="button" class="no">Never mind</button></div><div class="s2" hidden role="status"><p class="rp"></p><button type="button" class="go x">Done</button></div></dialog>'''
 def coverhtml():
     t=None if LIVE else json.load(open('data/margo/remember.json')).get('trycover')   # practice page only: try another photo in the cover spot
     if t: return f'<figure class="cover"><img src="{t["src"]}" alt="{t["alt"]}"><figcaption>{capline(t["caption"],"cover")}</figcaption></figure>'
     return f'<figure class="cover"><img src="{plate.group(1)}" alt="{plate.group(2)}"><figcaption>{capline(cap,"cover",ED.get("cover_line"))}</figcaption></figure>' if plate else ''
-MI={'cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
+MI={'env':'<path d="M3 5.500h20v15H3zM3 6.500l10 8 10-8"/>','cam':'<path d="M3 8.500h4.500l1.800-3h7.400l1.800 3H23v12H3z"/><circle cx="13" cy="14" r="3.800"/>','pen':'<path d="M5 21.500h16M7 17.500l.8-3.800L18 3.500l3 3L10.800 16.700z"/>','alb':'<path d="M3 5h20v16H3zM3 17.500l5.500-5.500 5 5 3-3 6.500 6"/><circle cx="17" cy="9.500" r="1.700"/>','arc':'<path d="M3 4.500h20v5H3zM5 9.500h16v12H5zM10.500 13.500h5"/>','pag':'<path d="M6 3h14v20H6zM9.500 8h7M9.500 12h7M9.500 16h7"/>'}
 def mrow(u,i,t): return f'<a href="{u}">{_sv}{MI[i]}</svg><span>{t}</span></a>'
 def tab(k,t): return f'<a href="#{k}" data-tab="{k}">{ic[k]}<span>{t}</span></a>'
 out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -537,7 +543,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {pollblock()+lukahtml() if ED.get('toon_last') else lukahtml()+pollblock()}
 {sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
-<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>@@C0@@
+<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','env','Send news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>@@C0@@
 </section>
 <section class="tab" id="t-news">{leadhero()}
 {nathtml()}{spotlight()}{homehtml()}{boardhtml()}{marqhtml()}
@@ -556,7 +562,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
 {deskhtml()}</section>
 </main>
-{snaphtml()}<dialog id="sure"><h2></h2><p>I only ask once. This phone&rsquo;s yours from here on.</p><button type="button" class="y"></button><button type="button" class="n">No, go back</button></dialog>
+{snaphtml()}{newshtml()}<dialog id="sure"><h2></h2><p>I only ask once. This phone&rsquo;s yours from here on.</p><button type="button" class="y"></button><button type="button" class="n">No, go back</button></dialog>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{camhtml()}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
@@ -646,7 +652,7 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
  Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
 /* never show an old paper: when the page is opened or comes back, ask which paper is newest and get it (Garret's phone held an old copy, Dec 30). Never in the middle of a letter or a photo. */
 (function(){{var D='{D if LIVE else ''}',B='@@BUILD@@',away=0,pick=0;if(!D)return;
- function busy(){{var t=document.getElementById('askt'),s=document.getElementById('snap');return(t&&t.value.trim())||(s&&s.open)||Date.now()-pick<180000}}
+ function busy(){{var t=document.getElementById('askt'),s=document.getElementById('snap'),n=document.getElementById('news');return(t&&t.value.trim())||(s&&s.open)||(n&&n.open)||Date.now()-pick<180000}}
  function get(f){{return fetch('/'+f+'?'+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.ok?r.text():''}}).then(function(t){{return t.trim()}})}}
  function look(){{if(document.hidden||busy())return;Promise.all([get('today.txt'),get('front.txt')]).then(function(v){{var d=/^20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}}$/.test(v[0])?v[0]:'',b=/^[0-9a-f]{{10}}$/.test(v[1])?v[1]:'';if(!(d>D||(d===D&&b&&b!==B))||busy())return;
   var k='bb-new-'+d+b,n=0;try{{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,n+1)}}catch(e){{return}}if(n>1)return;location.replace('/?'+(b||d)+n+(d>D?'':location.hash))}}).catch(function(){{}})}}
@@ -664,6 +670,20 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
    return Promise.all([C.importKey('spki',pk,{{name:'RSA-OAEP',hash:'SHA-256'}},false,['encrypt']).then(function(q){{return C.encrypt({{name:'RSA-OAEP'}},q,k)}}),C.importKey('raw',k,'AES-GCM',false,['encrypt']).then(function(a){{return C.encrypt({{name:'AES-GCM',iv:iv}},a,p)}})])}}).then(function(r){{return new Blob([r[0],iv,r[1]])}})}}
  function send(){{var m=me();if(!jpg)return;if(!m){{need=1;N.hidden=false;return}}er();G.disabled=true;G.textContent='Sending\u2026';var box=S.getAttribute('data-box');
   (box?seal(jpg,T.value.trim()).then(function(x){{return fetch(box+'/photo?name='+m,{{method:'POST',headers:{{'content-type':'text/plain'}},body:x}})}}).then(function(r){{if(!r.ok)throw r.status}}):Promise.resolve()).then(function(){{A.hidden=true;Z.hidden=false;S.querySelector('.rp').textContent=RP[new Date().getSeconds()%RP.length]+(box?'':' (Practice. This one wasn\u2019t sent.)');S.querySelector('.x').focus()}}).catch(function(e){{er(e===429?'That\u2019s plenty for one day. Try me tomorrow.':'That didn\u2019t go through. Your photo\u2019s still here. Hit it again.')}}).then(function(){{G.disabled=false;G.textContent='Send it to the paper'}})}}
+ G.onclick=send;S.querySelector('.no').onclick=shut;S.querySelector('.x').onclick=shut;S.addEventListener('cancel',function(e){{e.preventDefault();shut()}});
+ S.addEventListener('click',function(e){{var n=e.target.closest('[data-n]');if(!n)return;me(n.getAttribute('data-n'));N.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(need){{need=0;send()}}}})}})();
+/* send news: any link to the old family form opens this instead; without it the link still works */
+(function(){{var S=document.getElementById('news');if(!S||!S.showModal||!window.crypto||!crypto.subtle)return;var T=S.querySelector('textarea'),H=S.querySelector('h2'),N=S.querySelector('.nm'),G=S.querySelector('.go'),A=S.querySelector('.s1'),Z=S.querySelector('.s2'),P=S.querySelector('.tip'),need=0,kind='NEWS',drafts={{}};
+ var RP=['Got it. That\u2019s going in the paper.','Now that\u2019s news. See you at six.','I\u2019ll take it from here.','Good. I was running out of material.'];
+ function er(t){{var e=S.querySelector('.er');if(e)e.remove();if(t){{e=document.createElement('p');e.className='er';e.setAttribute('role','alert');e.textContent=t;A.insertBefore(e,G)}}}}
+ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="tally.so/r/rjxDpl"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();var q=a.getAttribute('data-q')||'',r=/record|resolution/i.test(a.textContent);
+  kind=q?'ANSWER to '+q:r?'RESOLUTION':'NEWS';H.textContent=q||(r?'What\u2019s your resolution?':'What\u2019s the news?');T.placeholder=q||r?'Go ahead.':'Who, what, where. I\u2019ll fix the spelling.';P.hidden=!!(q||r);T.value=drafts[kind]||'';A.hidden=false;Z.hidden=true;N.hidden=true;need=0;er();S.showModal();T.focus()}});
+ function shut(){{if(!A.hidden)drafts[kind]=T.value;T.value='';S.close()}}
+ function b64(u){{var s='';new Uint8Array(u).forEach(function(c){{s+=String.fromCharCode(c)}});return btoa(s)}}
+ function seal(t){{var C=crypto.subtle,pk=Uint8Array.from(atob(S.getAttribute('data-pk')),function(c){{return c.charCodeAt(0)}}),iv=crypto.getRandomValues(new Uint8Array(12)),k=crypto.getRandomValues(new Uint8Array(32));
+  return Promise.all([C.importKey('spki',pk,{{name:'RSA-OAEP',hash:'SHA-256'}},false,['encrypt']).then(function(q){{return C.encrypt({{name:'RSA-OAEP'}},q,k)}}),C.importKey('raw',k,'AES-GCM',false,['encrypt']).then(function(a){{return C.encrypt({{name:'AES-GCM',iv:iv}},a,new TextEncoder().encode(t))}})]).then(function(r){{var o=new Uint8Array(12+r[1].byteLength);o.set(iv);o.set(new Uint8Array(r[1]),12);return b64(r[0])+'.'+b64(o)}})}}
+ function send(){{var m=me(),t=T.value.trim();if(!t){{er('You have to actually write something.');T.focus();return}}er();if(!m){{need=1;N.hidden=false;N.scrollIntoView({{block:'nearest'}});return}}er();G.disabled=true;G.textContent='Sending\u2026';
+  seal('['+kind+'] '+t).then(function(x){{return fetch(S.getAttribute('data-box')+'/ask',{{method:'POST',body:JSON.stringify({{name:m,box:x}})}})}}).then(function(r){{if(!r.ok)throw r.status;delete drafts[kind];T.value='';A.hidden=true;Z.hidden=false;S.querySelector('.rp').textContent=RP[new Date().getSeconds()%RP.length];S.querySelector('.x').focus()}}).catch(function(e){{er(e===429?'That\u2019s plenty for one day. Try me tomorrow.':'That didn\u2019t go through. It\u2019s still here. Hit it again.')}}).then(function(){{G.disabled=false;G.textContent='Send it to the paper'}})}}
  G.onclick=send;S.querySelector('.no').onclick=shut;S.querySelector('.x').onclick=shut;S.addEventListener('cancel',function(e){{e.preventDefault();shut()}});
  S.addEventListener('click',function(e){{var n=e.target.closest('[data-n]');if(!n)return;me(n.getAttribute('data-n'));N.hidden=true;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(need){{need=0;send()}}}})}})();
 /* swipe left or right between the tabs (Garret, Dec 30: "sure as long as the tabs stay") */
