@@ -15,7 +15,7 @@ with sync_playwright() as p:
         h=g.evaluate('document.documentElement.scrollHeight'); out.append(f'{t} {h/844:.1f} screens')
         x=g.evaluate("[...document.images].filter(i=>i.offsetParent&&!i.closest('.radar')&&i.complete&&!i.naturalWidth&&i.src.startsWith(location.origin)).map(i=>i.src)")
         if x: bad.append(f'{t}: broken image {x[0]}')
-        for big in (0,1):
+        for big in (0,):   # bigger print left the front page Dec 30, 2026
             g.evaluate(f"document.documentElement.classList.toggle('big',{str(bool(big)).lower()})")
             if g.evaluate('document.documentElement.scrollWidth')>390: bad.append(f'{t}: scrolls sideways{" in bigger print" if big else ""}')
         g.evaluate("document.documentElement.classList.remove('big')"); g.add_style_tag(content='.bar{display:none!important}'); g.screenshot(path=f'/home/claude/a-{t}.png',full_page=True)

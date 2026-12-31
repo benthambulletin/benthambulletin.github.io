@@ -411,31 +411,32 @@ def margoask():
         else: o+=b
     return f'<div class="letter{" qa" if qa else ""}">{o}</div>'
 ASKQ=bool(re.search(r'<b>\w+ (?:writes|asks):</b>',ask))   # somebody wrote in: her answers get their own section; nobody did: her gripe sits over the box
-def askintro(): return ('' if ASKQ else margoask())+'<p class="aski">Send me a question. I answer it in tomorrow morning&rsquo;s paper, with your name on it. A fight to settle, the weather, somebody who needs yelling at. I&rsquo;ll take it.</p>'
-def answers(): return f'<h2 class="hd" id="m-ans">You asked, I answered</h2><p class="key by">What the family sent me, and what I told them.</p>{margoask()}' if ASKQ else ''
+def answers():
+    """Each question with the start of her answer; the rest is a tap away. Nobody asked: her gripe, no title."""
+    if not ASKQ: return f'<div class="nobody">{margoask()}</div>'
+    G=[]
+    for b in blocks(inner(margoask())):
+        if 'qq' in cls(b) and (not G or G[-1][1]): G.append([[],[]])
+        if not G: G.append([[],[]])
+        G[-1][0 if 'qq' in cls(b) else 1].append(b)
+    o=''
+    for q,a in G:
+        k=2 if len(a)>3 else len(a)
+        o+=''.join(q)+''.join(a[:k])+(f'<div class="rest" hidden>{"".join(a[k:])}</div><button type="button" class="more">Read the rest</button>' if a[k:] else '')
+    return f'<h2 class="hd">Today&rsquo;s answers</h2><div class="letter qa">{o}</div>'
 ASKON=os.path.exists('data/ask-on.txt')   # set once the vote box can hold a written question
 def askhtml():
     if LIVE and not ASKON: return '<div data-form="https://tally.so/embed/EqxJpo?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"><a class="askbtn btn" href="https://tally.so/r/EqxJpo">Ask me something</a><div class="slot"></div></div>'
     pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
-    st=[('Settle a bet','Settle a bet for us: '),('Roast somebody','I need you to roast '),('Will it snow?','Is it going to snow '),('I need advice','I need advice. ')]
-    return f'''<form class="askm" data-box="{BOX}" data-pk="{pk}" data-on="{1 if ASKON else 0}"><label class="asl" for="askt">Your question for Margo</label><textarea id="askt" rows="4" maxlength="500" placeholder="Type it here. I don&rsquo;t have all day."></textarea>
+    _st=[('Settle a bet','Settle a bet for us: '),('Roast somebody','I need you to roast '),('Will it snow?','Is it going to snow '),('I need advice','I need advice. ')]
+    return f'''<form class="askm" data-box="{BOX}" data-pk="{pk}" data-on="{1 if ASKON else 0}"><label class="vh" for="askt">Your question for Margo</label><textarea id="askt" rows="3" maxlength="500" placeholder="Type your question."></textarea>
 <div class="sigl"><span class="me1"></span><button type="button" class="sw" hidden>Not you?</button></div><div class="nm" hidden><p>Who&rsquo;s asking?</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>
-<p class="stk">Stuck? Start with one of these.</p><div class="sts">{"".join(f'<button type="button" data-s="{b}">{a}</button>' for a,b in st)}</div><button type="submit" class="send">Send it to Margo</button></form><div class="askr" hidden role="status"><p class="rp"></p><p class="yq"></p><p class="yq2">My real answer runs in tomorrow morning&rsquo;s paper, right here.</p><button type="button" class="again">Ask me something else</button></div>'''
+<button type="submit" class="send">Ask Margo</button><p class="aft">I answer in tomorrow&rsquo;s paper, with your name on it.</p></form><div class="askr" hidden role="status"><p class="rp"></p><p class="yq"></p><p class="yq2">Look for my answer right here tomorrow.</p><button type="button" class="again">Ask me something else</button></div>'''
 def deskhtml():
     if not desk: return ''
     bs=[b for b in blocks(desk) if text(b) and text(b)!='— Margo']; m=re.match(r'<p[^>]*><b>(.*?)</b>\s*(.*)</p>$',bs[0],re.S)
     t,bs=(m.group(1),[f'<p>{m.group(2)}</p>']+bs[1:]) if m and len(text(m.group(1)))<70 else ('From my desk',bs)
-    return f'<h2 class="hd" id="m-col">Did I stutter?</h2><p class="key by">My column, Wednesdays. I run the place, so I get one.</p><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
-def mtoc():
-    """What is on this tab, in plain words, right under her face (Garret, Dec 30: "It needs to be clearer what the fuck is on that tab")."""
-    L=lambda a:a[0] if len(a)<2 else ', '.join(a[:-1])+' and '+a[-1]
-    w=list(dict.fromkeys(re.findall(r'<b>(\w+) (?:writes|asks):</b>',ask))); t=re.search(r'<b>(.*?)</b>',desk) if desk else None; t=t.group(1).rstrip('.') if t and len(text(t.group(1)))<70 else 'My weekly column'
-    r=[('m-ask','Ask me a question','I answer it in tomorrow&rsquo;s paper')]
-    if ASKQ: r.append(('m-ans','Read my answers',f'Today: {L(w)}'))
-    if who: r.append(('m-turn',f'{who}, you&rsquo;re up','My question for one of you'))
-    if desk: r.append(('m-col','Read my column',t))
-    if REM: r.append(('m-rem','See what I&rsquo;ve got on you',L([a for a,_ in REM])))
-    return '<nav class="toc" aria-label="On this tab">'+''.join(f'<a href="#margo" data-to="{i}"><span>{a}</span><small>{b}</small></a>' for i,a,b in r)+'</nav>'
+    return f'<h2 class="hd">Did I stutter?</h2><article class="column"><h3>{t}</h3>{"".join(bs)}</article>'
 REM=ED.get('remember') or (json.load(open('data/margo/remember.json')).get(D) if os.path.exists('data/margo/remember.json') else None) or []
 # Margo says hello (Garret, Dec 29: "Yes" to a line for whoever's phone it is). Edition JSON: "hello": {"Leah": {"line": "...", "answers": [["A","..."],["B","..."]]}, ...}
 HELLO=ED.get('hello') or (json.load(open('data/margo/remember.json')).get('hello-'+D) if os.path.exists('data/margo/remember.json') else None) or {}
@@ -488,7 +489,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#14213d"><style>{css}</style></head><body class="app">
 <main class="page">
 <section class="tab" id="t-today">
-<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span><button type="button" class="aa" aria-label="Bigger print">Aa</button></div></div>
+<div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>No. {no}</span><span>{date}</span></div></div>
 <div class="hellow">{hellohtml()}</div>
 {band()}
 <div class="alert livealert" hidden></div>{alertbox}
@@ -497,7 +498,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {lukahtml()}{pollblock()}
 <h2 class="hd">In the news</h2>{newslist()}{sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
-<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}<button type="button" id="big"><span>Bigger print</span></button></nav>
+<nav class="mlist" aria-label="More">{mrow('https://tally.so/r/rjxDpl','cam','Send a photo or news')}{mrow('https://tally.so/r/obWNYP','pen','Log a migraine')}{mrow('/album/','alb','Family Album')}{mrow('/archive/','arc','Past papers')}{mrow(f'/{Y}/{M}/{DD}/','pag','Today on one long page')}</nav>
 </section>
 <section class="tab" id="t-news">{leadhero()}
 {nathtml()}{spotlight()}{homehtml()}{boardhtml()}{marqhtml()}
@@ -510,12 +511,11 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {f'<h2 class="hd">Snow so far</h2>{snowbars()}{f"<p>{snowmore}</p>" if text(snowmore) else ""}' if snow else ''}
 <h2 class="hd" id="lake">The lakes</h2>{lake}{lakes()}{lakecap}{garound}
 <h2 class="hd">For the record</h2>{rec}{dawn}</section>
-<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Margo Bentham</h1></div><h2>What do you want?</h2><p class="edr">Editor-in-chief.<br>I run this paper.</p>{BUST}</header>
-{mtoc()}<h2 class="hd" id="m-ask">Ask me anything</h2>{askintro()}
+<section class="tab" id="t-margo"><header class="mhd"><div class="wxtop"><img src="/assets/bee-gold.webp" alt=""><h1>Ask Margo</h1></div><h2>Ask me anything.</h2><p class="edr">Margo Bentham, editor-in-chief</p>{BUST}</header>
 {askhtml()}
 {answers()}
-{f'<h2 class="hd" id="m-turn">My turn to ask</h2><p class="key by">I pick on one of you every day. Tap an answer.</p><div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
-{deskhtml()}{remember}</section>
+{f'<div class="callout"><h2>{who},</h2>{callhtml}</div>' if who else ''}
+{deskhtml()}</section>
 </main>
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
@@ -596,13 +596,13 @@ function me(n){{try{{if(n!==undefined){{if(n)localStorage.setItem('bb-me',n);els
  function send(){{var t=T.value.trim(),m=me();if(!t){{T.focus();T.placeholder='You have to actually ask me something.';return}}if(!m){{need=1;draw();return}}
   B.disabled=true;B.textContent='Sending\u2026';var on=F.getAttribute('data-on')==='1';
   (on?seal(t).then(function(x){{return fetch(F.getAttribute('data-box')+'/ask',{{method:'POST',body:JSON.stringify({{name:m,box:x}})}})}}).then(function(r){{if(!r.ok)throw 0}}):Promise.resolve()).then(function(){{
-   F.hidden=true;Q.hidden=false;say(RP[(t.length+new Date().getDate())%RP.length]);Q.querySelector('.yq').textContent='You asked: \u201c'+t+'\u201d'+(on?'':' (Practice. This one wasn\u2019t sent.)');T.value=''}}).catch(function(){{E('That didn\u2019t go through. Your question\u2019s still here. Hit it again.')}}).then(function(){{B.disabled=false;B.textContent='Send it to Margo'}})}}
+   F.hidden=true;Q.hidden=false;say(RP[(t.length+new Date().getDate())%RP.length]);Q.querySelector('.yq').textContent='You asked: \u201c'+t+'\u201d'+(on?'':' (Practice. This one wasn\u2019t sent.)');T.value=''}}).catch(function(){{E('That didn\u2019t go through. Your question\u2019s still here. Hit it again.')}}).then(function(){{B.disabled=false;B.textContent='Ask Margo'}})}}
  function E(t){{var e=F.querySelector('.er')||F.insertBefore(document.createElement('p'),B);e.className='er';e.setAttribute('role','alert');e.textContent=t}}
  F.addEventListener('submit',function(e){{e.preventDefault();var x=F.querySelector('.er');if(x)x.remove();send()}});
  F.addEventListener('click',function(e){{var s=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');if(s){{T.value=s.getAttribute('data-s');T.focus();T.setSelectionRange(T.value.length,T.value.length)}}
   else if(n){{me(n.getAttribute('data-n'));var w=need;need=0;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}});if(w&&T.value.trim())send()}}else if(e.target.closest('.sw')){{me('');need=1;[].forEach.call(document.querySelectorAll('.tap,.hello,.askm,.rx'),function(t){{t.redraw()}})}}}});
  Q.querySelector('.again').onclick=function(){{Q.hidden=true;F.hidden=false;T.focus()}};draw()}})();
 addEventListener('popstate',function(){{show(location.hash.slice(1))}});show(location.hash.slice(1));
-var g=document.getElementById('big');function sb(o){{R.classList.toggle('big',o);(g.querySelector('span')||g).textContent=o?'Normal print':'Bigger print';try{{localStorage.setItem('bb-big',o?'1':'0')}}catch(e){{}}}}try{{sb(localStorage.getItem('bb-big')==='1')}}catch(e){{}}g.onclick=document.querySelector('.aa').onclick=function(){{sb(!R.classList.contains('big'))}}}})();</script>
+}})();</script>
 <script>{js}</script></body></html>'''
 os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); open(OUT,'w').write(out); print('app page ok',D,len(out))

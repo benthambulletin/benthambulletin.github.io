@@ -444,9 +444,9 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .edr{position:relative;z-index:1;max-width:11rem;margin:.8rem 0 0;font:italic 500 1.2rem/1.3 'PFI',Georgia,serif;color:var(--gold2);text-shadow:0 1px 10px rgba(12,20,42,.8)}
 .ed1{display:block;font:italic 500 1rem/1.3 'PFI',Georgia,serif;color:var(--gold2);margin:.25rem 0 -.1rem}
 #t-margo .by{margin:-.35rem 0 .7rem}
-/* what's on her tab, right under her face */
-.toc{border-bottom:1px solid #dcd6c5;margin:0 0 .2rem}.toc a{display:block;position:relative;padding:.62rem 1.6rem .62rem 0;border-top:1px solid #dcd6c5;text-decoration:none;color:var(--navy)}.toc a:first-child{border-top:0}
-.toc span{display:block;font:700 1.18rem/1.25 'PF',Georgia,serif}.toc small{display:block;font:italic 400 .98rem/1.35 'LOI',Georgia,serif;color:#7a5a17}
-.toc a:after{content:"";position:absolute;right:.35rem;top:50%;width:.55rem;height:.55rem;margin-top:-.45rem;border:solid #b9ab86;border-width:0 2px 2px 0;transform:rotate(45deg)}
-#t-margo .toc+.hd{margin-top:2.2rem!important}#t-margo .hd{scroll-margin-top:1rem}.bar a{white-space:nowrap}
 .big .bar a,.big .bar a[aria-current]{font-size:.8rem}.big .edr{font-size:1.05rem}
+/* Ask Margo, stripped to what it is for (Garret, Dec 30: "Christ. Its worse now"): ask, answers, her card, the column. Add nothing here without taking something off. */
+.edr{font-size:1.1rem;max-width:9.5rem}.mhd h2{max-width:11rem}
+.askm{margin-top:.6rem;padding:1.1rem 1.1rem 1rem}.askm textarea{min-height:6.5rem}.aft{margin:.7rem 0 0;text-align:center;font:italic 400 1rem/1.4 'LOI',Georgia,serif;color:var(--soft)}
+.nobody{margin-top:1.6rem}#t-margo .callout{margin-top:2.6rem}
+.aft{text-wrap:balance}
