@@ -477,3 +477,9 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .hellow+.livealert+.cover,.cover{margin:0 -1.1rem;position:relative}.cover img{border-radius:0;box-shadow:none;width:100%}
 .cover figcaption{position:relative;background:var(--paper);margin:-26px 0 0;border-radius:28px 28px 0 0;padding:1.15rem 1.1rem 0}
 .cred{margin:1.2rem 0 0;font:italic 400 .85rem/1.4 "LOI",Georgia,serif;color:var(--soft)}.cover figcaption{padding-top:.95rem;font-size:1rem}.cover+.hd{margin-top:1.7rem!important}#t-today .cover~.hd:first-of-type{margin-top:1.7rem!important}
+
+/* The photo first, her hello under it (Garret, Dec 30: "Does margo need to be front and center on the main page"). One slim navy card. */
+.hellow,.hellow:has(.hello[hidden]){margin:1.1rem 0 0;padding:0;border-radius:var(--r);background:linear-gradient(165deg,#1e3160,#14213d)}.hellow:has(.hello[hidden]),.hellow:empty{display:none}
+.hellow .hello{margin:0 .9rem 0 .5rem;gap:.7rem}.hellow .mbust{width:5.6rem;margin:0 0 0 -.3rem}.hellow .hb{padding:.85rem 0 .75rem}
+.hellow .hc1>p:not(.hs),.hellow .hw>p{font-size:1.16rem;line-height:1.28}.hellow .hc1 h2{font-size:1rem}
+.app .flag+.livealert[hidden]+.cover{margin-top:0}

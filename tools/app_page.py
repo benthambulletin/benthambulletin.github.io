@@ -146,10 +146,10 @@ def pollresult():
         rows=[[re.sub(r'^[\s.,;:]+|[\s,;]+$','',a.replace('&ldquo;','').replace('&rdquo;','')),[n.strip() for n in w.split(',')]] for a,c,w in re.findall(r'(.+?),?\s*(?:&rdquo;)?\s*(\d+) \(([A-Z][\w ,]*)\)[.;]?',body,re.S)]
         mg=next((re.sub(r'^Margo:\s*','',x) for x in res[1:] if text(x).startswith('Margo:')),'')
         r={'q':q,'rows':rows,'margo':mg} if q and rows and sum(len(a) for a in res)<900 and len(res)<3 else None
-    if not r: return '<h2 class="hd">Yesterday&rsquo;s poll</h2><div class="res">'+''.join(f'<p>{t}</p>' for t in res)+'</div>'
+    if not r: return '<h2 class="hd">Yesterday&rsquo;s poll</h2><div class="res">'+''.join(f'<p>{t}</p>' for t in res if not text(t).startswith('Margo:'))+'</div>'
     top=max([len(n) for _,n in r['rows']]+[1]); L=lambda a:a[0] if len(a)<2 else ', '.join(a[:-1])+' and '+a[-1]
     rows=''.join(f'<li{" class=\"w\"" if len(n)==top else ""}><p><b>{cap1(a)}</b><strong>{len(n)}</strong></p><i><u style="width:{len(n)/top*100:.0f}%"></u></i><span>{L(n) if n else "Nobody"}</span></li>' for a,n in sorted(r['rows'],key=lambda x:-len(x[1])))
-    return f'<h2 class="hd">Yesterday&rsquo;s poll</h2><div class="res"><h3>{r["q"]}</h3><ul>{rows}</ul>'+(f'<p class="mv">{r["margo"]} <em>&mdash; Margo</em></p>' if r.get('margo') else '')+'</div>'
+    return f'<h2 class="hd">Yesterday&rsquo;s poll</h2><div class="res"><h3>{r["q"]}</h3><ul>{rows}</ul>'+'</div>'
 def pollblock():
     if not (ques and opts): return poll
     return pollresult()+f'<h2 class="hd">Today&rsquo;s poll</h2><div class="ballot2"><h3>{ques}</h3>'+poll1(D,opts,{},WAIT)+NOTE+'</div>'
@@ -507,9 +507,8 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <main class="page">
 <section class="tab" id="t-today">
 <div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>{date.rsplit(",",1)[0]}</span>{band()}</div></div>
-<div class="hellow">{hellohtml()}</div>
 <div class="alert livealert" hidden></div>{alertbox}
-{coverhtml()}{rsvphtml()}
+{coverhtml()}<div class="hellow">{hellohtml()}</div>{rsvphtml()}
 {"" if LEADUP else f'<h2 class="hd">In the family</h2>{famh}'}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {lukahtml()}{pollblock()}
 {sunday}

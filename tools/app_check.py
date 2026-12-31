@@ -9,6 +9,7 @@ b=clean(src[src.index('<div class="part">'):src.index('<div class="colo">')])
 for a,z in ((r'<div class="wxrow">',r'</div>\s*</div>\s*</div>'),(r'<div class="strip5">',r'</div>\s*</div>\s*</div>'),(r'<div class="tally-live"',r'</div>\s*</div>\s*(?:</div>)?'),(r'<div class="towns',r'</div>\s*</div>\s*</div>'),(r'<svg viewBox="0 0 340 150"',r'</svg>'),(r'<svg viewBox="0 0 380 412"',r'</svg>'),(r'<div style="display:flex;gap:\.8rem',r'</div></div></div>'),(r'<div class="nowline"',r'</div>')):
     b=re.sub(a+r'.*?'+z,' ',b,flags=re.S)
 A=norm(clean(app[app.index('<main'):app.index('</main>')])); miss=[]
+b=re.sub(r'(<h2 class="sec">Today&rsquo;s Poll</h2>.*?)<p[^>]*>(?:<[^>]+>)*Margo:.*?</p>',r'\1',b,count=1,flags=re.S)   # her verdict on the poll stays on the long page only (Garret, Dec 30)
 b=re.sub(r'<br>Or ask me something yourself:.*?</a>','',b); b=re.sub(r'[A-H]\) ','',b)
 for piece in re.split(r'</?(?:p|div|h2|h3|li|tr|td|table|br|svg|text|section|button|a)\b[^>]*>',b):
     for s in re.split(r'(?<=[.!?:,;”])\s+| · ',html.unescape(re.sub(r'<[^>]+>','',piece))):
