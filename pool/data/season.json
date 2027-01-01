@@ -31251,7 +31251,7 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": []
         },
         {
@@ -31505,14 +31505,14 @@
           "at": "2027-01-01T04:40:48Z",
           "amt": "5.00",
           "who": "Walczyk",
-          "status": "late",
+          "status": "ok",
           "told": "2027-01-01"
         }
       ],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
-      "pot": 165.0,
-      "paidN": 16,
+      "pot": 170.0,
+      "paidN": 17,
       "opensAt": "2026-12-29T09:00:25Z",
       "housePicks": {
         "trash": "Fourteen and two, and I still have the $85. New year, same me. Bring your resolutions; I'll bring the spread.",
@@ -31657,7 +31657,7 @@
       "thuDone": true
     }
   },
-  "updated": "2027-01-01T13:12:39.590190+00:00",
+  "updated": "2027-01-01T13:12:56.227393+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
