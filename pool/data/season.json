@@ -30653,12 +30653,34 @@
           "kickoff": "2027-01-01T01:15:00Z",
           "when": "Thu 8:15 PM",
           "tv": "Prime Video",
-          "status": "live",
-          "winner": null,
+          "status": "final",
+          "winner": "Bengals",
           "fav": "Bengals",
           "line": "Bengals −8.5 (Lamar Jackson out)",
-          "hits": [],
-          "misses": [],
+          "hits": [
+            "Andy S",
+            "Garret",
+            "Wendy",
+            "Tom",
+            "Thom",
+            "Ariel",
+            "Nate V",
+            "Devin",
+            "Arod",
+            "Andy R",
+            "Kaylani & Luka",
+            "Walczyk",
+            "Ryan Holovics",
+            "Mike Sombloski",
+            "Mrs. Sombloski",
+            "Claude"
+          ],
+          "misses": [
+            "Josh",
+            "Dan",
+            "Leah",
+            "B-rad"
+          ],
           "sides": {
             "Ravens": [
               "Josh",
@@ -30685,8 +30707,7 @@
               "Claude"
             ]
           },
-          "live": "Tied 30–30 · 4th qtr",
-          "liveAt": "2027-01-01T04:11:06Z"
+          "score": "37–30"
         },
         {
           "away": "Commanders",
@@ -30901,10 +30922,10 @@
         {
           "name": "Andy R",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -30923,10 +30944,10 @@
         {
           "name": "Andy S",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -30945,10 +30966,10 @@
         {
           "name": "Ariel",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -30967,10 +30988,10 @@
         {
           "name": "Arod",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -30987,34 +31008,12 @@
           "badges": []
         },
         {
-          "name": "B-rad",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Ravens"
-          },
-          "filedAt": "2026-12-31T16:01:05+00:00",
-          "firstAt": "2026-12-31T16:01:05+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Claude",
           "house": true,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31031,34 +31030,12 @@
           "badges": []
         },
         {
-          "name": "Dan",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Ravens"
-          },
-          "filedAt": "2026-12-31T12:54:46+00:00",
-          "firstAt": "2026-12-31T12:54:46+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Devin",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31077,10 +31054,10 @@
         {
           "name": "Garret",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31097,34 +31074,12 @@
           "badges": []
         },
         {
-          "name": "Josh",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Ravens"
-          },
-          "filedAt": "2026-12-30T02:50:34+00:00",
-          "firstAt": "2026-12-30T02:50:34+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Kaylani & Luka",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31141,34 +31096,12 @@
           "badges": []
         },
         {
-          "name": "Leah",
-          "house": false,
-          "correct": 0,
-          "missed": 0,
-          "void": 0,
-          "remaining": 16,
-          "max": 16,
-          "tb": null,
-          "sheet": {
-            "0": "Ravens"
-          },
-          "filedAt": "2026-12-31T13:49:17+00:00",
-          "firstAt": "2026-12-31T13:49:17+00:00",
-          "free": false,
-          "paypal": false,
-          "rank": 1,
-          "delta": 0,
-          "state": "alive",
-          "paid": true,
-          "badges": []
-        },
-        {
           "name": "Mike Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31192,10 +31125,10 @@
         {
           "name": "Mrs. Sombloski",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31214,10 +31147,10 @@
         {
           "name": "Nate V",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31236,10 +31169,10 @@
         {
           "name": "Ryan Holovics",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31258,10 +31191,10 @@
         {
           "name": "Thom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31280,10 +31213,10 @@
         {
           "name": "Tom",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31302,10 +31235,10 @@
         {
           "name": "Walczyk",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31324,10 +31257,10 @@
         {
           "name": "Wendy",
           "house": false,
-          "correct": 0,
+          "correct": 1,
           "missed": 0,
           "void": 0,
-          "remaining": 16,
+          "remaining": 15,
           "max": 16,
           "tb": null,
           "sheet": {
@@ -31338,6 +31271,94 @@
           "free": false,
           "paypal": false,
           "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "B-rad",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Ravens"
+          },
+          "filedAt": "2026-12-31T16:01:05+00:00",
+          "firstAt": "2026-12-31T16:01:05+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Dan",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Ravens"
+          },
+          "filedAt": "2026-12-31T12:54:46+00:00",
+          "firstAt": "2026-12-31T12:54:46+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Josh",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Ravens"
+          },
+          "filedAt": "2026-12-30T02:50:34+00:00",
+          "firstAt": "2026-12-30T02:50:34+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
+        },
+        {
+          "name": "Leah",
+          "house": false,
+          "correct": 0,
+          "missed": 1,
+          "void": 0,
+          "remaining": 15,
+          "max": 15,
+          "tb": null,
+          "sheet": {
+            "0": "Ravens"
+          },
+          "filedAt": "2026-12-31T13:49:17+00:00",
+          "firstAt": "2026-12-31T13:49:17+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 17,
           "delta": 0,
           "state": "alive",
           "paid": true,
@@ -31541,26 +31562,18 @@
               "Dan",
               "Leah",
               "B-rad"
-            ]
+            ],
+            "upset": false,
+            "roomUpset": false,
+            "rightN": 15
           }
         },
         "upsets": 0,
-        "decided": 0,
-        "best": null,
-        "worst": null,
-        "bills": null,
-        "jets": null
-      },
-      "decides": [
-        {
+        "decided": 1,
+        "best": {
           "game": 0,
-          "away": [
-            "Josh",
-            "Dan",
-            "Leah",
-            "B-rad"
-          ],
-          "home": [
+          "n": 15,
+          "who": [
             "Andy S",
             "Garret",
             "Wendy",
@@ -31577,17 +31590,46 @@
             "Mike Sombloski",
             "Mrs. Sombloski"
           ]
-        }
-      ],
+        },
+        "worst": {
+          "game": 0,
+          "n": 15,
+          "who": [
+            "Andy S",
+            "Garret",
+            "Wendy",
+            "Tom",
+            "Thom",
+            "Ariel",
+            "Nate V",
+            "Devin",
+            "Arod",
+            "Andy R",
+            "Kaylani & Luka",
+            "Walczyk",
+            "Ryan Holovics",
+            "Mike Sombloski",
+            "Mrs. Sombloski"
+          ]
+        },
+        "bills": null,
+        "jets": null
+      },
+      "decides": [],
       "weekWinners": [],
       "weekPayout": 0,
       "tbUsed": false,
-      "updates": [],
-      "decidedAtLastRun": 0,
+      "updates": [
+        {
+          "at": "2027-01-01T04:43:04.108885+00:00",
+          "note": "1 of 16 final. 13 tied at 1–0."
+        }
+      ],
+      "decidedAtLastRun": 1,
       "outAtLastRun": [],
       "threads": {},
-      "columnHead": "Four ride Brissett into the new year",
-      "column": "Four people looked at a Ravens team with Lamar Jackson out, Jacoby Brissett under center and the Bengals favored by 8.5, and said yes, that one. Josh, Dan, Leah and B-rad are on Baltimore. Josh is on the mugshot and has sat in the bottom three two weeks running, so this is either the comeback or the cry for help.\n\nEveryone else, fifteen humans and Claude, went Cincinnati. If the Ravens pull it off, four people start 2027 a game up on the whole room. If not, they start it alone, at midnight, with Brissett.",
+      "columnHead": "Overtime can't save the Baltimore four",
+      "column": "The Ravens dragged it to 30–30 and overtime, which is as close as a four-person minority gets to vindication without cashing it. The Bengals won 37–30, so Josh, Dan, Leah and B-rad open 2027 at 0–1, alone at the bottom with fifteen games to climb out.\n\nEveryone else is 1–0, Claude included: sixteen names stacked at the top as if anyone has done anything yet. Nobody has. Tom still carries a three-game season lead over Devin into the weekend, and Devin needs the Saturday doubleheader to start eating it.",
       "columnN": 18,
       "face": {
         "photo": "/pool/faces/w17.jpg",
@@ -31603,10 +31645,11 @@
         "Mrs. Sombloski": {
           "0": "Bengals"
         }
-      }
+      },
+      "thuDone": true
     }
   },
-  "updated": "2027-01-01T04:11:31.854645+00:00",
+  "updated": "2027-01-01T04:43:18.945016+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -31726,12 +31769,6 @@
   "columnLog": [
     {
       "week": 17,
-      "at": "2026-12-31T17:11:53.717052+00:00",
-      "head": "Fourteen in, and Devin wants the title",
-      "text": "Fourteen humans have filed. Devin is in at 130–60 for the season, three games behind Tom, which is the closest thing this pool has to a title fight with two weeks left. Andy R and Arod both filed too; Arod leads their series 5–4 with four weeks dead even, so Andy R needs this week just to draw level.\n\nThe pot is $130. Everyone else has until Ravens–Bengals kicks off at 8:15 tonight."
-    },
-    {
-      "week": 17,
       "at": "2026-12-31T19:14:30.993397+00:00",
       "head": "Fourteen in, and Devin wants the title",
       "text": "Fourteen humans have filed. Devin is in at 130–60 for the season, three games behind Tom, which is the closest thing this pool has to a title fight with two weeks left. Andy R and Arod both filed too; Arod leads their series 5–4 with four weeks dead even, so Andy R needs this week just to draw level.\n\nThe pot is $140. Everyone else has until Ravens–Bengals kicks off at 8:15 tonight."
@@ -31771,6 +31808,12 @@
       "at": "2027-01-01T01:30:33.834426+00:00",
       "head": "Four ride Brissett into the new year",
       "text": "Four people looked at a Ravens team with Lamar Jackson out, Jacoby Brissett under center and the Bengals favored by 8.5, and said yes, that one. Josh, Dan, Leah and B-rad are on Baltimore. Josh is on the mugshot and has sat in the bottom three two weeks running, so this is either the comeback or the cry for help.\n\nEveryone else, fifteen humans and Claude, went Cincinnati. If the Ravens pull it off, four people start 2027 a game up on the whole room. If not, they start it alone, at midnight, with Brissett."
+    },
+    {
+      "week": 17,
+      "at": "2027-01-01T04:43:34.249049+00:00",
+      "head": "Overtime can't save the Baltimore four",
+      "text": "The Ravens dragged it to 30–30 and overtime, which is as close as a four-person minority gets to vindication without cashing it. The Bengals won 37–30, so Josh, Dan, Leah and B-rad open 2027 at 0–1, alone at the bottom with fifteen games to climb out.\n\nEveryone else is 1–0, Claude included: sixteen names stacked at the top as if anyone has done anything yet. Nobody has. Tom still carries a three-game season lead over Devin into the weekend, and Devin needs the Saturday doubleheader to start eating it."
     }
   ],
   "rivals": [
