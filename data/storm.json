@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-31T23:18Z",
+ "generated_utc": "2027-01-01T01:31Z",
  "source": "National Weather Service, api.weather.gov forecast grids",
  "places": {
   "North Tonawanda": {
-   "updated": "2026-12-31T20:57:28+00:00",
+   "updated": "2026-12-31T23:57:32+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/35,54",
    "snow_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -72,14 +72,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-31T14:00:00+00:00/PT2H",
-     9.26
-    ],
-    [
-     "2026-12-31T16:00:00+00:00/PT1H",
-     7.408
-    ],
     [
      "2026-12-31T17:00:00+00:00/PT1H",
      12.964
@@ -415,7 +407,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -480,18 +472,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-31T18:00:00-05:00",
-     "temp": 37,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-31T19:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
     {
      "start": "2026-12-31T20:00:00-05:00",
      "temp": 34,
@@ -911,15 +891,27 @@
      "temp": 32,
      "short": "Sunny",
      "pop": 0
+    },
+    {
+     "start": "2027-01-03T18:00:00-05:00",
+     "temp": 30,
+     "short": "Mostly Clear",
+     "pop": 0
+    },
+    {
+     "start": "2027-01-03T19:00:00-05:00",
+     "temp": 28,
+     "short": "Mostly Clear",
+     "pop": 0
     }
    ]
   },
   "Orchard Park": {
-   "updated": "2026-12-31T20:57:28+00:00",
+   "updated": "2026-12-31T23:57:32+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/41,42",
    "snow_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -984,18 +976,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-31T14:00:00+00:00/PT1H",
-     9.26
-    ],
-    [
-     "2026-12-31T15:00:00+00:00/PT1H",
-     14.816
-    ],
-    [
-     "2026-12-31T16:00:00+00:00/PT1H",
-     12.964
-    ],
     [
      "2026-12-31T17:00:00+00:00/PT1H",
      16.668
@@ -1291,7 +1271,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -1356,18 +1336,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-31T18:00:00-05:00",
-     "temp": 35,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-31T19:00:00-05:00",
-     "temp": 33,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
     {
      "start": "2026-12-31T20:00:00-05:00",
      "temp": 32,
@@ -1787,15 +1755,27 @@
      "temp": 32,
      "short": "Sunny",
      "pop": 0
+    },
+    {
+     "start": "2027-01-03T18:00:00-05:00",
+     "temp": 30,
+     "short": "Clear",
+     "pop": 0
+    },
+    {
+     "start": "2027-01-03T19:00:00-05:00",
+     "temp": 29,
+     "short": "Clear",
+     "pop": 0
     }
    ]
   },
   "Dunkirk": {
-   "updated": "2026-12-31T20:57:28+00:00",
+   "updated": "2026-12-31T23:57:32+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/23,27",
    "snow_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -1861,14 +1841,6 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-31T14:00:00+00:00/PT2H",
-     16.668
-    ],
-    [
-     "2026-12-31T16:00:00+00:00/PT1H",
-     22.224
-    ],
-    [
      "2026-12-31T17:00:00+00:00/PT1H",
      25.928
     ],
@@ -1885,11 +1857,11 @@
      24.076
     ],
     [
-     "2026-12-31T22:00:00+00:00/PT1H",
+     "2026-12-31T22:00:00+00:00/PT2H",
      20.372
     ],
     [
-     "2026-12-31T23:00:00+00:00/PT3H",
+     "2027-01-01T00:00:00+00:00/PT2H",
      18.52
     ],
     [
@@ -2107,7 +2079,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2172,18 +2144,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-31T18:00:00-05:00",
-     "temp": 37,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-31T19:00:00-05:00",
-     "temp": 36,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
     {
      "start": "2026-12-31T20:00:00-05:00",
      "temp": 35,
@@ -2603,15 +2563,27 @@
      "temp": 34,
      "short": "Sunny",
      "pop": 0
+    },
+    {
+     "start": "2027-01-03T18:00:00-05:00",
+     "temp": 33,
+     "short": "Clear",
+     "pop": 0
+    },
+    {
+     "start": "2027-01-03T19:00:00-05:00",
+     "temp": 33,
+     "short": "Clear",
+     "pop": 0
     }
    ]
   },
   "Scottsville": {
-   "updated": "2026-12-31T20:57:28+00:00",
+   "updated": "2026-12-31T23:57:32+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/73,58",
    "snow_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -2676,14 +2648,6 @@
     ]
    ],
    "gust_kmh": [
-    [
-     "2026-12-31T14:00:00+00:00/PT1H",
-     11.112
-    ],
-    [
-     "2026-12-31T15:00:00+00:00/PT2H",
-     9.26
-    ],
     [
      "2026-12-31T17:00:00+00:00/PT1H",
      11.112
@@ -2987,7 +2951,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3052,18 +3016,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-31T18:00:00-05:00",
-     "temp": 35,
-     "short": "Mostly Cloudy",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-31T19:00:00-05:00",
-     "temp": 32,
-     "short": "Mostly Cloudy",
-     "pop": 0
-    },
     {
      "start": "2026-12-31T20:00:00-05:00",
      "temp": 31,
@@ -3483,15 +3435,27 @@
      "temp": 30,
      "short": "Sunny",
      "pop": 0
+    },
+    {
+     "start": "2027-01-03T18:00:00-05:00",
+     "temp": 28,
+     "short": "Mostly Clear",
+     "pop": 0
+    },
+    {
+     "start": "2027-01-03T19:00:00-05:00",
+     "temp": 27,
+     "short": "Mostly Clear",
+     "pop": 0
     }
    ]
   },
   "Buffalo": {
-   "updated": "2026-12-31T20:57:28+00:00",
+   "updated": "2026-12-31T23:57:32+00:00",
    "grid": "https://api.weather.gov/gridpoints/BUF/36,47",
    "snow_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3557,14 +3521,6 @@
    ],
    "gust_kmh": [
     [
-     "2026-12-31T14:00:00+00:00/PT1H",
-     7.408
-    ],
-    [
-     "2026-12-31T15:00:00+00:00/PT2H",
-     11.112
-    ],
-    [
      "2026-12-31T17:00:00+00:00/PT1H",
      16.668
     ],
@@ -3585,12 +3541,8 @@
      24.076
     ],
     [
-     "2026-12-31T22:00:00+00:00/PT1H",
+     "2026-12-31T22:00:00+00:00/PT2H",
      20.372
-    ],
-    [
-     "2026-12-31T23:00:00+00:00/PT1H",
-     18.52
     ],
     [
      "2027-01-01T00:00:00+00:00/PT1H",
@@ -3863,7 +3815,7 @@
    ],
    "ice_mm": [
     [
-     "2026-12-31T14:00:00+00:00/PT4H",
+     "2026-12-31T17:00:00+00:00/PT1H",
      0
     ],
     [
@@ -3928,18 +3880,6 @@
     ]
    ],
    "hourly": [
-    {
-     "start": "2026-12-31T18:00:00-05:00",
-     "temp": 37,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
-    {
-     "start": "2026-12-31T19:00:00-05:00",
-     "temp": 36,
-     "short": "Partly Cloudy",
-     "pop": 0
-    },
     {
      "start": "2026-12-31T20:00:00-05:00",
      "temp": 35,
@@ -4359,6 +4299,18 @@
      "temp": 32,
      "short": "Sunny",
      "pop": 0
+    },
+    {
+     "start": "2027-01-03T18:00:00-05:00",
+     "temp": 31,
+     "short": "Mostly Clear",
+     "pop": 0
+    },
+    {
+     "start": "2027-01-03T19:00:00-05:00",
+     "temp": 30,
+     "short": "Mostly Clear",
+     "pop": 0
     }
    ]
   }
@@ -4366,7 +4318,7 @@
  "images": {
   "nws-alerts.png": {
    "url": "https://www.weather.gov/wwamap/png/buf.png",
-   "last_modified": "Thu, 31 Dec 2026 23:18:22 GMT",
+   "last_modified": "Fri, 01 Jan 2027 01:30:13 GMT",
    "bytes": 32670
   },
   "wpc-day1-4in.gif": {
@@ -4382,8 +4334,8 @@
  },
  "errors": [],
  "afd": {
-  "issued": "2026-12-31T17:44:00+00:00",
-  "text": "\n000\nFXUS61 KBUF 311744\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n1244 PM EST Thu Dec 31 2026\n\n.WHAT HAS CHANGED...\nOnly minor changes to the forecast with this update.\n\n&&\n\n.KEY MESSAGES...\n1) Dry weather through much of Friday with above normal \ntemperatures. \n\n2) A mix of rain and wet snow possible late Friday through early \nSaturday, with very minor snow accumulations.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Dry weather through much of Friday with above normal \ntemperatures. \n\nHigh pressure will drift to the coast while maintaining dry \nweather through tonight and into much of the day Friday. Above \nnormal temperatures expected through Friday. \n\nKEY MESSAGE 2...A mix of rain and wet snow possible late Friday \nthrough early Saturday,with very minor snow accumulations.\n\nA mid-level shortwave with pivot south-southeast towards the eastern \nGreat Lakes Friday and into Friday evening. Some limited \nmoisture and weak forcing with this system will be just enough \nto produce some light precipitation. While lower elevations \nwill mainly see rain, there will be some wet snow across the \nhigher terrain. Eventually...cooling of the column and surface \nwill allow for a change to all wet snow overnight. Lake induced \nequilibrium levels will briefly rise to around 8K feet for a few\nhours around 12Z Saturday, but short northerly fetch and very \nshort window of favorable thermodynamics will keep the lake \nresponse very weak and brief.\n\nOverall...in terms of snowfall amounts expect 1\" or less for most \nlocales, maybe up to 2\" where some upslope flow occurs from \nlake contributions.\n\n\nOn Saturday...some snow showers will linger in the morning and\nmaybe into the early afternoon. Depleting moisture and high \npressure building into the Lower Lakes will then bring dry \nweather by Saturday afternoon into Saturday evening. \n\nStrong high pressure will settle in across the Lower Lakes \nSunday and then provide dry quiet weather through Tuesday.\n\n&&\n\n.AVIATION /18Z THURSDAY THROUGH TUESDAY/...\nA surface ridge stretching from the Ohio Valley to NY/PA this \nafternoon will drift slowly to the eastern seaboard through Friday. \nLingering subsidence and dry low levels will maintain dry weather \nthrough early to mid afternoon Friday. VFR CIGS will prevail with \nperiods of mid/high clouds drifting across the eastern Great Lakes.\n\nA mid level trough and weak cold front will cross the eastern Great \nLakes late Friday afternoon through early Saturday morning. This \nsystem will support a few periods of wet snow across the region, \npossibly mixed with rain at the onset for lowethrough this eveningr \nelevations. The precip will bring occasional MVFR/IFR VSBY across \nWestern and Central NY, with areas of MVFR/IFR CIGS as well. \nMeanwhile, the North Country including KART will stay mainly VFR \nthrough the period.\n\nOutlook...\n\nSaturday...MVFR CIGS in the morning improving to VFR from north to \nsouth during the afternoon.\n\nSunday through Tuesday...VFR.\n\n&&\n\n.MARINE...\nHigh pressure will drift to the coast while maintaining light \nwinds and minimal wave action into Friday. A weak clipper low \nwill pass through the Lakes Friday afternoon though Friday \nevening. Surface high pressure then builds in Saturday with the \npassage of the clipper low. There may be a brief period of \nelevated winds Friday night through Saturday with near Small \nCraft conditions. After that, high pressure settles in overhead \nwith light winds and wave action on Sunday.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...None.\nMARINE...None.\n\n&&\n\n$$\n\nDISCUSSION...AR\nAVIATION...Hitchcock\nMARINE...AR\n"
+  "issued": "2026-12-31T23:21:00+00:00",
+  "text": "\n000\nFXUS61 KBUF 312321\nAFDBUF\n\nArea Forecast Discussion\nNational Weather Service Buffalo NY\n621 PM EST Thu Dec 31 2026\n\n.WHAT HAS CHANGED...\nOnly minor changes to the forecast with this update.\n\n&&\n\n.KEY MESSAGES...\n1) Dry weather through much of Friday with above normal \ntemperatures. \n\n2) A mix of rain and wet snow possible late Friday through early \nSaturday, with very minor snow accumulations.\n\n&&\n\n.DISCUSSION...\nKEY MESSAGE 1...Dry weather through much of Friday with above normal \ntemperatures. \n\nHigh pressure will drift to the coast while maintaining dry \nweather through tonight and into much of the day Friday. Above \nnormal temperatures expected through Friday. \n\nKEY MESSAGE 2...A mix of rain and wet snow possible late Friday \nthrough early Saturday,with very minor snow accumulations.\n\nA mid-level shortwave with pivot south-southeast towards the eastern \nGreat Lakes Friday and into Friday evening. Some limited \nmoisture and weak forcing with this system will be just enough \nto produce some light precipitation. While lower elevations \nwill mainly see rain, there will be some wet snow across the \nhigher terrain. Eventually...cooling of the column and surface \nwill allow for a change to all wet snow overnight. Lake induced \nequilibrium levels will briefly rise to around 8K feet for a few\nhours around 12Z Saturday, but short northerly fetch and very \nshort window of favorable thermodynamics will keep the lake \nresponse very weak and brief.\n\nOverall...in terms of snowfall amounts expect 1\" or less for most \nlocales, maybe up to 2\" where some upslope flow occurs from \nlake contributions.\n\nOn Saturday...some snow showers will linger in the morning and\nmaybe into the early afternoon. Depleting moisture and high \npressure building into the Lower Lakes will then bring dry \nweather by Saturday afternoon into Saturday evening. \n\nStrong high pressure will settle in across the Lower Lakes \nSunday and then provide dry quiet weather through Tuesday.\n\n&&\n\n.AVIATION /00Z FRIDAY THROUGH TUESDAY/...\nSurface high pressure over the region to start this 00Z TAF period \nwill continue VFR flight conditions for the next 18 hours or so, \nwith a light wind. A shortwave diving through the base of a mid \nlevel trough will bring a period of light rain and snow showers, \nwith this activity reaching KIAG/KBUF the final few hours of this \nTAF cycle. \n\nThis shortwave, and weak surface cold front will support a few \nperiods of wet snow across the region, possibly mixed with rain for \nlower elevations tomorrow night. The precipitation will bring \noccasional MVFR/IFR VSBY across Western and Central NY, with areas \nof MVFR/IFR CIGS as well. Meanwhile, the North Country including \nKART will stay mainly VFR through tomorrow night.\n\nOutlook...\n\nSaturday...MVFR CIGS in the morning improving to VFR from north to \nsouth during the afternoon.\n\nSunday through Tuesday...VFR.\n\n&&\n\n.MARINE...\nHigh pressure will drift to the coast while maintaining light \nwinds and minimal wave action into Friday. A weak clipper low \nwill pass through the Lakes Friday afternoon though Friday \nevening. Surface high pressure then builds in Saturday with the \npassage of the clipper low. There may be a brief period of \nelevated winds Friday night through Saturday with near Small \nCraft conditions. After that, high pressure settles in overhead \nwith light winds and wave action on Sunday.\n\n&&\n\n.BUF WATCHES/WARNINGS/ADVISORIES...\nNY...None.\nMARINE...None.\n\n&&\n\n$$\n\nDISCUSSION...AR\nAVIATION...Thomas\nMARINE...AR\n"
  },
  "reports": [
   {
