@@ -275,7 +275,7 @@ def hours():
     P=[q for q in NT['periods'] if q['name']!='Overnight'][:2]; b=P[1] if 'ight' in P[0]['name'] else P[0]; c=max(P,key=lambda q:q.get('pop') or 0); w=words(c); wet='chance' in w or w in ('rain','snow','rain or snow')
     nm=cell('Normal',wx)[0]; D={'N':'North','S':'South','E':'East','W':'West','NW':'Northwest','NE':'Northeast','SW':'Southwest','SE':'Southeast'}
     d,sp2=b['wind'].split(' ',1); d=D.get(d,d); fz=''
-    return o+f'</svg><p class="say">{d} wind, {sp2}, {"tomorrow" if "ight" in P[0]["name"] else "today"}. '+(f'{w[0].upper()+w[1:]}.' if wet else 'No rain or snow.')+f' A normal high is {nm}.{fz}</p>'
+    return o+f'</svg><p class="say">{d} wind, {sp2}, {"tomorrow" if "ight" in P[0]["name"] else "today"}. '+(f'{w[0].upper()+w[1:]}{" tonight" if "ight" in c["name"] and "ight" not in P[0]["name"] else ""}.' if wet else 'No rain or snow.')+f' A normal high is {nm}.{fz}</p>'
 
 def weekhtml():
     A=[v for t in TOWNS for r in seq(t) for v in r[2:] if v is not None]; mn,mx=min(A),max(A); pc=lambda v:(v-mn)*100/(mx-mn); out=''

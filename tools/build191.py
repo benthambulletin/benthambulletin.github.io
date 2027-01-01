@@ -21,14 +21,14 @@ def per(t,name):   # on New Year's Day the Weather Service says "New Year's Day"
     P=[p for p in T[t]['periods'] if p['name'] in n]
     return [p for p in P if p['name']!='Tonight'][0] if [p for p in P if p['name']!='Tonight'] else P[-1]
 g=lambda n:per('North Tonawanda',n)['temp']
-CHK={'fri':(g('Friday'),41),'fri night':(g('Friday Night'),31),'sat':(g('Saturday'),36),'sat night':(g('Saturday Night'),24),'sun':(g('Sunday'),35),'mon':(g('Monday'),41),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
+CHK={'fri':(g('Friday'),41),'fri night':(g('Friday Night'),30),'sat':(g('Saturday'),35),'sat night':(g('Saturday Night'),23),'sun':(g('Sunday'),36),'mon':(g('Monday'),44),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or OK, MOVED
-PLATE=S+'spool/next/plate.jpg'
+PLATE=S+'2027/01/01/plate.jpg'
 CAP='New Year&rsquo;s Eve, and one very patient dog.'
 pre=R(pre,'No. 190','No. 191')
 pre=R(pre,'Thursday &middot; December 31 &middot; 2026','Friday &middot; January 1 &middot; 2027')
-pre=re.sub(r'<div class="v">-?\d+&deg;</div><div class="k">[^<]*</div>',f'<div class="v">{g("Friday")}&deg;</div><div class="k">Cloudy</div>',pre,count=1)
+pre=re.sub(r'<div class="v">-?\d+&deg;</div><div class="k">[^<]*</div>',f'<div class="v">{g("Friday")}&deg;</div><div class="k">Mostly Cloudy</div>',pre,count=1)
 pre=R(pre,'<div class="v">1</div><div class="k">Day to 2027</div>','<div class="v">2</div><div class="k">Days to Bills&ndash;Miami</div>')
 pre=R(pre,'<div class="v">4:50</div>','<div class="v">4:51</div>')
 pre=R(pre,'alt="The gold-domed Buffalo Savings Bank and its clock at dusk, with the Electric Tower lit red and green behind it"','alt="A family in gold New Year&rsquo;s beads in front of a lit Christmas tree, with a calm black dog in the middle"')
@@ -41,7 +41,7 @@ lead="""<h2 class="sec">The National Wire</h2>
 <div class="wire lead"><div><span class="kick">The Lead</span><h3>Cars From Canada Are Getting a 35% Tariff</h3>
 <p>The tax on cars and car parts coming in from Canada is going up from 25 percent to 35, under an order the president signed on New Year&rsquo;s Eve. He&rsquo;d threatened 50.</p>
 <p>The White House calls it national security, and an answer to the tariffs Canada put on American cars in retaliation for ours. Canada&rsquo;s prime minister, Mark Carney, calls it &ldquo;entirely unjustified.&rdquo; There&rsquo;s a break built in: a car that qualifies under the 2020 trade deal between the U.S., Mexico and Canada pays only on the parts of it that weren&rsquo;t made here. The new rate kicks in within a week of being published in the government&rsquo;s official record, CBS reports.</p>
-<p>Ontario&rsquo;s premier, Doug Ford, called it a &ldquo;senseless trade fight&rdquo; and wants Canada to put 35 percent on American cars right back.</p>
+<p>Ontario&rsquo;s premier, Doug Ford, called it a &ldquo;senseless trade fight&rdquo; and wants Canada to put 35 percent on American cars right back. The president says the two countries will &ldquo;probably make a deal.&rdquo;</p>
 <p><b>What it means here:</b> Ontario is where Canada makes its cars, and it starts at the other end of the Peace Bridge. CNN says the tariff could push up prices on cars built in this country, too, because so many of them are made with Canadian parts.</p></div></div>
 """
 IM='width:100%;height:auto;display:block;border-radius:3px'
@@ -54,17 +54,17 @@ fam="""<h2 class="sec">Family Today</h2>
 +res('Garret','My resolution is to be more patient.','Margo: He told me that at 9:44 on Wednesday night. In the hour before that, he&rsquo;d sent me more than a dozen messages about this paper. I counted.')+"""<p style="margin:0">Joanne, Leah, Claire and Tommy sent nothing. I assume you&rsquo;re all perfect. I kept copies of the other three, and I grade those on Dec. 31.</p></div></div>
 """
 news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'Update Your iPhone Today','If your iPhone is behind on its updates, do it this morning. Hackers are working on an attack that could get at what&rsquo;s on your phone just because you visited the wrong website, CBS reports. It doesn&rsquo;t work reliably yet. Apple fixed the hole on Dec. 14, but about one in three iPhones is still running a version they&rsquo;re after. The security company studying it says it hasn&rsquo;t seen anybody&rsquo;s information stolen this way yet. Go to Settings, then General, then Software Update. You want iOS 27.3, or iPadOS 26.7.4 on an iPad too old for the new one.')\
-+wire(3,'37 Flights Landed Before They Left','At least 37 planes were due to take off in 2027 and land in 2026, the flight tracker AirNav Radar says. They cross the International Date Line, where the calendar backs up a day. One left Tokyo at 12:50 this morning and was due in Los Angeles at 5:50 last night. Everybody on it got New Year&rsquo;s Eve twice.')\
-+wire(4,'An Avalanche Buries a Village in Kashmir','At least 65 people are dead after an avalanche buried a remote mountain village in the part of Kashmir that India controls, an Indian minister said Thursday. It followed days of heavy snow in the Himalayas. Bad weather was making it hard to recover the bodies.')\
++wire(3,'37 Flights Due to Land Before They Left','At least 37 planes were due to take off in 2027 and land in 2026, the flight tracker AirNav Radar says. They cross the International Date Line, where the calendar backs up a day. One left Tokyo at 12:50 this morning and was due in Los Angeles at 5:50 last night. Everybody on it got New Year&rsquo;s Eve twice.')\
++wire(4,'An Avalanche Buries a Village in Kashmir','More than 40 people are dead and dozens are missing after an avalanche buried a remote mountain village in the part of Kashmir that India controls, local officials say, according to the BBC. The number is expected to go up, and a government minister had earlier put it at 65. It followed days of heavy snow in the Himalayas. The army says it has now opened a way in for rescuers.')\
 +fam+'<h2 class="sec">The Home Wire</h2>\n'\
 +wire(5,'Buffalo &middot; A Fifth Measles Case','Erie County has confirmed its fifth measles case of 2026. People may have been exposed in the emergency room at Golisano Children&rsquo;s Hospital in Buffalo between 7:45 p.m. on Dec. 22 and 4:15 a.m. on Dec. 23, WIVB reports. The county says it has found no sign of measles spreading here right now.')\
 +wire(6,'Wheatfield &middot; A Worker Pinned Under a Lift','A 44-year-old man was flown to Erie County Medical Center on Thursday after a scissor lift fell off the side of a trailer and trapped him. It happened just after 9 a.m. at Equipment Share on Lockport Road, the Niagara Gazette reports. Deputies and his co-workers used a forklift to get it off him.')\
 +wire(7,'Jamestown &middot; Find 100 Birds by New Year&rsquo;s','The state wants you to spot 100 different kinds of wild birds in New York in 2027, and it&rsquo;ll send you a patch if you do. Jamestown has a claim on this one. It&rsquo;s the birthplace of Roger Tory Peterson, whose field guides taught the country how to tell one bird from another, the Dunkirk Observer says.')\
-+wire(8,'Letchworth &middot; Start the Year on Foot','State parks are running First Day Hikes today, and Letchworth and Hamlin Beach are both on the list. Most are one to five miles, WXXI says. Some have a guide and some are on your own, and the start times are on the state parks website.')\
++wire(8,'Letchworth &middot; Start the Year on Foot','State parks are running First Day Hikes today, and Letchworth and Hamlin Beach are both on the list. They generally run one to five miles, WXXI says. Some have a guide and some are on your own, and the start times are on the state parks website.')\
 +'<h2 class="sec">The Marquee</h2>\n'\
 +wire(9,'The Who Aren&rsquo;t Done','Pete Townshend says the Who have a new record deal and an album coming in 2027, Rolling Stone reports. He&rsquo;s already making demos for Roger Daltrey &ldquo;to turn down.&rdquo; His joke, not mine.')\
 +wire(10,'It Happens on Broadway, Too','Ashley Park of &ldquo;Emily in Paris&rdquo; told Elle she had an accident in her pants onstage, during her Broadway debut in &ldquo;Mamma Mia!&rdquo; in 2014. The other women in the cast were swishing coconut oil around in their mouths. She thought they were eating it, so she ate half a jar.')\
-+wire(11,'The Avengers Need a Bigger Wallet','&ldquo;Avengers: Doomsday&rdquo; passed $700 million in the U.S. and Canada in 13 days, Deadline reports. That ties the record &ldquo;Spider-Man: Brand New Day&rdquo; set for getting there.')\
++wire(11,'Alicia Keys Gets the Grammys Back','She&rsquo;s hosting on Feb. 7, for the third time and the first since 2020. They announced it just after midnight on &ldquo;New Year&rsquo;s Rockin&rsquo; Eve.&rdquo; Billboard says no other woman has hosted the Grammys three times.')\
 +wire(12,'Caroline Thompson, 70','She wrote &ldquo;Edward Scissorhands&rdquo; and &ldquo;The Nightmare Before Christmas&rdquo; for Tim Burton, and &ldquo;Homeward Bound,&rdquo; too. Thompson died Tuesday at her ranch in California, Variety reports.')
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
 <p style="font-size:.9rem;margin:.2rem 0 .1rem"><b>What are you leaving behind in 2026?</b> &ldquo;The last of the Christmas cookies,&rdquo; 2 (Kaylani, Tommy). &ldquo;Nothing. I&rsquo;m bringing all of it,&rdquo; 2 (Ariel, Gregg).</p>
@@ -108,20 +108,20 @@ five=''.join(f'<div><div class="d">{d}</div><div class="i">{i}</div><div class="
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """+alerts+BYLINE+f"""
-<p class="wlede">Forty-one and gray, and that&rsquo;s as bright as I can take. Nothing falls until late this afternoon. Claire, it&rsquo;s New Year&rsquo;s Day and I&rsquo;m only going to ask once, quietly. What kind of pants are we in? <a href="{CO}&amp;pick=A">A) real pants</a>, <a href="{CO}&amp;pick=B">B) couch pants</a>, or <a href="{CO}&amp;pick=C">C) none of your business</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Forty-one and mostly gray, and that&rsquo;s as bright as I can take. Nothing falls until late this afternoon. Claire, it&rsquo;s New Year&rsquo;s Day and I&rsquo;m only going to ask once, quietly. What kind of pants are we in? <a href="{CO}&amp;pick=A">A) real pants</a>, <a href="{CO}&amp;pick=B">B) couch pants</a>, or <a href="{CO}&amp;pick=C">C) none of your business</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
-  <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Friday Night')}&deg;</div><div class="s">rain, snow showers</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">SW 6&ndash;9</div><div class="s">mph</div></div>
-  <div class="wxc"><div class="k">Rain, snow</div><div class="v">50%</div><div class="s">after 4 p.m.</div></div>
+  <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Friday Night')}&deg;</div><div class="s">rain, then snow</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">S 6&ndash;10</div><div class="s">mph</div></div>
+  <div class="wxc"><div class="k">Rain, snow</div><div class="v">80%</div><div class="s">this evening</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">34&deg;</div><div class="s">for the date</div></div>
 </div>
 <div class="line"><span class="lbl t">Next 24 hours</span></div>"""+crv+f"""
 <div class="line"><span class="lbl t">Records</span> {rec}</div>
 <div class="touch-head" style="margin-top:1.1rem">The Weekend &middot; Margo</div>
-<p>Keep it down while I do this. Tonight is rain and snow showers, and Dunkirk gets the worst of it. It&rsquo;s not worth a shovel, and it&rsquo;s done by Saturday morning.</p>
-<p>Saturday is 36, mostly cloudy and boring, which is the nicest thing I can say about a day right now. Nap through it.</p>
-<p>Sunday is the good one: sunny, 35, hardly any wind. So naturally the Bills are on at 1 and you&rsquo;ll miss the whole damn thing. Monday&rsquo;s sunny and 41, and you&rsquo;ll be at work. I don&rsquo;t make the weather. I just enjoy it.</p>
+<p>Keep it down while I do this. Rain and snow showers move in around suppertime. North Tonawanda could get a little white on the grass, less than an inch. It&rsquo;s not worth a shovel, and it&rsquo;s over by Saturday morning.</p>
+<p>Saturday is 35, mostly cloudy and boring, which is the nicest thing I can say about a day right now. Nap through it.</p>
+<p>Sunday is the good one: sunny, 36, hardly any wind. So naturally the Bills are on at 1 and you&rsquo;ll miss the whole damn thing. Monday&rsquo;s sunny and 44, and you&rsquo;ll be at work. I don&rsquo;t make the weather. I just enjoy it.</p>
 <div class="touch-head" style="margin-top:1.1rem">This week</div>
 <div class="strip5">{five}</div>
 <div class="touch-head" style="margin-top:1.1rem">Around us &middot; at dawn</div>
@@ -160,10 +160,10 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">I show up as a baby, I leave as an old man with a beard, and I never live to see 367 days. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> The new year.</div>
-<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via CBS News, PBS and the AP, the BBC, CNN, WIVB, the Niagara Gazette, the Dunkirk Observer, WXXI, Rolling Stone, E! News, Deadline, Variety &middot; football via Sportradar, ProFootballTalk, Buffalo Rumblings &middot; On This Day per the NHL, the AP and History.com &middot; snow totals and records via ACIS</div>
+<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via CBS News, PBS and the AP, the BBC, CNN, WIVB, the Niagara Gazette, the Dunkirk Observer, WXXI, Rolling Stone, E! News, Billboard, Variety &middot; football via Sportradar, ProFootballTalk, Buffalo Rumblings &middot; On This Day per the NHL, the AP and History.com &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
-FI,FW='&#127783;&#65039;','cloudy, late showers'
+FI,FW='&#127783;&#65039;','late showers'
 SI,SW='&#9729;&#65039;','mostly cloudy'
 UI,UW='&#9728;&#65039;','sunny'   # Fri, Sat, Sun icons and words: set from the feed
 X=json.load(open(S+'data/margo/extra-2027-01-01.json'))   # the front page's own pieces: hello, cartoon, photos, scoreboard

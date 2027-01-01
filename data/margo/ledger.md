@@ -256,3 +256,10 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Resolutions in: Gregg, Kaylani, Garret (printed Jan 1).
 - Leah never answered Wednesday's call-out. Call-out: Tom (where are you at midnight?), printed as his first by mistake: Tom is Tommy, who has been called on before and has answered plenty.
 - New poll: What are you leaving behind in 2026? Cookies, group chat, thermostat fight, nothing.
+
+## No. 191, Fri Jan 1, 2027 (first new front page)
+- Resolutions printed: Gregg (same one 29 years running; Margo gave him an A+, the only grade that matters; never graded again), Kaylani (more peace), Ariel (new year, same Ariel), Garret (more patient). Last three graded Dec 31, 2027.
+- What are you leaving behind in 2026?: Kaylani and Tommy, the last of the Christmas cookies; Ariel and Gregg, nothing, bringing all of it.
+- Tommy answered his call-out: up, watching the ball drop. Nobody asked Margo anything.
+- Garret never answered the thermostat question in 2026. Call-out: Claire (what kind of pants?).
+- New poll: What does Margo need this morning?
