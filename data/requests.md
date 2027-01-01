@@ -237,6 +237,7 @@ When Garret asks for something in chat, add it here and push in the same turn.
 - **Family Today only when there's family news; calendar as one slim line under the tiles; form links in the colophon (Garret, Nov 6).**
 
 ## Dated
+- **Sat Jan 2, group chat:** Gregg to everyone, 4:32 a.m. New Year's Day: "Happy New Year" and two exclamation points, with a balloon, fireworks and confetti. Margo can have noticed the hour (kind to him; no drinking jokes). Never say Garret sent it.
 
 - **Fri Dec 18, No. 177 — cover: Luka (Garret, Thu 8:44 p.m.: photo, "Cover tomorrow").** Plate I from spool/next, cropped to head and shoulders (the original shows him undressed in a bucket; rule from Nov 21). Caption from caption.txt; don't describe the bucket.
 - **Christmas travel watch, Fri Dec 18 through Fri Dec 25 (Garret, Thu Dec 17 8:38 p.m.: "Track super closely the weather for christmas eve and Christmas that is when the family travels").** Every edition and every 8:30 prep:
