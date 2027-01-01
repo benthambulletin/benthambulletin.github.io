@@ -30681,6 +30681,7 @@
               "Walczyk",
               "Ryan Holovics",
               "Mike Sombloski",
+              "Mrs. Sombloski",
               "Claude"
             ]
           }
@@ -31178,13 +31179,35 @@
           "rank": 1,
           "delta": 0,
           "state": "alive",
-          "paid": false,
+          "paid": true,
           "badges": [
             {
               "id": "buzzer",
               "note": "filed inside the last hour before Thursday kickoff"
             }
           ]
+        },
+        {
+          "name": "Mrs. Sombloski",
+          "house": false,
+          "correct": 0,
+          "missed": 0,
+          "void": 0,
+          "remaining": 16,
+          "max": 16,
+          "tb": null,
+          "sheet": {
+            "0": "Bengals"
+          },
+          "filedAt": "2027-01-01T01:29:22+00:00",
+          "firstAt": "2027-01-01T01:29:22+00:00",
+          "free": false,
+          "paypal": false,
+          "rank": 1,
+          "delta": 0,
+          "state": "alive",
+          "paid": true,
+          "badges": []
         },
         {
           "name": "Nate V",
@@ -31437,12 +31460,28 @@
           "who": "B-rad",
           "status": "ok",
           "told": null
+        },
+        {
+          "id": "1a2cede5af5a5c81",
+          "at": "2027-01-01T01:30:08Z",
+          "amt": "5.00",
+          "who": "Mrs. Sombloski",
+          "status": "ok",
+          "told": null
+        },
+        {
+          "id": "1a2cede5af5a5c81~1",
+          "at": "2027-01-01T01:30:08Z",
+          "amt": "5.00",
+          "who": "Mike Sombloski",
+          "status": "ok",
+          "told": null
         }
       ],
       "buyIn": 5,
       "payBy": "2027-01-01T01:15:00Z",
-      "pot": 155.0,
-      "paidN": 14,
+      "pot": 165.0,
+      "paidN": 16,
       "opensAt": "2026-12-29T09:00:25Z",
       "housePicks": {
         "trash": "Fourteen and two, and I still have the $85. New year, same me. Bring your resolutions; I'll bring the spread.",
@@ -31493,7 +31532,7 @@
         "games": {
           "0": {
             "away": 4,
-            "home": 14,
+            "home": 15,
             "minority": "Ravens",
             "minorityWho": [
               "Josh",
@@ -31533,7 +31572,8 @@
             "Kaylani & Luka",
             "Walczyk",
             "Ryan Holovics",
-            "Mike Sombloski"
+            "Mike Sombloski",
+            "Mrs. Sombloski"
           ]
         }
       ],
@@ -31545,7 +31585,7 @@
       "outAtLastRun": [],
       "threads": {},
       "columnHead": "Four ride Brissett into the new year",
-      "column": "Four people looked at a Ravens team with Lamar Jackson out, Jacoby Brissett under center and the Bengals favored by 8.5, and said yes, that one. Josh, Dan, Leah and B-rad are on Baltimore. Josh is on the mugshot and has sat in the bottom three two weeks running, so this is either the comeback or the cry for help.\n\nEveryone else, fourteen humans and Claude, went Cincinnati. If the Ravens pull it off, four people start 2027 a game up on the whole room. If not, they start it alone, at midnight, with Brissett.",
+      "column": "Four people looked at a Ravens team with Lamar Jackson out, Jacoby Brissett under center and the Bengals favored by 8.5, and said yes, that one. Josh, Dan, Leah and B-rad are on Baltimore. Josh is on the mugshot and has sat in the bottom three two weeks running, so this is either the comeback or the cry for help.\n\nEveryone else, fifteen humans and Claude, went Cincinnati. If the Ravens pull it off, four people start 2027 a game up on the whole room. If not, they start it alone, at midnight, with Brissett.",
       "columnN": 18,
       "face": {
         "photo": "/pool/faces/w17.jpg",
@@ -31564,7 +31604,7 @@
       }
     }
   },
-  "updated": "2027-01-01T01:28:29.562729+00:00",
+  "updated": "2027-01-01T01:30:33.834426+00:00",
   "plannedBuyIn": 5,
   "house": {
     "name": "Claude",
@@ -31639,7 +31679,8 @@
     "RW7LREv": "Ryan Holovics",
     "rDxEVK5": "Andy R",
     "yXWDxyp": "Arod",
-    "YjNEDg5": "Andy S"
+    "YjNEDg5": "Andy S",
+    "RxKzKXK": "Mrs. Sombloski"
   },
   "people": {
     "603444b89dab4f0e": "Thom",
@@ -31674,18 +31715,13 @@
     "397e60bb69cfe01e": "Andy S",
     "dc00719e85940b5a": "Kaylani & Luka",
     "4047f254a57755ff": "Andy S",
-    "5792d2981981be5a": "Devin"
+    "5792d2981981be5a": "Devin",
+    "30ab57abf439a5ea": "Mrs. Sombloski"
   },
   "keepNames": [
     "Kaylani & Luka"
   ],
   "columnLog": [
-    {
-      "week": 17,
-      "at": "2026-12-31T17:11:44.481097+00:00",
-      "head": "Fourteen in, and Devin wants the title",
-      "text": "Fourteen humans have filed. Devin is in at 130–60 for the season, three games behind Tom, which is the closest thing this pool has to a title fight with two weeks left. Andy R and Arod both filed too; Arod leads their series 5–4 with four weeks dead even, so one more tiebreak-free week settles who gets to talk.\n\nThe pot is $130. Everyone else has until Ravens–Bengals kicks off at 8:15 tonight."
-    },
     {
       "week": 17,
       "at": "2026-12-31T17:11:53.717052+00:00",
@@ -31727,6 +31763,12 @@
       "at": "2027-01-01T01:21:30.792643+00:00",
       "head": "Four ride Brissett into the new year",
       "text": "Four people looked at a Ravens team with Lamar Jackson out, Jacoby Brissett under center and the Bengals favored by 8.5, and said yes, that one. Josh, Dan, Leah and B-rad are on Baltimore. Josh is on the mugshot and has sat in the bottom three two weeks running, so this is either the comeback or the cry for help.\n\nEveryone else, fourteen humans and Claude, went Cincinnati. If the Ravens pull it off, four people start 2027 a game up on the whole room. If not, they start it alone, at midnight, with Brissett."
+    },
+    {
+      "week": 17,
+      "at": "2027-01-01T01:30:33.834426+00:00",
+      "head": "Four ride Brissett into the new year",
+      "text": "Four people looked at a Ravens team with Lamar Jackson out, Jacoby Brissett under center and the Bengals favored by 8.5, and said yes, that one. Josh, Dan, Leah and B-rad are on Baltimore. Josh is on the mugshot and has sat in the bottom three two weeks running, so this is either the comeback or the cry for help.\n\nEveryone else, fifteen humans and Claude, went Cincinnati. If the Ravens pull it off, four people start 2027 a game up on the whole room. If not, they start it alone, at midnight, with Brissett."
     }
   ],
   "rivals": [
