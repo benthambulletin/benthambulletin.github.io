@@ -274,6 +274,9 @@ https://benthambulletin.github.io/pool/"
   **Let in before the payment arrives (Dec 31):** when Garret lets someone in after kickoff and no Venmo is there yet, put their pool name in
   `weeks.N.lateOk`; score.py books their late payment (and anyone it covers) `ok` when it lands. Games already started when the sheet came in
   stay void unless Garret rules otherwise. Say nothing about the reason on the board or in the column.
+  **A pick counted after kickoff (Dec 31, Week 17, Mrs. Sombloski, one exception by Garret):** `weeks.N.ruledPicks = {"<pool name>": {"<game index>": "<team>"}}`;
+  score.py counts that pick as if it were on time, once the player has a sheet. Only on Garret's word, with the team he gives. Week 17: her Ravens at
+  Bengals pick counts (index 0). If her sheet lands and the pick is not there yet, leave it and ask Garret for it; never guess it.
   **Held dues (Nov 16):** when Garret pays a winner and keeps $5 back for next week ("kept $5, mark him paid when he
   submits"), add the name to `season.heldDues["<next week>"]`; score.py adds that week's manual row itself, and it counts
   once the player files (Josh, Week 11).

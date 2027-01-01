@@ -250,6 +250,8 @@ def main():
         for i, g in enumerate(games):
             started = P(g["kickoff"]) <= T
             pick, isvoid = pick_for(lst, q["games"][i], g["kickoff"])
+            ruled = (wk.get("ruledPicks") or {}).get(name, {}).get(str(i))   # Garret let this one pick count after kickoff
+            if ruled in (g["away"], g["home"]): pick, isvoid = ruled, False
             w = g.get("winner")
             if started:
                 if isvoid or not pick:
