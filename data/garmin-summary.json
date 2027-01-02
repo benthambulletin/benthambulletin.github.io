@@ -1,6 +1,6 @@
 {
- "generated_utc": "2027-01-02T00:34Z",
- "night_ending": "2027-01-01",
+ "generated_utc": "2027-01-02T13:04Z",
+ "night_ending": "2027-01-02",
  "last_night": {
   "sleep_h": "",
   "bedtime": "",
@@ -16,9 +16,9 @@
   "hrv": "",
   "resp": "",
   "steps": "",
-  "step_goal": "8000",
-  "active_kcal": "0",
-  "intensity_min": "0"
+  "step_goal": "",
+  "active_kcal": "",
+  "intensity_min": ""
  },
  "score": null,
  "flags": [],
@@ -30,8 +30,8 @@
   "usual_sleep_h": 9.02,
   "bb_high": null,
   "rhr": null,
-  "usual_rhr": 48.0,
-  "stress_yday": 24.0
+  "usual_rhr": 47.0,
+  "stress_yday": null
  },
  "experimental": true,
  "rule": "Experimental 0-10 score: early waking, low Body Battery, yesterday's stress, resting HR, short night. Judged by the scoreboard, not assumed."
