@@ -523,3 +523,7 @@ body.app:after{height:calc(3.6rem + env(safe-area-inset-bottom));background:line
 .app .wxhero{overflow:visible}.wxart{overflow:hidden}
 
 button[data-n][hidden]{display:none!important}.app .alln{flex-basis:auto;font-style:italic;font-weight:400!important;white-space:nowrap}.app :is(.tap .who,#snap .nm,#news .nm) .alln{grid-column:1/-1;border:0!important;background:none!important;box-shadow:none}
+
+.arw{display:flex;flex-direction:column;align-items:center;cursor:pointer;margin:.4rem 0 1.6rem;color:#7a5a17}.arw span{font:italic 700 1.5rem/1.2 'PFI',Georgia,serif}.arw svg{width:7.5rem;height:9.4rem;margin-top:.2rem}.arw path{fill:none;stroke:#cf9f45;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.arw.on .a1{animation:arw .8s ease-out both}.arw.on .a2{animation:arw .3s ease-out .75s both}.cam.on i{animation:camon .9s ease-in-out .9s 3}}
+@keyframes arw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes camon{50%{transform:scale(1.14);box-shadow:0 0 0 8px rgba(236,210,154,.35)}}

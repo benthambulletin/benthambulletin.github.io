@@ -517,10 +517,13 @@ def lukahtml():
     n=f'<p>He really said this. {t["note"]}</p>' if t.get('note') else ''
     return f'<section class="toon"><h2 class="hd">Margo &amp; Luka</h2>{a}{b}{n}</section>'
 PON=os.path.exists('data/photo-on.txt') and os.path.exists('data/photo-endpoint.txt'); PBOX=open('data/photo-endpoint.txt').read().strip() if PON else ''   # the photo box; until it is on, the live page's button opens the family form
+def arrowhtml():   # "draw an arrow showing her where to upload them" (Garret, Jan 1, 2027): edition key "arrow" is the words on it. It points down at the gold camera, which never moves; tapping it opens the photos too
+    a=ED.get('arrow')
+    return f'<label class="arw" for="camin"><span>{a}</span><svg viewBox="0 0 120 150" aria-hidden="true"><path class="a1" pathLength="1" d="M24 6C4 52 20 96 60 138"/><path class="a2" pathLength="1" d="M34 128L61 140L63 110"/></svg></label>' if a else ''
 def camhtml():
     i=f'<i>{_sv}{MI["cam"]}</svg></i><span>Send a photo</span>'
     if LIVE and not PON: return f'<a class="cam" href="https://tally.so/r/rjxDpl">{i}</a>'
-    return f'<label class="cam">{i}<input type="file" accept="image/*" aria-label="Send a photo to the paper"></label>'
+    return f'<label class="cam">{i}<input id="camin" type="file" accept="image/*" aria-label="Send a photo to the paper"></label>'
 def snaphtml():
     if LIVE and not PON: return ''
     pk=''.join(l for l in open('tools/photo_pubkey.pem').read().splitlines() if '-' not in l)
@@ -548,7 +551,7 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="flag">{crest}<h1 class="name"><i>The</i> Bentham Bulletin</h1><div class="folio"><span>{date.rsplit(",",1)[0]}</span>{band()}</div></div>
 <div class="alert livealert" hidden></div>{alertbox}
 {coverhtml()}<div class="hellow">{hellohtml()}</div>{rsvphtml()}
-{"" if LEADUP else f'<h2 class="hd">In the family</h2>{famh}'}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
+{"" if LEADUP else f'<h2 class="hd">In the family</h2>{famh}{arrowhtml()}'}{f'<h2 class="hd">From the group chat</h2><div class="chat">{chat}</div>' if chat else ''}
 {pollblock()+lukahtml() if ED.get('toon_last') else lukahtml()+pollblock()}
 {sunday}
 <h2 class="hd">Coming up</h2>{calhtml()}{f'<div class="ahead">{ahead}</div>' if ahead else ''}{left}
@@ -649,6 +652,7 @@ D.querySelector('.y').onclick=function(){{D.close();ok=1;b.click();ok=0}};D.quer
  function pick(e){{var p=e.target.closest('.pin');if(!p)return;var n=p.getAttribute('data-pin');W.forEach(function(d){{d.open=d.getAttribute('data-pin')===n}});on(n)}}
  M.addEventListener('click',pick);M.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();pick(e)}}}});
  W.forEach(function(d){{d.addEventListener('toggle',function(){{if(d.open)on(d.getAttribute('data-pin'))}})}})}})();
+(function(){{var A=document.querySelector('.arw'),C=document.querySelector('.cam');if(!A||!C||!('IntersectionObserver' in window))return;new IntersectionObserver(function(E){{var v=E[0].isIntersecting;A.classList.toggle('on',v);C.classList.toggle('on',v)}},{{threshold:.6}}).observe(A)}})();
 (function(){{var S=document.querySelectorAll('.sbd,.msign,.ystk');if(!('IntersectionObserver' in window)){{[].forEach.call(S,function(x){{x.classList.add('lit')}});return}}var o=new IntersectionObserver(function(E){{E.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('lit');o.unobserve(e.target)}}}})}},{{threshold:.4}});[].forEach.call(S,function(x){{o.observe(x)}})}})();
 (function(){{var F=document.querySelector('.askm');if(!F)return;var T=F.querySelector('textarea'),Q=document.querySelector('.askr'),N=F.querySelector('.nm'),B=F.querySelector('.send'),need=0;
  var RP=['Fine. I\u2019ll deal with you in the morning.','That\u2019s what you came here with? All right. See you at six.','Oh, I\u2019ve got an answer. You won\u2019t like it.','Noted. Bring coffee.','I heard you. Now go do something useful.','Good question. I hate that. Tomorrow.'];
