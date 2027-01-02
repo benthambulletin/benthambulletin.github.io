@@ -473,7 +473,7 @@ function obs(){var n=document.querySelector('.nowline');if(!n||!window.fetch)ret
   if(!j||!j.properties)return;var p=j.properties,v=p.temperature&&p.temperature.value,ts=Date.parse(p.timestamp);
   if(v===null||v===undefined||isNaN(ts)||(Date.now()-ts)>100*60000){n.hidden=true;return}
   n.querySelector('b').innerHTML=Math.round(v*9/5+32)+'&deg;';
-  n.querySelector('.nowtxt').textContent=((p.textDescription||'').toLowerCase()+(p.textDescription?', ':'')+'as of '+clock(nyMin(new Date(ts))));n.hidden=false}).catch(function(){})}
+  n.querySelector('.nowtxt').textContent=((p.textDescription||'').toLowerCase().replace('fog/mist','fog')+(p.textDescription?', ':'')+'as of '+clock(nyMin(new Date(ts))));n.hidden=false}).catch(function(){})}
 function alerts(){var box=document.querySelector('.livealert');if(!box||!window.fetch||!window.Promise)return;
  var P=[['North Tonawanda','43.0387,-78.8642'],['Orchard Park','42.7676,-78.7439'],['Dunkirk','42.4795,-79.3339'],['Scottsville','43.0259,-77.7453']];
  Promise.all(P.map(function(q){return fetch('https://api.weather.gov/alerts/active?point='+q[1],{headers:{Accept:'application/geo+json'}}).then(function(r){return r.ok?r.json():null}).then(function(j){return [q[0],j]}).catch(function(){return [q[0],null]})})).then(function(res){

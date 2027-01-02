@@ -249,7 +249,7 @@ def hero():
         o=TW[t]['observation']; rows=seq(t); nm,q,hi,lo=rows[0]
         line=f'Tonight&rsquo;s low {deg(lo)}. Tomorrow&rsquo;s high {deg(rows[1][2])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}.'
         tabs+=f'<button type="button" data-town="{n}" aria-pressed="{"true" if n==0 else "false"}"><span>{t}</span></button>'
-        panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower()}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
+        panes+=f'<div class="ob pane" data-town="{n}" data-st="{ST[t]}" data-t="{o["time"]}"{"" if n==0 else " hidden"}><strong>{deg(o["temp_f"])}</strong><span>{o["text"].lower().replace("fog/mist","fog")}</span><p>{line}</p><em>as of {clock(o["time"])}</em></div>'
     return f"""<div class="wxhero" data-rise="{rise}" data-set="{sett}" data-hr="{hr}"><svg class="wxart" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="nt">{STARS}</g><g class="dy"><circle cx="306" cy="196" r="40" fill="#e8c66a"/></g><g class="cl"><g class="c1"><g transform="translate(210 178) scale(.8)" opacity=".28">{CL}</g></g><g class="c2"><g transform="translate(-40 226) scale(.9)" opacity=".2">{CL}</g></g></g><g class="rainy">{RAIN}</g><g class="snowy">{FLAKES}</g></svg>
 <div class="wxtop">{BEE}<h1>The Weather</h1></div>{panes}<div class="twn" role="group" aria-label="Pick a town">{tabs}</div><blockquote>{wbody}<cite>Margo, this morning</cite></blockquote></div>"""
 
@@ -290,8 +290,8 @@ def weekhtml():
 def band():
     o=NT['observation']; rows=seq('North Tonawanda'); nm,q,hi,lo=rows[0]; hr=html.escape(json.dumps([[h['start'],h['temp'],h['short']] for h in NT['hourly']]))
     line=f'Tonight {deg(lo)}. {rows[1][0]} {deg(rows[1][2])}, {words(rows[1][1])}.' if hi is None else f'High {deg(hi)}, low {deg(lo)}. {rows[1][0]} {deg(rows[1][2])}, {words(rows[1][1])}.'
-    return f'<span class="tnow" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong> <span>{o["text"].lower()}</span><em hidden></em></a></span>'
-    return f'<div class="band" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong><div><span>{o["text"].lower()}</span><em>{clock(o["time"])}</em></div></a><a href="#weather" data-to="sky" class="mo">{moon}<small>{lit.split(",")[0]}</small></a><p>{line}</p></div>'
+    return f'<span class="tnow" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong> <span>{o["text"].lower().replace("fog/mist","fog")}</span><em hidden></em></a></span>'
+    return f'<div class="band" data-hr="{hr}"><a href="#weather" class="ob" data-st="KIAG" data-t="{o["time"]}"><strong>{deg(o["temp_f"])}</strong><div><span>{o["text"].lower().replace("fog/mist","fog")}</span><em>{clock(o["time"])}</em></div></a><a href="#weather" data-to="sky" class="mo">{moon}<small>{lit.split(",")[0]}</small></a><p>{line}</p></div>'
 
 # ---- news
 def item(w):
@@ -580,7 +580,7 @@ function ck(t){{return new Intl.DateTimeFormat('en-US',{{timeZone:'America/New_Y
 function live(){{['KIAG','KDKK','KROC'].forEach(function(s){{fetch('https://api.weather.gov/stations/'+s+'/observations/latest',{{headers:{{Accept:'application/geo+json'}}}}).then(function(r){{return r.ok?r.json():null}}).catch(function(){{return null}}).then(function(j){{
  var p=j&&j.properties,v=p&&p.temperature&&p.temperature.value,t=p&&Date.parse(p.timestamp),ok=typeof v==='number'&&Date.now()-t<6e6;
  [].forEach.call(document.querySelectorAll('.ob[data-st='+s+']'),function(o){{var em=o.querySelector('em');
-  if(ok){{o.querySelector('strong').innerHTML=Math.round(v*9/5+32)+'&deg;';o.querySelector('span').textContent=(p.textDescription||'').toLowerCase();if(em)em.textContent='as of '+ck(t);return}}
+  if(ok){{o.querySelector('strong').innerHTML=Math.round(v*9/5+32)+'&deg;';o.querySelector('span').textContent=(p.textDescription||'').toLowerCase().replace('fog/mist','fog');if(em)em.textContent='as of '+ck(t);return}}
   if(s!=='KIAG'||Date.now()-Date.parse(o.getAttribute('data-t'))<6e6)return;var H=JSON.parse(o.closest('[data-hr]').getAttribute('data-hr')),h=H.filter(function(q){{var d=Date.now()-Date.parse(q[0]);return d>=0&&d<36e5}})[0];
   if(h){{o.querySelector('strong').innerHTML=h[1]+'&deg;';o.querySelector('span').textContent=h[2].toLowerCase();em.textContent='expected right now'}}}});mood()}})}})}}
 function mood(){{var h=document.querySelector('.wxhero'),o=h.querySelector('.pane:not([hidden])'),w=o.querySelector('span').textContent,p=new Intl.DateTimeFormat('en-GB',{{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':'),m=(p[0]%24)*60+ +p[1];

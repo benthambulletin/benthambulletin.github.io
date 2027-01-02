@@ -237,7 +237,16 @@ When Garret asks for something in chat, add it here and push in the same turn.
 - **Family Today only when there's family news; calendar as one slim line under the tiles; form links in the colophon (Garret, Nov 6).**
 
 ## Dated
-- **Sat Jan 2, group chat:** Gregg to everyone, 4:32 a.m. New Year's Day: "Happy New Year" and two exclamation points, with a balloon, fireworks and confetti. Margo can have noticed the hour (kind to him; no drinking jokes). Never say Garret sent it.
+- **BUILD SHEET, Sat Jan 2, No. 192 (built, drawn, reviewed Friday night).** Builder `tools/build192.py` + `data/margo/extra-2027-01-02.json`; needs `edition-2027-01-01.json` in /home/claude; `bash /home/claude/run192.sh` (`--ok` only for practice). At 5:35:
+  - **Lead (Iran):** rewrite from the overnight feed: what was hit, whether the supreme leader was hit (only CBS said he was the target), the count of dead, Iran's answer, oil. Plain and straight; change the headline if he was killed. Lead photo is Tehran (Maudlin), fine either way.
+  - **Recount the poll** after 5:30 (`votes.yml`): Friday night it was Ariel D, Gregg D, Garret A, Kaylani B. Fix Margo's line if it moves. Claire's pants call-out: run her answer in Ask Margo if she gives one.
+  - **Run `tools/asks.py` and `tools/box_photos.py` again.** Ran in this paper: Kaylani's thermostat letter, Ariel's question, Kaylani's photo. Hold for Sunday Question: Gregg (every Friday, picking up Claire, DeJohn's) and Ariel (Luka's 3rd birthday party; she sent Christmas Eve on Thursday, her newer one wins, mention both if it is funny).
+  - The builder stops if the climate feed is not dated Jan 2: dispatch `morning.yml`. Check the lake date (`LKDAY`, Friday or Saturday) and the Lake Erie drawing (missing at night).
+  - TV times from several sites Friday: Rose Parade 11 NBC; Rose Bowl 4 ABC; Washington at Jacksonville 4:30 NBC; Sabres at Tampa Bay 7 (Sportradar). Check the Rose Bowl has not moved again.
+  - Cover is `spool/next/plate.jpg` (Kaylani's). After the push: repoint PLATE, `git rm -r spool/next`. Ledger: Garret said "No", Joanne says she knows who did it, Gregg blames Garret, Kaylani wants a lock on it.
+  - New: "On TV" times as their own rows in Coming Up on a big sports Saturday.
+- **Sun Jan 3, No. 193 (prep Saturday 8:30):** no December migraine brief was ever saved here by the monthly run: research it Saturday night (family month from obWNYP: counts and days only) or run another Spotlight. Lake School lesson 6, Week Ahead, Sunday Question answers (above), cartoon "You look stylish." New Congress sworn in Sunday.
+- (built into No. 192) **Sat Jan 2, group chat:** Gregg to everyone, 4:32 a.m. New Year's Day: "Happy New Year" and two exclamation points, with a balloon, fireworks and confetti. Margo can have noticed the hour (kind to him; no drinking jokes). Never say Garret sent it.
 
 - **Fri Dec 18, No. 177 — cover: Luka (Garret, Thu 8:44 p.m.: photo, "Cover tomorrow").** Plate I from spool/next, cropped to head and shoulders (the original shows him undressed in a bucket; rule from Nov 21). Caption from caption.txt; don't describe the bucket.
 - **Christmas travel watch, Fri Dec 18 through Fri Dec 25 (Garret, Thu Dec 17 8:38 p.m.: "Track super closely the weather for christmas eve and Christmas that is when the family travels").** Every edition and every 8:30 prep:
