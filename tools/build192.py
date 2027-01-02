@@ -20,14 +20,14 @@ def per(t,name):   # at dawn the Weather Service may call Saturday "Today" and S
     n={'Saturday':('Saturday','Today'),'Saturday Night':('Saturday Night',)}.get(name,(name,))
     return [p for p in T[t]['periods'] if p['name'] in n][0]
 g=lambda n:per('North Tonawanda',n)['temp']
-CHK={'sat':(g('Saturday'),35),'sat night':(g('Saturday Night'),23),'sun':(g('Sunday'),35),'sun night':(g('Sunday Night'),22),'mon':(g('Monday'),42),'tue':(g('Tuesday'),47),'wed':(g('Wednesday'),49),'sat rain':((per('North Tonawanda','Saturday').get('pop') or 0)<15,True),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
+CHK={'sat':(g('Saturday'),35),'sat night':(g('Saturday Night'),22),'sun':(g('Sunday'),35),'sun night':(g('Sunday Night'),21),'mon':(g('Monday'),44),'tue':(g('Tuesday'),48),'wed':(g('Wednesday'),48),'sat rain':((per('North Tonawanda','Saturday').get('pop') or 0)<15,True),'climate date':(climate['date'],D),'alerts':(sorted({v['event'] for v in al.values()}),[])}
 MOVED={k:v for k,v in CHK.items() if v[0]!=v[1]}; print('MOVED:',MOVED or 'nothing')
 assert not MOVED or OK, MOVED
-PLATE=S+'spool/next/plate.jpg'
+PLATE=S+'2027/01/02/plate.jpg'
 CAP='Luka, the coolest. Photo: Kaylani.'
 pre=R(pre,'No. 191','No. 192')
 pre=R(pre,'Friday &middot; January 1 &middot; 2027','Saturday &middot; January 2 &middot; 2027')
-pre=re.sub(r'<div class="v">-?\d+&deg;</div><div class="k">[^<]*</div>',f'<div class="v">{g("Saturday")}&deg;</div><div class="k">Mostly Cloudy</div>',pre,count=1)
+pre=re.sub(r'<div class="v">-?\d+&deg;</div><div class="k">[^<]*</div>',f'<div class="v">{g("Saturday")}&deg;</div><div class="k">Partly Sunny</div>',pre,count=1)
 pre=R(pre,'<div class="v">2</div><div class="k">Days to Bills&ndash;Miami</div>','<div class="v">1</div><div class="k">Day to Bills&ndash;Miami</div>')
 pre=R(pre,'<div class="v">4:51</div>','<div class="v">4:52</div>')
 pre=R(pre,'alt="A family in gold New Year&rsquo;s beads in front of a lit Christmas tree, with a calm black dog in the middle"','alt="A little boy in a blue sweatshirt and enormous black wraparound sunglasses, not quite smiling"')
@@ -37,10 +37,10 @@ def wire(n,h,p): return f'<div class="wire"><div><span class="num">{n}</span><h3
 AR='font-family:Archivo,Arial,sans-serif;font-weight:800;'
 lead="""<h2 class="sec">The National Wire</h2>
 <div class="wire lead"><div><span class="kick">The Lead</span><h3>The U.S. and Israel Strike Iran Again</h3>
-<p>The United States and Israel launched a new wave of strikes on Iran on Friday evening, the first major attack in months in a war that&rsquo;s ten months old. Iran fired missiles back at Israel.</p>
-<p>CBS News reports the strikes were aimed at Iran&rsquo;s supreme leader, and there&rsquo;s no word yet on whether he was hit. Iranian state media say at least 10 cities were targeted, and explosions were heard in the capital, Tehran. In Israel the air raid sirens went off twice in about half an hour, NPR reports. There&rsquo;s no count yet of how many people were killed or hurt.</p>
-<p>The president says the strikes answer Iran&rsquo;s &ldquo;increasingly brazen conduct,&rdquo; which he says included plots to kill him. Israel says it&rsquo;s going after Iran&rsquo;s effort to rebuild its nuclear program. An Israeli military official told reporters the campaign could go on for &ldquo;a long period of time.&rdquo;</p>
-<p><b>What it means here:</b> Watch the price of gas. Oil jumped more than 6 percent this week just on reports that this might happen, the BBC says, and the markets were closed Friday. And a new Congress takes office tomorrow, with Democrats running both the House and the Senate. They&rsquo;ve already said they want to stop the war.</p></div></div>
+<p>The United States and Israel launched a new wave of strikes on Iran on Friday evening, the first major attack in months in a war that&rsquo;s ten months old. Israel&rsquo;s military says it was aiming at Iran&rsquo;s supreme leader, Mojtaba Khamenei, and doesn&rsquo;t know yet whether he was hit.</p>
+<p>At least 37 people were killed in Iran, CNN reports, citing media there with ties to the government. Iran fired missiles back at Israel, and the United Arab Emirates, Jordan, Kuwait and Saudi Arabia say they were targeted, too. In Dubai, falling debris killed one person, officials there say.</p>
+<p>Israel says more than 200 of its jets took part and that the campaign is planned in stages. The U.S. says it dropped the &ldquo;Mother of All Bombs,&rdquo; reported to be its most powerful bomb that isn&rsquo;t nuclear, the BBC says. Israel says Iran was working on its nuclear program again. The president says Iran was also working on chemical weapons, and he hasn&rsquo;t shown proof of that, PBS reports. He&rsquo;s due to speak at 9 this morning.</p>
+<p><b>What it means here:</b> Watch the price of gas. Oil jumped more than 6 percent this week just on reports that this might happen, the BBC says, and the markets were closed Friday. And a new Congress takes office tomorrow, with Democrats running both the House and the Senate. Democratic lawmakers are already criticizing the strikes, CBS reports.</p></div></div>
 """
 IM='width:100%;height:auto;display:block;border-radius:3px'
 def res(who,q,m): return f'<p style="margin:0 0 .7rem"><b>{who}:</b> &ldquo;{q}&rdquo;<br><i>{m}</i></p>\n'
@@ -51,11 +51,11 @@ news='<div class="part"><span>The News</span></div>\n'+lead+wire(2,'The Rose Bow
 +fam+'<h2 class="sec">The Home Wire</h2>\n'\
 +wire(5,'Dunkirk &middot; A Man Is Shot and Killed','Dunkirk police found a man with a gunshot wound in the back parking lot at 69 E. Fourth St. at 2:26 Friday morning, and he died there. Chief Douglas Switzer says it looks like an isolated incident, and they&rsquo;re still investigating, the Dunkirk Observer reports. If you know anything, the confidential tip line is 716-363-0313.')\
 +wire(6,'Niagara Falls &middot; Bridgette Myles Gets the Gavel','The Niagara Falls City Council picked Bridgette Myles as its chair for 2027 on Friday. A year earlier to the day she was sworn in as the first Black woman ever to serve on that council, the Niagara Gazette reports.')\
-+wire(7,'National Grid Wants Another $14 a Month','National Grid is asking the state to let it raise electric rates again. The average home would pay $13.66 more a month, about $164 a year, WKBW reports. The company says it needs the money for substations, power lines and a better response to storms. Assemblymember Bill Conrad is asking whether customers should be the ones paying for it. The state&rsquo;s Public Service Commission has to approve it first.')\
++wire(7,'National Grid Wants Another $14 a Month','National Grid is asking the state to let it raise electric rates again. The average home would pay $13.66 more a month for electricity, about $164 a year, WKBW reports. It wouldn&rsquo;t start until April 2028, and gas would go up, too, by about $11.71 a month, the Lockport Journal says. The company says it needs the money for substations, power lines and a better response to storms. Assemblymember Bill Conrad is asking whether customers should be the ones paying for it. The state&rsquo;s Public Service Commission has to approve it first.')\
 +wire(8,'Buffalo &middot; Three Weeks Early, 14 Minutes Late','Buffalo&rsquo;s first baby of 2027 is a boy named Miles, born at Mercy Hospital at 12:14 a.m. He wasn&rsquo;t due for three more weeks, WKBW reports. Monroe County&rsquo;s first beat him by 12 minutes: Gannon, at Highland Hospital in Rochester, at two minutes after midnight. He&rsquo;s his parents&rsquo; sixth.')\
 +'<h2 class="sec">The Marquee</h2>\n'\
 +wire(9,'Def Leppard Gets a Movie','&ldquo;Long Live Def Leppard&rdquo; opens in theaters Feb. 25, and there&rsquo;s a first teaser out now, Billboard reports. It&rsquo;s the first full-length film the band has ever signed off on. It&rsquo;s got footage nobody&rsquo;s seen, and it&rsquo;s expected to cover the hard parts, too: drummer Rick Allen losing an arm in a 1984 car crash, and guitarist Steve Clark&rsquo;s death in 1991.')\
-+wire(10,'&ldquo;Making a Murderer&rdquo;: A Shorter Sentence','Wisconsin&rsquo;s governor shortened Brendan Dassey&rsquo;s life sentence Friday. He&rsquo;s the nephew from the Netflix series, convicted with his uncle in the 2005 killing of a photographer, Teresa Halbach. He was 16 when he confessed, and his lawyers say that confession can&rsquo;t be trusted. He&rsquo;s 37 now. It isn&rsquo;t a pardon. It means he&rsquo;s eligible for parole as early as 2036 instead of 2048. Halbach&rsquo;s family asked the governor not to do it.')\
++wire(10,'&ldquo;Making a Murderer&rdquo;: A Shorter Sentence','Wisconsin&rsquo;s governor shortened Brendan Dassey&rsquo;s life sentence Friday. He&rsquo;s the nephew from the Netflix series, convicted, like his uncle, in the 2005 killing of a photographer, Teresa Halbach. He was 16 when he confessed, and his lawyers say that confession can&rsquo;t be trusted. He&rsquo;s 37 now. It isn&rsquo;t a pardon. It means he&rsquo;s eligible for parole as early as 2036 instead of 2048. Halbach&rsquo;s family asked the governor not to do it.')\
 +wire(11,'Jimmy Kimmel, Fart Sommelier','That&rsquo;s the job he was hired for on &ldquo;Schooled!,&rdquo; a new Netflix show from Mark Rober, Variety reports. A sommelier is the person in a fancy restaurant with the educated nose. Rober used to work for NASA, and about 90 million people follow his science videos on YouTube.')\
 +wire(12,'Louie P&eacute;rez, 73','He helped start Los Lobos as a teenager in East Los Angeles, and he wrote, drummed and played guitar with them for more than 50 years. You know their &ldquo;La Bamba,&rdquo; from 1987. P&eacute;rez died Thursday of a stroke, the AP reports.')
 poll=f"""<h2 class="sec">Today&rsquo;s Poll</h2>
@@ -90,7 +90,7 @@ alerts=''   # any alert in alerts.json stops the build in CHK; write one pale bo
 def dawn(t):
     o=T[t]['observation']; hi=per(t,'Saturday')['temp']
     if o.get('temp_f') is None: return f'<div class="t">{T[t]["periods"][0]["temp"]}<sup>&deg;</sup></div><div class="d">forecast low<br>high {hi}&deg;</div>'
-    return f'<div class="t">{round(o["temp_f"])}<sup>&deg;</sup></div><div class="d">{o["text"].lower().replace("fog/mist","fog")}<br>high {hi}&deg;</div>'
+    return f'<div class="t">{round(o["temp_f"])}<sup>&deg;</sup></div><div class="d">{o["text"].lower().replace("fog/mist","fog").replace("unknown precipitation","some precipitation")}<br>high {hi}&deg;</div>'
 towns=''.join(f'<div class="town"><div class="n">{t}</div>{dawn(t)}</div>' for t in ('North Tonawanda','Dunkirk','Scottsville'))
 sp=snow['places']; last=max(v['last_date'] for v in sp.values()); wd=lambda d: dt.date.fromisoformat(d).strftime('%A')
 sn=''.join(f'<div class="town"><div class="n">{t}</div><div class="t">{sp[t]["season_in"]:.1f}<sup>"</sup></div><div class="d">normal {sp[t]["normal_in"]}"{"" if sp[t]["last_date"]==last else " &middot; thru "+wd(sp[t]["last_date"])[:3]}</div></div>' for t in ('North Tonawanda','Orchard Park','Dunkirk','Scottsville'))
@@ -103,12 +103,12 @@ five=''.join(f'<div><div class="d">{d}</div><div class="i">{i}</div><div class="
 alm="""<div class="part"><span>The Almanac</span></div>
 <h2 class="sec">The Weather Glass</h2>
 """+alerts+BYLINE+f"""
-<p class="wlede">Thirty-five and gray, hardly any wind, and nothing falling out of it. That&rsquo;s not a forecast, that&rsquo;s a day off. Joanne, you told me yesterday you know who did it. So who touched the thermostat? <a href="{CO}&amp;pick=A">A) Garret</a>, <a href="{CO}&amp;pick=B">B) Derek</a>, <a href="{CO}&amp;pick=C">C) my own husband</a>, or <a href="{CO}&amp;pick=D">D) I&rsquo;ll never tell</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
+<p class="wlede">Thirty-five, a little sun, hardly any wind, and maybe a dusting so small you could clear it with a napkin. That&rsquo;s not a forecast, that&rsquo;s a day off. Joanne, you told me yesterday you know who did it. So who touched the thermostat? <a href="{CO}&amp;pick=A">A) Garret</a>, <a href="{CO}&amp;pick=B">B) Derek</a>, <a href="{CO}&amp;pick=C">C) my own husband</a>, or <a href="{CO}&amp;pick=D">D) I&rsquo;ll never tell</a>.<br>Or ask me something yourself: <a href="https://tally.so/r/EqxJpo">Ask Margo &rarr;</a></p>
 <div class="touch-head" style="margin-top:1.1rem">Today</div>
 <div class="wxrow">
   <div class="wxc"><div class="k">Tonight</div><div class="v">{g('Saturday Night')}&deg;</div><div class="s">partly cloudy</div></div>
-  <div class="wxc"><div class="k">Wind</div><div class="v">N 3&ndash;9</div><div class="s">mph</div></div>
-  <div class="wxc"><div class="k">Rain, snow</div><div class="v">{per("North Tonawanda","Saturday").get("pop") or 0}%</div><div class="s">all but dry</div></div>
+  <div class="wxc"><div class="k">Wind</div><div class="v">N 6&ndash;9</div><div class="s">mph</div></div>
+  <div class="wxc"><div class="k">Rain, snow</div><div class="v">{per("North Tonawanda","Saturday").get("pop") or 0}%</div><div class="s">maybe a dusting</div></div>
   <div class="wxc"><div class="k">Normal</div><div class="v">{round(json.load(open(S+"data/normals.json"))["stations"]["North Tonawanda"]["days"]["01-02"]["tmax"])}&deg;</div><div class="s">for the date</div></div>
 </div>
 <div class="line"><span class="lbl t">Next 24 hours</span></div>"""+crv+f"""
@@ -153,11 +153,11 @@ alm="""<div class="part"><span>The Almanac</span></div>
 <div class="qotd">I&rsquo;m covered in roses, I never go faster than a walk, and thousands of people get up early just to watch me drive by. What am I? <i>Answer below the fold.</i></div>
 <div class="dbl"><div class="a"></div><div class="b"></div></div>
 <div class="colo"><div class="s" style="margin-bottom:8px"><b>Question of the Day:</b> A parade float.</div>
-<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via PBS and the AP, NPR, CBS News, the BBC, the Washington Post, the Boston Globe, TODAY, the Erie County health department, the Dunkirk Observer, the Niagara Gazette, WKBW, Rochester First, Billboard, Variety &middot; football via Sportradar, ProFootballTalk, Gang Green Nation &middot; On This Day per History.com and ESPN &middot; snow totals and records via ACIS</div>
+<div class="s">Forecasts, lake temperatures and radar per the National Weather Service in Buffalo &middot; Niagara Falls, Dunkirk and Rochester stations &middot; Lake Erie levels and wind per NOAA &middot; normals from NOAA &middot; sky computed for 14120 &middot; headlines via PBS and the AP, NPR, CBS News, CNN via ABC News Australia, the BBC, the Washington Post, the Boston Globe, TODAY, the Erie County health department, the Dunkirk Observer, the Niagara Gazette, the Lockport Journal, WKBW, Rochester First, Billboard, Variety &middot; football via Sportradar, ProFootballTalk, Gang Green Nation &middot; On This Day per History.com and ESPN &middot; snow totals and records via ACIS</div>
 <div class="ask"><a href="https://tally.so/r/rjxDpl">Send something to the paper</a> &middot; <a href="https://tally.so/r/obWNYP">Log a migraine</a> &middot; <a href="https://tally.so/r/EqxJpo">Ask Margo</a> &middot; <a href="https://tally.so/r/gbGYaN">Today&rsquo;s Poll</a></div>
 <div class="sig">&mdash; Margo</div><div class="orn">&#10052; &#10054; &#10052;</div></div>"""
-SI,SW='&#9729;&#65039;','mostly cloudy'
-UI,UW='&#9728;&#65039;','sunny'   # Fri, Sat, Sun icons and words: set from the feed
+SI,SW='&#9925;','partly sunny'
+UI,UW='&#127780;&#65039;','mostly sunny'   # Fri, Sat, Sun icons and words: set from the feed
 X=json.load(open(S+'data/margo/extra-2027-01-02.json'))   # the front page's own pieces: hello, cartoon, photos, scoreboard
 for k,v in {'__SI__':SI,'__SW__':SW,'__UI__':UI,'__UW__':UW}.items(): alm=alm.replace(k,v)
 body=(pre+news+alm).replace("'Playfair Display'","'PF'").replace('font-family:Archivo,',"font-family:'AR',")   # inline styles named fonts the page doesn't load, so the byline and the poll question fell back to Georgia

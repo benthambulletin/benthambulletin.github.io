@@ -263,3 +263,13 @@ Format: `- YYYY-MM-DD · Name · what they said (short) · where it ran`
 - Tommy answered his call-out: up, watching the ball drop. Nobody asked Margo anything.
 - Garret never answered the thermostat question in 2026. Call-out: Claire (what kind of pants?).
 - New poll: What does Margo need this morning?
+
+## No. 192, Sat Jan 2, 2027
+- Kaylani interrogated Garret on the thermostat and he didn't confess. She thinks it wasn't him, "granted, that's something he might do."
+- Garret finally answered, Jan 1: "No." Gregg, asked who did it: Garret. Joanne, asked whether she knows who did it: "I do." Kaylani wants a lock on the thermostat; Ariel voted for a threat. Margo sent Kaylani after Joanne.
+- Ariel asked why Luka likes to shart. Margo: the only honest person in the family.
+- What does Margo need?: Ariel and Gregg, a straight answer from Garret; Garret, ginger ale; Kaylani, total silence.
+- Gregg wished everybody a happy new year at 4:32 a.m. Margo was up.
+- Ariel was put in charge of the old family pictures, one a week. No answer yet.
+- Cover by Kaylani (Luka in the big sunglasses). Call-out: Joanne (who touched the thermostat?).
+- New poll: Where's Luka going in those glasses?
