@@ -258,7 +258,7 @@ An occasional signed feature where the paper makes a real prediction and lives w
 
 **`/grow/` is the Garden Board (added Dec 15, 2026, at the owner's request), not part of the paper:** never link it from the paper or from any other page, never edit it during an edition run, never remove its `noindex`. It is run from the Grow project, not from here. `grow/index.html` is the board's page; `grow/board.json` holds the tents, plan and notes and is edited by hand from the Grow project's chat; `grow/live.json` holds the hourly readings and is rewritten about 50 minutes past every hour by the Grow project's "Hourly tent check (publishes to the site)" task, with a small clone and an ordinary push (`grow/tools/publish.py`). So main moves every hour: **if a push is rejected because main moved, `git pull --rebase origin main` and push again; never force-push.** Nothing with the owner's name, supply, a login or a health note goes into `/grow/`.
 
-**No analytics, by decision.** Don't add a counter or suggest one.
+**No analytics, by decision.** Don't add a counter or suggest one. **Weekly reader roll-up (Garret, Jan 1, 2027: "Can you track reader data and roll it up to me once a week?"):** what people did (votes, replies, letters, photos, answers) from the family log, `python3 tools/reader_week.py <Saturday>`, sent to him Sundays at 9:10 a.m., private, never in print. It does not count who only reads.
 
 ## Design
 
