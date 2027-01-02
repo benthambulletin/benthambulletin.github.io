@@ -487,6 +487,14 @@ ic={'today':_sv+'<ellipse cx="13" cy="16" rx="3.6" ry="6"/><path d="M9.700 14h6.
 'margo':_sv+'<path d="M11 13.700c-.3 3.200-2 5-4.500 5S2.600 16.800 2.300 13.700L1 9.500c3 .9 8 .8 10 1.800zM15 13.700c.3 3.200 2 5 4.500 5s3.900-1.900 4.200-5L25 9.500c-3 .9-8 .8-10 1.800zM11 12.300c1.300-.8 2.700-.8 4 0"/></svg>'}
 def namepick(q): return f'<div class="rxn" hidden><p>{q}</p><div>{"".join(f'<button type="button" data-n="{n}">{n}</button>' for n in WAIT)}</div></div>'
 def _yr(d,n): return f'{int(d[:4])+n}{d[4:]}'   # the vote box only knows dates: photo reactions live 50 years on, "who's in" 60 years on
+# How many phones opened the paper and which tabs they looked at (Garret, Jan 1, 2027: "I want the data for you to suggest new features or approaches").
+# NO NAMES, on purpose: each phone makes up a new random word every day, so it is a count and nothing else. Kept 70 years on in the vote box; the letter A-H says which of News, Weather, Ask Margo were opened.
+OPENS='' if not LIVE else """(function(){var D='%s',id='test-%s',b={news:1,weather:2,margo:4},key='bb-o',v;
+if(location.hostname!=='benthambulletin.github.io'||new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())!==D)return;
+try{v=JSON.parse(localStorage.getItem(key))}catch(e){return}
+if(!v||v.d!==D){v={d:D,n:'Q'+[].map.call(crypto.getRandomValues(new Uint8Array(9)),function(c){return String.fromCharCode(97+c%%26)}).join(''),t:0,s:-1}}
+window.bbOpen=function(k){v.t|=b[k]||0;if(v.t===v.s)return;var t=v.t;try{localStorage.setItem(key,JSON.stringify(v))}catch(e){return}
+fetch('%s/vote',{method:'POST',body:JSON.stringify({id:id,name:v.n,pick:'ABCDEFGH'[t]})}).then(function(r){if(r.ok){v.s=t;localStorage.setItem(key,JSON.stringify(v))}}).catch(function(){})};})();""" % (D,_yr(D,70),BOX)
 def rxhtml():
     """Tap a reaction on the cover photo; the names show under it (Garret, Dec 30: "1-yes")."""
     o=''.join(f'<button type="button" data-k="{k}" aria-label="{l}"><i>{e}</i><b></b></button>' for k,e,l in (('A','&#10084;&#65039;','Love it'),('B','&#128514;','Funny'),('C','&#128558;','Wow'),('D','&#128079;','Nice')))
@@ -566,7 +574,8 @@ out=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <nav class="bar" aria-label="Sections">{tab('today','Today')}{tab('news','News')}{camhtml()}{tab('weather','Weather')}{tab('margo','Ask Margo')}</nav>
 <script>(function(){{var T=['today','news','weather','margo'],R=document.documentElement;R.classList.add('js','lock');var PG=document.querySelector('.page');
 function plain(s){{var d=document.createElement('i');d.innerHTML=s;return d.textContent}}
-function show(k,to){{if(T.indexOf(k)<0)k='today';T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
+{OPENS}
+function show(k,to){{if(T.indexOf(k)<0)k='today';if(window.bbOpen)bbOpen(k);T.forEach(function(t){{document.getElementById('t-'+t).hidden=t!==k;var a=document.querySelector('.bar [data-tab='+t+']');if(t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
  var el=null;if(to){{el=document.getElementById(to);if(!el)[].forEach.call(document.querySelectorAll('#t-'+k+' h3'),function(h){{if(h.innerHTML===to||h.textContent===to||h.getAttribute('data-h')===to||h.getAttribute('data-h')===plain(to))el=h}})}}
  if(el&&el.closest('details'))el.closest('details').open=true;if(el)el.scrollIntoView();else{{PG.scrollTop=0;scrollTo(0,0)}}if(window.bbTick)bbTick();[].forEach.call(document.querySelectorAll('.tap'),function(t){{if(t.load)t.load()}})}}
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){{e.preventDefault();var k=a.getAttribute('href').slice(1);if(location.hash!=='#'+k)history.pushState(null,'','#'+k);show(k,a.getAttribute('data-to'));return}}

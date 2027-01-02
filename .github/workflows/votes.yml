@@ -19,12 +19,15 @@ jobs:
           curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=${I#,}" | jq 'with_entries(.key |= sub("test-callout-";""))' > /tmp/r.json   # replies to Margo's personal lines
           I=""; for n in 0 1 2 3 4; do D=$(TZ=America/New_York date -d "$n days ago" +%F); I="$I,test-$((${D%%-*}+50))${D#????}"; done
           curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=${I#,}" | jq 'with_entries(.key |= (sub("test-";"") | ((.[0:4]|tonumber-50|tostring) + .[4:])))' > /tmp/x.json   # reactions to the cover photo
+          I=""; for n in 0 1 2 3 4; do D=$(TZ=America/New_York date -d "$n days ago" +%F); I="$I,test-$((${D%%-*}+70))${D#????}"; done
+          curl -fsS --retry 5 --retry-all-errors "$U/votes?ids=${I#,}" > /tmp/o.json   # how many phones opened the paper and which tabs: counts only, no names exist
+          python3 tools/opens.py /tmp/o.json
           jq -n --arg at "$(date -u +%FT%H:%MZ)" --slurpfile v /tmp/v.json --slurpfile r /tmp/r.json --slurpfile x /tmp/x.json '{fetched_utc:$at, votes:$v[0], replies:$r[0], reactions:$x[0]}' > data/votes.json
           python3 tools/family_log.py votes
           if [ -f data/ask-on.txt ]; then curl -fsS --retry 5 --retry-all-errors "$U/asks?since=$S" > data/asks.json; fi   # questions for Margo, still sealed; tools/asks.py opens them
       - name: Save
         run: |
-          git config user.name "Poll votes"; git config user.email "noreply@anthropic.com"; git add data/votes.json data/family-log.csv; [ -f data/asks.json ] && git add data/asks.json
+          git config user.name "Poll votes"; git config user.email "noreply@anthropic.com"; git add data/votes.json data/family-log.csv data/opens.json; [ -f data/asks.json ] && git add data/asks.json
           git diff --cached --quiet && exit 0
           git commit -m "Poll votes: $(date -u +'%Y-%m-%d %H:%MZ')"
           for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1

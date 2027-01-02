@@ -1,5 +1,5 @@
 """Weekly reader roll-up for Garret (asked Fri Jan 1, 2027: "Can you track reader data and roll it up to me once a week").
-What people DID (votes, replies, letters, photos, answers) from data/family-log.csv. No page views: nothing counts who only reads.
+What people DID (votes, replies, letters, photos, answers) from data/family-log.csv. Plus data/opens.json: how many phones opened the paper and which tabs, never whose.
   python3 tools/reader_week.py 2027-01-02      the seven days ending that Saturday, against the seven before"""
 import csv,sys
 from collections import Counter,defaultdict
@@ -16,3 +16,7 @@ c,d,k=tally(W); p,pd,_=tally(P)
 print(f'{W[-1]} to {W[0]}: {sum(c.values())} things from {len(c)} of {len(WHO)} readers (week before: {sum(p.values())} from {len(p)})')
 for n in sorted(WHO,key=lambda n:-c[n]): print(f'{n}: {c[n]} on {len(d[n])} days (before: {p[n]} on {len(pd[n])}) | '+', '.join(f'{a} {b}' for a,b in k[n].most_common()))
 print('By day:',', '.join(f'{x[5:]} {sum(r["date"]==x for r in R)}' for x in reversed(W)))
+import json,os
+O=json.load(open('data/opens.json')) if os.path.exists('data/opens.json') else {}
+for x in reversed(W):
+    if x in O: print(f"{x}: {O[x]['phones']} phones opened it; News {O[x]['news']}, Weather {O[x]['weather']}, Ask Margo {O[x]['margo']}")
